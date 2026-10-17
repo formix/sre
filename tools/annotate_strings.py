@@ -22,6 +22,10 @@ from collections import defaultdict
 
 GHIDRA_BASE = 0x1000     # Ghidra's MZ loader maps the image at paragraph 0x1000
 MIN_STRING = 2
+# DGROUP starts with Borland RTL strings ("Borland C++ - Copyright 1991" at 4,
+# "Divide error" at 0x2F); only startup code uses them, while small constants
+# such as 4 match them constantly, so offsets below this are never references.
+MIN_OFFSET = 0x40
 PAIR_BEHIND = 2
 PAIR_AHEAD = 4
 
@@ -46,7 +50,7 @@ def dgroup_strings(exe, dgroup):
         j = i
         while j < len(seg) and is_text(seg[j]):
             j += 1
-        if j < len(seg) and seg[j] == 0 and j - i >= MIN_STRING:
+        if j < len(seg) and seg[j] == 0 and j - i >= MIN_STRING and i >= MIN_OFFSET:
             out[i] = escape(seg[i:j].decode("cp437"))
         i = j + 1
     return out

@@ -1,0 +1,230 @@
+# Borland C++ 3.0 runtime functions identified in SRE.EXE 0.994b (large model).
+# address: real segment:offset in Ghidra numbering (paragraph + 0x1000).
+# prototype: Ghidra C declaration; empty for register-convention or internal
+#            helpers whose arguments do not follow cdecl.
+# confidence: high = matches known RTL code exactly; medium = behaviour fits.
+address	name	prototype	confidence	note
+1000:0000	_c0_startup		high	C0L startup entry (DS=DGROUP, PSP, env, stack)
+1000:027a	__fatal_error		medium	near; prints "Runtime overlay error" (CS:0295) and aborts; shared by heap/argv failures
+1000:0381	atexit	int __cdecl16far atexit(void *func)	high	32-entry table, count at DS:C2A8
+1000:03ae	chdir	int __cdecl16far chdir(char *path)	high	int 21h/3Bh
+1000:03c6	clock	long __cdecl16far clock(void)	high	BIOS ticks minus start ticks
+1000:040f	country	void * __cdecl16far country(int xcode, void *cp)	high	int 21h/38h
+1000:042e	operator_delete	void __cdecl16far operator_delete(void *p)	high	farfree at 1000:20f1
+1000:05a2	_dos_getdrive	void __cdecl16far _dos_getdrive(uint *drive)	high	int 21h/19h, stores drive+1
+1000:05b4	_dos_setdrive	void __cdecl16far _dos_setdrive(uint drive, uint *ndrives)	high	int 21h/0Eh
+1000:05ca	__ErrorMessage	void __cdecl16far __ErrorMessage(char *msg)	high	write(2, msg, strlen(msg))
+1000:05f0	___exit		high	near; (status, quick, dontexit): atexit table, cleanup, terminate
+1000:0647	exit	void __cdecl16far exit(int status)	high
+1000:0656	_exit	void __cdecl16far _exit(int status)	high
+1000:0668	_cexit	void __cdecl16far _cexit(void)	high
+1000:0676	_c_exit	void __cdecl16far _c_exit(void)	high
+1000:0682	LXMUL@		high	far long multiply DX:AX * CX:BX
+1000:0699	SCOPY@		high	far struct copy, CX bytes, retf 8
+1000:06b5	getcurdir	int __cdecl16far getcurdir(int drive, char *directory)	high	int 21h/47h
+1000:06d2	getdate	void __cdecl16far getdate(void *datep)	high	int 21h/2Ah; struct date
+1000:06e5	gettime	void __cdecl16far gettime(void *timep)	high	int 21h/2Ch; struct time
+1000:06f8	getdisk	int __cdecl16far getdisk(void)	medium	_dos_getdrive - 1
+1000:0712	setdisk	int __cdecl16far setdisk(int drive)	medium	_dos_setdrive(drive+1)
+1000:0731	_getswitchar	char __cdecl16far _getswitchar(void)	high	int 21h/3700h
+1000:073b	_setswitchar	void __cdecl16far _setswitchar(char ch)	high	int 21h/3701h
+1000:0748	getvect	void * __cdecl16far getvect(int intno)	high	int 21h/35h
+1000:0757	setvect	void __cdecl16far setvect(int intno, void *isr)	high	int 21h/25h
+1000:0768	N_LDIV@		high	near entry
+1000:076b	LDIV@		high	signed long divide
+1000:076f	N_LUDIV@		high
+1000:0772	LUDIV@		high	unsigned long divide
+1000:0777	N_LMOD@		high
+1000:077a	LMOD@		high	signed long modulo
+1000:077f	N_LUMOD@		high
+1000:0782	LUMOD@		high	unsigned long modulo
+1000:0785	__ldiv_core		high	shared long div/mod worker (CX selects op)
+1000:0816	N_LXLSH@		high
+1000:0819	LXLSH@		high	long shift left DX:AX by CL
+1000:0837	N_LXRSH@		high
+1000:083a	LXRSH@		high	signed long shift right
+1000:0857	N_LXURSH@		high
+1000:085a	LXURSH@		high	unsigned long shift right
+1000:0878	N_PADD@		high	huge pointer add
+1000:087b	PADD@		high
+1000:08a7	N_PSUB@		high	huge pointer subtract long
+1000:08aa	PSUB@		high
+1000:08d8	PSBP@		medium	huge pointer difference -> long
+1000:0900	__IOerror		high	near; DOS error -> errno/_doserrno, returns -1
+1000:0939	__DOSerror		medium	near; sets _doserrno, returns error
+1000:094b	isatty	int __cdecl16far isatty(int handle)	high	ioctl 4400h & 0x80
+1000:095c	__longtoa		high	near; (value, buf, radix, sign, hexbase)
+1000:09de	__longtoa10		medium	near; decimal wrapper of __longtoa
+1000:09fe	lseek	long __cdecl16far lseek(int handle, long offset, int whence)	high
+1000:0a27	mkdir	int __cdecl16far mkdir(char *path)	high	int 21h/39h
+1000:0a3f	set_new_handler	void * __cdecl16far set_new_handler(void *handler)	high	_new_handler at DS:D56A
+1000:0a69	operator_new	void * __cdecl16far operator_new(uint size)	high	loops on _new_handler; malloc
+1000:0aab	operator_new_long	void * __cdecl16far operator_new_long(ulong size)	medium	farmalloc
+1000:0afc	__lxmul_near		high	near copy of LXMUL@
+1000:0b13	__pcmp_near		high	near huge pointer compare
+1000:0b34	__scopy_near		high	near struct copy
+1000:0b50	__pure_virtual_near		high	"Pure virtual function called", exit(1)
+1000:0b6e	_pure_error_	void __cdecl16far _pure_error_(void)	high	"Pure virtual function called", exit(1)
+1000:0b8c	srand	void __cdecl16far srand(uint seed)	high	seed at DS:C60C (long)
+1000:0b9d	rand	int __cdecl16far rand(void)	high	seed = seed*0x015A4E35+1; return (seed>>16)&0x7FFF
+1000:0bc3	_rtl_read	int __cdecl16far _rtl_read(int handle, void *buf, uint len)	high	int 21h/3Fh
+1000:0bf2	__scan_digit		medium	near; digit value of BL in radix CL
+1000:0c1d	__scantol		high	near; scanf/strtol integer engine with get/unget callbacks
+1000:0dbf	segread	void __cdecl16far segread(void *segp)	high
+1000:0ddf	setdate	void __cdecl16far setdate(void *datep)	high	int 21h/2Bh
+1000:0df4	settime	void __cdecl16far settime(void *timep)	high	int 21h/2Dh
+1000:0e09	_setupio		high	near; init _streams/_openfd, setvbuf stdin/stdout
+1000:0ec3	stime	int __cdecl16far stime(long *tp)	high	unixtodos + setdate/settime
+1000:0f03	time	long __cdecl16far time(long *timer)	high	getdate/gettime + dostounix
+1000:0f5b	tell	long __cdecl16far tell(int handle)	high	lseek(h, 0, SEEK_CUR)
+1000:0f75	tolower	int __cdecl16far tolower(int ch)	high	_ctype at DS:C2AB
+1000:0fa1	toupper	int __cdecl16far toupper(int ch)	high
+1000:0fcd	unlink	int __cdecl16far unlink(char *path)	high	int 21h/41h
+1000:0fe5	_vector_delete_	void __cdecl16far _vector_delete_(void *ptr, uint size, ulong count, uint mode, void *dtor)	medium	C++ delete[] with destructors
+1000:1262	_vector_new_	void * __cdecl16far _vector_new_(void *ptr, uint size, ulong count, uint mode, void *ctor)	medium	C++ new[] with constructors
+1000:14fa	__hexword		medium	near; vprinter helper for %p
+1000:1512	__vprinter		high	near; printf engine (fmt, args, putter callback, dest)
+1000:19d5	__vptr		high	near; conio video pointer for (x,y)
+1000:19fa	__vram		high	near; conio video move with CGA snow check
+1000:1a74	stpcpy	char * __cdecl16far stpcpy(char *dest, char *src)	high
+1000:1aa8	bioskey	int __cdecl16far bioskey(int cmd)	high	int 16h
+1000:1acd	clreol	void __cdecl16far clreol(void)	high	conio
+1000:1afc	clrscr	void __cdecl16far clrscr(void)	high	conio
+1000:1b25	textcolor	void __cdecl16far textcolor(int newcolor)	high	conio
+1000:1b3a	textbackground	void __cdecl16far textbackground(int newcolor)	high	conio
+1000:1b53	textattr	void __cdecl16far textattr(int newattr)	high	conio
+1000:1b5e	highvideo	void __cdecl16far highvideo(void)	high	conio
+1000:1b64	lowvideo	void __cdecl16far lowvideo(void)	high	conio
+1000:1b6a	normvideo	void __cdecl16far normvideo(void)	high	conio
+1000:1b71	coreleft	ulong __cdecl16far coreleft(void)	medium	far wrapper of farcoreleft
+1000:1b77	__cputn		high	near; conio write n chars handling BEL/BS/LF/CR
+1000:1ca9	cprintf	int __cdecl16far cprintf(char *format, ...)	high	conio
+1000:1cc5	__cmp_bios_id		medium	near; compare string with far memory (COMPAQ check)
+1000:1cf2	__egainstalled		high	near
+1000:1d00	_VideoInt		high	near; int 10h wrapper
+1000:1d8b	_c0crtinit		medium	near; read current attribute
+1000:1da8	_crtinit		high	near; conio video mode init
+1000:1e6a	_setcursortype	void __cdecl16far _setcursortype(int cur_t)	high	conio
+1000:1ef5	__fpe_message		medium	near; floating point error message to stderr
+1000:1f15	__readtimer		high	near; PIT channel 0 read
+1000:1f2f	__timer_init		high	far; delay() calibration
+1000:1f50	delay	void __cdecl16far delay(uint milliseconds)	high
+1000:1fbd	__farheap_release		medium	near; far heap internal
+1000:2020	__farheap_free_block		medium	near; far heap internal
+1000:2091	__farheap_unlink		medium	near; far heap internal
+1000:20ba	__farheap_link		medium	near; far heap internal
+1000:20f1	farfree	void __cdecl16far farfree(void *block)	high	also free() in large model
+1000:211a	__farheap_create		medium	near; far heap internal
+1000:217e	__farheap_extend		medium	near; far heap internal
+1000:21d8	__farheap_split		medium	near; far heap internal
+1000:21fb	malloc	void * __cdecl16far malloc(uint size)	high
+1000:2205	farmalloc	void * __cdecl16far farmalloc(ulong nbytes)	high
+1000:2282	__farheap_grow_copy		medium	near; realloc helper
+1000:22fe	__farheap_shrink		medium	near; realloc helper
+1000:2362	realloc	void * __cdecl16far realloc(void *block, uint size)	high
+1000:2369	farrealloc	void * __cdecl16far farrealloc(void *block, ulong nbytes)	high
+1000:23e3	__brk_grow		medium	near
+1000:2459	__brk		high	near
+1000:2498	__sbrk		high	near
+1000:2523	farcoreleft	ulong __cdecl16far farcoreleft(void)	high
+1000:2573	gotoxy	void __cdecl16far gotoxy(int x, int y)	high	conio
+1000:25bc	gettext	int __cdecl16far gettext(int left, int top, int right, int bottom, void *destin)	high	conio
+1000:2612	puttext	int __cdecl16far puttext(int left, int top, int right, int bottom, void *source)	high	conio
+1000:2668	insline	void __cdecl16far insline(void)	high	conio
+1000:2686	delline	void __cdecl16far delline(void)	high	conio
+1000:26a4	int86	int __cdecl16far int86(int intno, void *inregs, void *outregs)	high
+1000:26d5	int86x	int __cdecl16far int86x(int intno, void *inregs, void *outregs, void *segregs)	high
+1000:276e	intdos	int __cdecl16far intdos(void *inregs, void *outregs)	high
+1000:279c	intdosx	int __cdecl16far intdosx(void *inregs, void *outregs, void *segregs)	high
+1000:27fc	ioctl	int __cdecl16far ioctl(int handle, int func, void *argdx, int argcx)	high
+1000:2825	kbhit	int __cdecl16far kbhit(void)	high	int 21h/0Bh
+1000:2837	movetext	int __cdecl16far movetext(int left, int top, int right, int bottom, int destleft, int desttop)	high	conio
+1000:28d4	putch	int __cdecl16far putch(int ch)	high	conio
+1000:28eb	__realcvt_hook		high	jmp [_realcvt]; float formatting for printf
+1000:28ef	__screen_xy		medium	near; conio internal
+1000:2927	__screen_step		medium	near; conio internal
+1000:295b	__screenio_bios		medium	near; conio BIOS screen copy
+1000:2a25	__screenio		high	near; direct or BIOS screen copy
+1000:2a61	__validatexy		high	near; conio window bounds check
+1000:2ab6	__fillblank		medium	near; conio internal
+1000:2ad8	__scroll		high	near; conio window scroll
+1000:2c46	_setargv		high	near; argv parsing
+1000:2d6f	setblock	int __cdecl16far setblock(uint segx, uint newsize)	high	int 21h/4Ah
+1000:2d8b	_setenvp		high	near
+1000:2de3	__catch_bound		high	SIGSEGV interrupt catcher (BOUND, int 5)
+1000:2e65	__catch_invop		high	SIGILL interrupt catcher (int 6)
+1000:2ed7	__catch_div0		high	SIGFPE interrupt catcher (int 0)
+1000:2f49	__catch_into		high	SIGFPE interrupt catcher (INTO, int 4)
+1000:2fbb	__catch_ctrlc		high	SIGINT interrupt catcher (int 23h)
+1000:3036	__sigindex		high	far; signal number -> table index
+1000:3057	signal	void * __cdecl16far signal(int sig, void *func)	high
+1000:3182	raise	int __cdecl16far raise(int sig)	high
+1000:3216	sound	void __cdecl16far sound(uint frequency)	high
+1000:3242	nosound	void __cdecl16far nosound(void)	high
+1000:324d	__spawn		high	near; int 21h/4B00h exec
+1000:330f	system	int __cdecl16far system(char *command)	high	COMSPEC /C
+1000:348d	textmode	void __cdecl16far textmode(int newmode)	high	conio
+1000:34ac	gettextinfo	void __cdecl16far gettextinfo(void *r)	high	conio
+1000:3503	__wherexy		high	near; BIOS cursor position
+1000:350d	wherex	int __cdecl16far wherex(void)	high	conio
+1000:351c	wherey	int __cdecl16far wherey(void)	high	conio
+1000:352f	window	void __cdecl16far window(int left, int top, int right, int bottom)	high	conio
+1000:3590	atol	long __cdecl16far atol(char *s)	high
+1000:3605	atoi	int __cdecl16far atoi(char *s)	high
+1000:3616	_chmod	int __cdecl16far _chmod(char *path, int func, int attrib)	high	int 21h/43h
+1000:3633	close	int __cdecl16far close(int handle)	high
+1000:365b	_close	int __cdecl16far _close(int handle)	high	int 21h/3Eh
+1000:3679	fflush	int __cdecl16far fflush(void *stream)	high
+1000:3746	findfirst	int __cdecl16far findfirst(char *pathname, void *ffblk, int attrib)	high
+1000:3779	findnext	int __cdecl16far findnext(void *ffblk)	high
+1000:37a6	filelength	long __cdecl16far filelength(int handle)	high
+1000:37e7	flushall	int __cdecl16far flushall(void)	high
+1000:3829	__nlcount		medium	near; count newlines in stream buffer (ftell/fseek)
+1000:38ab	fseek	int __cdecl16far fseek(void *stream, long offset, int whence)	high
+1000:392b	ftell	long __cdecl16far ftell(void *stream)	high
+1000:3a0b	getcwd	char * __cdecl16far getcwd(char *buf, int buflen)	high
+1000:3a99	getenv	char * __cdecl16far getenv(char *name)	high
+1000:3b09	lock	int __cdecl16far lock(int handle, long offset, long length)	high	int 21h/5C00h
+1000:3b30	unlock	int __cdecl16far unlock(int handle, long offset, long length)	high	int 21h/5C01h
+1000:3b57	itoa	char * __cdecl16far itoa(int value, char *string, int radix)	high
+1000:3b82	ultoa	char * __cdecl16far ultoa(ulong value, char *string, int radix)	high
+1000:3b9f	ltoa	char * __cdecl16far ltoa(long value, char *string, int radix)	high
+1000:3bc7	memchr	void * __cdecl16far memchr(void *s, int c, uint n)	high
+1000:3bea	memcmp	int __cdecl16far memcmp(void *s1, void *s2, uint n)	high
+1000:3c12	memcpy	void * __cdecl16far memcpy(void *dest, void *src, uint n)	high
+1000:3c36	setmem	void __cdecl16far setmem(void *dest, uint length, char value)	high
+1000:3c5a	memset	void * __cdecl16far memset(void *s, int c, uint n)	high
+1000:3c79	movmem	void __cdecl16far movmem(void *src, void *dest, uint length)	high
+1000:3ccb	memmove	void * __cdecl16far memmove(void *dest, void *src, uint n)	high
+1000:3cec	__creat		medium	near; int 21h/3Ch
+1000:3d07	__truncate		medium	near; write 0 bytes
+1000:3d19	open	int __cdecl16far open(char *path, int access, uint mode)	high
+1000:3e88	_open	int __cdecl16far _open(char *path, int oflags)	high	int 21h/3Dh
+1000:3ed7	printf	int __cdecl16far printf(char *format, ...)	high
+1000:3ef2	_fputc	int __cdecl16far _fputc(char c, void *fp)	high	putc() slow path
+1000:3f0e	fputc	int __cdecl16far fputc(int c, void *fp)	high
+1000:40a3	fputchar	int __cdecl16far fputchar(int c)	high	putchar
+1000:40b7	__fputn		high	near; (fp, n, buf) for printf
+1000:42ba	read	int __cdecl16far read(int handle, void *buf, uint len)	high	text-mode CR/^Z translation
+1000:438e	rename	int __cdecl16far rename(char *oldname, char *newname)	high	int 21h/56h
+1000:43ab	setvbuf	int __cdecl16far setvbuf(void *stream, char *buf, int type, uint size)	high
+1000:44c8	strcat	char * __cdecl16far strcat(char *dest, char *src)	high
+1000:4507	strchr	char * __cdecl16far strchr(char *s, int c)	high
+1000:4544	strcmp	int __cdecl16far strcmp(char *s1, char *s2)	high
+1000:4574	strcpy	char * __cdecl16far strcpy(char *dest, char *src)	high
+1000:459d	stricmp	int __cdecl16far stricmp(char *s1, char *s2)	high
+1000:45de	strlen	uint __cdecl16far strlen(char *s)	high
+1000:45fd	strncpy	char * __cdecl16far strncpy(char *dest, char *src, uint maxlen)	high
+1000:462e	strnicmp	int __cdecl16far strnicmp(char *s1, char *s2, uint maxlen)	high
+1000:4672	__strtol_get		high	near; strtol input callback
+1000:4699	__strtol_unget		high	near; strtol unget callback
+1000:46a4	strtol	long __cdecl16far strtol(char *s, char **endptr, int radix)	high
+1000:4788	strupr	char * __cdecl16far strupr(char *s)	high
+1000:47ac	dostounix	long __cdecl16far dostounix(void *d, void *t)	high
+1000:48d6	unixtodos	void __cdecl16far unixtodos(long time, void *d, void *t)	high
+1000:4ada	tzset	void __cdecl16far tzset(void)	high	TZ env var
+1000:4cc8	__isDST		high	near
+1000:4da7	write	int __cdecl16far write(int handle, void *buf, uint len)	high	text-mode LF->CRLF
+1000:4ef8	_write	int __cdecl16far _write(int handle, void *buf, uint len)	high	int 21h/40h
+1000:4f34	__write_alias		medium	jmp write
+1000:4f37	_xfflush		high	flush all streams at exit
