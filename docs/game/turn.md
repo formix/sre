@@ -22,7 +22,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 9 | `0870` | random events / research results | `6571:2459` | "Your research planets develop a Mothership carrier ..." |
 | 10 | `0893` | ? | `48cb:240a` | (22 bytes) |
 | 11 | `08bc` | **expenses** (`expenses.md`) | `5e47:0b9f` | "Your empire requires ... credits", "Pay everything automatically" |
-| 12 | `08e6` | food market | `512e:018b` | "your food planets do not produce enough", "Current quantity available" |
+| 12 | `08e6` | food market and feeding (`food.md`) | `512e:018b` | "your food planets do not produce enough", "Current quantity available" |
 | 13 | `08fb`..`091d` | 3 × `14f6:0267` (command-ship class) | `14f6:0267` | |
 | 14 | `0940` | covert operations menu | `409b:0a6d` | "Covert Operations", "Send spy", "Insurgent aid" |
 | 15 | `0971` | Solar Bank | `3e40:0000` | "Welcome to <bank>" |
@@ -36,7 +36,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 23 | `0e0d` | score update | `48cb:26b0` | adds to `+0x174` from population / (`+0x1AA` + 10) |
 | 24 | `0e1a` | Coordinator favor update (`civil-war.md`) | `48cb:2731` | `+0x1B0` |
 | 25 | `0e30` | **civil war / riots**, Coordinator aid (`civil-war.md`) | `44e1:07cc` | "CIVIL WAR", "riots"; lost planets return to the Galaxy market |
-| 26 | `0e44` | ? army effectiveness update (clamps `+0x170` to 0..100) | `44e1:0000` | |
+| 26 | `0e44` | army effectiveness, desertions from unpaid military (`expenses.md`) | `44e1:0000` | "troops desert you" |
 | 27 | `0e55` | ? | `48cb:267c` | |
 | 28 | `0eb6`, `0ec3` | release the game state (save) and announce the day's Masters | `5221:04f9`, `5221:052e` | "Today's Solar Master is", "Planet Master", Galaxy `+0x396..0x39A` |
 
@@ -47,6 +47,4 @@ Steps between `09c5` and `0d22` print the end-of-turn summary table
 
 The bold steps are transcribed in their own files but not yet checked
 against a sample: that needs per-turn snapshots (save before and after
-one turn) to replay a turn and compare. Remaining: step 26 (army
-effectiveness), the payment side of expenses (`5e47:03f6`), the market
-and bank steps, attacks, covert operations, and the daily maintenance.
+one turn) to replay a turn and compare. Remaining: the market and bank steps, attacks, covert operations, and the daily maintenance.

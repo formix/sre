@@ -55,10 +55,12 @@ Sources:
 | 0x1A4 | int32 | loan payment due per year | code | | expenses `5e47:01fa` |
 | 0x1AA | int8 | tax rate (%) | code | 23 | taxes = pop × rate × 3 / (state + 1) in `4629:0000`; net worth uses `pop / (rate + 10)` |
 | 0x1B0 | int32 | Galactic Coordinator favor | code | | `civil-war.md`; per turn `48cb:2731` |
-| 0x1B4 | int32 | efficiency | code | 0 → 1090 | `1cf7` |
+| 0x1B4 | int32 | efficiency = (taxable × 1000 − bill) / planets | code | 0 → 1090 | `1cf7`; set in `5e47:09d4` |
 | 0x1B8 | uint16 | option flags (Galaxy `+0x386` is OR-ed in at load) | code | | `6c37:07f2` |
 | 0x1BC | int32 | taxable income of the last turn (sum of income / 1000) | code | 0 → 625 | set by production `4629:0b4e`; taxed by Galaxy `+0x3B0` in `5e47:0384` |
-| 0x1C4 | uint8 | event flags: bit 0 planned civil war, bit 1 insurgent riots, bits 2-3 ? | code | | `44e1:07cc`, `5f37:0520` |
+| 0x1C4 | uint8 | event flags: bit 0 planned civil war (unpaid planets), bit 1 insurgent riots, bit 2 ?, bit 3 unpaid military | code | | `44e1:07cc`, `5e47:03f6`, `44e1:0000` |
+| 0x1C5 | int8 | military payment shortfall, % (≤ 0) | code | | `5e47:0453` |
+| 0x1C6 | int8 | army effectiveness after the shortfall; < 0 = desertions | code | | `5e47:046e`, `44e1:0009` |
 | 0x1C7 | int32[10] | planets per type to lose in the planned civil war | code | | `44e1:089f` |
 | 0x223 | int32 | insurgent strength (riot size = this × 100 / population %) | code | | `44e1:0ac9` |
 | 0x22B | int32 | covert agents | code | 0 | `1cf7:09c8` |
