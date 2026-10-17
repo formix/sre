@@ -35,8 +35,8 @@ Observed but not yet explained:
 - Current production per planet drifted down by about 0.3 % to 1 % per
   type in one turn (e.g. Ore 2455 → 2447).
 - The Coordinator treasury went from 10018 to 9999.
-- Galaxy planets in the market went from 44 to 28544 (regeneration;
-  the daily maintenance ran, as "turns today" went from 5 to 1).
+- (explained) Galaxy planets in the market went from 44 to 28544: planet
+  regeneration, one planet per 4 seconds of game clock (`maintenance.md`).
 
 To check more, save a snapshot before and after a single turn whose
 actions are known (ideally no purchases), decode both with

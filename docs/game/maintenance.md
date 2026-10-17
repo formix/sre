@@ -9,6 +9,29 @@ is the current time (`DS:bbb9`), Galaxy fields are in
 Nothing runs once `now` is past Galaxy `+0x50` (an end date; after a
 reset it is `0x7FFEC750`, Jan 2038, i.e. "never").
 
+## Planet regeneration (`1c59:0855`, first thing in the maintenance)
+
+```
+if now > galaxy.last_regen (+0x48) and galaxy.regen_seconds (+0x38C) > 0:
+    if galaxy.planets_market (+0x392) < 30000:
+        n = (now - last_regen) / (regen_seconds + 1)
+        if n > 0:
+            planets_market += n
+            last_regen += n * (regen_seconds + 1)
+    else:
+        last_regen = now
+```
+
+Verified in size on the samples: the market went from 44 to 28,544
+between two sessions (3-second setting, about 32 hours of game clock).
+
+## Local-play defaults (`5221:0112`)
+
+Sets the Galaxy to: maintenance every day, food market 7,000,000,
+regeneration 3 seconds, 100 planets in the market, no per-turn planet
+limit (...). Probably applied for "This game is configured for LOCAL PLAY
+ONLY" (`RE-CHECK(logic)`: when it is called).
+
 ## Hourly ("Running hourly maintenance...")
 
 ```

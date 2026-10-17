@@ -14,7 +14,7 @@ straight into the Galaxy; the "Your value" column is from the samples
 | 0x000 | char[64] | galaxy name | sample + code | "Andromedae" | loader `6c37:0349` tests the first byte |
 | 0x040 | uint32 | time_t, last daily maintenance | code | | `5680:1f69` |
 | 0x044 | uint32 | time_t | sample | | |
-| 0x048 | uint32 | time_t, last update (changes while playing) | sample | | |
+| 0x048 | uint32 | time_t, last planet regeneration | code | | `1c59:0855` |
 | 0x04C | uint32 | time_t, 0x7FFEC750 (Jan 2038) = "never" | sample | | |
 | 0x050 | uint32 | time_t, end of game: no maintenance after it; 0x7FFEC750 = never | code | | `5680:0c6c` |
 | 0x054 | Signature[25] | one per `EMPIRE.II` record | code + verified | | `II.md` |
@@ -22,7 +22,7 @@ straight into the Galaxy; the "Your value" column is from the samples
 | 0x384 | int16 | inflation on (bool) | code | 1 | reset "Do you want Inflation"; checked by buy/sell `1af6` |
 | 0x386 | uint16 | option flags OR-ed into every Empire's `+0x1B8` at load | code | 0 | `6c37:07ef`, `1e7b:0291` |
 | 0x388 | int32 | food in the market, megatons (asked in thousands) | code + sample | 70000 → 69605 | reset "How many thousands of megatons of food" |
-| 0x38C | int16 | planet regeneration interval, seconds | code | 3 | reset "How many seconds" (range 1..32000) |
+| 0x38C | int16 | planet regeneration: one planet every (this + 1) seconds | code | 3 | reset "How many seconds"; `1c59:0855`; local-play default 3 (`5221:02fb`) |
 | 0x38E | int32 | planets buyable per turn, -1 = unlimited | code | -1 | reset; "You may buy N planets per turn" `61a6` |
 | 0x392 | int32 | planets in the market | code + sample | 106 → 44 | reset "How many planets are initially available" (100..25000); regenerated in `44e1` |
 | 0x396 | int16 | empire # of today's Solar Master, -1 = none | code | -1 | `1e7b:0311` |
