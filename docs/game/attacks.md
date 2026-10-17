@@ -226,6 +226,43 @@ incremented here.
 `RE-CHECK(logic)`: `rnd(n)` here is `rand() * n / 32768` with `n` capped
 at 30000 (int16).
 
+## Pirate raid (`5fdf:0297`)
+
+Needs a score of at least 100,000 and to be out of protection
+(`5fdf:0de6`; see `docs/formats/pirate.md`). The fleet: credits to spend,
+soldiers, fighters, heavy cruisers ("Specify your attack fleet"). The
+credits buy the raid's strength:
+
+```
+p = 1000 if credits > 500 * net_worth else max(2 * credits / net_worth, 200)
+money -= credits
+S = soldiers_sent + pirate.soldiers        # combined pools, fixed for the raid
+F = fighters_sent + pirate.fighters
+H = cruisers_sent + pirate.heavy_cruisers
+
+round = 0
+loop:
+    if rnd(1100) < p and pirate.soldiers > 0: pirate.soldiers -= S/80 + 1
+    if rnd(1300) < p and pirate.heavy    > 0: pirate.heavy    -= H/80 + 1
+    if rnd(1200) < p and pirate.fighters > 0: pirate.fighters -= F/80 + 1
+    if rnd(1200) < p and pirate.stations > 0: pirate.stations -= pirate.stations/80 + 1
+    if rnd(500) < 80 and soldiers > 0: soldiers -= S/80 + 1   # pirates hit back
+    if rnd(500) < 80 and cruisers > 0: cruisers -= H/80 + 1
+    if rnd(500) < 80 and fighters > 0: fighters -= F/80 + 1
+    round += 1
+    stop if round > 25
+    stop if each remaining unit type <= half of what was sent    # retreat
+    stop if pirate soldiers, heavy cruisers and fighters are all 0  # won
+    stop if soldiers + cruisers + fighters < (S + H + F) / 5
+```
+
+(pirate values clamped at 0). The attacker loses everything that fell in
+the raid (not a third, unlike an invasion). On a win the plunder list
+shows planets, food, soldiers, fighters, defense stations, heavy
+cruisers, carriers, generals, covert agents and credits taken from the
+pirate (`5fdf:0f9e`..; amounts not transcribed), and the "RaidWar" screen.
+"Spy on Pirates" (`5fdf:19d9`) shows a pirate's stock; not transcribed.
+
 ## Covert operations (step 14, `409b:0a6d`)
 
 Menu: Send spy, Insurgent aid, Set up, Support dissension, Demoralize
