@@ -1,0 +1,865 @@
+<!DOCTYPE html><html lang="en">
+<head>
+
+<meta charset="utf-8">
+<title>Solar Realms Elite 0.995: Documentation</title>
+<link rel="canonical" href="http://www-cs-students.stanford.edu/~amitp/Articles/SRE-Documentation.html">
+<!--DO NOT EDIT: generated from Articles/SRE-Documentation.bxml-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/~amitp/favicon.ico">
+<link rel="apple-touch-icon" href="/~amitp/red_blob.gif">
+<link rel="preload" as="image" href="/~amitp/transparent-blob.png">
+<link rel="alternate" type="application/atom+xml" title="Blog posts" href="https://www.redblobgames.com/blog/posts.xml">
+<meta name="theme-color" content="hsl(0,50%,45%)">
+<meta property="og:url" content="http://www-cs-students.stanford.edu/~amitp/Articles/SRE-Documentation.html">
+<style>:root{--hue: 0}:root{--bgurl: url(/~amitp/transparent-blob.png)}body{--serif: "Iowan Old Style", Cambria, Georgia, serif;--sans-serif: "Avenir Next", Candara, Ubuntu, "Fira Sans", system-ui, "Segoe UI", sans-serif;--monospace: "Roboto Mono", "Cascadia Mono", Consolas, monospace, "Segoe UI Symbol", Symbol;--flex-width: min( 20.625rem + 33vw, 41.25rem );--body-width: round(down, min(100vw - 2.25rem, var(--flex-width)), 1px);--font-size: calc(var(--flex-width) / 33);--line-height: calc(1.5 * var(--font-size));font-family:var(--sans-serif);font-size:var(--font-size);font-size-adjust:ex-height .48;line-height:1.5em;min-height:95%}svg{font-size-adjust:none}main{font-family:var(--serif)}h1,h2,h3,h4,h5,h6,figcaption,.sans-serif{font-family:var(--sans-serif);text-wrap:balance;text-wrap:pretty}tt,code,kbd,samp,pre{font-family:var(--monospace);font-size:.9em}pre :is(tt,code,kbd,samp){font-size:unset}#table-of-contents{background-color:#fff;padding-left:1em;width:18em;float:right}#table-of-contents:after{clear:right}nav,#table-of-contents{font-family:var(--sans-serif);font-size:calc(var(--font-size) / 1.25);a{text-decoration-color:hsl(var(--hue),20%,90%)}}@media screen{header,section>h2{text-shadow:0px 2px 5px rgba(0,0,0,.8);text-rendering:optimizeLegibility}}h1{font-size:2em;margin:0;line-height:calc(1.5 * var(--line-height));.subheading{font-size:.5em;line-height:var(--line-height)}}sup,sub{position:relative;vertical-align:baseline;font-size:.75em;line-height:0;padding-left:.125em}sup{top:-.5em}sub{bottom:-.25em}details summary{cursor:pointer}*{box-sizing:border-box}html,body{margin:0;padding:0}html{background-color:#e4e4e0;color:#000}body{background-color:#fff;color:#333}header{display:block;text-align:center}header>h1{padding-top:var(--line-height)}@media screen{header,footer,.divider,section>h2{color:#fff;background-color:hsl(var(--hue),50%,45%);background-image:var(--bgurl),var(--bgurl),linear-gradient(180deg,hsl(var(--hue),50%,45%),hsl(var(--hue),75%,30%));background-position:0 0,16px 16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;a{color:hsl(var(--hue),40%,90%);background:unset;text-decoration:none;&:hover{background-color:#00000080;text-decoration:underline}}}}footer,.divider{a{text-decoration:underline}}main{margin-inline:0;padding-inline:0}section{margin:var(--line-height) 0}section>*{width:var(--body-width);max-width:100%}.comments{width:calc(1.5 * var(--body-width));max-width:100%}@media screen{.comments,.below-divider{background-color:#e6e6e5}}.comments{padding-bottom:1.25em;font-size:1em;.comment-author{text-shadow:1px 1px 3px #fff}}section>h2{--h2-margin: 3em;margin:var(--line-height) auto;padding:calc(var(--line-height) / 2 - 1px) 0;font-size:1.25em;width:calc(2 * var(--h2-margin) + var(--body-width));max-width:100%;>span{display:inline-block;margin-left:var(--h2-margin)}a.anchor{float:right;width:calc(var(--h2-margin));text-align:center;color:hsl(var(--hue),50%,45%)}&:hover a.anchor{color:hsl(var(--hue),20%,80%)}}h3{--h2-margin: 3em;margin:var(--line-height) auto;font-size:1.125em;a.anchor{float:right;width:calc(var(--h2-margin));text-align:center;color:hsl(var(--hue),20%,80%);@media(width>=34.375em){margin-right:calc(0em - var(--h2-margin))}}}h4 a.anchor,h5 a.anchor,h6 a.anchor{padding-left:1em;color:hsl(var(--hue),20%,80%)}h3:hover a.anchor,h4:hover a.anchor,h5:hover a.anchor,h6:hover a.anchor{color:hsl(var(--hue),50%,40%)}header nav{display:block;ul{display:flex;flex-flow:row wrap;justify-content:center;line-height:1;margin:0;li{display:inline-block;padding:.1em .3em;text-align:center;flex:0 0 4em;align-self:center;white-space:nowrap;a{display:block;font-weight:700;text-decoration:none}}}}header,.divider,section>h2{border-bottom:1px solid #000}.divider,section>h2{border-top:1px solid #000}.divider{min-height:calc(2 * var(--line-height));text-align:center}.below-divider{padding-top:var(--line-height);border-bottom:1px solid black;>p:first-child{font-size:1.25em;text-align:center;margin-top:0}}footer{--footer-padding-y: calc(var(--line-height) / 2);--footer-padding-x: var(--font-size);padding:var(--footer-padding-y) var(--footer-padding-x);border-top:1px solid #000}footer>div>div>address{display:block}@media(width>=50em){footer>div{margin:0 auto;display:flex;flex-flow:row wrap;justify-content:center;max-width:calc(2 * var(--body-width));width:calc(100vw - 2 * var(--footer-padding-x))}footer>div>div:nth-child(1){flex:0 1 20em;align-self:center;text-align:left}footer>div>div:nth-child(2){flex:1 1 20em;align-self:center;text-align:right}footer>div>div>p,footer>div>div>div{margin-top:0}}footer .citation[open]{background:#fff;color:#000;outline:1px solid black;box-shadow:inset 0 0 3px 1px #000;pre{padding-inline:.5em;width:unset}}h2:target{animation:target-attention .4s 1;font-size:2em}@keyframes target-attention{0%{transform:scale(1.1)}to{transform:scale(1.1)}}div:target{border:1px dashed #888}kbd kbd{padding:.1em .4em;margin:0 .1em .2em;font-size:.75em;white-space:nowrap;background-color:#ddd;color:#242;border:1px solid rgba(0,0,0,.2);border-radius:.2em;box-shadow:inset 0 0 1px 1px #fff,0 2px #0000004d}samp,kbd{background-color:#f3f3f2}code,samp{color:#442}kbd{margin:0 .4em;color:#252}section li::marker{font-family:var(--sans-serif);color:hsl(var(--hue),50%,40%)}main ::target-text{background-color:hsl(var(--hue),20%,80%);color:#000}img{max-width:100%;height:auto;-ms-interpolation-mode:bicubic}section figcaption{font-size:.75em;line-height:1.1;text-align:center}a{color:hsl(var(--hue),50%,45%);text-decoration-color:hsl(var(--hue),20%,80%);text-underline-offset:.25em;&:hover{text-decoration:underline;text-decoration-color:hsl(var(--hue),50%,45%);background:hsla(var(--hue),50%,50%,.1)}}:focus-visible{outline-color:hsl(var(--hue),50%,45%)}.draft{font-family:var(--serif);font-size:calc(4 * var(--font-size));letter-spacing:-.1em;color:#eee;opacity:.5;text-align:center;transform:rotate(-5deg);line-height:1;position:absolute;top:0;height:0;left:25%;width:50%;pointer-events:none}@media(width>=34.375em){section p,section li{hanging-punctuation:first last;hyphens:auto;hyphenate-limit-chars:7}code,kbd,pre{hyphens:none}}nav,.section-number,address,time{font-variant-numeric:oldstyle-nums}.w-auto,section>.w-auto{width:auto}.w-full,section>.w-full{width:100%}.w-150b,section>.w-150b{width:calc(1.5 * var(--body-width))}.select-none{user-select:none;-webkit-user-select:none}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-sm{font-size:.875em}.font-sans{font-family:var(--sans-serif)}.font-serif{font-family:var(--serif)}.font-mono{font-family:var(--monospace)}.normal-nums{font-variant-numeric:normal}.oldstyle-nums{font-variant-numeric:oldstyle-nums}p,figure,ul,ol{margin:var(--line-height) 0}header>*,section>*,footer>*,main>address,.comments{margin-inline:auto}figure{text-align:center;pre{text-align:left}img,svg,canvas{max-width:100%;touch-action:manipulation}}:is(li,dd)>:is(ul,ol,p){margin-block:0}dt{font-weight:700}pre{width:var(--body-width);max-width:100%;line-height:1.4;overflow:auto;border-block:1px solid #ccc;border-inline-width:0}footer pre{border-block:unset}pre.simple,.comments pre{overflow:auto;width:calc(var(--body-width) * 1.2);border:none;background:transparent;background-color:transparent;box-shadow:none}pre.snippet,pre.src{border-top-style:dashed;border-bottom-style:dashed}section>pre:only-child{padding-bottom:var(--font-size);border-bottom:1px solid rgba(0,0,0,.5)}blockquote{font-style:italic;text-wrap:balance}table.standard2024{font-family:var(--sans-serif);font-size:.875em;border:2px solid white;border-collapse:collapse;overflow-x:auto;th{background-color:#e8e8e3;border:2px solid white;padding:0 .5em}td{background-color:#fff;border:1px solid hsl(60,5%,95%);border-right-color:#babaab;padding:0 .5em}thead{border-bottom:2px solid hsl(60,10%,70%);th{background:linear-gradient(to top,#e8e8e3,#f4f4f1,#fafaf9)}}}table.standard{font-family:var(--sans-serif);font-size:.875em;border-block:2px solid hsl(var(--hue),10%,50%);border-collapse:collapse;overflow-x:auto;text-align:left;td,th{border-bottom:1px solid hsl(60,5%,95%);padding:0 .5em}:is(td,th):not(:last-child){border-right:1px solid hsl(60,10%,70%)}td{background-color:hsl(var(--hue),10%,97%);border-bottom-color:#fff}tbody,thead{border-bottom:2px solid hsl(var(--hue),10%,50%);vertical-align:bottom}tfoot{border-top:2px solid hsl(var(--hue),10%,50%);vertical-align:bottom}thead th{background:linear-gradient(to top,hsl(var(--hue),10%,85%),hsl(var(--hue),15%,87%),hsl(var(--hue),15%,90%));border-bottom:unset}tbody th{background-color:hsl(var(--hue),10%,95%);border-bottom:1px solid white}tr:hover :is(td,th){background-color:hsl(var(--hue),25%,93%)}}aside,p.note,div.note>p{width:calc(var(--body-width) - 2em);padding:1em;background:#eee;border:1px solid #ddd;box-shadow:0 8px 6px -6px #0006}tt,code{padding:0 2px}pre :is(tt,code){padding:unset}main>address,section>address,section>time{display:block;width:var(--body-width);max-width:100%;font-family:var(--sans-serif);text-align:right}form{margin:0}input{accent-color:hsl(var(--hue),50%,50%)}input[type=text]{max-width:100%;border:1px solid rgba(0,0,0,.7);background-color:#f8f8f4;color:#000;text-align:center;font-weight:700;&:focus{background-color:#fffff4}}input::placeholder{color:#aaa}input[type=search][name=q]{box-shadow:inset 0 .1em .3em #00000080;border-radius:.6em;padding:.3em .6em;border-width:0}button{touch-action:manipulation;cursor:pointer;user-select:none}.TODO{color:#bf4040;background:#e8e3e3;border:1px solid hsl(0,50%,50%);margin-left:.5ex}.DONE{color:#4040bf;background:#e3e3e8;border:1px solid hsl(240,50%,50%)}.src{.constant{font-style:oblique}.comment-delimiter,.nxml-comment-delimiter{color:#48f}.comment,.nxml-comment-content{color:#069}.builtin{color:#508b20}.warning{color:#c00}.function-name{color:#268bd2;font-weight:700}.variable-name{font-weight:700;color:#5c3d5c}.type{color:#6c71c4}.constant-face{color:#d33682}.doc{color:#666;background-color:#e2e6e8}.string{color:#888}.preprocessor{color:#859900}.negation-char,.sh-escaped-newline{color:red}.todo{color:#fff;background:#dc322f}.note{color:#fff;background:#2aa198}.hack{color:#fff;background:#859900}.operator{color:#000;font-weight:700}.paren{color:#a0a090;font-weight:700}.keyword{color:#679;font-weight:700}.minor-control-construct{color:#406abf;font-weight:700}.major-control-construct{color:#bf4040}}.src-cpp{.constant{color:#999}}.src-emacs-lisp{.paren{color:#c9c9c4}}.src-sh{.string,.comment{color:inherit}}.src-python{.highlight-indentation{border-right:2px solid #eeeeee}}.src-css{.css-selector{color:#478547}.css-property{color:#406abf}}.src-xml{.nxml-element-prefix{color:#bf40bf}.nxml-element-local-name{color:#406abf;font-weight:400}.nxml-attribute-local-name{color:#478547}.nxml-element-colon{color:#a3adc2}.nxml-tag-delimiter,.nxml-tag-slash{color:#9cabc9;font-weight:700}}table.standard td.left,table.standard th.left{text-align:left}table.standard td.center,table.standard th.center{text-align:center}table.standard td.right,table.standard th.right{text-align:right}@media screen{*[class^=section-number]{color:hsl(var(--hue),20%,50%)}h2 .section-number{display:inline-block;margin-left:0;padding-left:.5em;text-align:center;width:var(--h2-margin);color:hsl(var(--hue),50%,80%)}h2 .section-number+span{margin-left:0}h3>.section-number{float:left;text-align:center;width:2.7em;margin-right:.3em;color:hsl(var(--hue),25%,90%);background:hsl(var(--hue),50%,50%);background-image:var(--bgurl),var(--bgurl);background-position:0 0,16px 16px;border-radius:.25em;text-shadow:0px 2px 5px rgba(0,0,0,.8)}@media(width>=34.375em){h3>.section-number{height:2em;margin-left:-3em;margin-top:-.3em;padding-top:.3em;border-block:1px solid black}h3>a.anchor{background:url(https://www.redblobgames.com/img/svg-blob-mini.svg) no-repeat center center;background-size:2cap 2cap}h3:hover>a.anchor{background:none}}}.print-endnote{display:none}@media print{@page{margin:.5in}body{--font-size: 14pt;--serif: "Book Antiqua", "Times New Roman", serif;--sans-serif: "Helvetica", sans-serif;--monospace: "Courier", "Courier New", monospace}h2,h3{page-break-after:avoid}figure{page-break-inside:avoid}p,li{orphans:5;widows:5}section p a,section li a{text-decoration:underline;text-decoration-color:#ddd}header nav,.comments{display:none}.print-endnote{display:unset}.print-endnote li{list-style-type:none;word-break:break-all}.print-endnote img{width:2.5em;vertical-align:bottom}}
+/*! CSS Copyright 2007-2026 by amitp@cs.stanford.edu (Amit J. Patel)  */
+/*! I don't mind if you copy my stylesheet.  However, I'd appreciate it if you gave me credit. */
+
+@media print{header::before{position:absolute;right:0;top:0;content:url(https://chart.apis.google.com/chart?chs=120x120&cht=qr&chl=http%3A%2F%2Fwww-cs-students.stanford.edu%2F~amitp%2FArticles%2FSRE-Documentation.html);}}
+	  </style>
+<script>function $l(s,e,d){d=document;if(d.location.hostname!='localhost'){e=d.createElement('script');e.async=true;e.src=s;e.dataset.timestamp=+new Date();d.body.appendChild(e)}}</script>
+</head>
+<body class="gameprog">
+<header><h1>Solar Realms Elite 0.995: Documentation</h1>
+<nav><search><form action="https://www.google.com/search" target="_blank">
+<ul> <li><a href="https://www.redblobgames.com/">Home</a></li> <li><a href="https://www.redblobgames.com/blog/">Blog</a></li> <li><a href="https://pinboard.in/u:amitp/t:gamedev/">Links</a></li> <li><a href="https://bsky.app/profile/redblobgames.com">Bluesky</a></li> <li><a rel="me" href="http://www-cs-students.stanford.edu/~amitp/">About</a></li> <li> </li> <li><input type="search" name="q" placeholder="Search" size="8"></li>
+</ul>
+<input type="hidden" name="hq" value="site:www.redblobgames.com OR site:theory.stanford.edu/~amitp/ OR site:www-cs-students.stanford.edu/~amitp/ OR site:amitp.blogspot.com OR site:simblob.blogspot.com">
+</form></search></nav></header><main>
+
+  <section>
+
+<p>
+  Solar Realms Elite (SRE) was written in 1990–1994 for BBS systems running
+  on IBM PCs.
+</p>
+<p>
+  <strong>How to run it in 2025:</strong>
+</p>
+<ol>
+  <li>Download a <a href="../games/sre/sre-dosbox-ready.zip">DOSBox-ready version</a>. Alternatively, download <a href="../games/sre/sre0994b.zip">SRE 0.994b</a> or <a href="https://breakintochat.com/wiki/Solar_Realms_Elite#Downloads">another version</a><sup class="print-endnote">[1]</sup> (thanks to Josh Renaud for finding these old versions!).
+    <pre>curl -O http://www-cs-students.stanford.edu/~amitp/games/sre/sre-dosbox-ready.zip
+unzip sre-dosbox-ready</pre>
+  </li>
+  <li>Install <a href="https://www.dosbox.com/">DOSBox</a><sup class="print-endnote">[2]</sup>, a DOS emulator that can run SRE. On Linux, DOSBox is available in many package managers. On Windows, <a href="https://www.dosbox.com/download.php?main=1">there’s an installer</a><sup class="print-endnote">[3]</sup>. On Mac, <kbd>brew install dosbox-staging</kbd>.</li>
+  <li>Run DOSBox. On Linux, run <kbd>dosbox</kbd>. On Mac, <kbd>$(brew --prefix)/bin/dosbox-staging</kbd>.</li>
+  <li>Inside the DOSBox:
+    <pre>MOUNT C solar-realms-elite
+C:
+UNPACK -y
+SRDOOR LOCAL</pre>
+    Put in any name.
+  </li>
+  <li>Run <kbd>INSTALL</kbd> and choose option <b>24</b>: Local only.
+  <br>
+  <img width="640" height="400" src="../games/sre/Installation%201.png?2011-01-14-12-00-40">
+  </li>
+  <li>(Optional) Initialize the game to customize the settings. There is a Y2k bug that leads to
+  <samp>Sorry, this game has not been reset</samp>; the workaround is
+  to change the clock temporarily only for the <code>RESET</code> step:
+  <pre>DATE 12/31/1999
+SRE RESET</pre>
+  <p>
+    The rest of the game will work with the current date. Optionally change the clock back to the present.
+  </p>
+  </li>
+  <li>(Optional) Use a crack to register the game.
+  <ul>
+    <li>Run <kbd>SREREG-8</kbd>. Copy the code somewhere.</li>
+    <li>Run <kbd>SRE REGISTER</kbd>. Enter the codes.</li>
+  </ul>
+  </li>
+  <li>Each time you want to play, run the DOSBox and then
+<pre># Inside the dosbox
+MOUNT C solar-realms-elite
+C:
+SRE
+</pre>
+  <p>The first time you run it, it will be simulating from 1999 to the present, so it may take longer.</p>
+  </li>
+</ol>
+<p>
+  The documentation files and title screens are in CP437 encoding. You can use <kbd>iconv -f CP437 <i>filename</i></kbd> to convert them to UTF-8. Examples: <a href="../games/sre/whats-new.txt">WHATS.NEW</a> (SRE II) and <a href="../games/sre/whats-old.txt">WHATS.OLD</a> (SRE I).
+</p>
+<p>
+  If I had the source code, I’d give it out for free, but I don’t have
+  it anymore. Other notes I have about the game:
+</p>
+    <ul>
+      <li><a href="SRE-Design.html">Design of the game</a></li>
+      <li><a href="SRE-Clones.html">Clones that I know of</a></li>
+    </ul>
+<p>
+  The rest of this document is for players.
+</p>
+</section>
+
+  <section><h2><span>Interstellar Imperialists</span></h2>
+<blockquote>
+Written in 1990-1994 by <a href="http://www-cs-students.stanford.edu/~amitp/">Amit Patel</a><sup class="print-endnote">[4]</sup> in Borland C++ 3.1 (Borland International)<br><br>
+Send comments, suggestions, and bug reports to:<br><address>
+Amit Patel<br>
+amitp@cs.stanford.edu
+</address>
+</blockquote>
+  </section>
+
+  <section><h2><span>To get started</span></h2>
+    <p>
+      <img width="640" height="172" src="../games/sre/SRE-Title-Screen.png?2022-05-19-16-20-39">
+    </p>
+    <p>
+In Solar Realms Elite (SRE), you rule a solar empire. The
+goal is to become and remain the most powerful empire.	You can gain strength
+by buying forces, and you can gain size by colonizing planets. You start with
+6 planets, and a little bit of money.  You are required to feed your people
+and army, and to pay to maintain your planets and army.  If you fail to do
+these things, disastrous results may occur.  You are given 20 years (“turns”)
+of protection, during which you can not attack or be attacked. You can not
+perform covert operations (except Spy).  This provides a way for smaller
+empires to build up their defenses and planets before they enter the “real
+world”.
+</p>
+<p>
+<small><i>A note on time units in SRE: Turns and Years are game time;
+Days and Hours are real time</i></small>
+</p>
+  </section>
+  
+  <section><h2><span>Game Menu</span></h2>
+<p>The main options you should be concerned about at first are [9] Diplomacy, and
+[4] Play Game.	Diplomacy is discussed next, and then the play sequence.
+</p>
+  </section>
+  <section><h2><span>Diplomatic Relations</span></h2>
+<ol>
+<li> <strong>Neutrality Treaty</strong> - This is a treaty with another empire that will
+prevent you from being attacked by the other empire.  It also allows
+trading.
+</li>
+<li> <strong>Free Trade Agreement</strong> - This treaty will also protect you from being
+attacked by the other empire if for more than 0 days.  This treaty
+also will earn money from tariffs from trade with the other empire.
+</li>
+<li> <strong>Minor Alliance</strong> - This treaty will not only protect you from the other
+empire’s attacks, but the other empire will also send you defensive
+forces when you are attacked.  You will automatically send him or her
+forces when he/she is attacked also.
+</li>
+<li> <strong>Total Defense</strong> - This is the same as the Minor Alliance, but each of
+you will send more forces in defense than in a Minor Alliance.
+</li>
+<li> <strong>Armed Defense Pact</strong> - This is a Total Defense pact that only applies
+to soldiers sent in defense, but more soldiers are sent with the Armed
+Defense Pact than with the Total Defense.
+</li>
+<li> <strong>Cruiser Protection Plan</strong> - The heavy cruisers of both empires patrol
+the planet areas of both empires, to provide protection.  Light
+cruisers do not contribute.
+</li>
+<li> <strong>Break Treaty</strong> - This will automatically break ANY treaty.  BUT, if the
+treaty is for more than 0 days, the treaty is not broken until the
+other empire plays and learns of it.
+</li>
+<li> <strong>View Relations</strong> - This gives you a list of relations with other empires.
+</li>
+<li> <strong>Other Treaty</strong> - If you do not like the defense plans listed
+above, you may make your own defense treaty with this option.  You can
+set the percentage of soldiers and heavy cruisers sent when your ally
+is attacked.  These custom treaties are like defense treaties (#3-#6);
+you do not get the special bonuses of Neutrality or Free Trade.
+</li>
+</ol>
+<p>
+A treaty is used to ensure protection with your allies.  You can propose
+one of the 7 types of treaties with another empire, and if the empire
+accepts the treaty, you two will be friendly for a period of time.  If you
+specify a length of time for the treaty to be obeyed, during that time, the
+treaty is binding.  The other empire may not attack you or perform covert
+operations on you.  Likewise, you are prohibited from attacking or
+performing covert operations on the other empire.  When the treaty expires,
+or if you specify 0 days for the length of the treaty, the treaty still
+exists between your empires, but an attack or covert operation is not
+strictly prohibited.  Performing one of these actions immediately cancels
+the treaty.  Breaking the treaty is also immediate if the treaty has
+expired.  Use of these treaties allows small empires to bond together or
+with larger empires.  Also, trading is only allowed with empires you have
+relations with (by having a treaty).  Both the Neutrality Treaty and the
+Free Trade Agreement are meant to allow trading and to show good faith
+without making a commitment of forces for defense.  A guerilla ambush,
+however, is a surprise attack, and military defense treaties do not help
+the defender.
+</p>
+</section>
+  <section><h2><span>Game Play</span></h2>
+<p>
+  When you select option [4], “Play Game”, you can play up to 5 turns (per day)
+of ruling your empire.	The game flow is illustrated by this diagram:
+</p>
+<pre class="simple">    [4] Play Game
+	|
+	Lottery (Registered version only)
+	|
+      +-&gt; Reports on the earnings from planets and other sources of income
+      |   |
+      |   Status screen (shows the state of your empire)
+      |   |
+      |   Maintain your empire
+      |   |
+      |   Feed your people
+      |   |
+      |   Covert operations, if you have covert agents
+      |   |
+      |   Bank (Registered version only)
+      |   |
+      |   Government Spending  &lt;----------&gt;  Operations Menu
+      |   |				      |
+      |   |				      |-Messages
+      |   |				      |
+      |   |				      |-Bank
+      |   |				      |
+      |   |				      |-Covert operations
+      |   |				      |
+      |   |				      |-Trading
+      |   Battles			      |
+      |   |				      +-Status Screen
+      |   Trading
+      |   |
+      |   Change in population / end of turn status
+      +---+
+</pre>
+</section>
+  <section><h2><span>Earnings</span></h2>
+    <p>
+      <img width="640" height="143" src="../games/sre/SRE-Earnings.png?2011-01-14-11-56-37">
+    </p>
+<p>
+  The game will show you what each type of planet produced.  It also shows you
+the amount you made in taxes.  For supply planets, it shows the amount of each
+type of military unit that was added to your forces.  Petroleum and
+anti-pollution planets also report the change in the amount of pollution in
+your atmosphere.
+  </p>
+</section>
+  <section><h2><span>Payments</span></h2>
+    <p>
+      <img width="640" height="367" src="../games/sre/SRE-Empire-Status.png?2011-01-14-11-56-43">
+    </p>
+<p>
+You will be prompted to pay your forces, your planets, the bank (to repay
+a loan), and taxes to the Galactic Coordinator.  In the registered version,
+you can visit the bank before you do this to get extra funds if necessary.
+If the system determines that you can afford to pay everything fully, it
+will ask you whether you want to pay it all at once, and if you do, it will
+not ask you to pay for each item individually.
+</p>
+<dl>
+<dt>NOTE</dt>
+<dd> The number in brackets [] is the default.	If you press
+<kbd><kbd>RETURN</kbd></kbd>, the default will be used.
+If it shows as [MAX=####], it is the maximum; default 0.
+If you press &gt;, it enters the maximum number for you.
+Pressing <kbd><kbd>K</kbd></kbd> or <kbd><kbd>M</kbd></kbd> enters 3 or 6 zeros for you.
+You can also
+use <kbd><kbd>%</kbd></kbd> to enter a percentage of the maximum
+value.
+</dd>
+</dl>
+  </section>
+  <section><h2><span>Food Market</span></h2>
+    <p>
+      <img width="640" height="72" src="../games/sre/SRE-Food-Market.png?2011-01-14-11-56-43">
+    </p>
+<p>
+  In the Food Market, which is owned and operated by the Galactic Coordinator,
+you can buy or sell food.  Your people and army require food each turn; if
+you have extra food, you can sell it to the market.  If you do not have enough,
+you can buy food.  The default amount to buy is the amount that you need to
+feed everyone this year; if you can feed them all, the default is to buy 0.
+</p>
+    <p>
+      <img width="640" height="348" src="../games/sre/SRE-Advisors.png?2011-01-14-11-56-27">
+    </p>
+<p>
+Your advisors will warn you if they believe that you are running out of food.
+</p>
+  </section>
+  <section><h2><span>Covert Operations</span></h2>
+    <p>
+      <img width="640" height="195" src="../games/sre/SRE-Covert-Ops.png?2011-01-14-11-56-36">
+    </p>
+<p>
+    Here are the options in this menu:
+    </p>
+<ol>
+<li>
+<strong>Send Spy</strong><br>
+You can get information about another empire, similar but less
+detailed than your own status screen.  Spying may not always be
+successful, but you can guarantee that you can get a spy report by
+bribing a spy in the other empire (see option 9).  You can spy as many
+times as you like.
+</li>
+<li>
+<strong>Insurgent Aid</strong>*<br>
+By sending rebellious troublemakers and pamphlets an opponent empire,
+you can increase the internal violence in that empire.	To restore
+peace may be costly or impossible for the other emperor, and may cause
+civil war.  The violence in the other empire will cause tourism
+profits to decrease and the population to drop.  Insurgent Aid can be
+attempted once per turn per empire.  It’s harder to do Insurgent Aid
+if the other empire is already in civil disorder.
+</li>
+<li>
+<strong>Set up</strong>*<br>
+Your spies send reports to empire B that it was attacked by empire A.
+Although the two empires may have been at peace prior to your
+meddling, empire B will believe that he was attacked by empire A.
+Empire A may deny it, but there won’t be a way to prove it.  The
+operation can be performed once per day to the empires.  You cannot
+set up empire A with empire B and then empire A with empire C on the
+same day, but you can set up A and B and then C and D.	Your spies
+will wait until the “attacker” player plays before performing this
+operation; that way, the time of the attack will be during the
+time that the emperor played his turns.
+</li>
+<li>
+<strong>Support Dissension</strong>*<br>
+Your spies will encourage the opponent empires’s soldiers to desert
+their posts.  This operation can be performed once per day per empire.
+Your spies will not attempt the action for 12 real hours.
+</li>
+<li>
+<strong>Demoralize Troops</strong>*<br>
+By sending distractions and interruptions to the target empire, you
+can reduce the training efficiency of their soldiers and reduce the
+effectiveness of the army.  You can demoralize troops of each empire
+only once per day.  Your spies will not attempt the action for 12
+real hours.
+</li>
+<li>
+<strong>Bombing Operations</strong>*<br>
+Your spies can booby-trap the target’s food supplies.  Some or
+all of the food may be blown up.  This is useful in starving another
+empire to death.  You can bomb the food supplies of each empire
+only once per day.
+</li>
+<li>
+<strong>Relations Spying</strong>*<br>
+Your agents discover the treaties held by another empire.  You can
+perform this action as many times as you like.
+</li>
+<li>
+<strong>Take Hostages</strong>*<br>
+Your terrorist spies capture a prominent official from the other
+empire and demand a sum of money for his or her return.  The opponent
+emperor is forced to pay the fee, and you will receive the money.
+Taking hostages can be done once per day per empire.  The terrorists
+wait 12 real hours before performing the action.
+</li>
+<li>
+<strong>Bribe Personnel</strong>*<br>
+After bribing a spy in the other empire, you can be guaranteed spy
+reports without fear of your spy being captured.
+</li>
+</ol>
+<p>
+Starred items are only available when NOT in protection.
+</p>
+</section>
+  <section><h2><span>Solar Bank</span></h2>
+    <p>
+      <img width="640" height="194" src="../games/sre/SRE-Bank.png?2011-01-14-11-56-34">
+    </p>
+  <p>
+  If your sysop is running the REGISTERED version, and the bank is
+enabled, you will enter the bank.  You can deposit credits as a savings
+account, on which you will earn interest, or get a loan, which you will
+have to make yearly payments.  Each year, interest is accumulated on a
+savings account or on a loan.  Early payback of a loan reduces some of
+the interest costs.  You can also invest in Galactic Coordinator Bonds.
+They cost 8500 credits and they return 10,000 credits after some amount
+of time.
+</p>
+  </section>
+  <section><h2><span>Government Spending</span></h2>
+    <p>
+      <img width="639" height="259" src="../games/sre/SRE-Spend-Menu.png?2011-01-14-11-56-44">
+    </p>
+    
+<p>
+    You will then come to the government spending menu.  You have the option
+of buying various forces.  Some are defensive, and others are offensive:
+    </p>
+<table class="simple">
+<tr>
+<td>Soldiers</td>		  <td>Defensive and Offensive</td>
+</tr>
+<tr>
+<td>Fighters</td>		  <td>Offensive</td>
+</tr>
+<tr>
+<td>Defense Stations</td>	  <td>Defensive</td>
+</tr>
+<tr>
+<td>Heavy Cruisers</td>	  <td>Defensive and Offensive</td>
+</tr>
+</table>
+<p>
+You can also Colonize Planets:
+</p>
+<p>
+  <img width="640" height="235" src="../games/sre/SRE-Colonize-Planets.png?2011-01-14-11-56-36">
+</p>
+<dl>
+<dt>Food</dt>
+<dd>
+On these planets, huge farms produce food,
+which is required for your empire to survive.
+An alternative to having food planets is to
+buy from the food market each year, but the
+risks are that the supply of food in the food
+market may run out.  Having a food planet is
+safer, but costs more than buying food from
+the market.  Having too many food planets
+leads to food surpluses, which can be sold
+for low prices to the market, or saved for
+a later time.
+</dd>
+<dt>Ore</dt>
+<dd>
+A stable source of income, ore planets continue
+to function even during wars and domestic
+troubles.  They can be valuable if your tourism
+planets are not producing a good income during
+troubled times.
+</dd>
+<dt>Tourism</dt>
+<dd>
+Producing more money (on average) than ore
+planets, the tourism planets depend upon the
+tourists spending money.  During periods that
+your empire is not PEACEFUL (such as after a
+civil war), the tourist attractions earn very
+little or nothing.	Too many tourism planets
+can cause your empire to be dependent on
+peaceful times, and the empire can easily
+collapse if you do have internal troubles.
+</dd>
+<dt>Supply</dt>
+<dd>
+Supply planets can produce military at a lower
+cost than buying them.  They are also more
+convenient, because they keep producing military
+constantly.  You can set the balance of
+production by entering the Operations Menu
+and choosing “Supply Planet Production”.
+</dd>
+<dt>Government</dt>
+<dd>
+The base of the government agencies, these
+planets house the generals, who not only are
+military commanders, but are important
+political figures as well.	They set up bases
+of operations for which they required 1/50th
+of the planet’s usable land area.  Therefore,
+50 generals can use a single government planet.
+The covert agents also roam these planets, and
+having over 300 spies on one planet causes them
+to fight each other for territory, leading to
+internal conflicts.
+</dd>
+<dt>Education</dt>
+<dd>
+Educational planets have large universities to
+which students come from independent planets,
+where the educational facilities are not as
+large as those that your empire can afford.
+After seeing your empire’s resources and power,
+most of the students remain in your empire to
+add to your general population.
+</dd>
+<dt>Research</dt>
+<dd>
+These planets are set up as scientific research
+laboratories in which developments may or may
+not occur.	If a breakthrough occurs, it may
+benefit your empire and give you an edge over
+other empires that do not have your technology.
+The benefits are reported to you before the
+first status screen.  They include such things
+as proteins to increase crop yield on food
+planets to new tourist attractions that
+increase tourism planet revenues.  Some of the
+benefits will last forever and others are only
+temporary.
+</dd>
+<dt>Urban</dt>
+<dd>
+Urban planets are devoted to housing people.
+Since every city has internal commerce in the
+form of stores, fuel docks, and other
+services, the urban planets earn revenue in the
+form of sales taxes.  Urban planets also
+increase the population of your empire, and as
+a result, increase the income taxes earned
+from your people.  Don’t underestimate their
+power --- even though they seem to do very little
+at first, they become more influential the longer
+you’ve had them.
+</dd>
+<dt>Petroleum</dt>
+<dd>
+These planets supply petroleum (oil) to the
+galaxy.  All planets in the galaxy require
+petroleum to run machinery and vehicles.  If
+there are few petroleum planets, the demand
+for oil will be higher and the income per
+petroleum planet will be higher.  If there are
+too many of these planets, the price of oil
+will drop, and so will profits.  One problem
+of petroleum planets is high pollution.
+</dd>
+<dt>Anti-Pollution</dt>
+<dd>
+Anti-pollution planets are completely covered
+with forests and jungles to absorb the toxic
+chemicals released into the galactic atmosphere
+by petroleum planets.  Pollution causes reduced
+tourism, so the anti-pollution planets are
+neccessary to keep tourism active and also to
+reduce emmigration.
+</dd>
+</dl>
+<p>
+You can build a command ship, which will add power to your heavy
+cruisers during battle.  Light cruisers fight without the command ship’s
+coordination.  The command ship’s strength increases by 5% automatically
+(at no cost) each turn.  You can also build it up by spending money (to
+build faster).	In battle, one general is required to command every 50
+soldiers.  One carrier is needed to transport 100 fighters to the site of
+conflict.  Alternatively, if your research planets have produced a mothership,
+it can carry 100,000 fighters, so that you do not need carriers for this.
+(Carriers are still useful for trading.)
+</p>
+<p>
+You may also buy covert agents, which allow you to perform immoral acts
+on other empires, such as spying, encouraging soldiers to dissent, taking
+hostages, setting up two empires against each other, reducing another
+army’s effectiveness with distractions, and aiding rebels to produce
+internal conflicts.  Covert agents are very useful to bring down a large
+empire if you are a small empire.
+</p>
+<p>
+You can also sell any item except a planet or the command ship for one-third
+of the current price.  When you sell a planet, you can release it, but you
+will not receive any money for it.
+</p></section>
+  <section><h2><span>Operations Menu</span></h2>
+<p>
+    The operations menu can be accessed by pressing [*].  The system menu
+allows you to go back to the bank or covert operations menu.  It also lets you
+see your status screen or the scores.  You can buy a Super Lottery Ticket
+in this menu.  One Super Lottery Ticket is selected at the end of the day
+to be the winner.  All players will be notified of the winner of the
+jackpot.  From the system menu, you can configure the game to your suiting
+(like choosing short/long descriptions, report dates, etc.), see the
+intructions (this file!), check waiting trade deals, abdicate (who’d want to
+do that?), and set the taxation rate (the percentage your police steal from
+each person’s pocketbook every year), and set a draft rate (to draft
+people into your military for defense against an attack).
+</p></section>
+  <section><h2><span>Battles</span></h2>
+    <p>
+      <img width="640" height="148" src="../games/sre/SRE-Attack-Menu.png?2011-01-14-11-56-28">
+    </p>
+<p>After you are finished spending, you are given the option to attack
+another player.  You cannot attack a player that is in protection;
+you cannot attack if you are in protection, unless you wish to void
+your protection.  To void your protection, you are required to be a
+large enough empire with an adequate defense force.  You are not allowed
+to attack an empire that you have a binding treaty with.  Treaties
+that have expired but that are still in effect are no longer binding,
+and attacking that empire will cancel the treaty.
+</p>
+<dl>
+<dt>Conventional Attack</dt>
+<dd>
+<p>
+  The normal way to attack another empire, the conventional attack uses your
+soldiers (led by generals), fighters (taken to battle by carriers), and heavy
+cruisers for battle and looting.  If you win, you can capture some of the
+opponent’s planets and take some of the money.  The battle comes after a
+declaration of war, so the opponent has time to call her or his allies for
+defense. This is the only honorable way to fight another empire.
+</p>
+<p>
+There are three fronts fought simultaneously during a conventional attack.
+Soldiers will fight on the ground against enemy soldiers; fighters will
+attack the defense stations, which will fire back at your fighters; these
+battles take place in the space around the planets.  Heavy cruisers battle
+in deep space against each other.  Light cruisers fight alongside with heavy
+cruisers, but they do not get the attack bonuses that the command ship gives
+to heavy cruisers.  However, light cruisers get five bonus rounds of firing
+at their opponents before the opponent can fight back.	Your soldiers are not
+very effective in taking out defense stations or cruisers, but are crucial to
+your control of the planets.  Fighters can fight soldiers, but are not able
+to do much damage; they can do very little damage to cruisers.	The heavy
+cruisers are meant for deep space; although they can approach planets, their
+energy is spent maintaining orbit or maneuvering rather than fighting, so they
+are not able to do very much damage to defense stations or soldiers.
+</p>
+<p>
+The best strategy to minimize your losses and to have the best chance
+of winning is to match your opponent’s army on each front.  An army based
+solely on fighters will be devastated if the enemy has soldiers and
+cruisers; you need to control two of the three fronts to win.  You may
+wish to use covert agents to determine the type of military held by your
+opponent before choosing what offensive you wish to use.
+</p>
+</dd>
+<dt>Guerilla Ambush</dt>
+<dd>
+<p>This somewhat immoral act is a surprise attack on the opponent that allows
+no warning, so the victim empire has no time to call allies.  Also, the
+soldiers are randomly shooting at the enemy, so no generals are needed
+to lead them.  There is no good way of knowing the enemy casualties, and
+no planets can be captured.  However, fear can be spread in the civilian
+areas of the opponent’s empire, and some of the soldier defenses can be
+weakened.  There is a risk that the opponent will capture a few of your
+soldiers and discover your identity; otherwise your attack will go
+unnoticed.
+</p>
+</dd>
+<dt>Nuclear Offensive</dt>
+<dd>
+<p>Rumours have spread concerning nuclear weapons that are being sold on
+the black market, now even in our galaxy.  The Galactic Coordinator is
+currently trying to destroy the sources of these weapons.  It may be a
+while before you are able to get nuclear weapons, if at all.  Nuclear
+weapons can spread radiation and make dead planets from productive ones.
+Naturally, any empire caught using nuclear weapons will be punished or
+eliminated by the Galactic Coordinator.  If you think you can withstand
+the force of The Galaxy’s forces, and you have hired enough covert agents
+to look for the weapons, you can take the risk...
+</p>
+</dd>
+<dt>Chemical Warfare</dt>
+<dd>
+<p>Poisonous chemicals have been banned in our galaxy, but exist in many of
+the barbaric galaxies in the universe.	Occasionally these chemicals are
+brought to our galaxy for causing human misery.  Due to the highly
+uncivilized nature of these weapons, the Galactic Coordinator is tightly
+enforcing the ban.  If you found even possessing chemicals that can be
+used for chemical warfare, you will be instantly annihilated by The
+Galaxy’s army.  Don’t even think of using these.
+</p>
+</dd>
+<dt>Psionic Bombs</dt>
+<dd>
+<p>While normal attacks are targeted towards normal physical destruction,
+these bombs target the mind.  The population of your opponent will be
+thrown into anarchy as mass confusion and havoc reigns.  In addition,
+your opponent’s soldiers will be totally demoralized.
+</p>
+</dd>
+<dt>Pirate Raid</dt>
+<dd>
+<p>If you pay attention to the events that occur before the status screen,
+you may notice that various teams of Pirates take some of your military,
+covert agents, planets, food, or money.  You can raid these foes from the
+attack menu by sending a military and lots of money to capture back some
+of their goods.  Included in the items you capture may be items that they
+have captured from other empires.
+</p>
+</dd>
+<dt>Spy on Pirates</dt>
+<dd>
+<p>If you don’t know which pirates are good to attack, you can spend your
+attack turn spying on all of the pirate teams.	There is no cost for
+spying on the pirates, and you find out their number of planets and net
+worth.
+</p>
+</dd>
+</dl></section>
+  <section><h2><span>Trading</span></h2>
+<p>After you have finished in the battle section, you may trade with another
+empire.  You can trade with any player that you have a treaty with, even
+if the treaty has expired.  You can choose how much you would like to
+send to the other empire, and how much you will demand in return.  If you
+are generous, you may wish to send items without demanding anything in
+return.  Trading requires enough carriers to carry everything you send
+and to carry everything that will be sent back.
+</p>
+<p>
+Note that empires in protection have guaranteed non-interaction
+status.  “Interaction” includes trading, attacks, and covert operations,
+so you cannot trade with empires under protection.
+</p></section>
+  <section><h2><span>Insurgencies</span></h2>
+<p>When other empires perform covert operations on you, you go through civil
+war, you are ambushed by guerilla forces, or your people riot due to high
+taxes, you may experience insurgencies within your empire.  There are 8
+levels of insurgencies, listed in increasing order:</p>
+<dl>
+<dt>Peaceful</dt>
+<dd>		       Your empire is internally in peace,
+and all operations are proceeding
+normally.
+</dd>
+<dt>Mild Insurgencies</dt>
+<dd>	       Peaceful demonstrations might disrupt
+tourism, and faith in your empire is
+slightly weakened.
+</dd>
+<dt>Occasional Riots</dt>
+<dd>	       Small riots break out in your empire;
+many people refuse to pay taxes, and
+your empire’s income is lower.  The
+conditions also reduce the number of
+people coming to your empire and may
+increase the number leaving.
+</dd>
+<dt>Violent Demonstrations</dt>
+<dd>      Large groups of your subjects participate
+in riots and demonstrations.  These
+severely affect the flow of tourists
+in your empire; your tourism industries
+suffer.  Universities, harboring many
+dissidents, attract fewer people to your
+empire.
+</dd>
+<dt>Political Conflicts</dt>
+<dd>	       Officials within your government begin
+to take sides, causing factions to form
+and causing supporters to fight each
+other.	Some of your industries are
+devastated by the conditions in your
+empire.
+</dd>
+<dt>Internal Violence</dt>
+<dd>	       Top officials begin to question your
+authority; many of them form factions,
+intending to take political power.
+Massive riots leave your empire in
+ruins.
+</dd>
+<dt>Revolutionary Warfare</dt>
+<dd>       Government officials organize large
+scale military units to bring the
+threat of civil war into the heart
+of your empire.  Your empire is avoided
+by tourists and students; people flee
+in masses.
+</dd>
+<dt>Under Coup</dt>
+<dd>		       Your command position is in jeopardy;
+you have little control of your military
+except when you can convince them to
+attack an outside foe.	Income from
+tourism, taxes, and urban trade is
+gone, and your population is decreasing
+rapidly.  Unless you bring stability
+to your empire, it will crumble soon.
+</dd>
+</dl></section>
+  <section><h2><span>Final Status</span></h2>
+<p>The final status screen will then be displayed.  This screen tells you
+how much your population has changed, and in what ways.  People leave
+and die when you have internal conflicts, and they come and are born
+when your empire is running well.  The immigration rate is increased
+by getting education planets, and the birth rate increases with urban
+planets.  The death rate increases with overcrowding, and the emmigration
+rate increases with violence in your empire.  Also shown on this screen
+are losses from a civil war, if you have one.
+</p></section>
+  <section><h2><span>Messages</span></h2>
+<p>Many times, you may wish to send messages to other empires in the game.
+From the Game menu or the Operations menu, you can send messages (item
+[7] on the menu).  Messages can be either private (email) or public
+(posts).
+</p>
+<p>
+If you wish to post a message that everyone will see, you can press <kbd><kbd>*</kbd></kbd>
+as the destination of the message.  If not, you can specify the empires you
+wish to send to by entering their empire letters.  To see a list, press
+<kbd><kbd>?</kbd></kbd>.  You can also toggle all empires by pressing <kbd><kbd>Z</kbd></kbd>; you can
+turn off an empire that you have already entered by pressing the same letter
+again.	(This is the same interface as the one for treaties, except here
+you can also press <kbd><kbd>*</kbd></kbd>.)  Press <kbd><kbd>RETURN</kbd></kbd> to stop toggling players and to
+start writing the message.
+</p>
+<p>
+Each time you start a new line of the message, the current line number is
+displayed.  You can type up to 99 lines in each message.  Enter a line
+with just “<kbd>/S</kbd>” on it to end the message.  You can choose to
+make the message anonymous if you wish.
+</p></section>
+  <section><h2><span>Strategies</span></h2>
+<p>As if this weren’t enough, you will also need to think about your strategies.
+The types of planets you buy will probably be the most influence in
+determining how successful you are (for a while, at least).  Some players
+go for Tourism because it makes a lot of money; others go for Ore since
+it is stable and does not lose profits when your empire goes through civil
+war.  Others like Education and Urban planets and collect high taxes.  There
+are many other strategies available to you, so explore the possibilities!
+
+</p>
+<blockquote>
+<p><em>A Note from the Galactic Coordinator  (<strong>It</strong>)</em></p>
+    <p>
+“Asks you-Why does It collect taxes?  It have to fund the food market.
+It run a communications network that gives all empires free message
+transmissions and free notices when they attacked.  It also have to
+pay the losses on the Super Daily Lottery, 12% of each day’s prize
+comes out of Its money.  Then maintain an army It must to stop you big
+empire from using chemical and nuclear weapons; It to protect empires
+under ‘protection’ supply security; It also spend money stopping bad
+trader men.	On humans It spend a lot of time and money providing, so
+taxes a little you should pay.”          -- Galactic Coordinator
+</p>
+</blockquote>
+    <p>
+(don’t tell It that It has bad sentences -- It’s struggling with English.)
+</p>
+<p>
+That’s about all!  Enjoy the Game!
+</p>
+    
+<address>
+Amit Patel, programmer
+</address>
+
+    </section>
+</main><div class="below-divider">
+<p>Email me <a class="email" rel="me" href="mailto:redblobgames@gmail.com">redblobgames@gmail.com</a>, or comment here:</p>
+<div class="print-endnote">
+<h3>Links</h3>
+<ol>
+<li>[1]: https://breakintochat.com/wiki/Solar_Realms_Elite#Downloads</li>
+<li>[2]: https://www.dosbox.com/</li>
+<li>[3]: https://www.dosbox.com/download.php?main=1</li>
+<li>[4]: http://www-cs-students.stanford.edu/~amitp/</li>
+</ol>
+</div>
+<div class="comments" role="complementary">
+<div id="disqus_thread"><button style="padding:1em;width:100%" onclick="$disqus()">Load <b>comments</b> from Disqus</button></div>
+<script>
+var DISQUS_URL="http://www-cs-students.stanford.edu/~amitp/Articles/SRE-Documentation.html";
+function disqus_config(){this.page.url=DISQUS_URL}
+function $disqus(){$disqus=()=>{};$l("https://blobs.disqus.com/embed.js")}
+if(document.location.hash.match(/#comment/))setTimeout($disqus,0)
+else if(false) {new IntersectionObserver(e=>{if(e[0].isIntersecting)$disqus()}).observe(document.getElementById('disqus_thread'))}
+else {window.DISQUSWIDGETS={displayCount(r){let c=r?.counts?.[0]?.comments;document.querySelector("#disqus_thread b").textContent=`${c??0} comment${c!=1?'s':''}`}};$l("https://blobs.disqus.com/count-data.js?2="+encodeURIComponent(DISQUS_URL))}
+</script><noscript><a href="https://blobs.disqus.com/?url=http://www-cs-students.stanford.edu/~amitp/Articles/SRE-Documentation.html">View the discussion thread.</a></noscript>
+</div>
+</div>
+<footer><div>
+<div><address>
+		  Copyright © <time>2026</time> <span class="vcard"><a rel="author home copyright" class="url fn n" href="http://www-cs-students.stanford.edu/~amitp/"><span class="given-name"> Amit </span><span class="family-name"> Patel</span></a></span>
+</address></div>
+<div></div>
+</div></footer>
+</body>
+</html>

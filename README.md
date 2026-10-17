@@ -40,7 +40,7 @@ code they will carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
 
 ## Tools
 
-The pipeline needs the original `SRE.EXE` (not included), Python 3,
+The pipeline needs the original `SRE.EXE` (in `sre0994b/`), Python 3,
 GNU objdump and [Ghidra](https://ghidra-sre.org/):
 
 1. `tools/deoverlay.py` flattens the Borland VROOMM overlays into one MZ
@@ -54,14 +54,26 @@ GNU objdump and [Ghidra](https://ghidra-sre.org/):
    functions; `tools/ii_decode.py` decodes and verifies a game's `Data/`
    directory.
 
-## Not included
+## Original files and analysis data
 
-No file from the original distribution (executable, text, screens,
-documentation) and no decompiled code is in this repository. Amit Patel
-holds the rights to the game; the original text will only be added once
-licensing is settled with him.
+The repository also keeps the original distribution and the analysis
+data, so the work can be resumed on any machine:
+
+- `sre0994b/`: the original SRE 0.994b distribution.
+- `re/unpacked/`: its unpacked contents (docs, text, screens, flavors)
+  and a saved copy of the author's documentation page.
+- `re/flat/`, `re/flat2/`: flattened executables (`re/flat2` has the
+  correct overlay fixups) and their overlay maps.
+- `re/ghidra/`: the Ghidra project (built from `re/flat`).
+- `re/decomp/`: the exported listing, decompiled C and annotations.
+- `re/dosbox/`: a playable copy of the game for DOSBox (run it under a
+  1999 date, see `docs/original-bugs.md`).
+- `re/samples/`: game data snapshots used for verification.
+
+Solar Realms Elite is Amit Patel's work; the files above are his.
 
 ## License
 
 The tools and documentation in this repository are released under the
-[MIT License](LICENSE). This does not cover Solar Realms Elite itself.
+[MIT License](LICENSE). This does not cover Solar Realms Elite itself
+(`sre0994b/` and the original material under `re/`).

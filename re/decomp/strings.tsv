@@ -1,0 +1,1645 @@
+address	referencing_functions	value
+2ade:0001		,U-PATH=
+2c25:0012		VDISK FAKE
+2d55:0004	1208:0011,1208:003a,1208:003a	Borland C++ - Copyright 1991 Borland Intl.
+2d55:002f		Divide error\r\nAbnormal program termination\r\n
+2d55:00a4		Agricultural Advisor
+2d55:00b9		 reports that your food planets produce 
+2d55:00e2		 megatons of food, and your empire requires 
+2d55:010f		 megatons.
+2d55:011a		  Your food will last for 
+2d55:0135		 years.
+2d55:0146		Economic Advisor
+2d55:0157		 is not in her office.  Her employees say that she is out playing tennis, and she will be back shortly.\n\n
+2d55:01c7		Economic Advisor
+2d55:01d8		's report states that your empire has an efficiency of 
+2d55:0210		 credits per planet (profit).
+2d55:022e		  Congratulations!
+2d55:0241		  That is a respectable amount of profit.  You are a wise ruler!
+2d55:0282		  This is not very good for your empire!!!
+2d55:02ad		  In her opinion, you have too few money-producing planets.
+2d55:02e9		  She thinks that you tax your people too much.
+2d55:0319		  She thinks that you should tax your people to raise revenue for the empire.
+2d55:036a		hint-small-empire
+2d55:037c		no-planets
+2d55:0387		almost-ready
+2d55:0394		no-money
+2d55:039d		command-ship
+2d55:03aa		covert-agents
+2d55:03be		Chief of Military Maneuvers
+2d55:03da		 asks you to buy more generals to command your forces.  You have 
+2d55:041c		 soldiers and your generals can lead 
+2d55:0442		 to battle.\n\n
+2d55:0456		Chief of Military Maneuvers
+2d55:0472		 asks you to buy more carriers to carry your fighters.  You have 
+2d55:04b4		 fighters and your carriers can take 
+2d55:04da		 to battle.\n\n
+2d55:04ee		Chief of Military Maneuvers
+2d55:050a		 asks you if you have any asprin.  He seems to be ill.\n\n
+2d55:0549		Chief of Intelligence
+2d55:055f		 reports that your covert agent / planet ratio is 
+2d55:059c		Chief of Relations
+2d55:05af		 says that the Galactic Coordinator looks 
+2d55:05de		favorably upon you.\n\n
+2d55:05f4		insurgency
+2d55:05ff		tax-rate
+2d55:0608		soldiers
+2d55:0611		defense-stations
+2d55:0622		pollution
+2d55:062c		lottery
+2d55:0634		research
+2d55:067f		WinWar
+2d55:0686		You have won the battle!\n\n
+2d55:06a1		You capture 
+2d55:06ae		 credits
+2d55:06bd		 planets
+2d55:06ca		fighter
+2d55:06d2		carrier
+2d55:06da		soldier
+2d55:06e2		general
+2d55:06ea		heavy cruiser
+2d55:06f8		light cruiser
+2d55:0706		mothership
+2d55:0711		You have 
+2d55:071b		  You do not have enough
+2d55:0734		 generals
+2d55:0743		 carriers
+2d55:074d		 to lead all your forces into battle.
+2d55:0773		Take how many soldiers?  
+2d55:078d		Take how many fighters?  
+2d55:07a7		Take how many light cruisers?  
+2d55:07c7		Take how many heavy cruisers?  
+2d55:07e7		ABORTED
+2d55:07ef		's allies send 
+2d55:07ff		 soldiers and 
+2d55:080e		 heavy cruisers.  
+2d55:0821		 soldiers are drafted.  
+2d55:083a		Player::ConventionalAttack() - pl/planets incorrect assignment.\n
+2d55:087c		soldier
+2d55:0884		fighter
+2d55:088c		light cruiser
+2d55:089a		heavy cruiser
+2d55:08a8		general
+2d55:08b0		carrier
+2d55:08b8		soldier
+2d55:08c0		defense station
+2d55:08d0		light cruiser
+2d55:08de		heavy cruiser
+2d55:08ec		You defended 
+2d55:08fa		 against 
+2d55:0904		 and lost 
+2d55:090f		 soldiers and 
+2d55:091e		 heavy cruisers.
+2d55:092f		LoseWar
+2d55:0937		You have lost the battle.\n
+2d55:0952		You lost 
+2d55:0960		 lost 
+2d55:096a		 is completely destroyed!!!\n
+2d55:0995		Bank.Investments
+2d55:09a6		You are not allowed to visit the bank in the unregistered versions!\n
+2d55:09eb		\nWelcome to 
+2d55:09f8		You have 
+2d55:0a02		 credits, and 
+2d55:0a11		 credits in the bank.\n
+2d55:0a28		you have a loan of 
+2d55:0a3c		 credits.\n
+2d55:0a51		Take a 
+2d55:0a6e		eposit, or 
+2d55:0a89		See Investments
+2d55:0a99		Invest
+2d55:0aa0		Deposit
+2d55:0aae		% daily interest rate,\nhow much do you wish to deposit?  
+2d55:0aed		You have loaned 
+2d55:0afe		 credits at a 
+2d55:0b0d		% annual interest rate.\n
+2d55:0b26		How much do you wish to pay back?  
+2d55:0b4a		Bonds
+2d55:0b50		Withdraw
+2d55:0b59		How much do you wish to withdraw?  
+2d55:0b82		[SRE can only handle numbers up to 
+2d55:0ba6		, so some money will have to stay in the bank.]\n
+2d55:0bdc		Your credit is overdrawn.\n
+2d55:0bf7		This bank rewards environmentalists who have set up anti-pollution planets; you have a better credit rating with us.\n
+2d55:0c73		% annual interest rate,\nhow much do you wish to borrow?  
+2d55:0cb2		That will require a 
+2d55:0cc7		 finance charge.\n
+2d55:0cd9		The yearly payment is 
+2d55:0cf0		 credits.\n
+2d55:0cfb		Are you sure you want a loan
+2d55:0d18		The bank is unable to find the full sum of money for loan.\n
+2d55:0d61		Data/Battles
+2d55:0d6e		demolished your empire and spread terror throughout the land!
+2d55:0dac		invaded your empire and caused devastation!
+2d55:0dd8		caused considerable damage to your land in a fierce attack.
+2d55:0e14		attacked you and defeated your forces.
+2d55:0e3b		attacked but was repelled by your forces.
+2d55:0e65		attempted an invasion but was unable to penetrate your defenses.
+2d55:0ea6		made a feeble attempt to invade your lands.
+2d55:0ed2		 pulverized
+2d55:0ede		 devastated
+2d55:0eea		 demolished
+2d55:0ef6		 invaded
+2d55:0eff		 defeated
+2d55:0f09		 completely destroyed
+2d55:0f22		 unsuccessfully attacked
+2d55:0f3e		 smaller
+2d55:0f47		 larger
+2d55:0f4f		nother
+2d55:0f56		 empire.\n
+2d55:0fae		 comes to chat with you!\n
+2d55:0fc8		Chat mode:  
+2d55:0fd5		ESC to exit\nCONTROL-P + a number to change colors\n
+2d55:100e		\nChat mode ended.\n
+2d55:1088		SpecialEffects
+2d55:1097		Display.Video
+2d55:10a5		Direct
+2d55:10ac		Display.VGA
+2d55:10b8		System.Multitasker
+2d55:10cb		System.Fossil
+2d55:10de		Direct
+2d55:10ea		Output.Comma
+2d55:10f7		Output.Time.Separator
+2d55:110e		Output.Time.24Hour
+2d55:1121		Experimental multitasking system time-slicer-giver-upper enabled.\n
+2d55:1164		DESQview = 
+2d55:1170	1000:0000	\nMS-Windows = 
+2d55:117f		Display.Border
+2d55:1191		SRE-command-line-options
+2d55:11b5		CreateINSTRUCTIONS
+2d55:11c8		Creating Instructions Files
+2d55:11e6		Text/Player.ANS
+2d55:11f6		Text/Player.MSG
+2d55:1206		Text/Player.TXT
+2d55:1216		Text/Player.MSG
+2d55:1226		Game.Log
+2d55:1230		Text/Lockout.LST
+2d55:1241		Lockout
+2d55:1249		You are not to play this game.\n
+2d55:1278		NONEXISTENT
+2d55:1284		VERY SLIM
+2d55:1293		UNFAVORABLE
+2d55:129f		ALMOST CERTAIN
+2d55:12ae		FAIRLY GOOD
+2d55:12bf		FAVORABLE
+2d55:12c9		But you have already performed covert ops with that empire!  Limit one empire per 
+2d55:1329		You cannot afford that.\n
+2d55:1342		Chance of success:  
+2d55:135a		Do you want to continue
+2d55:1372		You have 
+2d55:137c		 credits and 
+2d55:138a		 covert agent
+2d55:1398		.\nWhat would you like to do?  
+2d55:13b7		Your covert agent was caught and was publicly executed!\n
+2d55:13f0		Covert
+2d55:13f7		Covert Operations
+2d55:1409		Send spy
+2d55:1412		Insurgent aid
+2d55:1420		Set up
+2d55:1427		Support dissension
+2d55:143a		Demoralize troops
+2d55:144c		Bombing operations
+2d55:145f		Infiltration
+2d55:146c		Take hostages
+2d55:147a		Bribe spy
+2d55:1486		A covert agent from 
+2d55:149b		 was caught spying on your empire and was terminated!
+2d55:14d1		Your spy was successful.\nSpy results are...\n
+2d55:14fe		That empire already is 
+2d55:1519		A covert agent from 
+2d55:152e		 was caught trying to aid insurgents and was executed!
+2d55:1565		 attempted to aid insurgents in 
+2d55:1589		Your spy was successful in raising 
+2d55:15b0		 insurgency to 
+2d55:15c3		You can't afford to set anyone up.\n
+2d55:15e7		Choose an 'attacker' empire:\n
+2d55:1605		Choose a 'defender' empire:\n
+2d55:1622		That makes no sense.\n
+2d55:1638		You have sent an agent to set up 
+2d55:1663		You have sent a covert agent to 
+2d55:1684		 to support dissension.\n
+2d55:169d		You have sent a covert agent to 
+2d55:16be		 to demoralize troops.\n
+2d55:16d6		A covert agent from 
+2d55:16eb		 was caught trying to destroy your food supplies and was executed!
+2d55:172e		Your covert agent was unsuccessful, and now 
+2d55:175b		's dead.\n
+2d55:1765		Your covert agent accidentally blew 
+2d55:178a		self up.\n
+2d55:1794		Your covert agent was unsuccessful, and 
+2d55:17bd		 was electrocuted.\n
+2d55:17d1		A bomb blew up food supplies!
+2d55:17ef		You destroyed some
+2d55:1802		Screen/
+2d55:1812		You successfully destroyed all
+2d55:1831		 of the enemy's food supplies.\n
+2d55:1851		Infiltration
+2d55:185e		Infiltration Ops
+2d55:186f		Intercept Messages
+2d55:1882		Diplomatic Status
+2d55:1894		A covert agent from 
+2d55:18a9		 was caught trying to intercept your messages and 
+2d55:18dc		 was killed!
+2d55:18e9		Your spy was has been planted.\n
+2d55:1909		A covert agent from 
+2d55:191e		 was caught trying to discover relations of your empire and 
+2d55:195b		 was killed!
+2d55:1968		Your spy was successful.\nSpy results are...\n
+2d55:1995		You have sent a covert agent to 
+2d55:19b6		 to take hostages.\n
+2d55:19ca		You already have a spy working for you in that empire!\n
+2d55:1a02		That empire has no agents to bribe!\n
+2d55:1a27		A covert agent from 
+2d55:1a3c		 was caught trying to bribe your covert agent and 
+2d55:1a6f		 was shot!
+2d55:1a7a		Your covert agent was executed!\n
+2d55:1a9b		You have successfully bribed an agent from 
+2d55:1adf		Your Intelligence Agency has determined that at least one covert agent 
+2d55:1b27		is actually a double-spy, spying for another empire.\n
+2d55:1b5d		You have 
+2d55:1b67		 credits.\n
+2d55:1b72		TwoTimer
+2d55:1b7b		DoubleSpy
+2d55:1b85		ALERT!  Double Agents
+2d55:1b9b		Find a double-spy
+2d55:1bad		Eliminate all spies
+2d55:1bc1		Bribe a double spy
+2d55:1bd4		Ignore this threat
+2d55:1be8		You can not afford to do that!\n
+2d55:1c08		You found an agent from 
+2d55:1c24		You found a total of 
+2d55:1c3a		 double-spy.\n
+2d55:1c48		 double-spies.\n
+2d55:1c58		Are you sure
+2d55:1c65		You killed 
+2d55:1c71		double-spy
+2d55:1c7c		double-spies
+2d55:1c8c		You hired an agent from 
+2d55:1ca9		No Relations
+2d55:1cb6		Neutrality/Peace Treaty
+2d55:1cce		Free Trade Agreement
+2d55:1ce3		Minor Alliance Pact
+2d55:1cf7		Armed Defense Pact
+2d55:1d0a		Cruiser Protection Plan
+2d55:1d22		Total Defense Pact
+2d55:1d35		Custom Treaty
+2d55:1d43		#<unknown-treaty-type>
+2d55:1d86		Title
+2d55:1d94		\nReleased on 
+2d55:1db7		Solar Realms Elite for DOS
+2d55:1dd2		Interstellar Imperialists
+2d55:1def		Amit Patel
+2d55:1dfa		at The Solar Realm
+2d55:1e0d		Version 
+2d55:1e39		StatusBar.Game.Name
+2d55:1e5a		Unknown 
+2d55:1e63		LOCAL 
+2d55:1e78		 (fossil)
+2d55:1e85		F1 = Help
+2d55:1e9e		Screens/
+2d55:1ea7		Output.InternationalAsk
+2d55:1ef1		 troops desert you.\n
+2d55:1f06		 generals leave your army.\n
+2d55:1f22		 fighters decay due to lack of maintainance funds.\n
+2d55:1f56		 heavy cruisers decompose due to lack of funds.\n
+2d55:1f87		 light cruisers fail to work due to lack of proper maintenance.\n
+2d55:1fc8		 defense stations fall into ruins.\n
+2d55:1fec		 carriers are no longer functional.\n
+2d55:2011		soldier
+2d55:2019		fighter
+2d55:2021		defense station
+2d55:2031		light cruiser
+2d55:203f		heavy cruiser
+2d55:204d		general
+2d55:2055		carrier
+2d55:205e		minor
+2d55:2064		small
+2d55:206a		large
+2d55:2070		major
+2d55:2076		disastrous
+2d55:2081		money
+2d55:2087		unemployment
+2d55:209a		inconsequential
+2d55:20aa		minor
+2d55:20b0		major
+2d55:20b6		food shortages
+2d55:20c5		Your people are in riots due to 
+2d55:20e6		, but your officials prevent a civil war from breaking out.
+2d55:2122		  However, 
+2d55:212e		 million people were killed in the riots.
+2d55:2158		CivilWar
+2d55:2161		Without 
+2d55:216a		, your empire plunges into a 
+2d55:2188		 CIVIL WAR
+2d55:2196		You lose 
+2d55:21a0		 planets (total 
+2d55:21b7		 million people
+2d55:21ca		 has suffered a major civil war!\n
+2d55:21ec		You also lose 
+2d55:21fe		civil-war
+2d55:2208		Display hints to avoid civil wars
+2d55:222a		general
+2d55:2232		tourism
+2d55:223a		Also, tourism profits decrease when you have pollution caused by petroleum planets.
+2d55:2291		long-term-food
+2d55:22a0		continuous
+2d55:22b0		\n\nHope this helps!\n\n
+2d55:22c5		The Galactic Coordinator offers to give you some funds to recover from the civil war.  
+2d55:231d		Do you accept
+2d55:232b		You receive 
+2d55:2338		 credits.\n
+2d55:2343		The Galactic Coordinator wishes you luck in rebuilding your empire!\n
+2d55:2389		 megatons of food grown.\n
+2d55:23a6		 megatons of food were grown, due to excessive pollution.\n
+2d55:23e1		 light cruisers were produced by your research planets.\n
+2d55:241a		soldier
+2d55:2422		fighter
+2d55:242a		defense station
+2d55:243a		heavy cruiser
+2d55:2448		general
+2d55:2450		carrier
+2d55:2458		credit
+2d55:245f		Your supply planets produce 
+2d55:247f		 credits worth of ore has been mined.\n
+2d55:24a9		 credits have been earned from tourist attractions,\n
+2d55:24de		   possibly due to the poor conditions in your empire.\n
+2d55:2516		 credits have been earned from tourist attractions.\n
+2d55:254b		 credits were collected as trade taxes on urban planets.\n
+2d55:2585		 credits have been earned from petroleum pumping.\n
+2d55:25b8		released into
+2d55:25c6		removed from
+2d55:25d3		 exatons of pollutants have been 
+2d55:25f5		 the galactic atmosphere.\n
+2d55:2610		\nYou collect 
+2d55:261e		 credits in taxes.\n
+2d55:2635		Sorry, there are no users here!\nPress a key...
+2d55:2664		Empire doesn't exist.\n
+2d55:267b		\nStatus of empire:  
+2d55:2690		Controlled by player #
+2d55:26a7		) Username is 
+2d55:26b6		Change 
+2d55:26c6		mpire Name, 
+2d55:26d3		elete Empire, or 
+2d55:26f1		Change Player
+2d55:26ff		\nNew username:  
+2d55:3887		Attacks.Maximum
+2d55:3897		Attacks.Conventional
+2d55:38ac		Attacks.Guerilla
+2d55:38bd		Attacks.PirateRaid
+2d55:38d0		Attacks.PirateSpy
+2d55:38e2		You do not have enough 
+2d55:38fa		 to be out of protection yet.\n
+2d55:3919		defense
+2d55:3921		soldiers
+2d55:392a		Your empire is too small
+2d55:3943		Are you sure you would like to void your protection by attacking
+2d55:3984		Attack
+2d55:398b		Attack Options
+2d55:399a		Conventional Invasion
+2d55:39b0		Guerilla Ambush
+2d55:39c0		Pirate Raid
+2d55:39cc		Spy on Pirates
+2d55:39db		Nuclear Offensive
+2d55:39ed		Chemical Warfare
+2d55:39fe		Psionic Attack
+2d55:3a13		Galactic Coordinator
+2d55:3a28		 will not let you attack more than 
+2d55:3a4c		 times per 
+2d55:3a58		 turns.\n
+2d55:3a61		Attack Empire:\n
+2d55:3a71		 has been wiped out by 
+2d55:3a8e		Amit Patel
+2d55:3a99		Output.TranslationFile
+2d55:3ab1		Error in translation file:  line 
+2d55:3ad3		 does not have two items on it.\n
+2d55:3af4		Error in translation file:  line 
+2d55:3b16		 needs to have two strings.\n
+2d55:3b33		Output.LeftBracket
+2d55:3b48		Output.RightBracket
+2d55:3b5e		Output.Bracket.Color
+2d55:3b73		Output.Bold.Color
+2d55:3b85		Output.Number.Color
+2d55:3b99		Output.Empire.Color
+2d55:3bbb		FoodMarket.Name
+2d55:3bcb		the Solar Food Market
+2d55:3be1		very low
+2d55:3bee		moderate
+2d55:3bf7		medium
+2d55:3c03		great
+2d55:3c09		 credits per megaton, how many megatons of food would you like to 
+2d55:3c4c		How much will you give? 
+2d55:3c65		\nWelcome to 
+2d55:3c72		Your advisors inform you that your food planets do not produce enough food for you to be self-sufficient.\n
+2d55:3cdd		Current quantity available is 
+2d55:3d00		Food is in 
+2d55:3d0c		 demand.\n
+2d55:3d16		You currently have 
+2d55:3d2a		 megatons of food.\n
+2d55:3d3e		Would you like to 
+2d55:3d60		isit the bank, 
+2d55:3d76		ontinue?  
+2d55:3d86		Visit Bank
+2d55:3dc3		Continue
+2d55:3dcf		People:  
+2d55:3dd9		Your people require 
+2d55:3dee		 megatons of food.\n
+2d55:3e0c		\nYour Army needs 
+2d55:3e1e		 megatons of food.\n
+2d55:3e32		\nFailure to feed your people/army will lead to civil war and/or loss of forces.\n
+2d55:3e83		Do you wish to reconsider your actions
+2d55:3ef2		Game.InactiveTimeOut
+2d55:3f07		News.FailedCovertOps
+2d55:3f1c		News.AttackVictim
+2d55:3f2e		News.PirateRaids
+2d55:3f3f		News.CivilWar
+2d55:3f4d		Today's Planet Master is 
+2d55:3f6a		Today's Solar Master is 
+2d55:3f86		Today's Weapons Master is 
+2d55:3fa4		Galaxy not open.\n
+2d55:3fb6		Scores.Colors.Title
+2d55:3fca		Scores.Colors.Line
+2d55:3fdd		Scores.Colors.Key
+2d55:3fef		Scores.Colors.Brackets
+2d55:4006		Scores.Colors.Col0
+2d55:4019		Scores.Colors.Col1
+2d55:402c		Scores.Colors.Col2
+2d55:403f		Scores.Colors.Col3
+2d55:4052		Scores.Colors.Col4
+2d55:4065		List of Players/Scores:\n
+2d55:4081		Empire
+2d55:4088		Planets
+2d55:4090		Score
+2d55:4096		Net Worth
+2d55:40a0		Points
+2d55:40ad		This game cannot be played until 
+2d55:40cf		This game has ended.\n
+2d55:40e5		No match found.\n
+2d55:40f6		Scores.Colors.Key
+2d55:4108		Scores.Colors.Brackets
+2d55:411f		Scores.Colors.Col0
+2d55:4132		Your string matches:\n
+2d55:414e		Select empires >> 
+2d55:4161		\nEmpire search: 
+2d55:4181		Choose an empire: 
+2d55:4194		 (/ to search) 
+2d55:41a4		List Empires
+2d55:41b1		Search: 
+2d55:41ba		Abort
+2d55:41c5		Scores.Colors.Key
+2d55:41d7		Scores.Colors.Brackets
+2d55:41f3		You have 
+2d55:41fd		 soldiers.\n
+2d55:4209		How many soldiers to send?  
+2d55:4226		Withdraw after loss of how many soldiers?  
+2d55:4252		ABORTED
+2d55:425a		A battle to the death...\n
+2d55:4274		Guerilla
+2d55:427d		You lost 
+2d55:4287		 soldiers.\n
+2d55:4293		 attempted a secret guerilla invasion of your empire!
+2d55:42c9		  You lost 
+2d55:42d5		 soldiers defending.
+2d55:42ea		 attempted a guerilla invasion of 
+2d55:4310		You lost 
+2d55:431a		 soldiers.\n
+2d55:4326		You have weakened the enemy without revealing your identity.\n
+2d55:4364		Your immoral acts have been discovered and reported to 
+2d55:439f		Riots break out in your opponent's empire due to your ambush.\n
+2d55:43df		nothing
+2d55:4400		 Tried to create object of type 
+2d55:4424		 File `
+2d55:442c		' negative packet size, skipping record.\n
+2d55:4456		 File `
+2d55:445e		' header corrupted, skipping record.\n
+2d55:4484		 Trying to read from file `
+2d55:44a0		', couldn't match 
+2d55:44b3		class header {
+2d55:44c2		}.  It may mean `out of memory', 
+2d55:44e4		but it's probably Amit's fault.\n
+2d55:4505		 Trying to read from file `
+2d55:4521		', couldn't read bytes.\n
+2d55:453a		 Data security check failed.  File `
+2d55:455f		' could be corrupt.\n
+2d55:4574		 Received null pointer in streamfile output to `
+2d55:45ae		 Error writing to 
+2d55:45c4		 File '
+2d55:45cc		' not openable.\n
+2d55:45dd		 Too many files open.  Try increasing FILES= in CONFIG.SYS.\n
+2d55:461b		 Error writing to file ' 
+2d55:4635		', disk full?\n
+2d55:464d		Text/Topics.HLP
+2d55:465d		Text/SRTopics.HLP
+2d55:4684		Text for 
+2d55:468e		 not found.\n
+2d55:46a8		(0=Relist; Enter=Quit)  
+2d55:46c1		Bulletins
+2d55:46cb		Available Bulletins
+2d55:46df		bulletin
+2d55:46ed		Extra Help
+2d55:4713		Bank.PlayerInvestments
+2d55:472e		Galactic Treasury Bonds
+2d55:4746		For 8,500 credits, you can buy Galactic Treasury Bonds, 
+2d55:477f		which return 10,000 credits after 
+2d55:47a2		 turns, or 1 (real) hour, whichever is later.\n
+2d55:47d1		How many would you like?  
+2d55:47f1		Galactic Treasury Bonds
+2d55:4809		You will be notified when your 
+2d55:4829		 bonds mature.  (Sometime after 
+2d55:4854		Investments.Buy
+2d55:4864		Make an Investment
+2d55:4877		Galactic Treasury Bonds
+2d55:4893		These bonds are available for 
+2d55:48b2		 credits.  They pay 
+2d55:48c7		 credits after either 
+2d55:48de		 turns or 
+2d55:48e9		 (real) hours, whichever is later.\n
+2d55:490d		How many would you like?  
+2d55:492d		Your financial team could only acquire 
+2d55:4955		 bonds at this time.\n
+2d55:496b		You will be notified when your 
+2d55:498b		 bonds mature.  (Sometime after 
+2d55:49b6		You are not currently offering any bonds.\n
+2d55:49e1		Do you wish to offer bonds
+2d55:49fc		- Bonds
+2d55:4a04		Your empire currently offers 
+2d55:4a28		 credits, which pays 
+2d55:4a3e		 credits when it matures.\n
+2d55:4a59		The bonds mature after after 
+2d55:4a77		 turns and 
+2d55:4a83		 (real) hours.\n
+2d55:4a93		Do you wish to change the name
+2d55:4ab2		Enter a name for your bonds: (please make it plural)\n> 
+2d55:4aea		How much should each bond cost?  
+2d55:4b0c		How much should be paid when the bond matures?  
+2d55:4b3d		You can set the maturity date in terms of game turns, (real) hours, or both.  Set 0 if you do not want one or the other.\n
+2d55:4bb7		What is the number of turns before maturity?  
+2d55:4be6		What is the minimum number of hours before maturity?  
+2d55:4c1d		You must set 
+2d55:4c2b		either
+2d55:4c32		 the number of turns or the numbers of hours.\n
+2d55:4c61		The Galactic Coordinator does not permit you to create such a bond.  It thinks your bonds are too profitable.  Try lowering your payoff and try again.\n
+2d55:4cf9		How many bonds can be bought (maximum) at a time?  
+2d55:4d2d		You have specified 0 for both turns and hours.\n
+2d55:4d5d		You have 
+2d55:4d67		 credits.\n
+2d55:4d72		Investments
+2d55:4d7e		Investments
+2d55:4d8a		List investments
+2d55:4d9b		Make an investment
+2d55:4dae		Configure your bonds
+2d55:4dc3		Kancel bond offers
+2d55:4dd6		Do you wish to stop offering bonds
+2d55:4dfb		\nYou've won the 
+2d55:4e0c		Super Daily Lottery
+2d55:4e25		 credits has been placed in your bank account.\n\n
+2d55:4e56		 has won the Super Daily Lottery today!\n
+2d55:4e81		 credits)\n
+2d55:4e8c		\nPick-5 Lottery\n
+2d55:4e9d		Would you like to buy a lottery ticket for 
+2d55:4ec9		 credits
+2d55:4ed2		Enter the five digits you would like to pick:  
+2d55:4f02		\nThe computer picks: 
+2d55:4f1e		\nCongratulations!\n
+2d55:4f31		You have won 
+2d55:4f3f		 credits.\n
+2d55:4f4a		The money will be placed in your bank account.\n\n
+2d55:4f7b		The bank is full!\n
+2d55:4f8e		You receive cash.\n
+2d55:4fa1		Sorry
+2d55:4fa7		\nYou didn't win this time.  Better luck next time!\n\n
+2d55:4fdc		Would you like to buy Super Daily Lottery Tickets
+2d55:500e		You currently have 
+2d55:5022		 tickets.\n
+2d55:502d		The jackpot is currently 
+2d55:5047		 credits.\n
+2d55:5056		 credits each, how many tickets would you like to buy?  \n
+2d55:5098		You have bought 
+2d55:50a9		 tickets for tomorrow's lottery.\n
+2d55:50e9		System.Unregistered
+2d55:50fd		Flavor
+2d55:5104		Out Of Memory!  Aborting...\n
+2d55:5121		:  OUT OF MEMORY!!!\n
+2d55:513a		InUse.SR
+2d55:5143		flavors\\
+2d55:514e		resource.dat
+2d55:515b		StatusBar.Background
+2d55:5170		System.StatusBars
+2d55:518a		 bytes free
+2d55:5196		ExpandedSwapping
+2d55:51a7		ExtendedSwapping
+2d55:51bb		 bytes (conventional) used for swap space.\n
+2d55:51e7		Disk swapping\n
+2d55:51f6		EMS swapping\n
+2d55:5204		Extended memory swapping\n
+2d55:521e		Error:  Game in use on another node.\n
+2d55:5244		Sorry, it appears that another user is playing this game of SRE at this time.\n
+2d55:5293		Reset
+2d55:5299		Sorry, this game has not been reset.\n
+2d55:52bf		Please inform your sysop.\n
+2d55:52da		Register
+2d55:52e3		Registration has not been completed.\n
+2d55:5314		Userlist
+2d55:531d		Text/Userlist.TXT
+2d55:532f		Maintenance
+2d55:533b		Running system maintenance:\n
+2d55:5358		System.BlankLocalScreen
+2d55:5370		Someone is playing SRE:II!\n
+2d55:53e4		 Log File for '
+2d55:53fa		Scores.File.ANSI
+2d55:540b		SREScore.ANS
+2d55:5418		Scores.File.Text
+2d55:5429		SREScore.TXT
+2d55:5436		\nThis game is registered to 
+2d55:5453		\nThis game is currently unregistered!\n
+2d55:547a		InUse.SR
+2d55:5483		InUse.SR
+2d55:548c		\nThis file tells SRE that this user is still playing SRE.
+2d55:54c6		\nIf you delete this file, another user will be able to play.
+2d55:5503		\nThis is to prevent multiple nodes from playing simultaneously.\n
+2d55:5574		NEWS/NEWS_.MSG
+2d55:5583		NEWS/NEWS_.MSG
+2d55:5593		DeleteDeadPlayers
+2d55:55a5		Points.SolarMaster
+2d55:55b8		Points.WeaponsMaster
+2d55:55cd		Points.PlanetMaster
+2d55:55e5		Could not generate backup file for 
+2d55:560c		Error while backing up 
+2d55:5627		   Farmer Bob's Guide to the Galaxy        
+2d55:5653		Printed Annually\n
+2d55:56b3		It looks like a good year for crops.\n
+2d55:56d9		The space storm passing through this part of the galaxy may lead to crop failures!\n
+2d55:572d		Eat your broccoli!\n
+2d55:5741		This year will be great for Arcadian sheep farmers.\n
+2d55:5776		Galactic tollway 
+2d55:5788		's construction may disrupt Unkulian onyx grazing planets.\n
+2d55:57c4		Overpopulation of Regalian Redfoxes may lead to lower fur prices.\n
+2d55:5807		No news is good gnus.\n
+2d55:581e		Centurion Rahad has come out of retirement to take over this news agency.\n
+2d55:5869		   Centurion Rahad's Galactic Times        
+2d55:58e3		The Yip have been improving their weapon systems, much to the dismay of the Galactic Coordinator.\n
+2d55:5946		Science Station 
+2d55:5957		 is being converted into a military outpost.\n
+2d55:5985		Military hardware prices may go up as skirmishes in the inner Antarean sector heat up.\n
+2d55:59dd		 appears to be a good military target.\n
+2d55:5a05		 would be a strong opponent.\n
+2d55:5a23		Computer psychohistory models predict that 
+2d55:5a4f		 can be defeated by a united offense.\n
+2d55:5a76		All is quiet, unfortunately.\n
+2d55:5a94		Centurion Rahad is considering retiring!\n
+2d55:5abe		   The Galactic Star                                         
+2d55:5afc		___________________________________________________________________________\n\n
+2d55:5b4a		The Galactic Coordinator steals 
+2d55:5b79		Covert agents kidnap 
+2d55:5b96		 daughter!\n
+2d55:5ba2		Rumors spread that 
+2d55:5bb6		Emperor Reko
+2d55:5bc3		 has picked Abraham Lincoln\n     as heir to his throne!\n
+2d55:5bfc		Ross Perot
+2d55:5c07		 denounces the use of free trade agreements.\n
+2d55:5c35		A band of pirates terrorizes the galaxy, news at 11.\n
+2d55:5c6b		Bank managers complain as the number of loans has taken a sharp turn downwards.\n
+2d55:5cbc		Lottery officials were found 'fixing' the numbers!\n
+2d55:5cf0		Rumors are that investments are a good buy.\n
+2d55:5d1d		The Galactic Star is on the verge of bankrupcy.  Can another newspaper take over?\n
+2d55:5d70		Running hourly maintenance...
+2d55:5d8e		Running daily maintenance...\n
+2d55:5dac		Making backups...
+2d55:5dbe		Backup
+2d55:5dc5		Data/System.II
+2d55:5dd4		Backup/System.II
+2d55:5de5		Data/Empire.II
+2d55:5df4		Backup/Empire.II
+2d55:5e05		Data/Galaxy.II
+2d55:5e14		Backup/Galaxy.II
+2d55:5e25		Data/Player.II
+2d55:5e34		Backup/Player.II
+2d55:5e45		Data/Pirate.II
+2d55:5e54		Backup/Pirate.II
+2d55:5e65		Data/Battles.II
+2d55:5e75		Backup/Battles.II
+2d55:5e87		Data/Trading.II
+2d55:5e97		Backup/Trading.II
+2d55:5ea9		Data/CovertOp.II
+2d55:5eba		Backup/CovertOp.II
+2d55:5ecd		Data/Message.II
+2d55:5edd		Backup/Message.II
+2d55:5eef		Data/Report.II
+2d55:5efe		Backup/Report.II
+2d55:5f0f		Data/Event.II
+2d55:5f1d		Backup/Event.II
+2d55:5f2d		Updating news files...
+2d55:5f58		Searching for illegal nuclear bomb traders...
+2d55:5f86		Checking top scores and lottery...
+2d55:5fa9		 has been 
+2d55:5fb4		once again 
+2d55:5fc0		chosen today's Solar Master, and has received a 
+2d55:5ff1		 credit bonus!\n
+2d55:6001		 is still the
+2d55:600f		 has been chosen today's
+2d55:6028		 Planet Master!\n
+2d55:6039		 has been chosen the new Weapons Master
+2d55:6061		, and lost some defense pacts
+2d55:6082		Interest rates go up to 
+2d55:609b		% as the galaxy's economy booms!\n
+2d55:60bd		Interest rates fall sharply to 
+2d55:60dd		% as pirate raids increase!\n
+2d55:60fa		The galaxy's interest rates fall to 
+2d55:611f		% in response to a weakening economy.\n
+2d55:6146		Bank interest rates fall slightly to 
+2d55:6170		Bank interest rates rise to 
+2d55:6191		Player 
+2d55:619f		abdicated!\n
+2d55:61ab		collapsed!\n
+2d55:61b7		Empire 
+2d55:61bf		 erased - inactive for 
+2d55:620b		Error in II - please look at SYSOP.LOG for details.\n
+2d55:6246		.Title
+2d55:6253		.Colors
+2d55:6264		.Name
+2d55:626a		Out of memory allocating item '
+2d55:6294		.Columns
+2d55:62a3		Enter=
+2d55:62ad		Display Menu
+2d55:62c2		Which one?  
+2d55:62d7		.Colors
+2d55:6319		Messages
+2d55:6322		Messages.Anonymous
+2d55:6335		Message
+2d55:63ac		Flags:   
+2d55:63b6		(anonymous) 
+2d55:63c3		(public) 
+2d55:63cd		(non-player) 
+2d55:63e8		Real sender:  
+2d55:63fb		Date:         
+2d55:6411		   [---+----|----+----|----+----|----+----|----+----|----+----|----+----]\n
+2d55:6464		Command 
+2d55:6483		=clear
+2d55:6491		Save message.\n
+2d55:64a0		Are you sure?  
+2d55:64b7		Aborting...\n
+2d55:64c7		Cleared message; start over.\n
+2d55:64e8		List:\n
+2d55:64f3		Publicly post your reply
+2d55:650c		Send a copy to all original recipients
+2d55:6535		Destinations: 
+2d55:6544		Include the original (anonymous) author
+2d55:656e		Choose Empires [* for a public message] > 
+2d55:6599		(Public Message)
+2d55:65ae		You have 
+2d55:65b8		 lines for the message.  
+2d55:65d5		 to save!\n
+2d55:65e0		Anonymous
+2d55:65ea		<Anonymous>
+2d55:65f6		How many days would you like to leave this public message up? [1-30] 
+2d55:663c		Data/Message
+2d55:6649		Sorry, there is not enough memory to run the message system.\n
+2d55:6687		Sorry, there is not enough memory to run the message system.\n
+2d55:66cb		reported by a spy
+2d55:66e7		uoted reply, or 
+2d55:6706		Reply
+2d55:670c		Quoted Reply
+2d55:6719		Delete
+2d55:6725		Do you wish to send 
+2d55:673a		 message
+2d55:6745		another
+2d55:674d		elete or 
+2d55:6763		Delete
+2d55:67a6		0123456789ABCDEF
+2d55:67b8		#date
+2d55:67c0		News/News
+2d55:67d4		.File.ANSI
+2d55:67e4		.File.Text
+2d55:681e		NEWS/NEWS0.MSG
+2d55:682d		#date 
+2d55:6835		SYSOP.LOG
+2d55:687d		You can not attack 
+2d55:6891		 because that empire is under protection!\n
+2d55:68bc		You have a 
+2d55:68c8		 with 
+2d55:68d2		Your Neutrality Treaty prevents you from attacking.\n
+2d55:6907		Do you wish to continue
+2d55:691f		You cannot attack your allies unless you first break the treaty from the Diplomacy Menu.\n
+2d55:6979		That empire has collapsed!\n
+2d55:6995		You have no nuclear weapons!\n
+2d55:69b3		The Galactic Coordinator has outlawed nuclear weapons due to the environmental destruction they cause.  By using the bomb, you will be seriously angering It.\nAre you sure you wish to do this
+2d55:6a72		 was hit by 
+2d55:6a7f		 own nuclear bomb!\n
+2d55:6a93		Your bomb was booby-trapped, and you completely destroyed 
+2d55:6ace		 of your own planets with the Nuclear Bomb!\n
+2d55:6afb		You lost 
+2d55:6b05		 planets in a Nuclear Attack from 
+2d55:6b28		 was hit by a nuclear bomb traced to 
+2d55:6b51		NukeWar
+2d55:6b59		You completely destroyed 
+2d55:6b73		 planets with the Nuclear Bomb!\n
+2d55:6b94		You have no chemical weapons!\n
+2d55:6bb3		The Galactic Coordinator has outlawed chemical weapons.  By using the barrel of chemicals, you will be seriously angering It.  Are you sure you wish to do this
+2d55:6c53		 attempted to use chemical weapons on you; your covert intelligence discovered their plot and sabotaged 
+2d55:6cbc		 weapon!\n
+2d55:6cc6		The ruler of 
+2d55:6cd4		 killed 
+2d55:6cdd		 million of 
+2d55:6cea		 own civilians with a chemical weapon!\n
+2d55:6d12		Your opponent sent 
+2d55:6d26		 agents to sabotage your weapon.  You kill 
+2d55:6d52		 million of your own civilians!\n
+2d55:6d73		 million civilians were killed by chemical attacks by 
+2d55:6daa		 used chemical weapons to kill innocent civilians in 
+2d55:6de3		ChemWar
+2d55:6deb		You kill 
+2d55:6df5		 million innocent civilians.\n
+2d55:6e13		You have no psionic bomb!\n
+2d55:6e2e		Are you sure you wish to attack with the psionic weapon
+2d55:6e66		A psionic weapon from 
+2d55:6e7d		 devastated your population.\n
+2d55:6e9b		 was hit by a psionic bomb from 
+2d55:6ebf		You brought 
+2d55:6ecc		 down to UNDER COUP.\n
+2d55:6ee3		 credits.\n
+2d55:6eee		Pay how much?  
+2d55:6efe		You must pay at least 
+2d55:6f15		 credits.\n
+2d55:6f20		Your empire requires 
+2d55:6f36		 credits this year.  You have 
+2d55:6f55		 credits.\n
+2d55:6f60		Pay everything automatically
+2d55:6f7d		Do you wish to visit the bank
+2d55:6f9b		Maintaining your planets requires
+2d55:6fbd		For your loan, the bank requires that you pay back
+2d55:6ff0		Your military requires
+2d55:7007		Violence within your empire can be reduced by spending
+2d55:703e		Your Army's effectiveness can be raised by spending
+2d55:7072		The Galactic Coordinator asks that you donate
+2d55:70a0		\nNot paying for maintenance of your empire may lead to DISASTEROUS consequences!  
+2d55:70f3		Do you wish to reconsider
+2d55:710f		Your people love thee and hope you rule forever!\n\n
+2d55:7142		 million people were born in your empire.\n
+2d55:716d		 million citizens die
+2d55:7183		, including 
+2d55:7190		 million from galactic pollution
+2d55:71b4		 million people immigrate to your empire.\n
+2d55:71df		 million citizens emigrate from your empire.\n
+2d55:720d		A net population change of 
+2d55:7229		 million people.\n
+2d55:723b		This is your last turn today.\n
+2d55:725a		Donate to the Galactic Coordinator
+2d55:727d		Donate how much?  
+2d55:7290		Deposit the rest of your funds into the bank
+2d55:72bf		No pirate teams have been created.\n
+2d55:72e3		Pirates
+2d55:72eb		Pirate Teams
+2d55:7304		Specify your attack fleet:\n
+2d55:7320		Credits
+2d55:7328		Soldiers
+2d55:7331		Fighters
+2d55:733a		Cruisers
+2d55:7343		soldier
+2d55:734b		fighter
+2d55:7353		heavy cruiser
+2d55:7361		RaidWar
+2d55:7369		planet
+2d55:7370		megatons of food
+2d55:7382		soldier
+2d55:738a		fighter
+2d55:7392		defense station
+2d55:73a2		heavy cruiser
+2d55:73b0		carrier
+2d55:73b8		general
+2d55:73c0		covert agent
+2d55:73cd		credit
+2d55:73d4		 raided 
+2d55:73e0		RaidWar
+2d55:73e8		You lost 
+2d55:73f2		, and you 
+2d55:73fd		slaughtered
+2d55:7409		crushed
+2d55:7411		humiliated
+2d55:741c		defeated
+2d55:742f		You captured 
+2d55:7440		 attempted to raid 
+2d55:7454		, but failed.\n
+2d55:7463		You lost 
+2d55:746d		; you were unable to defeat the 
+2d55:7491		PirateSpy
+2d55:749b		Spy Report on Pirate Teams
+2d55:74bb		Planets
+2d55:74c3		Net Worth
+2d55:74d7		FURPOSTAGE
+2d55:74ed		You can not afford any 
+2d55:750c		 are available to buy this year.\n
+2d55:752e		Buy how many 
+2d55:7548		You have already completed work on your command ship!\n
+2d55:757f		You can't afford to start your command ship now.\n
+2d55:75b1		You added some strength to your command ship.\n
+2d55:75e0		You started work on your command ship.  Your workers will automatically 
+2d55:7629		add 5% to the strength of the command ship each year.\n
+2d55:7660		You don't own any 
+2d55:767b		 how many 
+2d55:7692		How many planets?  
+2d55:76ae		How many planets?  
+2d55:76ca		You receive NO money from releasing planets.\n
+2d55:76f8		SellPlanets
+2d55:7704		Release Planets
+2d55:7714		Current earnings:  [Ore = 
+2d55:772f		] [Tourism = 
+2d55:773d		] [Petroleum = 
+2d55:7751		There are no planets available to be colonized.\n
+2d55:7782		There are 
+2d55:778d		 planets available.\n
+2d55:77a2		You may buy 
+2d55:77af		 planets per turn.\n
+2d55:77c3		BuyPlanets
+2d55:77ce		Buy Planets
+2d55:77da		Planet
+2d55:77e1		planet
+2d55:77e8		There are 
+2d55:77f3		 exatons of pollution in the atmosphere.\n
+2d55:781d		Each food planet can produce 
+2d55:783b		 megatons of food each year.\n
+2d55:7859		Each supply planet can train 
+2d55:7877		 military units per year.  Soldiers count as 1 unit, fighters 1.3, defense stations 1.7, generals 7, carriers 9.5, and cruisers 12.\n
+2d55:78fc		News/NEWS0.MSG
+2d55:790b		News/NEWS_.MSG
+2d55:7922		Galaxy Menu
+2d55:792e		Status
+2d55:7935		New News
+2d55:793e		Daily News
+2d55:7949		See Tournament Results
+2d55:7960		Join this Game
+2d55:796f		Play SRE!
+2d55:7979		See Your Status
+2d55:7989		Read Messages
+2d55:7997		Send Messages
+2d55:79a5		Scores
+2d55:79ac		Diplomacy
+2d55:79b6		\nThis is 
+2d55:79c3		There are 
+2d55:79ce		 turns per day.\n
+2d55:79df		Each "day" (maintenance interval) lasts for 
+2d55:7a0c		 real days.\n
+2d55:7a19		Each empire receives 
+2d55:7a2f		 turns of protection.\n
+2d55:7a46		 planets are available.\n
+2d55:7a5f		 megatons of food are available.\n
+2d55:7a81		 planets can be bought each turn.\n
+2d55:7aa4		The interest rate is 
+2d55:7abe		This game is set up with 
+2d55:7ad8		traditional inflationary economics.\n
+2d55:7afd		non-inflationary prices.\n
+2d55:7b17		This is a tournament game that 
+2d55:7b37		started 
+2d55:7b40		starts 
+2d55:7b48		, and ends 
+2d55:7b57		New news since 
+2d55:7b6a		See news from how many days ago?  
+2d55:7b8d		0=Today, or 1-9
+2d55:7bab		The news file from 
+2d55:7bbf		 days ago is missing.\n
+2d55:7bd6		No new players can join this game.\n\n
+2d55:7bfb		Are you sure you would like to join this game
+2d55:7c29		Sorry, SRE is unable to add you to the system.\n
+2d55:7c59		Creating New Player
+2d55:7c6d		reset-new-player
+2d55:7c7e		Enter the name of your ruler:\n> 
+2d55:7c9f		Ruler not created.\n
+2d55:7cb3		Are you 
+2d55:7cbc		emale or 
+2d55:7cd2		Female
+2d55:7cd9		You will be:  
+2d55:7ce8		Emperor
+2d55:7cf0		Emperess
+2d55:7cf9		Is this correct
+2d55:7d09		NewPlaye
+2d55:7d12		There is a problem with SRE:  error #<galaxy:joingame>.\n
+2d55:7d4b		Welcome, 
+2d55:7d59		Emperor
+2d55:7d61		Emperess
+2d55:7d6a		Do you wish to view the instructions
+2d55:7d8f		Text/Player.Msg
+2d55:7d9f		GameFull
+2d55:7da8		Sorry - this game is full.\n
+2d55:7dc4		There are 
+2d55:7dcf		 open slots for new players:\n    
+2d55:7df1		\nWhich one would you like?  [ENTER to pick the first slot]  
+2d55:7e2e		Aborted!
+2d55:7e37		[first slot]
+2d55:7e44		Creating New Empire
+2d55:7e58		Choose a name for your new empire:\n> 
+2d55:7e7e		An empire was not created.\n
+2d55:7e9a		Please use a name rather than symbols.\n
+2d55:7ec2		Please use a longer name.\n
+2d55:7edd		That name is already being used by empire 
+2d55:7f08		Empire 
+2d55:7f10		 is named '
+2d55:7f1c		'.  Please choose another name.\n
+2d55:7f3d		That name is similar to '
+2d55:7f57		'.  To avoid confusion, please choose a different name.\n
+2d55:7f90		Name your empire 
+2d55:7fa3		You are:  
+2d55:7fae		Emperor
+2d55:7fb6		Emperess
+2d55:7fbf		, and you now rule 
+2d55:7fd6		Visitor: 
+2d55:7fe0		\nTournament Results\n
+2d55:7ff5		Tournament started:  
+2d55:800b		Tournament ended:    
+2d55:8021		There were no winners.\n
+2d55:8039		\nEmpires are listed by rank:\n
+2d55:8057		 #      Empire name                          Points\n
+2d55:8099		Data/Player.II
+2d55:80a8		Tried to open non-existent player #
+2d55:80cf		Error reading player #
+2d55:80e9		Error writing invalid player #
+2d55:8122		Unknown pronountype in Pronoun(
+2d55:814c		You are 
+2d55:8155		Emperor
+2d55:815d		Emperess
+2d55:818f		Attacks.Nuclear
+2d55:819f		Attacks.Chemical
+2d55:81b0		Attacks.Psionic
+2d55:81c6		Revolt
+2d55:81cd		 planets revolt under the leadership of 
+2d55:81f6		Amit Patel
+2d55:8201		Emperor Reko
+2d55:820e		Bill Clinton
+2d55:821b		Gengher Kahn
+2d55:8228		King Jello
+2d55:8233		a Talking Horse
+2d55:8243		Ziggy the Dinosaur
+2d55:8259		Thieves
+2d55:8261		 credits were stolen by 
+2d55:827d		 cruisers were stolen by 
+2d55:829a		 cruisers were given to you by Aunt Edna!\n
+2d55:82c5		HighTax
+2d55:82cd		 million people were killed in riots due to high tax rates!\n
+2d55:830a		Violence increases in your empire!\n
+2d55:832e		 megatons of food were eaten by 
+2d55:834f		velociraptors
+2d55:8360		Crop disease
+2d55:836d		 destroyed 
+2d55:8379		 megatons of food!\n
+2d55:838d		Arcadian locusts
+2d55:839e		 destroy 
+2d55:83a8		 megatons of food!\n
+2d55:83bc		Amit Patel
+2d55:83c7		 swallowed 
+2d55:83d3		 megatons of food in one gulp!\n
+2d55:83f3		Your hungry Sysop
+2d55:840e		 megatons of food!\n
+2d55:8422		FoodLost
+2d55:842b		 megatons of food were stolen by 
+2d55:8450		 megatons of food were destroyed due to harsh weather.\n
+2d55:8488		You received 
+2d55:8496		 megatons of 
+2d55:84a4		potatoes and onions
+2d55:84b8		carrots and peas
+2d55:84c9		leafy vegetables
+2d55:84da		candy bars
+2d55:84e5		cheese
+2d55:84ec		 for your birthday.\n
+2d55:8501		 exatons of toxic fumes were released due to a pumping accident.\n
+2d55:8543		 exatons of toxic fumes were released when one of your advisors burped.\n
+2d55:858c		 soldiers desert your training camps.\n
+2d55:85b3		 soldiers joined your army.\n
+2d55:85d0		 general was captured by 
+2d55:85ed		 general lost a game of Solar Hangman, and was hanged.\n
+2d55:8625		 general was lost bungee-jumping off the cliffs of Raekel IV.\n
+2d55:8664		 covert agents were captured by 
+2d55:8688		 soldiers have been forced to join the 
+2d55:86b0		 force.\n
+2d55:86b9		random() - planets lost @14:  
+2d55:86e2		Planets
+2d55:86ea		 planet
+2d55:86f8		s were 
+2d55:8700		devastated by a 
+2d55:8711		tear in the fabric of space-time
+2d55:8732		destroyed in a 
+2d55:8742		Supernova Explosion
+2d55:8756		swallowed by a 
+2d55:8766		hungry sysop
+2d55:8773		lost in a 
+2d55:877e		Nebular Collapse
+2d55:878f		lost in a 
+2d55:879a		BBS Crash
+2d55:87a4		sucked into a 
+2d55:87b3		black hole
+2d55:87be		destroyed in 
+2d55:87cc		inter-planetary warfare
+2d55:87e4		eaten by a 
+2d55:87f0		One-Eyed Purple Planet Eater
+2d55:880d		towed away by a 
+2d55:881e		Federation Starship
+2d55:8832		captured by 
+2d55:884c		 ) in random() is 
+2d55:8864		Your research planets develop a Mothership carrier capable of carrying 100,000 fighters into battle.\n
+2d55:88ca		 covert agents are killed in covert civil wars caused by spy overpopulation.\n
+2d55:8918		 generals kill each other in military conflicts caused by overpopulation of generals.\n
+2d55:896f		Withdraw funds from the bank for this purchase
+2d55:899e		Nuclear
+2d55:89a6		You are approached by 
+2d55:89bd		a sleazy trader
+2d55:89cd		Bauk'ar de Gorash,
+2d55:89e0		Torras Ysarr,
+2d55:89ee		a well dressed trader
+2d55:8a04		Diku Mudd
+2d55:8a0e		 who offers you a 
+2d55:8a21		Nuclear Bomb
+2d55:8a31		Buy a nuclear bomb for 3,000,000 credits
+2d55:8a5a		You have bought one nuclear bomb from the underground trading market.\n
+2d55:8aa1		But you can't afford it right now.\n
+2d55:8ac5		Chemical
+2d55:8ace		A well-dressed trader approaches you and offers to sell a megaton of 
+2d55:8b14		Chemicals
+2d55:8b1e		 for chemical warfare.\n
+2d55:8b36		Buy a barrel of chemicals for 1,000,000 credits
+2d55:8b66		You have bought one barrel of chemicals from the underground trading market.\n
+2d55:8bb4		But you can't afford it.\n
+2d55:8bce		Psionic
+2d55:8bd6		A well-known smuggler approaches you and offers to sell a one-pound 
+2d55:8c1b		Psionic Bomb
+2d55:8c32		Buy a psionic bomb for 
+2d55:8c4a		 credits
+2d55:8c54		You have bought a psionic bomb from the smuggler.\n
+2d55:8c87		You tell him that you cannot afford it.\n
+2d55:8cc1		STATUS.SRE
+2d55:8ccc		REGISTERED
+2d55:8cdc		First Intergalactic Bank of The Solar Realm
+2d55:8d0c		\nRegistration of the new SRE\n 
+2d55:8d2b		Registration Line #
+2d55:8d43		\nInvalid registration line.\n
+2d55:8d60		SRE is currently unregistered.\n
+2d55:8d83		This program is registered to:  
+2d55:8da4		Bank name is:  "
+2d55:8db8		\nThank you for registering this program!\n
+2d55:8de2		NEWS/NEWS_.MSG
+2d55:8dfb		System.LocalOnly
+2d55:8e11		BACKUP
+2d55:8e18		This game is configured for LOCAL PLAY ONLY.\n\n
+2d55:8e47		You will be able to play an unlimited number of turns.\n
+2d55:8e7f		reset-inflation
+2d55:8e8f		Do you want Inflation
+2d55:8ea5		reset-maintenance-interval
+2d55:8ec0		How many days before maintenance runs
+2d55:8ee6		How many turns should be allowed per maintenance interval
+2d55:8f20		How many turns of protection
+2d55:8f3d		reset-galactic-coordinator-taxes
+2d55:8f5e		What is the galactic tax rate [per 1000 credits]
+2d55:8f8f		reset-planet-market
+2d55:8fa3		How many planets are initially available
+2d55:8fcc		reset-planet-limit
+2d55:8fdf		How many planets per turn can be bought
+2d55:9007		reset-planet-regeneration
+2d55:9021		How many seconds
+2d55:9032		reset-food-market
+2d55:9044		How many thousands of megatons of food
+2d55:906b		\\   The Galactic Times                                        
+2d55:90ac		\\___________________________________________________________________________\n\n
+2d55:90fb		The game was reset.\n
+2d55:9110		Would you like new pirate names
+2d55:9131		\nEnter the date that users can start playing:  
+2d55:9161		\nEnter the last date that users can play:      
+2d55:9191		Data/Battles
+2d55:919e		Data/CovertOp
+2d55:91b1		BACKUP
+2d55:91e5	69d6:0b6f,69d6:0777,69d6:07bb,69d6:089d,69d6:0920,69d6:09eb	U-0123456789ABCDEF
+2d55:91f8		Report
+2d55:920e		Data/Report
+2d55:921a		Warning:  ReportOut received ID 
+2d55:923b		 in constructor.\n
+2d55:9293		Operations
+2d55:929e		Operations Menu
+2d55:92ae		Visit the Bank
+2d55:92bd		Covert Operations
+2d55:92cf		Trading
+2d55:92d7		Display Status
+2d55:92e6		Communications
+2d55:92f5		Buy Super Lottery Tickets
+2d55:930f		See Scores
+2d55:931a		Diplomacy
+2d55:9324		Visit Advisors
+2d55:9333		Tax & Draft Rates
+2d55:9345		Supply Planet Production
+2d55:935e		Preferences
+2d55:936a		Instructions File
+2d55:937c		More Help
+2d55:9386		Abdicate
+2d55:938f		Text/Player.MSG
+2d55:939f		Are you sure you wish to abdicate
+2d55:93c1		You are about to lose your empire.  If you are sure you would like to quit (and possibly start over), type in your empire name as displayed:\n
+2d55:9457		Aborted!\n
+2d55:9461		Your reign over 
+2d55:9472		 has ended!\n
+2d55:947f		The tax rate is 
+2d55:9490		How much do want the tax rate to be (0%-100%)?  
+2d55:94ca		A high tax rate may cause violent revolts in your empire.\n
+2d55:9505		A high tax rate will cause your citizens to leave the empire.\n
+2d55:9544		The citizens are unhappy with the tax rate.\n
+2d55:9571		The draft rate is 
+2d55:9584		How much do want the draft rate to be (0%-30%)?  
+2d55:95bf		Preferences
+2d55:95cb		Player Preferences
+2d55:95de		Redisplay Menus
+2d55:95ee		Don't redisplay Menus
+2d55:9604		Automatic Payment
+2d55:9616		Galactic Coordinator Donations
+2d55:9635		Bank Deposits
+2d55:9643		Report Dates
+2d55:9650		Exiting the Spending Menu
+2d55:966a		ANSI Color
+2d55:9675		IBM Character Set
+2d55:9687		Spending and Planet menus are now 
+2d55:96aa		SHORT
+2d55:96b8		SRE can pay your expenses automatically if you wish.  
+2d55:96ef		Do you want the system to ask about automatic payment
+2d55:9725		Do you want the default to be YES
+2d55:9747		Do you want it to automatically pay whenever possible
+2d55:977d		The Galactic Coordinator appreciates donations.  At the end of each turn, you have the option of donating a portion of your funds to It.  
+2d55:9808		Do you want to always donate
+2d55:9825		Do you want to never donate
+2d55:9841		The system will ask whether you want to donate.  Do you want the default to be YES
+2d55:9894		At the end of each turn, you can deposit the rest of your money into the bank if you wish.  
+2d55:98f1		Do you want to always deposit
+2d55:990f		Do you want to never deposit
+2d55:992c		The system will ask whether you want to deposit.  Do you want the default to be YES
+2d55:9980		When you win a battle, SRE can attach a message to the other empire.  
+2d55:99c7		Would you like to do this
+2d55:99e1		Do you want the date to be displayed on reports
+2d55:9a11		Do you want Enter to exit from the spending menu
+2d55:9a42		Use ANSI color
+2d55:9a51		Enable IBM (high ASCII) characters
+2d55:9a74		Production
+2d55:9a7f		Supply Production
+2d55:9a91		Soldiers
+2d55:9a9a		Fighters
+2d55:9aa3		Defense Stations
+2d55:9ab4		Generals
+2d55:9abd		Heavy Cruisers
+2d55:9acc		Carriers
+2d55:9ad7		\nEnter the percent of supply production dedicated to\n
+2d55:9b2c		You have 
+2d55:9b36		 credits, and 
+2d55:9b45		 turns.\n
+2d55:9b53		 which item?  
+2d55:9b62		Soldiers
+2d55:9b6b		Fighters
+2d55:9b74		Defense Stations
+2d55:9b85		Generals
+2d55:9b8e		Command Ship
+2d55:9b9b		Colonize Planets
+2d55:9bac		Covert Agents
+2d55:9bba		Heavy Cruisers
+2d55:9bc9		Carriers
+2d55:9bd2		Buying
+2d55:9bd9		Government Spending
+2d55:9bed		Selling
+2d55:9bf5		Selling
+2d55:9c02		Price
+2d55:9c08		Owned
+2d55:9c0e		Spending.Military
+2d55:9c20		Release Planets
+2d55:9c35		Operations
+2d55:9c44		Operations
+2d55:9c59		One government planet is required for every 50 generals.  You don't have space on your planets for more generals.\n
+2d55:9ccc		One government planet is required for every 300 agents.  You don't have space on your planets for more covert agents.\n
+2d55:9d69		PETFROGUSA
+2d55:9d74		FATAL ERROR: planet-index=
+2d55:9d92		FATAL ERROR @Empire::Planets&( 
+2d55:9db7		FATAL ERROR: planet-index=
+2d55:9dd5		FATAL ERROR @Empire::Planets( 
+2d55:9df9		Peaceful
+2d55:9e02		Mild Insurgencies
+2d55:9e14		Occasional Riots
+2d55:9e25		Violent Demonstrations
+2d55:9e3c		Political Conflicts
+2d55:9e50		Internal Violence
+2d55:9e62		Revolutionary Warfare
+2d55:9e78		Under Coup
+2d55:9e83		(unknown)
+2d55:9e8d		Petroleum
+2d55:9e97		Education
+2d55:9ea1		Tourism
+2d55:9eae		Research
+2d55:9ebb		Government
+2d55:9ec6		Urban
+2d55:9ecc		Supply
+2d55:9ed3		Antipollution
+2d55:9ee1		(unknown planet)
+2d55:9eff		Status
+2d55:9f06		Reset the Game
+2d55:9f15		Reset and set up a Tournament
+2d55:9f33		Change System Names
+2d55:9f47		Read Messages
+2d55:9f55		Send a Message
+2d55:9f64		Empire Viewer
+2d55:9f72		Player Editor
+2d55:9f80		Pirate Editor
+2d55:9f8e		What happens if I register
+2d55:9faa		info-register
+2d55:9fb8		It will show up as:\n\nThis game is registered to 
+2d55:9fe9		(your real name here)
+2d55:9fff		\n\nYour bank name will show up as:\n\nWelcome to 
+2d55:a02e		(your bank name here)
+2d55:a044		\n\nWe only register to your real name, so if you do not wish your real name to appear to your users, please do not register.\n
+2d55:a0c1		Enter the name of your galaxy:\n> 
+2d55:a0e3		The galaxy was not created.\n
+2d55:a100		Name your galaxy 
+2d55:a113		Are you sure you want to reset the game
+2d55:a13b		Tournament setup\n
+2d55:a14d		Change names\n
+2d55:a16b		Enter the name of your galaxy:\n> 
+2d55:a18d		The name was not changed.\n
+2d55:a1b9		Data/System.II
+2d55:a1c8		\nSystem Information\n
+2d55:a1ed		Data/Galaxy.II
+2d55:a1fc		Data/Empire.II
+2d55:a20b		Data/Pirate.II
+2d55:a21a		: It appears that the data files for this game have been tampered with.\n
+2d55:a263		:  Game data files corrupt!\n
+2d55:a280		:  FATAL ERROR!  Empire file format has changed!  This version of SRE cannot handle files created by newer versions!\n
+2d55:a2f6		:  NOTICE!  Empire file format has changed.  SRE is assuming you have recently installed a newer version.\n
+2d55:a361		:  It appears that the data files for 
+2d55:a388		 have been tampered with!\n
+2d55:a3a3		: Resetting EMPIRE 
+2d55:a3ba		Main Menu
+2d55:a3c4		System
+2d55:a3cb		System
+2d55:a3d2		Status
+2d55:a3d9		Visit the Galaxy
+2d55:a3ea		Who am I?
+2d55:a3f4		Bulletins
+2d55:a3fe		Rankings
+2d55:a407		Change your settings
+2d55:a41c		More Help
+2d55:a42c		Return
+2d55:a433		The game has not been reset.  Please inform the sysop.\n
+2d55:a46b		Rankings
+2d55:a477		There are no empires in this galaxy.\n
+2d55:a49d		\nEmpires Sorted by Planets
+2d55:a4b8		\nEmpires Sorted by Net Worth
+2d55:a4d5		\nEmpires Sorted by Score
+2d55:a4ee		\nEmpires Sorted by Tournament Points
+2d55:a51f		Data/Research.DAT
+2d55:a531		Text/Research.LST
+2d55:a543		Recompiling 
+2d55:a559		Error on line 
+2d55:a568		:  5 items needed.\n
+2d55:a57c		Error on line 
+2d55:a58b		:  item 1 should be a name.\n
+2d55:a5a8		Error on line 
+2d55:a5b7		:  item 2 should be a name.\n
+2d55:a5d4		Error on line 
+2d55:a5e3		:  item 3 should be a number.\n
+2d55:a602		Error on line 
+2d55:a611		:  item 4 should be a number.\n
+2d55:a630		Error on line 
+2d55:a63f		:  item 5 should be a string.\n
+2d55:a65e		permanent
+2d55:a668		temporary
+2d55:a677		Error on line 
+2d55:a686		:  duration must be 'temporary' or 'permanent'.\n
+2d55:a6b7		Error on line 
+2d55:a6c6		:  planet type not found.\n
+2d55:a72e		Alt-J = Shell, F1 = Help, F2 = Status
+2d55:a754		, F5 = Return to BBS
+2d55:a769		F7 = Subtract Time, F8 = Add Time
+2d55:a78b		, F10 = Chat
+2d55:a798		  Status: Overall
+2d55:a7aa		Efficiency:  
+2d55:a7b8		  Score:  
+2d55:a7c3		  Planets:  
+2d55:a7d0		  Net Worth:  
+2d55:a7df		  Population:  
+2d55:a7ef		  Money:  
+2d55:a804		  Status: Turn Information
+2d55:a827		  Turns Left:  
+2d55:a837		This empire is currently in Protection
+2d55:a85e		  Status: Planets
+2d55:a89b		  Status: Military
+2d55:a8ae		Soldiers:  
+2d55:a8ba		  Fighters:  
+2d55:a8c8		  Defense Stations:  
+2d55:a8de		  Agents:  
+2d55:a8ea		Cruisers:  
+2d55:a8f6		  Generals:  
+2d55:a904		  Carriers:  
+2d55:a912		  Cmd. Ship:  
+2d55:a921		  Message
+2d55:a92b		  [Recorded in SYSOP.LOG]
+2d55:a945		StrictTime
+2d55:a955		\nfailed:  
+2d55:a960		out of memory
+2d55:a96e		no such file or directory
+2d55:a988		internal SRE error SHELL@
+2d55:a9a2		 - report to the Solar Realm
+2d55:a9c2		Warning:  out of memory.  Could not install function keys as hotkeys.\n
+2d55:aa8f		Trading
+2d55:aa97		Trade.Expire
+2d55:aaa4		Data/Trading
+2d55:aab1		TradingFleet
+2d55:aabe		megatons of food
+2d55:aacf		soldier
+2d55:aad7		fighter
+2d55:aadf		heavy cruiser
+2d55:aaed		general
+2d55:aaf5		carrier
+2d55:aafd		covert agent
+2d55:ab0a		credit
+2d55:ab11		New amount of 
+2d55:ab20		 to send?  
+2d55:ab34		 to demand?  
+2d55:ab42		Current fleet requires 
+2d55:ab5a		 carriers.\n
+2d55:ab66		This is 
+2d55:ab6f		 more carriers than you have.\n
+2d55:ab8e		Soldiers
+2d55:ab97		Fighters
+2d55:aba0		Generals
+2d55:aba9		Money
+2d55:abb4		Agents
+2d55:abbb		Cruisers
+2d55:abc4		Carriers
+2d55:abcd		Trading.Offer
+2d55:abdb		Your Offer
+2d55:abeb		Sending
+2d55:abf3		Owned
+2d55:abf9		You don't have enough carriers to send the fleet.\n
+2d55:ac2c		Trading.Demand
+2d55:ac3b		Your Demands
+2d55:ac4d		Demand
+2d55:ac54		You don't have enough carriers to send the fleet.\n
+2d55:ac87		Send this trade deal
+2d55:ac9c		Attach a message
+2d55:acad		Trading fleet sent.\n
+2d55:acc2		 has sent a trading deal:\n
+2d55:acdd		In return for 
+2d55:acec		, you must send back 
+2d55:ad05		However, since you are in protection, you cannot trade with other empires.\n
+2d55:ad51		However, you can not meet the demands right now.\n
+2d55:ad83		Do you wish to 
+2d55:ad93		eep for later or 
+2d55:adb1		Keep for later
+2d55:adc0		Reject
+2d55:adc7		However, you no longer have any relations with that empire.\n
+2d55:ae04		Accept this deal?  
+2d55:ae24		gnore for now:  
+2d55:ae39		Accept\n
+2d55:ae41		Reject Offer\n
+2d55:ae4f		Ignore for now\n
+2d55:ae5f		 accepted your trade agreement.\n
+2d55:ae80		An unknown empire accepted your trade agreement.\n
+2d55:aeb2		 rejected your trade agreement.\n
+2d55:aed3		A trading fleet was not able to continue, and has returned.\n
+2d55:af10		 Error@1: read a 
+2d55:af22		 from the trading file.\n
+2d55:af3b		Message
+2d55:af43		 Error@1: read a 
+2d55:af55		 from the trading file (expecting a Message).\n
+2d55:af8d		 Error@2: read a 
+2d55:af9f		 from the trading file.\n
+2d55:afb8		Message
+2d55:afc0		 Error@2: read a 
+2d55:afd2		 from the trading file (expecting a Message).\n
+2d55:b08f		Diplomacy
+2d55:b099		Treaty.Neutrality
+2d55:b0ab		Treaty.FreeTrade
+2d55:b0bc		Treaty.MinorAlliance
+2d55:b0d1		Treaty.ArmedDefense
+2d55:b0e5		Treaty.CruiserDefense
+2d55:b0fb		Treaty.TotalDefense
+2d55:b10f		Treaty.Break
+2d55:b11c		Treaty.Custom
+2d55:b12a		Diplomacy
+2d55:b134		Diplomacy
+2d55:b13e		Break Treaty
+2d55:b14b		View Relations
+2d55:b15a		Propose Other Treaty
+2d55:b16f		What would you like to do?  
+2d55:b18c		You just rejected 
+2d55:b19f		's treaty.  
+2d55:b1ac		Do you wish to send a new treaty instead
+2d55:b1d5		 is the Weapons Master; you cannot get a defense treaty with today's Weapons Master.\n
+2d55:b22b		You have already proposed a 
+2d55:b24e		 turns
+2d55:b25d		You have sent word that you would like to break a treaty!\n
+2d55:b298		You already have a 
+2d55:b2b2		 turns
+2d55:b2b9		 with 
+2d55:b2c3		Replace previous actions
+2d55:b2dc		You cannot get a defense treaty while you are the Weapons Master!\n
+2d55:b31f		This treaty will provide 
+2d55:b339		% soldier defense and 
+2d55:b350		% cruiser defense.\n
+2d55:b365		How many days?  
+2d55:b37e		In a Custom Treaty, you may set the percentage of soldiers and 
+2d55:b3be		heavy cruisers that are sent in the event of your treaty partner 
+2d55:b400		being attacked.  
+2d55:b412		The total percentage of cruisers and soldiers can be up to 60%.\n
+2d55:b453		Percentage of soldiers to send:  
+2d55:b475		Percentage of cruisers to send:  
+2d55:b49a		 proposed
+2d55:b4b7		You have no relations with 
+2d55:b4d6		You break the 
+2d55:b4e8		You have proposed a 
+2d55:b506		Do you wish to cancel the proposal
+2d55:b529		You have already sent word that you wish to break the treaty!\n
+2d55:b568		You send word that you wish to break the treaty.\n
+2d55:b59a		\nRelations with other empires\n
+2d55:b5bd		Proposed
+2d55:b5c6		Rejected
+2d55:b5cf		Accepted
+2d55:b5d8		Treaty Broken
+2d55:b5ec		dishonorably 
+2d55:b5fa		broken a treaty with you!\n
+2d55:b615		Because you are the Weapons Master, the treaty has been changed to Neutrality.\n
+2d55:b665		 proposes a 
+2d55:b681		It involves 
+2d55:b68e		% soldier defense and 
+2d55:b6a5		% cruiser defense.\n
+2d55:b6b9		Do you accept
+2d55:b6c7		Treaty Accepted
+2d55:b6d7		Treaty Rejected
+2d55:b6ea		 accepts the 
+2d55:b6fb		 rejects the 
+2d55:b709		 proposal.\n
+2d55:b73b		System.SaveOften
+2d55:b74c		Lottery
+2d55:b75b		Sorry, your time is up.  Please play again tomorrow!\n
+2d55:b791		Warning:  
+2d55:b79c		You have less than 1 minute remaining in this door!\n
+2d55:b7d1		Collapse
+2d55:b7da		Your empire has collapsed because you have no planets left.\n
+2d55:b817		Abandone
+2d55:b820		Your people have abandoned you, and your empire has collapsed.\n
+2d55:b860		You do not have an empire.\n
+2d55:b87c		Your empire no longer exists.\n
+2d55:b89b		This game is configured to be a local-only game.  Remote players are not allowed to play.\n
+2d55:b8f6		\nYou are today's 
+2d55:b908		Solar Master
+2d55:b915		Planet Master
+2d55:b923		Weapons Master
+2d55:b932		The Galactic Coordinator extends Its 
+2d55:b958		Personal 
+2d55:b962		The Galactic Coordinator sends the message:  
+2d55:b990		Congratulations
+2d55:b9a3		You have used all of your turns for today.\n\n
+2d55:b9d0		(You receive 
+2d55:b9de		 turns every 
+2d55:b9f4		Continuing previously interrupted turn...\n
+2d55:ba1f		\nDo you wish to
+2d55:ba2f		 send an attack
+2d55:ba3f		 trade
+2d55:ba46		 send a message
+2d55:ba63		 send a 
+2d55:ba6c		essage,
+2d55:ba7f		Attack
+2d55:ba86		Trade
+2d55:ba8c		Message
+2d55:ba99		Continue
+2d55:baa2		Not yet installed\n
+2d55:bab5		You receive 
+2d55:bac2		 credits from the Galactic Coordinator!\n
+2d55:bc04	206a:0498,206a:0498,206a:0498	m/dd/yyyy
+2d55:bc15		DOORFILE.SR
+2d55:bc26		IBMCharacters
+2d55:bc34		CheckTimeLimit
+2d55:bc43		Local
+2d55:bc49		LockBaudRate
+2d55:bc56		TimeOut
+2d55:bc5e		Locking baud rate at 
+2d55:bc7c		Invalid resource 'LockBaudRate':  baud rate must be from 300 to 65535 baud.\n
+2d55:bcc9		 not found.  Please run the install program!\n
+2d55:bcf7		Do you have ANSI color?  [Y/n] 
+2d55:bd17		\nAborted\n
+2d55:bd27		File '%s' not openable for output.\n
+2d55:bd4b		Too many files open.  See manual.\n
+2d55:bd6e		Too many files open.  Try increasing FILES= in CONFIG.SYS.\n
+2d55:bdaa		File '%s' not openable.\n
+2d55:bdc3		Too many files open.  Try increasing FILES= in CONFIG.SYS.\n
+2d55:bdff		Error writing to file '%s', disk full?\n
+2d55:be72		000000000
+2d55:be7c		(NULL POINTER!!!)
+2d55:bf29		UserBreak
+2d55:bf3c		\nBreak out of Program?  [y/N]
+2d55:bf5a		\nStop Program?  [y/N]
+2d55:bf79		Warning!  Program will abort in 30 seconds if you do not respond...\n
+2d55:bfc6		TIMEOUT:  COM
+2d55:bfd4		: no input for 
+2d55:bff2		HANGUP:  COM
+2d55:c022		PAUSED
+2d55:c037		Paused
+2d55:c063		INTERRUPT
+2d55:c06d		GAME TERMINATED
+2d55:c136		\n\nError:  out of memory\n
+2d55:c19f		(:  Array bounds error:  objsize=
+2d55:c1cb		:  Null pointer deferences:  objsize=
+2d55:c1f1		; operator ->\n
+2d55:c200		; operator *\n
+2d55:c218		RESOURCE.
+2d55:c22f		RESOURCE.DAT
+2d55:c23c		RESOURCE.DEF
+2d55:c269		#<error>
+2d55:c275		#<garbage>
+2d55:c5d2		Pure virtual function called
+2d55:c5ef		Pure virtual function called
+2d55:c692		print scanf : floating point formats not linked\r\n
+2d55:c708		COMSPEC
+2d55:c710		COMSPEC

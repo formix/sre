@@ -1,6 +1,9 @@
-# Original distribution and reverse-engineering scratch outputs
-/sre0994b/
-/re/
+# Analysis scratch that is regenerated or transient
+/re/decomp.prev/
+/re/decomp.tmp/
+/re/ghidra/**/*.lock
+/re/ghidra/**/*.lock~
+/re/dosbox/game/INUSE.SR
 # Build output
 /build/
 __pycache__/

@@ -30,7 +30,7 @@ player name, and stays multiplayer through shared game data.
 | Maintenance | Lazy catch-up of missed intervals on launch (inside the lock), plus `sre maint` for cron. |
 | Randomness | Modern, seedable, deterministic PRNG (no true-random sources such as `std::random_device`). One RNG object is passed explicitly to game logic, never global. Range mapping is implemented in-house rather than with `std::*_distribution`, so a given seed gives identical results across compilers and standard libraries. Unit tests always seed explicitly and assert exact outcomes. In play, the RNG state is persisted in the galaxy's SQLite database: it is seeded once, at galaxy creation (`sre reset`, from the clock or from `--seed`), is never re-seeded afterwards, and every session resumes from the saved state and writes it back. A copy of the database plus the same keystrokes therefore replays a session exactly. Not a replica of Borland `rand()`, so no replay against the original. |
 | Registration | Everything unlocked; no nag screens or key code. |
-| Text | Two string catalogs with stable IDs: `original` (Amit Patel's text, including strings hard-coded in `SRE.EXE`) and `rewritten` (new text). Chosen at compile time (CMake option). The repository is public, so the `original` catalog is kept out of git (local only, or in a separate private repo) until the licensing discussion with the author is settled. Context: the author's documentation page says "If I had the source code, I'd give it out for free, but I don't have it anymore" (SRE-Documentation.html); encouraging, but not a license for his text, screens or binary. |
+| Text | Two string catalogs with stable IDs: `original` (Amit Patel's text, including strings hard-coded in `SRE.EXE`) and `rewritten` (new text). Chosen at compile time (CMake option). The original files are committed (decision of 2026-10-17); the `original` catalog may be committed too, and stays separable from `rewritten`. Context: the author's documentation page says "If I had the source code, I'd give it out for free, but I don't have it anymore" (SRE-Documentation.html). |
 | Flavors and settings | Original `RESOURCE.DAT` / `TRANSLAT.DAT` formats and alternate screens supported. Global defaults in the system config; per-galaxy overrides (flavor, game options) chosen at creation and stored in the galaxy DB. |
 | Admin | `sre reset [galaxy]` (create or wipe), `sre sysop <galaxy>`, `sre maint [galaxy]` (all galaxies if omitted), restricted to root or an admin group from the config. Sysop editor keeps the original menu UI. |
 
@@ -94,4 +94,4 @@ decompiled C.
 - `docs/` — recovered specifications and design notes
 - `data/` — original-free game data (e.g. `galaxy-names.txt`)
 - `README.md`, `LICENSE` (MIT, for this repository's own tools and docs)
-- `sre0994b/`, `re/` — original distribution and analysis outputs (not committed)
+- `sre0994b/`, `re/` — original distribution and analysis outputs (committed)

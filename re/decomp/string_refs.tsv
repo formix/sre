@@ -1,0 +1,2577 @@
+function	instruction	offset	confidence	value
+1090:004b	1090:004e	4400	?	 Tried to create object of type 
+10a8:00d0	10a8:00d7	c5d2	ds	Pure virtual function called
+10a8:00f1	10a8:00f5	c5ef	ds	Pure virtual function called
+10e0:003f	10e0:003f	c3ca	?	╕├
+1108:02dd	1108:02f1	ffea	?	P3└║
+1108:02dd	1108:0307	ffea	?	P3└║
+1108:0492	1108:04a5	ffea	?	P3└║
+1108:04c2	1108:04e0	ffea	?	P3└║
+1178:0034	1178:0060	c610	ds	(null)
+1198:009b	1198:00af	03da	?	 asks you to buy more generals to command your forces.  You have 
+11d8:002a	11e0:0013	f000	ds	ìFåPÜw
+11d8:002a	11e0:0016	ffea	ds	P3└║
+11d8:002a	11e0:001c	c68b	ds	COMPAQ
+11e8:0075	11e8:0075	c692	?	print scanf : floating point formats not linked\r\n
+11f0:0039	11f0:0040	c6c4	?	R\t
+12b8:0696	12b8:069c	34dd	?	A covert agent from 
+12b8:078f	12b8:079e	c708	ds	COMSPEC
+12b8:078f	12b8:07bf	c710	ds	COMSPEC
+12b8:078f	12b8:084d	c718	ds	c 
+12b8:1c2c	12b8:1c3b	c750	?	PF
+12b8:1d56	12b8:1d61	c750	?	PF
+12b8:1f5a	12b8:1f62	c756	ds	TZ
+12b8:1f5a	12b8:201b	c750	ds	PF
+12b8:1f5a	12b8:2022	c759	ds	EST
+12b8:1f5a	12b8:2037	c75d	ds	EDT
+12b8:1f5a	12b8:20a9	c750	?	PF
+14f6:005c	14f6:0098	ffea	?	P3└║
+14f6:005c	14f6:0102	ffea	?	P3└║
+14f6:044e	14f6:04a3	1d43	ds	#<unknown-treaty-type>
+155b:00ce	155b:01fb	3a8b	ds	@A
+155b:00ce	155b:024c	3a8e	ds	Amit Patel
+155b:0313	155b:0321	3a99	ds	Output.TranslationFile
+155b:0313	155b:042d	ffea	?	P3└║
+155b:0313	155b:0433	ffea	?	P3└║
+155b:0313	155b:0446	3ad3	ds	 does not have two items on it.\n
+155b:0313	155b:044e	3ab1	ds	Error in translation file:  line 
+155b:0313	155b:046a	ffea	?	P3└║
+155b:0313	155b:047c	ffea	?	P3└║
+155b:0313	155b:04aa	ffea	?	P3└║
+155b:0313	155b:04e5	3b16	ds	 needs to have two strings.\n
+155b:0313	155b:04ed	3af4	ds	Error in translation file:  line 
+155b:0313	155b:0509	ffea	?	P3└║
+155b:0313	155b:0631	ffea	?	P3└║
+155b:0313	155b:0689	3b33	ds	Output.LeftBracket
+155b:0313	155b:06a0	3b48	ds	Output.RightBracket
+155b:0313	155b:06e0	61e0	?	<>[][]
+155b:0313	155b:06fc	3b5e	ds	Output.Bracket.Color
+155b:0313	155b:0714	3b73	ds	Output.Bold.Color
+155b:0313	155b:072c	3b85	ds	Output.Number.Color
+155b:0313	155b:0744	3b99	ds	Output.Empire.Color
+15dd:0368	15dd:0379	43df	ds	nothing
+15dd:0368	15dd:03bc	43e7	ds	and 
+15dd:04c0	15dd:04c5	43f8	ds	#<none>
+1629:004e	1629:00b7	4421	ds	.\n
+1629:004e	1629:00c2	4400	ds	 Tried to create object of type 
+1629:0102	1629:0126	ff70	?	ìå4∙PÜw
+1629:0102	1629:015a	442c	ds	' negative packet size, skipping record.\n
+1629:0102	1629:0190	4424	ds	 File `
+1629:0102	1629:0246	445e	ds	' header corrupted, skipping record.\n
+1629:0102	1629:0264	ffea	?	P3└║
+1629:0102	1629:026a	ffea	?	P3└║
+1629:0102	1629:027c	4456	ds	 File `
+1629:0102	1629:02c8	ff70	?	ìå4∙PÜw
+1629:0102	1629:02fe	44a0	ds	', couldn't match 
+1629:0102	1629:0334	4484	ds	 Trying to read from file `
+1629:0102	1629:0381	44c2	ds	}.  It may mean `out of memory', 
+1629:0102	1629:038b	44b3	ds	class header {
+1629:0102	1629:03a8	44e4	ds	but it's probably Amit's fault.\n
+1629:0102	1629:03b6	ff70	?	ìå4∙PÜw
+1629:0102	1629:03f5	ff70	?	ìå4∙PÜw
+1629:0102	1629:0419	4521	ds	', couldn't read bytes.\n
+1629:0102	1629:044f	4505	ds	 Trying to read from file `
+1629:0102	1629:04ed	ff70	?	ìå4∙PÜw
+1629:0102	1629:050b	455f	ds	' could be corrupt.\n
+1629:0102	1629:0529	ffc2	?	╟å\\ 
+1629:0102	1629:052f	ffc2	?	╟å\\ 
+1629:0102	1629:0541	453a	ds	 Data security check failed.  File `
+1629:059c	1629:05af	45a5	ds	'.\n
+1629:059c	1629:05e5	4574	ds	 Received null pointer in streamfile output to `
+1629:059c	1629:05f7	ff60	ds	╪6â?
+1629:059c	1629:072e	ff60	?	╪6â?
+1629:059c	1629:0784	ff60	?	╪6â?
+1629:07c7	1629:08da	45a9	ds	.$$$
+1629:095d	1629:09fa	45c1	ds	.\n
+1629:095d	1629:0a21	45ae	ds	 Error writing to 
+1629:095d	1629:0a2f	ffea	ds	P3└║
+1629:0c06	1629:0c55	45cc	ds	' not openable.\n
+1629:0c06	1629:0c6c	45c4	ds	 File '
+1629:0c06	1629:0cb0	45dd	ds	 Too many files open.  Try increasing FILES= in CONFIG.SYS.\n
+1629:0dd2	1629:0e25	4635	ds	', disk full?\n
+1629:0dd2	1629:0e4c	461b	ds	 Error writing to file ' 
+1719:000a	1719:0079	03be	?	Chief of Military Maneuvers
+1719:000a	1719:00e3	472e	ds	Galactic Treasury Bonds
+1719:000a	1719:00e8	472a	ds	 * 
+1719:000a	1719:0157	4746	ds	For 8,500 credits, you can buy Galactic Treasury Bonds, 
+1719:000a	1719:0169	477f	ds	which return 10,000 credits after 
+1719:000a	1719:017f	47a2	ds	 turns, or 1 (real) hour, whichever is later.\n
+1719:000a	1719:019a	47ec	ds	MAX=
+1719:000a	1719:01a2	47d1	ds	How many would you like?  
+1719:000a	1719:025b	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+1719:000a	1719:02a3	47f1	ds	Galactic Treasury Bonds
+1719:000a	1719:02f0	ffea	?	P3└║
+1719:000a	1719:02f6	ffea	?	P3└║
+1719:000a	1719:0309	4850	ds	.)\n
+1719:000a	1719:031a	484a	ds	year 
+1719:000a	1719:031f	4829	ds	 bonds mature.  (Sometime after 
+1719:000a	1719:032a	4809	ds	You will be notified when your 
+1719:0394	1719:03bd	4864	ds	Make an Investment
+1719:0394	1719:03d0	4854	ds	Investments.Buy
+1719:0394	1719:0420	4877	ds	Galactic Treasury Bonds
+1719:0394	1719:05e9	488f	ds	 * 
+1719:0394	1719:0667	48e9	ds	 (real) hours, whichever is later.\n
+1719:0394	1719:0674	48de	ds	 turns or 
+1719:0394	1719:0681	48c7	ds	 credits after either 
+1719:0394	1719:0693	48b2	ds	 credits.  They pay 
+1719:0394	1719:06a5	4893	ds	These bonds are available for 
+1719:0394	1719:0728	4928	ds	MAX=
+1719:0394	1719:0730	490d	ds	How many would you like?  
+1719:0394	1719:093b	ffc2	?	╟å\\ 
+1719:0394	1719:0a7e	4955	ds	 bonds at this time.\n
+1719:0394	1719:0a89	492d	ds	Your financial team could only acquire 
+1719:0394	1719:0aae	ffc8	?	3└║
+1719:0394	1719:0ab4	ffc8	?	3└║
+1719:0394	1719:0ada	49b2	ds	.)\n
+1719:0394	1719:0af0	49ac	ds	year 
+1719:0394	1719:0af5	498b	ds	 bonds mature.  (Sometime after 
+1719:0394	1719:0b00	496b	ds	You will be notified when your 
+1719:0b7d	1719:0b96	49b6	ds	You are not currently offering any bonds.\n
+1719:0b7d	1719:0ba5	49e1	ds	Do you wish to offer bonds
+1719:0b7d	1719:0bc6	49fc	ds	- Bonds
+1719:0b7d	1719:0c07	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+1719:0b7d	1719:0c2d	4a3e	ds	 credits when it matures.\n
+1719:0b7d	1719:0c3f	4a28	ds	 credits, which pays 
+1719:0b7d	1719:0c51	4a22	ds	 for 
+1719:0b7d	1719:0c60	4a04	ds	Your empire currently offers 
+1719:0b7d	1719:0ce1	4a83	ds	 (real) hours.\n
+1719:0b7d	1719:0cee	4a77	ds	 turns and 
+1719:0b7d	1719:0cfb	4a59	ds	The bonds mature after after 
+1719:0b7d	1719:0d26	4a93	ds	Do you wish to change the name
+1719:0b7d	1719:0d4e	4ab2	ds	Enter a name for your bonds: (please make it plural)\n> 
+1719:0b7d	1719:0da2	4aea	ds	How much should each bond cost?  
+1719:0b7d	1719:0de8	4b0c	ds	How much should be paid when the bond matures?  
+1719:0b7d	1719:0e2e	4b3d	ds	You can set the maturity date in terms of game turns, (real) hours, or both.  Set 0 if you do not want one or the other.\n
+1719:0b7d	1719:0e3d	4bb7	ds	What is the number of turns before maturity?  
+1719:0b7d	1719:0e96	4be6	ds	What is the minimum number of hours before maturity?  
+1719:0b7d	1719:0f05	4c32	ds	 the number of turns or the numbers of hours.\n
+1719:0b7d	1719:0f0a	4c2b	ds	either
+1719:0b7d	1719:0f0f	4c1d	ds	You must set 
+1719:0b7d	1719:0fb0	4c61	ds	The Galactic Coordinator does not permit you to create such a bond.  It thinks your bonds are too profitable.  Try lowering your payoff and try again.\n
+1719:0b7d	1719:0fd3	4cf9	ds	How many bonds can be bought (maximum) at a time?  
+1719:0b7d	1719:1004	ffea	?	P3└║
+1719:0b7d	1719:1020	ffea	?	P3└║
+1719:0b7d	1719:1042	4d2d	ds	You have specified 0 for both turns and hours.\n
+1719:1067	1719:106b	4d67	ds	 credits.\n
+1719:1067	1719:107d	4d5d	ds	You have 
+1719:10b8	1719:1104	4d7e	ds	Investments
+1719:10b8	1719:1116	4d72	ds	Investments
+1719:10b8	1719:1164	4d8a	ds	List investments
+1719:10b8	1719:118a	4d9b	ds	Make an investment
+1719:10b8	1719:11b0	4dae	ds	Configure your bonds
+1719:10b8	1719:11eb	4dc3	ds	Kancel bond offers
+1719:10b8	1719:1283	4dd6	ds	Do you wish to stop offering bonds
+1719:12bc	1719:12c7	4713	ds	Bank.PlayerInvestments
+1848:0067	1848:0071	5136	ds	:  
+1848:00a2	1848:00b4	513a	ds	InUse.SR
+1848:00c1	1848:0153	5143	ds	flavors\\
+1848:00c1	1848:01d4	514e	ds	resource.dat
+1848:00c1	1848:020d	515b	ds	StatusBar.Background
+1848:00c1	1848:027c	5170	ds	System.StatusBars
+1848:00c1	1848:02a4	5182	ds	SRE:II
+1848:00c1	1848:02b9	518a	ds	 bytes free
+1848:00c1	1848:02f4	5196	ds	ExpandedSwapping
+1848:00c1	1848:030c	51a7	ds	ExtendedSwapping
+1848:00c1	1848:031e	51bb	ds	 bytes (conventional) used for swap space.\n
+1848:00c1	1848:0331	51b8	ds	; 
+1848:00c1	1848:03af	51e7	ds	Disk swapping\n
+1848:00c1	1848:03c0	51f6	ds	EMS swapping\n
+1848:00c1	1848:03d1	5204	ds	Extended memory swapping\n
+1848:00c1	1848:03ee	521e	ds	Error:  Game in use on another node.\n
+1848:00c1	1848:0413	5244	ds	Sorry, it appears that another user is playing this game of SRE at this time.\n
+1848:00c1	1848:0446	1cf7	?	Armed Defense Pact
+1848:00c1	1848:0456	5293	ds	Reset
+1848:00c1	1848:04e7	5299	ds	Sorry, this game has not been reset.\n
+1848:00c1	1848:04f6	52bf	ds	Please inform your sysop.\n
+1848:00c1	1848:053e	52da	ds	Register
+1848:00c1	1848:055c	52e3	ds	Registration has not been completed.\n
+1848:00c1	1848:05af	5309	ds	Sysop
+1848:00c1	1848:05bd	530f	ds	Edit
+1848:00c1	1848:060f	5314	ds	Userlist
+1848:00c1	1848:062a	531d	ds	Text/Userlist.TXT
+1848:00c1	1848:073a	532f	ds	Maintenance
+1848:00c1	1848:0748	533b	ds	Running system maintenance:\n
+1848:00c1	1848:07e1	5358	ds	System.BlankLocalScreen
+1848:00c1	1848:080e	5370	ds	Someone is playing SRE:II!\n
+1848:00c1	1848:0825	538c	ds	SRE
+1848:00c1	1848:084a	5390	ds	│ 
+1848:00c1	1848:0851	5393	ds	\n┌─────────────────────────────────────────────────────────────────────────────\n
+1848:00c1	1848:087b	53f4	ds	':  \n
+1848:00c1	1848:0885	53e4	ds	 Log File for '
+1848:00c1	1848:08f3	540b	ds	SREScore.ANS
+1848:00c1	1848:08f8	53fa	ds	Scores.File.ANSI
+1848:00c1	1848:0994	5429	ds	SREScore.TXT
+1848:00c1	1848:0999	5418	ds	Scores.File.Text
+1848:00c1	1848:0a7a	ffea	?	P3└║
+1848:00c1	1848:0a80	ffea	?	P3└║
+1848:00c1	1848:0a95	5436	ds	\nThis game is registered to 
+1848:00c1	1848:0b4d	5453	ds	\nThis game is currently unregistered!\n
+1848:0bde	1848:0bfa	547a	ds	InUse.SR
+1848:0bde	1848:0ca0	5483	ds	InUse.SR
+1848:0bde	1848:0ce5	548c	ds	\nThis file tells SRE that this user is still playing SRE.
+1848:0bde	1848:0cf4	54c6	ds	\nIf you delete this file, another user will be able to play.
+1848:0bde	1848:0d03	5503	ds	\nThis is to prevent multiple nodes from playing simultaneously.\n
+1848:0d2a	1848:0d34	50e9	ds	System.Unregistered
+1848:0d2a	1848:0d4c	50fd	ds	Flavor
+1922:0001	1922:0005	620b	ds	Error in II - please look at SYSOP.LOG for details.\n
+1922:001f	1922:00eb	6240	ds	Menu.
+1922:001f	1922:0115	6246	ds	.Title
+1922:001f	1922:0209	624d	ds	Menu.
+1922:001f	1922:0233	6253	ds	.Colors
+1922:001f	1922:024e	ffea	?	P3└║
+1922:04dc	1922:0525	625c	ds	Menu.
+1922:04dc	1922:057b	6264	ds	.Name
+1922:04dc	1922:05cb	ffea	?	P3└║
+1922:04dc	1922:05ce	ffea	?	P3└║
+1922:04dc	1922:05e3	ffea	?	P3└║
+1922:04dc	1922:0694	628a	ds	'.\n
+1922:04dc	1922:0699	626a	ds	Out of memory allocating item '
+1922:0966	1922:097d	628e	ds	Menu.
+1922:0966	1922:09a7	6294	ds	.Columns
+1922:0966	1922:0a5f	629d	ds	──
+1922:0966	1922:0b1f	ffea	?	P3└║
+1922:0966	1922:0b25	ffea	?	P3└║
+1922:0966	1922:0b6a	62a0	ds	──
+1922:0966	1922:0c38	62aa	ds	  
+1922:0966	1922:0c59	62a3	ds	Enter=
+1922:0966	1922:0d19	62ad	ds	Display Menu
+1922:0966	1922:0ea0	62ba	ds	Quit
+1922:0eca	1922:13b6	62bf	ds	  
+1922:1467	1922:14a4	62c2	ds	Which one?  
+1922:16b2	1922:174c	62cf	ds	Menu.
+1922:16b2	1922:17a6	62d7	ds	.Colors
+1922:16b2	1922:1818	ffea	?	P3└║
+1922:16b2	1922:1826	ffea	?	P3└║
+1922:16b2	1922:183a	ffea	?	P3└║
+1922:18e3	1922:190e	61e0	ds	<>[][]
+1922:18e3	1922:19d8	62e0	ds	   
+1af6:06ba	1af6:06be	9b45	ds	 turns.\n
+1af6:06ba	1af6:06c6	9b36	ds	 credits, and 
+1af6:06ba	1af6:06d5	9b2c	ds	You have 
+1af6:076a	1af6:0794	9b53	ds	 which item?  
+1af6:076a	1af6:0799	9b4e	ds	SELL
+1af6:07dd	1af6:0804	9b62	ds	Soldiers
+1af6:07dd	1af6:0820	9b6b	ds	Fighters
+1af6:07dd	1af6:083c	9b74	ds	Defense Stations
+1af6:07dd	1af6:0858	9b85	ds	Generals
+1af6:07dd	1af6:0874	9b8e	ds	Command Ship
+1af6:07dd	1af6:0890	9b9b	ds	Colonize Planets
+1af6:07dd	1af6:08ac	9bac	ds	Covert Agents
+1af6:07dd	1af6:08c8	9bba	ds	Heavy Cruisers
+1af6:07dd	1af6:08e4	9bc9	ds	Carriers
+1af6:07dd	1af6:096a	9bd9	ds	Government Spending
+1af6:07dd	1af6:097d	9bd2	ds	Buying
+1af6:07dd	1af6:09bc	9bf5	ds	Selling
+1af6:07dd	1af6:09cf	9bed	ds	Selling
+1af6:07dd	1af6:0a05	ffea	?	P3└║
+1af6:07dd	1af6:0a0b	ffea	?	P3└║
+1af6:07dd	1af6:0a16	9b1c	?	÷\n
+1af6:07dd	1af6:0a4b	9bfd	ds	Item
+1af6:07dd	1af6:0acd	9c02	ds	Price
+1af6:07dd	1af6:0af7	9c08	ds	Owned
+1af6:07dd	1af6:0b33	9c0e	ds	Spending.Military
+1af6:07dd	1af6:0bcd	9c20	ds	Release Planets
+1af6:07dd	1af6:0c3c	9c30	ds	Sell
+1af6:07dd	1af6:0c64	9c35	ds	Operations
+1af6:07dd	1af6:0c8c	9c40	ds	Buy
+1af6:07dd	1af6:0cb4	9c44	ds	Operations
+1af6:07dd	1af6:0d45	9c51	ds	Quit
+1af6:07dd	1af6:0e51	ffc8	?	3└║
+1c59:0099	1c59:00f0	9d8f	ds	.\n
+1c59:0099	1c59:00f8	9d74	ds	FATAL ERROR: planet-index=
+1c59:0099	1c59:0115	9db2	ds	 ).\n
+1c59:0099	1c59:011d	9d92	ds	FATAL ERROR @Empire::Planets&( 
+1c59:0152	1c59:01f4	9dd2	ds	.\n
+1c59:0152	1c59:01fc	9db7	ds	FATAL ERROR: planet-index=
+1c59:0152	1c59:0219	9df4	ds	 ).\n
+1c59:0152	1c59:0221	9dd5	ds	FATAL ERROR @Empire::Planets( 
+1c59:028b	1c59:036c	ffea	?	P3└║
+1c59:0740	1c59:0791	9e83	ds	(unknown)
+1c59:0855	1c59:087f	0394	?	no-money
+1c59:0855	1c59:091a	ffea	?	P3└║
+1cf7:0009	1cf7:0092	a727	ds	  Help
+1cf7:0009	1cf7:00c8	a72e	ds	Alt-J = Shell, F1 = Help, F2 = Status
+1cf7:0009	1cf7:0102	a754	ds	, F5 = Return to BBS
+1cf7:0009	1cf7:0131	a769	ds	F7 = Subtract Time, F8 = Add Time
+1cf7:0009	1cf7:0147	a78b	ds	, F10 = Chat
+1cf7:0009	1cf7:016c	a798	ds	  Status: Overall
+1cf7:0009	1cf7:01fb	a7aa	ds	Efficiency:  
+1cf7:0009	1cf7:0255	a7b8	ds	  Score:  
+1cf7:0009	1cf7:02af	a7c3	ds	  Planets:  
+1cf7:0009	1cf7:0309	a7d0	ds	  Net Worth:  
+1cf7:0009	1cf7:03ae	a7df	ds	  Population:  
+1cf7:0009	1cf7:0406	a7ef	ds	  Money:  
+1cf7:0009	1cf7:046f	a7fa	ds	  Bank:  
+1cf7:0009	1cf7:04ed	a804	ds	  Status: Turn Information
+1cf7:0009	1cf7:056b	a81f	ds	Turn:  
+1cf7:0009	1cf7:05c2	a827	ds	  Turns Left:  
+1cf7:0009	1cf7:0631	a837	ds	This empire is currently in Protection
+1cf7:0009	1cf7:068e	a85e	ds	  Status: Planets
+1cf7:0009	1cf7:07b4	a898	ds	  
+1cf7:0009	1cf7:082b	a89b	ds	  Status: Military
+1cf7:0009	1cf7:08ba	a8ae	ds	Soldiers:  
+1cf7:0009	1cf7:0912	a8ba	ds	  Fighters:  
+1cf7:0009	1cf7:096a	a8c8	ds	  Defense Stations:  
+1cf7:0009	1cf7:09d3	a8de	ds	  Agents:  
+1cf7:0009	1cf7:0a44	a8ea	ds	Cruisers:  
+1cf7:0009	1cf7:0a9c	a8f6	ds	  Generals:  
+1cf7:0009	1cf7:0af4	a904	ds	  Carriers:  
+1cf7:0009	1cf7:0b5a	a912	ds	  Cmd. Ship:  
+1cf7:0009	1cf7:0bdc	a92b	ds	  [Recorded in SYSOP.LOG]
+1cf7:0009	1cf7:0be1	a921	ds	  Message
+1cf7:0009	1cf7:0cd9	ffc2	?	╟å\\ 
+1cf7:0009	1cf7:0cdc	ffc2	?	╟å\\ 
+1cf7:0009	1cf7:0ce3	ffc2	ds	╟å\\ 
+1cf7:0de8	1cf7:0f16	a950	ds	TL=
+1cf7:127b	1cf7:12ee	a955	ds	\nfailed:  
+1cf7:127b	1cf7:133a	a960	ds	out of memory
+1cf7:127b	1cf7:1352	a96e	ds	no such file or directory
+1cf7:127b	1cf7:1363	a9a2	ds	 - report to the Solar Realm
+1cf7:127b	1cf7:136c	a988	ds	internal SRE error SHELL@
+1cf7:127b	1cf7:1389	a9bf	ds	.\n
+1cf7:13a5	1cf7:13b2	1cf7	?	Armed Defense Pact
+1cf7:13a5	1cf7:13d5	1cf7	?	Armed Defense Pact
+1cf7:13a5	1cf7:13f8	1cf7	?	Armed Defense Pact
+1cf7:13a5	1cf7:141b	1cf7	?	Armed Defense Pact
+1cf7:13a5	1cf7:143e	1cf7	?	Armed Defense Pact
+1cf7:13a5	1cf7:1461	1cf7	?	Armed Defense Pact
+1cf7:13a5	1cf7:1477	ffea	?	P3└║
+1cf7:13a5	1cf7:1484	1cf7	?	Armed Defense Pact
+1cf7:13a5	1cf7:14a7	1cf7	?	Armed Defense Pact
+1cf7:13a5	1cf7:14ca	1cf7	?	Armed Defense Pact
+1cf7:13a5	1cf7:152f	a9c2	ds	Warning:  out of memory.  Could not install function keys as hotkeys.\n
+1cf7:1810	1cf7:1826	a945	ds	StrictTime
+1e7b:000f	1e7b:0039	b754	ds	TimeUp
+1e7b:000f	1e7b:0056	b75b	ds	Sorry, your time is up.  Please play again tomorrow!\n
+1e7b:008d	1e7b:00af	b79c	ds	You have less than 1 minute remaining in this door!\n
+1e7b:008d	1e7b:00b4	b791	ds	Warning:  
+1e7b:00fa	1e7b:011b	b7d1	ds	Collapse
+1e7b:00fa	1e7b:013c	b7da	ds	Your empire has collapsed because you have no planets left.\n
+1e7b:00fa	1e7b:0166	b817	ds	Abandone
+1e7b:00fa	1e7b:0187	b820	ds	Your people have abandoned you, and your empire has collapsed.\n
+1e7b:0197	1e7b:01d5	b860	ds	You do not have an empire.\n
+1e7b:0197	1e7b:0253	b87c	ds	Your empire no longer exists.\n
+1e7b:0197	1e7b:02f8	b89b	ds	This game is configured to be a local-only game.  Remote players are not allowed to play.\n
+1e7b:0197	1e7b:0311	b8f6	ds	\nYou are today's 
+1e7b:0197	1e7b:032e	b908	ds	Solar Master
+1e7b:0197	1e7b:038a	b915	ds	Planet Master
+1e7b:0197	1e7b:03e6	b923	ds	Weapons Master
+1e7b:0197	1e7b:0449	b958	ds	Personal 
+1e7b:0197	1e7b:044e	b932	ds	The Galactic Coordinator extends Its 
+1e7b:0197	1e7b:0485	b962	ds	The Galactic Coordinator sends the message:  
+1e7b:0197	1e7b:04b5	b9a0	ds	!\n
+1e7b:0197	1e7b:04ba	b990	ds	Congratulations
+1e7b:0197	1e7b:05aa	b9a3	ds	You have used all of your turns for today.\n\n
+1e7b:0197	1e7b:05cb	b9ec	ds	 days.\n
+1e7b:0197	1e7b:05d4	b9de	ds	 turns every 
+1e7b:0197	1e7b:05dd	b9d0	ds	(You receive 
+1e7b:0197	1e7b:062a	b9f4	ds	Continuing previously interrupted turn...\n
+1e7b:0731	1e7b:0a05	ba1f	ds	\nDo you wish to
+1e7b:0731	1e7b:0a24	ba2f	ds	 send an attack
+1e7b:0731	1e7b:0a44	ba3f	ds	 trade
+1e7b:0731	1e7b:0a64	ba46	ds	 send a message
+1e7b:0731	1e7b:0a87	ba56	ds	ttack,
+1e7b:0731	1e7b:0af4	ba5d	ds	rade,
+1e7b:0731	1e7b:0b61	ba6c	ds	essage,
+1e7b:0731	1e7b:0b6f	ba63	ds	 send a 
+1e7b:0731	1e7b:0bca	ba79	ds	one? 
+1e7b:0731	1e7b:0bd8	ba74	ds	 or 
+1e7b:0731	1e7b:0ed6	baa2	ds	Not yet installed\n
+1e7b:0f61	1e7b:1038	bac2	ds	 credits from the Galactic Coordinator!\n
+1e7b:0f61	1e7b:1043	bab5	ds	You receive 
+1e7b:10a2	1e7b:10ac	b73b	ds	System.SaveOften
+1e7b:10a2	1e7b:10c5	b74c	ds	Lottery
+1f8f:011a	1f8f:0236	c200	?	; operator *\n
+1f8f:011a	1f8f:0250	c200	?	; operator *\n
+1fd3:00f6	1fd3:013b	bb40	ds	%s
+206a:0498	206a:04a6	bc03	ds	mm/dd/yyyy
+206a:0498	206a:05ce	ffea	?	P3└║
+206a:0498	206a:05d1	ffea	?	P3└║
+206a:0498	206a:0628	ffea	?	P3└║
+2144:0234	2144:02e0	bd27	ds	File '%s' not openable for output.\n
+2144:0234	2144:02fd	bd4b	ds	Too many files open.  See manual.\n
+2144:06c4	2144:075f	bd6e	ds	Too many files open.  Try increasing FILES= in CONFIG.SYS.\n
+2144:0a56	2144:0ac2	bdaa	ds	File '%s' not openable.\n
+2144:0a56	2144:0ae0	bdc3	ds	Too many files open.  Try increasing FILES= in CONFIG.SYS.\n
+2144:0d28	2144:0e9b	bdff	ds	Error writing to file '%s', disk full?\n
+2256:00bb	2256:0126	0960	?	 lost 
+229f:02ec	229f:067d	ffea	?	P3└║
+229f:02ec	229f:0985	be67	ds	000
+229f:02ec	229f:099d	be6b	ds	000000
+229f:02ec	229f:09b5	be72	ds	000000000
+229f:02ec	229f:0a14	ff70	?	ìå4∙PÜw
+229f:02ec	229f:0a44	ffea	?	P3└║
+229f:02ec	229f:0a4f	ffea	?	P3└║
+229f:02ec	229f:0a6d	ffea	?	P3└║
+229f:130c	229f:131b	be7c	ds	(NULL POINTER!!!)
+229f:1664	229f:166d	be8e	ds	04261537
+229f:1664	229f:1684	ffea	?	P3└║
+229f:182e	229f:18ed	be97	ds	\r\n
+229f:182e	229f:19ba	be9a	ds	\r\n
+229f:182e	229f:1b60	bea1	ds	\r\n
+229f:182e	229f:1cc1	bea4	ds	\r\n
+247e:0285	247e:0337	bf1d	ds	\e[
+247e:03e9	247e:0465	bf20	ds	Hangup?\n
+247e:04d9	247e:04f8	bf33	ds	\e[D
+247e:04d9	247e:069c	bf3c	ds	\nBreak out of Program?  [y/N]
+247e:04d9	247e:079a	bf5a	ds	\nStop Program?  [y/N]
+247e:04d9	247e:0ab4	ffc8	?	3└║
+247e:04d9	247e:0b1c	ffc8	?	3└║
+247e:04d9	247e:0bbf	bfe4	ds	 seconds»\n
+247e:04d9	247e:0bd2	bfd4	ds	: no input for 
+247e:10a7	247e:116c	bfff	ds	: could not write character»\n
+247e:11d7	247e:1243	c022	ds	PAUSED
+247e:11d7	247e:1248	c01d	ds	░▒▓█
+247e:11d7	247e:129a	c02e	ds	  
+247e:11d7	247e:129f	c029	ds	█▓▒░
+247e:11d7	247e:12db	c044	ds	  
+247e:11d7	247e:12e0	c041	ds	──
+247e:11d7	247e:12e5	c03e	ds	──
+247e:11d7	247e:12ea	c037	ds	Paused
+247e:11d7	247e:12ef	c034	ds	──
+247e:11d7	247e:12f4	c031	ds	──
+247e:1627	247e:163a	c063	ds	INTERRUPT
+247e:16ec	247e:16ff	c06d	ds	GAME TERMINATED
+247e:1809	247e:186f	bf29	ds	UserBreak
+2617:000e	2617:0172	c0f4	ds	0123456789;ABCDfHJKmsu
+2617:000e	2617:01a1	c10b	ds	ABCDfHJKmsu
+2617:094b	2617:09a5	c11a	ds	\r\n
+26f2:015f	26f2:01d4	c136	ds	\n\nError:  out of memory\n
+26f2:046b	26f2:0478	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+2858:0306	2858:036b	c176	ds	%s
+28b5:011e	28b5:02b8	c18a	ds	%c
+28b5:011e	28b5:0346	c18d	ds	%c
+28ec:037f	28ec:0383	c1c8	ds	.\n
+28ec:037f	28ec:038b	c1c4	ds	]: 
+28ec:037f	28ec:0393	c1c1	ds	..
+28ec:037f	28ec:03a1	c1a0	ds	:  Array bounds error:  objsize=
+28ec:0405	28ec:040c	c1cb	ds	:  Null pointer deferences:  objsize=
+28ec:0405	28ec:0442	c1f1	ds	; operator ->\n
+28ec:0405	28ec:0453	c200	ds	; operator *\n
+2932:0467	2932:0562	ffea	?	P3└║
+2932:0467	2932:05ba	c22b	ds	NO
+2932:08a0	2932:08cb	c218	ds	RESOURCE.
+2932:08a0	2932:08f7	c22f	ds	RESOURCE.DAT
+2932:08a0	2932:0903	c23c	ds	RESOURCE.DEF
+2932:0912	2932:0973	c249	ds	#EOF
+2932:0912	2932:0a05	ffea	?	P3└║
+2932:0912	2932:0a88	ffea	?	P3└║
+2932:0af0	2932:0bc8	c24e	ds	true
+2932:0af0	2932:0bf8	c255	ds	on
+2932:0af0	2932:0c10	c258	ds	yes
+2a0c:0904	2a0c:094d	c269	ds	#<error>
+2a0c:0904	2a0c:0ada	c272	ds	 )
+2a0c:0904	2a0c:0ae0	c275	ds	#<garbage>
+2a0c:0b1b	2a0c:0b72	ffea	?	P3└║
+2a0c:0b1b	2a0c:0b8c	ffea	?	P3└║
+2a0c:0b1b	2a0c:0b94	ffea	?	P3└║
+2ade:08e6	2ade:0975	0140	ds	Your 
+2ade:0d86	2ade:0db2	3d00	?	Food is in 
+2ade:0d86	2ade:0dbc	4400	?	 Tried to create object of type 
+2ade:0ec8	2ade:0f1a	f000	?	ìFåPÜw
+2ade:0ec8	2ade:0f41	4310	?	You lost 
+3ab6:0000	3ab6:000a	0099	ds	hint
+3ab6:0000	3ab6:0068	010f	ds	 megatons.
+3ab6:0000	3ab6:0073	00e2	ds	 megatons of food, and your empire requires 
+3ab6:0000	3ab6:007e	00b9	ds	 reports that your food planets produce 
+3ab6:0000	3ab6:0083	00a4	ds	Agricultural Advisor
+3ab6:0000	3ab6:0088	009e	ds	Your 
+3ab6:0000	3ab6:0108	ffea	?	P3└║
+3ab6:0000	3ab6:0145	0135	ds	 years.
+3ab6:0000	3ab6:0149	ffea	ds	P3└║
+3ab6:0000	3ab6:014d	011a	ds	  Your food will last for 
+3ab6:0000	3ab6:0182	013d	ds	\n\n
+3ab6:0000	3ab6:01c8	0157	ds	 is not in her office.  Her employees say that she is out playing tennis, and she will be back shortly.\n\n
+3ab6:0000	3ab6:01cd	0146	ds	Economic Advisor
+3ab6:0000	3ab6:01d2	0140	ds	Your 
+3ab6:0000	3ab6:020a	0210	ds	 credits per planet (profit).
+3ab6:0000	3ab6:021c	01d8	ds	's report states that your empire has an efficiency of 
+3ab6:0000	3ab6:0221	01c7	ds	Economic Advisor
+3ab6:0000	3ab6:0226	01c1	ds	Your 
+3ab6:0000	3ab6:0297	022e	ds	  Congratulations!
+3ab6:0000	3ab6:02be	0241	ds	  That is a respectable amount of profit.  You are a wise ruler!
+3ab6:0000	3ab6:02e4	0282	ds	  This is not very good for your empire!!!
+3ab6:0000	3ab6:0367	02ad	ds	  In her opinion, you have too few money-producing planets.
+3ab6:0000	3ab6:03ce	02e9	ds	  She thinks that you tax your people too much.
+3ab6:0000	3ab6:0432	0319	ds	  She thinks that you should tax your people to raise revenue for the empire.
+3ab6:0000	3ab6:0441	0367	ds	\n\n
+3ab6:0000	3ab6:0460	036a	ds	hint-small-empire
+3ab6:0000	3ab6:0481	037c	ds	no-planets
+3ab6:0000	3ab6:04bc	0387	ds	almost-ready
+3ab6:0000	3ab6:053f	0394	ds	no-money
+3ab6:0000	3ab6:057b	039d	ds	command-ship
+3ab6:0000	3ab6:05b9	03aa	ds	covert-agents
+3ab6:0000	3ab6:0646	0442	ds	 to battle.\n\n
+3ab6:0000	3ab6:0664	041c	ds	 soldiers and your generals can lead 
+3ab6:0000	3ab6:0676	03da	ds	 asks you to buy more generals to command your forces.  You have 
+3ab6:0000	3ab6:067b	03be	ds	Chief of Military Maneuvers
+3ab6:0000	3ab6:0680	03b8	ds	Your 
+3ab6:0000	3ab6:0765	04da	ds	 to battle.\n\n
+3ab6:0000	3ab6:0783	04b4	ds	 fighters and your carriers can take 
+3ab6:0000	3ab6:0795	0472	ds	 asks you to buy more carriers to carry your fighters.  You have 
+3ab6:0000	3ab6:079a	0456	ds	Chief of Military Maneuvers
+3ab6:0000	3ab6:079f	0450	ds	Your 
+3ab6:0000	3ab6:0826	050a	ds	 asks you if you have any asprin.  He seems to be ill.\n\n
+3ab6:0000	3ab6:082b	04ee	ds	Chief of Military Maneuvers
+3ab6:0000	3ab6:0830	04e8	ds	Your 
+3ab6:0000	3ab6:090d	ffea	?	P3└║
+3ab6:0000	3ab6:0939	ffea	ds	P3└║
+3ab6:0000	3ab6:0944	0592	ds	.\n\n
+3ab6:0000	3ab6:0948	ffea	?	P3└║
+3ab6:0000	3ab6:0958	055f	ds	 reports that your covert agent / planet ratio is 
+3ab6:0000	3ab6:095d	0549	ds	Chief of Intelligence
+3ab6:0000	3ab6:0962	0543	ds	Your 
+3ab6:0000	3ab6:0a0d	05de	ds	favorably upon you.\n\n
+3ab6:0000	3ab6:0a27	05da	ds	un
+3ab6:0000	3ab6:0a31	05af	ds	 says that the Galactic Coordinator looks 
+3ab6:0000	3ab6:0a36	059c	ds	Chief of Relations
+3ab6:0000	3ab6:0a3b	0596	ds	Your 
+3ab6:0000	3ab6:0a8c	05f4	ds	insurgency
+3ab6:0000	3ab6:0ac7	05ff	ds	tax-rate
+3ab6:0000	3ab6:0b03	0608	ds	soldiers
+3ab6:0000	3ab6:0b3f	0611	ds	defense-stations
+3ab6:0000	3ab6:0b7b	0622	ds	pollution
+3ab6:0000	3ab6:0bb3	062c	ds	lottery
+3ab6:0000	3ab6:0bef	0634	ds	research
+3b7a:023b	3b7a:026b	067f	ds	WinWar
+3b7a:023b	3b7a:0291	0686	ds	You have won the battle!\n\n
+3b7a:023b	3b7a:02a0	06ae	ds	 credits
+3b7a:023b	3b7a:02ab	06a1	ds	You capture 
+3b7a:023b	3b7a:02ea	06bd	ds	 planets
+3b7a:023b	3b7a:02f5	06b7	ds	 and 
+3b7a:023b	3b7a:0315	06c6	ds	.\n\n
+3b7a:0325	3b7a:0376	ffc8	?	3└║
+3b7a:0325	3b7a:03b0	06ca	ds	fighter
+3b7a:0325	3b7a:03dd	06d2	ds	carrier
+3b7a:0325	3b7a:040a	06da	ds	soldier
+3b7a:0325	3b7a:0437	06e2	ds	general
+3b7a:0325	3b7a:0464	06ea	ds	heavy cruiser
+3b7a:0325	3b7a:0491	06f8	ds	light cruiser
+3b7a:0325	3b7a:04d1	0706	ds	mothership
+3b7a:0325	3b7a:04fd	0711	ds	You have 
+3b7a:0325	3b7a:0620	071b	ds	  You do not have enough
+3b7a:0325	3b7a:0648	0734	ds	 generals
+3b7a:0325	3b7a:0689	073e	ds	 and
+3b7a:0325	3b7a:06b1	0743	ds	 carriers
+3b7a:0325	3b7a:06f2	074d	ds	 to lead all your forces into battle.
+3b7a:0325	3b7a:070e	0773	ds	Take how many soldiers?  
+3b7a:0325	3b7a:0746	078d	ds	Take how many fighters?  
+3b7a:0325	3b7a:077e	07a7	ds	Take how many light cruisers?  
+3b7a:0325	3b7a:07b6	07c7	ds	Take how many heavy cruisers?  
+3b7a:0325	3b7a:0805	ffea	?	P3└║
+3b7a:0325	3b7a:081d	ffea	?	P3└║
+3b7a:0325	3b7a:0843	07e7	ds	ABORTED
+3b7a:0325	3b7a:0d67	080e	ds	 heavy cruisers.  
+3b7a:0325	3b7a:0d72	07ff	ds	 soldiers and 
+3b7a:0325	3b7a:0d7d	07ef	ds	's allies send 
+3b7a:0325	3b7a:0ed1	0821	ds	 soldiers are drafted.  
+3b7a:0325	3b7a:0f77	ffea	?	P3└║
+3b7a:0325	3b7a:0fe0	ff70	?	ìå4∙PÜw
+3b7a:0325	3b7a:1017	ffea	?	P3└║
+3b7a:0325	3b7a:10c3	ff70	?	ìå4∙PÜw
+3b7a:0325	3b7a:1138	ff70	?	ìå4∙PÜw
+3b7a:0325	3b7a:1193	ff70	?	ìå4∙PÜw
+3b7a:0325	3b7a:11fb	ff70	?	ìå4∙PÜw
+3b7a:0325	3b7a:128f	ff70	?	ìå4∙PÜw
+3b7a:0325	3b7a:1309	ff70	?	ìå4∙PÜw
+3b7a:0325	3b7a:1364	ff70	?	ìå4∙PÜw
+3b7a:0325	3b7a:13cc	ff70	?	ìå4∙PÜw
+3b7a:0325	3b7a:1407	ffea	?	P3└║
+3b7a:0325	3b7a:14be	ffea	?	P3└║
+3b7a:0325	3b7a:15e8	ffc8	?	3└║
+3b7a:0325	3b7a:189f	083a	ds	Player::ConventionalAttack() - pl/planets incorrect assignment.\n
+3b7a:0325	3b7a:20f5	087c	ds	soldier
+3b7a:0325	3b7a:211b	0884	ds	fighter
+3b7a:0325	3b7a:2141	088c	ds	light cruiser
+3b7a:0325	3b7a:2167	089a	ds	heavy cruiser
+3b7a:0325	3b7a:218d	08a8	ds	general
+3b7a:0325	3b7a:21b3	08b0	ds	carrier
+3b7a:0325	3b7a:2216	ffc2	?	╟å\\ 
+3b7a:0325	3b7a:227f	08b8	ds	soldier
+3b7a:0325	3b7a:228e	ffc2	ds	╟å\\ 
+3b7a:0325	3b7a:22a5	08c0	ds	defense station
+3b7a:0325	3b7a:22cb	08d0	ds	light cruiser
+3b7a:0325	3b7a:22f1	08de	ds	heavy cruiser
+3b7a:0325	3b7a:23eb	ffc2	?	╟å\\ 
+3b7a:0325	3b7a:2551	091e	ds	 heavy cruisers.
+3b7a:0325	3b7a:255e	090f	ds	 soldiers and 
+3b7a:0325	3b7a:256b	0904	ds	 and lost 
+3b7a:0325	3b7a:2570	08fa	ds	 against 
+3b7a:0325	3b7a:2575	08ec	ds	You defended 
+3b7a:0325	3b7a:275b	ffc2	?	╟å\\ 
+3b7a:0325	3b7a:282c	ff60	?	╪6â?
+3b7a:0325	3b7a:286a	092f	ds	LoseWar
+3b7a:0325	3b7a:2891	0937	ds	You have lost the battle.\n
+3b7a:0325	3b7a:28a0	095c	ds	.  
+3b7a:0325	3b7a:28aa	0952	ds	You lost 
+3b7a:0325	3b7a:28ca	0967	ds	.\n
+3b7a:0325	3b7a:28d4	0960	ds	 lost 
+3b7a:0325	3b7a:29b2	096a	ds	 is completely destroyed!!!\n
+3e40:0000	3e40:0016	09a6	ds	You are not allowed to visit the bank in the unregistered versions!\n
+3e40:0000	3e40:0093	09eb	ds	\nWelcome to 
+3e40:0000	3e40:02d9	0a02	ds	 credits, and 
+3e40:0000	3e40:02eb	09f8	ds	You have 
+3e40:0000	3e40:0341	0a11	ds	 credits in the bank.\n
+3e40:0000	3e40:037e	0a3c	ds	 credits.\n
+3e40:0000	3e40:0399	0a28	ds	you have a loan of 
+3e40:0000	3e40:03e3	0a47	ds	ithdraw, 
+3e40:0000	3e40:0442	0a59	ds	oan, 
+3e40:0000	3e40:0450	0a51	ds	Take a 
+3e40:0000	3e40:04bc	0a5f	ds	nvest, 
+3e40:0000	3e40:0519	0a67	ds	onds, 
+3e40:0000	3e40:0576	0a6e	ds	eposit, or 
+3e40:0000	3e40:05d3	0a7a	ds	uit?  
+3e40:0000	3e40:0640	0a81	ds	QDWLBIS
+3e40:0000	3e40:06c4	0a89	ds	See Investments
+3e40:0000	3e40:06fb	0a99	ds	Invest
+3e40:0000	3e40:073d	0aa0	ds	Deposit
+3e40:0000	3e40:07e3	03be	ds	Chief of Military Maneuvers
+3e40:0000	3e40:07e9	0aa8	ds	At a 
+3e40:0000	3e40:0823	0ae8	ds	MAX=
+3e40:0000	3e40:082b	0aae	ds	% daily interest rate,\nhow much do you wish to deposit?  
+3e40:0000	3e40:0890	0afe	ds	 credits at a 
+3e40:0000	3e40:08ab	0aed	ds	You have loaned 
+3e40:0000	3e40:08e0	0b0d	ds	% annual interest rate.\n
+3e40:0000	3e40:08e7	03be	ds	Chief of Military Maneuvers
+3e40:0000	3e40:0916	0b26	ds	How much do you wish to pay back?  
+3e40:0000	3e40:099c	0b4a	ds	Bonds
+3e40:0000	3e40:09ff	0b50	ds	Withdraw
+3e40:0000	3e40:0a34	0b7d	ds	MAX=
+3e40:0000	3e40:0a3c	0b59	ds	How much do you wish to withdraw?  
+3e40:0000	3e40:0b53	0ba6	ds	, so some money will have to stay in the bank.]\n
+3e40:0000	3e40:0b60	0b82	ds	[SRE can only handle numbers up to 
+3e40:0000	3e40:0be1	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+3e40:0000	3e40:0c00	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+3e40:0000	3e40:0cb0	0bd7	ds	Loan
+3e40:0000	3e40:0cef	0bdc	ds	Your credit is overdrawn.\n
+3e40:0000	3e40:0dbe	0bf7	ds	This bank rewards environmentalists who have set up anti-pollution planets; you have a better credit rating with us.\n
+3e40:0000	3e40:0de7	03be	ds	Chief of Military Maneuvers
+3e40:0000	3e40:0ded	0c6d	ds	At a 
+3e40:0000	3e40:0e1b	0c73	ds	% annual interest rate,\nhow much do you wish to borrow?  
+3e40:0000	3e40:0e36	0cad	ds	MAX=
+3e40:0000	3e40:0ed4	0cc7	ds	 finance charge.\n
+3e40:0000	3e40:0eee	03be	?	Chief of Military Maneuvers
+3e40:0000	3e40:0eff	0cb2	ds	That will require a 
+3e40:0000	3e40:0f49	03be	?	Chief of Military Maneuvers
+3e40:0000	3e40:0f64	0cf0	ds	 credits.\n
+3e40:0000	3e40:0f6f	0cd9	ds	The yearly payment is 
+3e40:0000	3e40:0fa4	0cfb	ds	Are you sure you want a loan
+3e40:0000	3e40:1002	0d18	ds	The bank is unable to find the full sum of money for loan.\n
+3e40:0000	3e40:1036	03be	?	Chief of Military Maneuvers
+3e40:0000	3e40:1052	ffc8	?	3└║
+3e40:0000	3e40:1058	ffc8	?	3└║
+3e40:0000	3e40:109b	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+3e40:0000	3e40:10bb	03be	?	Chief of Military Maneuvers
+3e40:0000	3e40:10d8	ffc2	?	╟å\\ 
+3e40:0000	3e40:10de	ffc2	?	╟å\\ 
+3e40:0000	3e40:1123	03be	?	Chief of Military Maneuvers
+3e40:0000	3e40:11a2	0d59	ds	\n\n
+3e40:0000	3e40:11a7	0d54	ds	Quit
+3e40:11cd	3e40:11d8	0995	ds	Bank.Investments
+3f61:00cb	3f61:0130	0d6e	ds	demolished your empire and spread terror throughout the land!
+3f61:00cb	3f61:0148	0dac	ds	invaded your empire and caused devastation!
+3f61:00cb	3f61:0160	0dd8	ds	caused considerable damage to your land in a fierce attack.
+3f61:00cb	3f61:0178	0e14	ds	attacked you and defeated your forces.
+3f61:00cb	3f61:0190	0e3b	ds	attacked but was repelled by your forces.
+3f61:00cb	3f61:01a8	0e65	ds	attempted an invasion but was unable to penetrate your defenses.
+3f61:00cb	3f61:01ae	0ea6	ds	made a feeble attempt to invade your lands.
+3f61:0209	3f61:0277	ffea	?	P3└║
+3f61:0209	3f61:028e	ffea	ds	P3└║
+3f61:0209	3f61:02e6	0ed2	ds	 pulverized
+3f61:0209	3f61:02fd	0ede	ds	 devastated
+3f61:0209	3f61:0314	0eea	ds	 demolished
+3f61:0209	3f61:032b	0ef6	ds	 invaded
+3f61:0209	3f61:033c	0eff	ds	 defeated
+3f61:0209	3f61:034d	0f09	ds	 completely destroyed
+3f61:0209	3f61:036a	0f1f	ds	 a
+3f61:0209	3f61:037c	0f22	ds	 unsuccessfully attacked
+3f61:0209	3f61:041c	0f3b	ds	 a
+3f61:0209	3f61:048c	0f3e	ds	 smaller
+3f61:0209	3f61:04ed	0f47	ds	 larger
+3f61:0209	3f61:04fe	0f4f	ds	nother
+3f61:0209	3f61:050d	0f56	ds	 empire.\n
+3f61:0209	3f61:0570	0f60	ds	.\n
+3fc0:0000	3fc0:01a4	0fae	ds	 comes to chat with you!\n
+3fc0:0000	3fc0:01bf	0fd5	ds	ESC to exit\nCONTROL-P + a number to change colors\n
+3fc0:0000	3fc0:01c4	0fc8	ds	Chat mode:  
+3fc0:0000	3fc0:0484	100e	ds	\nChat mode ended.\n
+4017:0000	4017:0017	1083	ds	COM
+4017:0000	4017:00da	ffea	?	P3└║
+4017:0000	4017:0136	ffea	?	P3└║
+4017:0000	4017:0153	ffea	?	P3└║
+4017:01dc	4017:01ea	1088	ds	SpecialEffects
+4017:01dc	4017:01fc	10a5	ds	Direct
+4017:01dc	4017:0201	1097	ds	Display.Video
+4017:01dc	4017:0219	10ac	ds	Display.VGA
+4017:01dc	4017:0231	10b8	ds	System.Multitasker
+4017:01dc	4017:0249	10cb	ds	System.Fossil
+4017:01dc	4017:0261	10d9	ds	BIOS
+4017:01dc	4017:02a8	10de	ds	Direct
+4017:01dc	4017:02c0	10e5	ds	BIOS
+4017:01dc	4017:0320	10ea	ds	Output.Comma
+4017:01dc	4017:038f	10f7	ds	Output.Time.Separator
+4017:01dc	4017:03e4	110e	ds	Output.Time.24Hour
+4017:01dc	4017:0418	1121	ds	Experimental multitasking system time-slicer-giver-upper enabled.\n
+4017:01dc	4017:042d	1164	ds	DESQview = 
+4017:01dc	4017:0449	1170	ds	\nMS-Windows = 
+4017:01dc	4017:0510	117f	ds	Display.Border
+4017:0603	4017:0611	118e	ds	/?
+4017:0603	4017:0631	1191	ds	SRE-command-line-options
+4017:0603	4017:0656	11aa	ds	HELP
+4017:0603	4017:066c	11af	ds	Help
+4017:0603	4017:068c	11b5	ds	CreateINSTRUCTIONS
+4017:0603	4017:06a5	11c8	ds	Creating Instructions Files
+4017:0603	4017:06be	11e6	ds	Text/Player.ANS
+4017:0603	4017:06d9	11f6	ds	Text/Player.MSG
+4017:0603	4017:06f2	1206	ds	Text/Player.TXT
+4017:0603	4017:070d	1216	ds	Text/Player.MSG
+4017:0603	4017:0734	1226	ds	Game.Log
+4017:078a	4017:0795	1230	ds	Text/Lockout.LST
+4017:078a	4017:07d6	1241	ds	Lockout
+4017:078a	4017:07f8	1249	ds	You are not to play this game.\n
+409b:0000	409b:00f0	1273	ds	FAIR
+409b:0000	409b:0114	1278	ds	NONEXISTENT
+409b:0000	409b:0129	1284	ds	VERY SLIM
+409b:0000	409b:013e	128e	ds	SLIM
+409b:0000	409b:0145	1293	ds	UNFAVORABLE
+409b:0000	409b:015a	129f	ds	ALMOST CERTAIN
+409b:0000	409b:016f	12ae	ds	FAIRLY GOOD
+409b:0000	409b:0185	12ba	ds	GOOD
+409b:0000	409b:018d	12bf	ds	FAVORABLE
+409b:033d	409b:04c8	12c9	ds	But you have already performed covert ops with that empire!  Limit one empire per 
+409b:033d	409b:04e9	131c	ds	turn.\n
+409b:033d	409b:04ef	1323	ds	day.\n
+409b:084d	409b:086d	1329	ds	You cannot afford that.\n
+409b:084d	409b:08c3	1357	ds	.\n
+409b:084d	409b:08ed	1342	ds	Chance of success:  
+409b:084d	409b:093d	135a	ds	Do you want to continue
+409b:09b3	409b:09b7	137c	ds	 credits and 
+409b:09b3	409b:09c9	1372	ds	You have 
+409b:09b3	409b:09fe	138a	ds	 covert agent
+409b:09b3	409b:0a59	1398	ds	.\nWhat would you like to do?  
+409b:0a6d	409b:0a77	13b7	ds	Your covert agent was caught and was publicly executed!\n
+409b:0a6d	409b:0a9e	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+409b:0a6d	409b:0aaa	ff60	?	╪6â?
+409b:0a6d	409b:0aaa	4e20	?	!!!\n
+409b:0a6d	409b:0ada	ff70	?	ìå4∙PÜw
+409b:0a6d	409b:0b1d	13f7	ds	Covert Operations
+409b:0a6d	409b:0b30	13f0	ds	Covert
+409b:0a6d	409b:0b82	1409	ds	Send spy
+409b:0a6d	409b:0bb8	1412	ds	Insurgent aid
+409b:0a6d	409b:0be0	1420	ds	Set up
+409b:0a6d	409b:0c08	1427	ds	Support dissension
+409b:0a6d	409b:0c30	143a	ds	Demoralize troops
+409b:0a6d	409b:0c58	144c	ds	Bombing operations
+409b:0a6d	409b:0c80	145f	ds	Infiltration
+409b:0a6d	409b:0cba	146c	ds	Take hostages
+409b:0a6d	409b:0ce2	147a	ds	Bribe spy
+409b:0a6d	409b:0da5	ffea	?	P3└║
+432e:0000	432e:0004	1adf	ds	Your Intelligence Agency has determined that at least one covert agent 
+432e:0000	432e:0013	1b27	ds	is actually a double-spy, spying for another empire.\n
+432e:0000	432e:0022	1b67	ds	 credits.\n
+432e:0000	432e:0034	1b5d	ds	You have 
+432e:006f	432e:0236	1b72	ds	TwoTimer
+432e:006f	432e:02d1	1b85	ds	ALERT!  Double Agents
+432e:006f	432e:02e4	1b7b	ds	DoubleSpy
+432e:006f	432e:0333	1b9b	ds	Find a double-spy
+432e:006f	432e:035a	1bad	ds	Eliminate all spies
+432e:006f	432e:0381	1bc1	ds	Bribe a double spy
+432e:006f	432e:03a8	1bd4	ds	Ignore this threat
+432e:006f	432e:0483	1be8	ds	You can not afford to do that!\n
+43df:0000	43df:0034	1d7d	ds	\e[0m\e[2J
+43df:00da	43df:010c	1d86	ds	Title
+43df:00da	43df:0132	1d8c	ds	SRE:II 
+43df:00da	43df:0236	1d94	ds	\nReleased on 
+43df:00da	43df:0245	1dae	ds	17:40:37
+43df:00da	43df:024d	1da2	ds	Mar 07 1995
+43df:00da	43df:02dd	1db7	ds	Solar Realms Elite for DOS
+43df:00da	43df:02fa	1dd2	ds	Interstellar Imperialists
+43df:00da	43df:0317	1dec	ds	By
+43df:00da	43df:0334	1def	ds	Amit Patel
+43df:00da	43df:0351	1dfa	ds	at The Solar Realm
+43df:00da	43df:037e	1e0d	ds	Version 
+43df:00da	43df:03a7	1e16	ds	: released on Mar 07 1995·17:40:37
+43df:042c	43df:04bc	1e4e	ds	 «
+43df:042c	43df:04e9	1e51	ds	SRE 
+43df:042c	43df:0559	1e56	ds	»  
+43df:042c	43df:058d	1e5a	ds	Unknown 
+43df:042c	43df:05c1	1e63	ds	LOCAL 
+43df:042c	43df:05f2	1e6e	ds	: 
+43df:042c	43df:05fb	1e6a	ds	COM
+43df:042c	43df:0647	1e71	ds	/Lock=
+43df:042c	43df:0664	1e78	ds	 (fossil)
+43df:042c	43df:07e0	1e82	ds	 ▌
+43df:042c	43df:0809	1e85	ds	F1 = Help
+43df:08a4	43df:08c5	1e8f	ds	.ANS
+43df:08a4	43df:08f3	1e94	ds	.MSG
+43df:08a4	43df:0921	1e99	ds	.TXT
+43df:0aa1	43df:0aaf	1e9e	ds	Screens/
+43df:0b60	43df:0b98	1ebf	ds	?  
+43df:0b60	43df:0bf9	1ec3	ds	/0
+43df:0b60	43df:0c33	1ec6	ds	/1
+43df:0b60	43df:0c73	1ec9	ds	y/n
+43df:0b60	43df:0c8a	1ecd	ds	Y/n
+43df:0b60	43df:0c9b	1ed1	ds	y/N
+43df:0b60	43df:0caa	1ed5	ds	  
+43df:0b60	43df:0ef4	1ee7	ds	Yes
+43df:0b60	43df:0f05	1eeb	ds	No
+43df:0fbe	43df:0fc7	1e39	ds	StatusBar.Game.Name
+43df:0fbe	43df:0fdf	1ea7	ds	Output.InternationalAsk
+44e1:0000	44e1:018e	ffea	?	P3└║
+44e1:0000	44e1:025a	ffea	?	P3└║
+44e1:0000	44e1:02af	1ef1	ds	 troops desert you.\n
+44e1:0000	44e1:02f1	1f06	ds	 generals leave your army.\n
+44e1:0000	44e1:0333	1f22	ds	 fighters decay due to lack of maintainance funds.\n
+44e1:0000	44e1:0375	1f56	ds	 heavy cruisers decompose due to lack of funds.\n
+44e1:0000	44e1:037c	ffea	ds	P3└║
+44e1:0000	44e1:03b7	1f87	ds	 light cruisers fail to work due to lack of proper maintenance.\n
+44e1:0000	44e1:03f9	1fc8	ds	 defense stations fall into ruins.\n
+44e1:0000	44e1:043b	1fec	ds	 carriers are no longer functional.\n
+44e1:04f2	44e1:05fa	ffea	?	P3└║
+44e1:04f2	44e1:068e	ffea	?	P3└║
+44e1:04f2	44e1:06c2	2011	ds	soldier
+44e1:04f2	44e1:06e8	2019	ds	fighter
+44e1:04f2	44e1:070e	2021	ds	defense station
+44e1:04f2	44e1:0734	2031	ds	light cruiser
+44e1:04f2	44e1:075a	203f	ds	heavy cruiser
+44e1:04f2	44e1:0780	204d	ds	general
+44e1:04f2	44e1:07a6	2055	ds	carrier
+44e1:04f2	44e1:07b4	ffea	?	P3└║
+44e1:07cc	44e1:0800	ffea	?	P3└║
+44e1:07cc	44e1:08a4	01c7	?	Economic Advisor
+44e1:07cc	44e1:08c0	ffc2	?	╟å\\ 
+44e1:07cc	44e1:09a9	ffea	?	P3└║
+44e1:07cc	44e1:0a34	205e	ds	minor
+44e1:07cc	44e1:0a4c	2064	ds	small
+44e1:07cc	44e1:0a64	206a	ds	large
+44e1:07cc	44e1:0a7c	2070	ds	major
+44e1:07cc	44e1:0a86	2076	ds	disastrous
+44e1:07cc	44e1:0a8e	2081	ds	money
+44e1:07cc	44e1:0a9d	2087	ds	unemployment
+44e1:07cc	44e1:0b86	ffc2	?	╟å\\ 
+44e1:07cc	44e1:0c66	2095	ds	food
+44e1:07cc	44e1:0c7c	209a	ds	inconsequential
+44e1:07cc	44e1:0c94	20aa	ds	minor
+44e1:07cc	44e1:0c9e	20b0	ds	major
+44e1:07cc	44e1:0cad	20b6	ds	food shortages
+44e1:07cc	44e1:0d1d	20e6	ds	, but your officials prevent a civil war from breaking out.
+44e1:07cc	44e1:0d28	20c5	ds	Your people are in riots due to 
+44e1:07cc	44e1:0d5f	212e	ds	 million people were killed in the riots.
+44e1:07cc	44e1:0d6a	2122	ds	  However, 
+44e1:07cc	44e1:0dea	2158	ds	CivilWar
+44e1:07cc	44e1:0e12	ffea	ds	P3└║
+44e1:07cc	44e1:0e19	21a0	ds	 planets (total 
+44e1:07cc	44e1:0e23	2196	ds	You lose 
+44e1:07cc	44e1:0e28	2193	ds	!\n
+44e1:07cc	44e1:0e2d	2188	ds	 CIVIL WAR
+44e1:07cc	44e1:0e38	216a	ds	, your empire plunges into a 
+44e1:07cc	44e1:0e43	2161	ds	Without 
+44e1:07cc	44e1:0f03	21b7	ds	 million people
+44e1:07cc	44e1:0f0e	21b1	ds	 and 
+44e1:07cc	44e1:0f43	21c7	ds	.\n
+44e1:07cc	44e1:0f77	21ca	ds	 has suffered a major civil war!\n
+44e1:07cc	44e1:0fdd	ffc8	?	3└║
+44e1:07cc	44e1:0ff4	ffc8	ds	3└║
+44e1:07cc	44e1:100f	21fb	ds	.\n
+44e1:07cc	44e1:1019	21ec	ds	You also lose 
+44e1:07cc	44e1:106e	21fe	ds	civil-war
+44e1:07cc	44e1:1074	2208	ds	Display hints to avoid civil wars
+44e1:07cc	44e1:10ab	222a	ds	general
+44e1:07cc	44e1:10f7	2232	ds	tourism
+44e1:07cc	44e1:1151	223a	ds	Also, tourism profits decrease when you have pollution caused by petroleum planets.
+44e1:07cc	44e1:1160	228e	ds	\n\n
+44e1:07cc	44e1:11ac	2291	ds	long-term-food
+44e1:07cc	44e1:11d9	22a0	ds	continuous
+44e1:07cc	44e1:120d	22ab	ds	loan
+44e1:07cc	44e1:1237	22b0	ds	\n\nHope this helps!\n\n
+44e1:07cc	44e1:130d	22c5	ds	The Galactic Coordinator offers to give you some funds to recover from the civil war.  
+44e1:07cc	44e1:131c	231d	ds	Do you accept
+44e1:07cc	44e1:133d	ffc2	?	╟å\\ 
+44e1:07cc	44e1:1360	ffc2	?	╟å\\ 
+44e1:07cc	44e1:1387	ffc2	?	╟å\\ 
+44e1:07cc	44e1:1394	ffc2	?	╟å\\ 
+44e1:07cc	44e1:139a	ffc2	?	╟å\\ 
+44e1:07cc	44e1:13bc	2338	ds	 credits.\n
+44e1:07cc	44e1:13c0	ffc2	ds	╟å\\ 
+44e1:07cc	44e1:13c7	232b	ds	You receive 
+44e1:07cc	44e1:13fe	2343	ds	The Galactic Coordinator wishes you luck in rebuilding your empire!\n
+4629:0000	4629:042c	ffc8	?	3└║
+4629:0000	4629:0432	ffc8	?	3└║
+4629:0000	4629:050a	ffc2	?	╟å\\ 
+4629:0000	4629:0510	ffc2	?	╟å\\ 
+4629:0000	4629:0b38	ffea	?	P3└║
+4629:0000	4629:0b3e	ffea	?	P3└║
+4629:0b58	4629:0ba3	2389	ds	 megatons of food grown.\n
+4629:0b58	4629:0bd9	23a6	ds	 megatons of food were grown, due to excessive pollution.\n
+4629:0b58	4629:0bde	23a3	ds	NO
+4629:0b58	4629:0c80	23e1	ds	 light cruisers were produced by your research planets.\n
+4629:0b58	4629:0d13	241a	ds	soldier
+4629:0b58	4629:0d38	2422	ds	fighter
+4629:0b58	4629:0d5d	242a	ds	defense station
+4629:0b58	4629:0d82	243a	ds	heavy cruiser
+4629:0b58	4629:0da7	2448	ds	general
+4629:0b58	4629:0dcc	2450	ds	carrier
+4629:0b58	4629:0df1	2458	ds	credit
+4629:0b58	4629:0dff	ffea	?	P3└║
+4629:0b58	4629:0e13	247c	ds	.\n
+4629:0b58	4629:0e1d	245f	ds	Your supply planets produce 
+4629:0b58	4629:0e82	247f	ds	 credits worth of ore has been mined.\n
+4629:0b58	4629:0e86	ffc2	ds	╟å\\ 
+4629:0b58	4629:0eeb	24a9	ds	 credits have been earned from tourist attractions,\n
+4629:0b58	4629:0ef0	24a6	ds	NO
+4629:0b58	4629:0f1e	24de	ds	   possibly due to the poor conditions in your empire.\n
+4629:0b58	4629:0f2f	2516	ds	 credits have been earned from tourist attractions.\n
+4629:0b58	4629:0f86	254b	ds	 credits were collected as trade taxes on urban planets.\n
+4629:0b58	4629:0fdb	2585	ds	 credits have been earned from petroleum pumping.\n
+4629:0b58	4629:1011	ffc8	?	3└║
+4629:0b58	4629:1023	25b8	ds	released into
+4629:0b58	4629:104c	25c6	ds	removed from
+4629:0b58	4629:1060	25f5	ds	 the galactic atmosphere.\n
+4629:0b58	4629:106b	25d3	ds	 exatons of pollutants have been 
+4629:0b58	4629:10bb	261e	ds	 credits in taxes.\n
+4629:0b58	4629:10c6	2610	ds	\nYou collect 
+4739:01f8	4739:0318	2635	ds	Sorry, there are no users here!\nPress a key...
+4739:05d4	4739:0623	2664	ds	Empire doesn't exist.\n
+4739:05d4	4739:0653	267b	ds	\nStatus of empire:  
+4739:05d4	4739:06f4	2690	ds	Controlled by player #
+4739:05d4	4739:073a	26a7	ds	) Username is 
+4739:05d4	4739:0802	26be	ds	layer, 
+4739:05d4	4739:0810	26b6	ds	Change 
+4739:05d4	4739:086b	26c6	ds	mpire Name, 
+4739:05d4	4739:08c8	26d3	ds	elete Empire, or 
+4739:05d4	4739:0925	26e5	ds	uit?  
+4739:05d4	4739:0992	26ec	ds	QPDE
+4739:05d4	4739:09be	26ff	ds	\nNew username:  
+4739:05d4	4739:09c3	26f1	ds	Change Player
+4739:05d4	4739:0a79	2710	ds	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+4739:05d4	4739:0a94	286b	ds	 (
+4739:05d4	4739:0a9c	2858	ds	Change player to #
+4739:05d4	4739:0b33	2882	ds	\nNew empire name:  
+4739:05d4	4739:0b38	286f	ds	Change Empire Name
+4739:05d4	4739:0ba5	2896	ds	Change empire name to 
+4739:05d4	4739:0be7	28c8	ds	.\n
+4739:05d4	4739:0bf2	28b6	ds	 changed name to 
+4739:05d4	4739:0bf7	28ae	ds	Empire 
+4739:05d4	4739:0c40	ffc8	?	3└║
+4739:05d4	4739:0c46	ffc8	?	3└║
+4739:05d4	4739:0cf6	28cb	ds	Delete Player
+4739:05d4	4739:0d18	28d9	ds	Delete this player
+4739:05d4	4739:0d29	28ec	ds	Aborted\n
+4739:05d4	4739:0d76	28f5	ds	Deleting player...\n
+4739:05d4	4739:0da0	2911	ds	 was deleted by the sysop.\n
+4739:05d4	4739:0da5	2909	ds	Empire 
+4739:05d4	4739:0e5e	292d	ds	Quit & Save
+4739:0eaf	4739:0eb7	2939	ds	Player Editor\n\n
+4739:0eaf	4739:0ee1	2949	ds	ist players, 
+4739:0eaf	4739:0f3e	2957	ds	dit a player, 
+4739:0eaf	4739:0f9b	2966	ds	elete a player, or 
+4739:0eaf	4739:0ff8	297a	ds	uit? 
+4739:0eaf	4739:1059	2980	ds	QLED
+4739:0eaf	4739:1131	2985	ds	 Delete Player
+4739:0eaf	4739:1182	ffea	?	P3└║
+4739:0eaf	4739:11ef	ffea	?	P3└║
+4739:0eaf	4739:1258	2994	ds	Player not found!\n
+4739:0eaf	4739:12ad	29d4	ds	.  Please delete the empire first if you wish to delete this player.\n
+4739:0eaf	4739:12b8	29a7	ds	This player is currently controlling empire 
+4739:0eaf	4739:1347	2a1a	ds	 Edit Player
+4739:0eaf	4739:1398	ffea	?	P3└║
+4739:0eaf	4739:1405	ffea	?	P3└║
+4739:0eaf	4739:146e	2a27	ds	Player not found!\n
+4739:0eaf	4739:1499	2a3a	ds	Player #
+4739:0eaf	4739:14c5	2a45	ds	User:  
+4739:0eaf	4739:150b	2a4d	ds	Name:  
+4739:0eaf	4739:154e	2a55	ds	Change the username
+4739:0eaf	4739:1562	2a69	ds	To?  
+4739:0eaf	4739:15ee	2a6f	ds	There is already another player with that username.\n
+4739:0eaf	4739:1623	2aa4	ds	(not changed)\n
+4739:0eaf	4739:1632	2ab3	ds	Change the player name
+4739:0eaf	4739:1643	2aca	ds	To?  
+4739:0eaf	4739:16b1	2ad0	ds	(not changed)\n
+4739:16eb	4739:16f5	2adf	ds	\nEnemy Name Editor
+4739:16eb	4739:174d	2af2	ds	Change the name to:  
+4739:16eb	4739:17c7	2b08	ds	Change the color number to:  
+4739:16eb	4739:1837	2b26	ds	The pirate team will be called 
+4739:16eb	4739:18b9	2b46	ds	.  Is this OK
+48cb:0254	48cb:0360	ffea	?	P3└║
+48cb:0254	48cb:0505	ffc8	?	3└║
+48cb:0254	48cb:052f	ffc2	?	╟å\\ 
+48cb:0254	48cb:08e4	ff70	?	ìå4∙PÜw
+48cb:0254	48cb:09a6	ff60	?	╪6â?
+48cb:0254	48cb:0d98	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+48cb:12fc	48cb:1390	2b5e	ds	s=
+48cb:12fc	48cb:13c7	2b61	ds	] 
+48cb:1400	48cb:143d	2b64	ds	] 
+48cb:14ec	48cb:14f9	2b67	ds	\nEmpire Status\n
+48cb:14ec	48cb:1631	2b81	ds	Score:
+48cb:14ec	48cb:168e	2b88	ds	Turns Left:
+48cb:14ec	48cb:16f0	2b94	ds	Money:
+48cb:14ec	48cb:1777	2ba0	ds	Bank Savings=
+48cb:14ec	48cb:177c	2b9b	ds	   (
+48cb:14ec	48cb:1831	2bb3	ds	Bank Loan=
+48cb:14ec	48cb:1836	2bae	ds	   (
+48cb:14ec	48cb:18c1	2bbe	ds	Pop:
+48cb:14ec	48cb:18db	2bd9	ds	)\n
+48cb:14ec	48cb:18ed	2bcf	ds	Tax Rate=
+48cb:14ec	48cb:18f5	2bc3	ds	 Million   
+48cb:14ec	48cb:19ae	2bdc	ds	Food:
+48cb:14ec	48cb:19c8	2be2	ds	 Megatons\n
+48cb:14ec	48cb:1a13	2bed	ds	Covert:
+48cb:14ec	48cb:1a2d	2bf5	ds	 Agents\n
+48cb:14ec	48cb:1a72	2bfe	ds	Insurgency:
+48cb:14ec	48cb:1ad1	2c0a	ds	Cmd. Ship:
+48cb:14ec	48cb:1aeb	2c15	ds	% completed\n
+48cb:14ec	48cb:1b30	2c22	ds	Military:
+48cb:14ec	48cb:1b5a	2c2c	ds	Soldier
+48cb:14ec	48cb:1b76	2c34	ds	Fighter
+48cb:14ec	48cb:1b92	2c3c	ds	Defense Station
+48cb:14ec	48cb:1bae	2c4c	ds	General
+48cb:14ec	48cb:1bca	2c54	ds	Heavy Cruiser
+48cb:14ec	48cb:1be6	2c62	ds	Light Cruiser
+48cb:14ec	48cb:1c02	2c70	ds	Carrier
+48cb:14ec	48cb:1c1e	2c78	ds	Mothership
+48cb:14ec	48cb:1c41	2c83	ds	Nuclear Bomb
+48cb:14ec	48cb:1c60	2c90	ds	Chemical Bomb
+48cb:14ec	48cb:1c81	2c9e	ds	Psionic Bomb
+48cb:14ec	48cb:1ca9	2cbc	ds	] 
+48cb:14ec	48cb:1cbd	2cab	ds	Effectiveness=
+48cb:14ec	48cb:1d5d	2cca	ds	)\n
+48cb:14ec	48cb:1d71	2cbf	ds	Net Worth=
+48cb:14ec	48cb:1e0d	2ccd	ds	Planets:
+48cb:14ec	48cb:1e72	2cdd	ds	)\n
+48cb:14ec	48cb:1e86	2cd6	ds	Total=
+48cb:14ec	48cb:1f34	2ce0	ds	Troubles:
+48cb:14ec	48cb:1f76	2cea	ds	Plague
+48cb:14ec	48cb:1fa4	2cf1	ds	Famine
+48cb:14ec	48cb:1fd2	2cf8	ds	Space Storms
+48cb:14ec	48cb:2000	2d05	ds	Dust Cloud
+48cb:14ec	48cb:202e	2d10	ds	Gas Cloud
+48cb:14ec	48cb:205c	2d1a	ds	Bank Failure
+48cb:14ec	48cb:208e	2d27	ds	Bonuses:
+48cb:14ec	48cb:20b9	2d30	ds	Cloaking Device
+48cb:14ec	48cb:20de	2d40	ds	Long Range Scanner
+48cb:14ec	48cb:2103	2d53	ds	Genetically Engineered Food
+48cb:14ec	48cb:2128	2d6f	ds	Planetary Shield
+48cb:14ec	48cb:214d	2d80	ds	Accura Weapons
+48cb:14ec	48cb:2172	2d8f	ds	Enhanced Spying
+48cb:14ec	48cb:21b4	2da9	ds	 turn
+48cb:14ec	48cb:21c4	2d9f	ds	You have 
+48cb:14ec	48cb:2211	2daf	ds	 of protection left.  
+48cb:14ec	48cb:222e	2ddb	ds	 turn of protection!  
+48cb:14ec	48cb:2233	2dd6	ds	LAST
+48cb:14ec	48cb:2238	2dc6	ds	You are in the 
+48cb:14ec	48cb:227e	2dfe	ds	 after the end of protection.  
+48cb:14ec	48cb:228b	2df2	ds	It is year 
+48cb:14ec	48cb:22c0	2e28	ds	 turns left today.\n
+48cb:14ec	48cb:22d7	2e1e	ds	You have 
+4b5f:0090	4b5f:00de	009e	?	Your 
+4b5f:0090	4b5f:0107	00a4	?	Agricultural Advisor
+4b5f:022f	4b5f:02b4	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+4b5f:022f	4b5f:02dd	00a4	?	Agricultural Advisor
+4b5f:034a	4b5f:0778	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+4b5f:034a	4b5f:084f	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+4b5f:088b	4b5f:09b6	ffea	?	P3└║
+4b5f:088b	4b5f:09c7	ffea	?	P3└║
+4b5f:088b	4b5f:0a27	2ede	ds	Pirate0.Name
+4b5f:088b	4b5f:0a3a	2eeb	ds	Pirate0.Color
+4b5f:0c38	4b5f:0c43	2ef9	ds	Pirate0.Name
+4b5f:0ced	4b5f:0cf8	2f06	ds	Pirate0.Color
+4c47:0502	4c47:0506	30b4	ds	Dissension
+4c47:052e	4c47:05ef	30bf	ds	 soldiers dissented from your army due to propaganda.
+4c47:052e	4c47:0654	311f	ds	 soldiers of the army of 
+4c47:052e	4c47:065f	30f5	ds	You successfully supported dissension of 
+4c47:052e	4c47:06a0	ffea	?	P3└║
+4c47:052e	4c47:06e3	ffea	?	P3└║
+4c47:052e	4c47:07e5	3139	ds	You failed to cause dissension in 
+4c47:052e	4c47:08ad	3171	ds	 was caught trying to support dissension and was executed!
+4c47:052e	4c47:08b2	315c	ds	A covert agent from 
+4c47:052e	4c47:091e	ffc2	?	╟å\\ 
+4c47:052e	4c47:0935	ffc2	ds	╟å\\ 
+4c47:052e	4c47:098b	31d9	ds	.\n
+4c47:052e	4c47:0990	31ac	ds	 was caught trying to support dissension in 
+4c47:0bc7	4c47:0bcb	31f2	ds	Demoralize
+4c47:0bf3	4c47:0c77	31fd	ds	You succeeded in demoralizing troops of 
+4c47:0bf3	4c47:0d3f	3226	ds	Mysterious shipments of alcohol demoralized your troops.
+4c47:0bf3	4c47:0e84	325f	ds	You failed to demoralize troops in 
+4c47:0bf3	4c47:0f4c	3298	ds	 was caught trying to demoralize troops and was executed!
+4c47:0bf3	4c47:0f51	3283	ds	A covert agent from 
+4c47:0bf3	4c47:0fbd	ffc2	?	╟å\\ 
+4c47:0bf3	4c47:0fd4	ffc2	ds	╟å\\ 
+4c47:0bf3	4c47:102a	32fe	ds	.\n
+4c47:0bf3	4c47:102f	32d2	ds	 was caught trying to demoralize troops of 
+4c47:1266	4c47:126a	3315	ds	Hostages
+4c47:1292	4c47:13b1	331e	ds	Terrorists took hostages and you had to pay 
+4c47:1292	4c47:13c1	334b	ds	 credits as ransom.
+4c47:1292	4c47:1416	ffea	?	P3└║
+4c47:1292	4c47:141c	ffea	ds	P3└║
+4c47:1292	4c47:142b	3395	ds	 as ransom for hostages.
+4c47:1292	4c47:1430	3386	ds	 credits from 
+4c47:1292	4c47:1443	335f	ds	Your covert agent succeeded in taking 
+4c47:1292	4c47:151f	ffc8	?	3└║
+4c47:1292	4c47:1525	ffc8	?	3└║
+4c47:1292	4c47:1557	ffc2	?	╟å\\ 
+4c47:1292	4c47:155d	ffc2	?	╟å\\ 
+4c47:1292	4c47:15db	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+4c47:1292	4c47:15f3	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+4c47:1292	4c47:1719	33ce	ds	.\n
+4c47:1292	4c47:171e	33ae	ds	You failed to take hostages in 
+4c47:1292	4c47:17e6	340f	ds	 was executed!
+4c47:1292	4c47:17eb	33e6	ds	 was caught trying to take hostages and 
+4c47:1292	4c47:17f0	33d1	ds	A covert agent from 
+4c47:1292	4c47:185c	ffc2	?	╟å\\ 
+4c47:1292	4c47:1873	ffc2	ds	╟å\\ 
+4c47:1292	4c47:18fd	3448	ds	.\n
+4c47:1292	4c47:1902	341e	ds	 was caught trying to take hostages from 
+4c47:1b9d	4c47:1ba1	345c	ds	Setup
+4c47:1bc9	4c47:1c49	3492	ds	 and 
+4c47:1bc9	4c47:1c4e	3462	ds	Your covert agent was successful in setting up 
+4c47:1bc9	4c47:1d23	ffc8	?	3└║
+4c47:1bc9	4c47:1d29	ffc8	?	3└║
+4c47:1bc9	4c47:1dac	ffc2	?	╟å\\ 
+4c47:1bc9	4c47:1daf	ffc2	?	╟å\\ 
+4c47:1bc9	4c47:1dca	ffc2	?	╟å\\ 
+4c47:1bc9	4c47:219f	34ce	ds	 was executed.
+4c47:1bc9	4c47:21a4	34c7	ds	, and 
+4c47:1bc9	4c47:21a9	34c1	ds	 and 
+4c47:1bc9	4c47:21ae	3498	ds	Your covert agent was caught setting up 
+4c47:1bc9	4c47:2283	ffc8	?	3└║
+4c47:1bc9	4c47:2289	ffc8	?	3└║
+4c47:1bc9	4c47:232d	34f2	ds	 was caught trying to set you up.
+4c47:1bc9	4c47:2332	34dd	ds	A covert agent from 
+4c47:1bc9	4c47:2417	354f	ds	 attacked you.
+4c47:1bc9	4c47:241c	3529	ds	 was caught trying to make you think 
+4c47:1bc9	4c47:2421	3514	ds	A covert agent from 
+4c47:1bc9	4c47:2578	357a	ds	.\n
+4c47:1bc9	4c47:257d	3574	ds	 and 
+4c47:1bc9	4c47:2582	355e	ds	 attempted to set up 
+4c47:1bc9	4c47:26ff	ff70	?	ìå4∙PÜw
+4c47:1bc9	4c47:2707	ff70	?	ìå4∙PÜw
+4c47:29cb	4c47:29db	3587	ds	###
+4c47:29cb	4c47:2a11	358b	ds	Credits
+4c47:29cb	4c47:2a2b	3593	ds	Turn
+4c47:29cb	4c47:2a60	3598	ds	Hours
+4c47:29cb	4c47:2b92	ffea	?	P3└║
+4c47:29cb	4c47:2c06	359e	ds	  
+4c47:2c42	4c47:2ca3	ffea	?	P3└║
+4c47:2c42	4c47:2d17	ffea	?	P3└║
+4c47:2c42	4c47:2d9f	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+4c47:2c42	4c47:2db5	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+4c47:2c42	4c47:2e8f	ffea	?	P3└║
+4c47:2c42	4c47:2f0e	35a1	ds	Your 
+4c47:2c42	4c47:2f45	35a7	ds	 have crashed!
+4c47:2c42	4c47:2f70	35d6	ds	 credits in the bank.
+4c47:2c42	4c47:2f7b	35b6	ds	 have crashed, giving you only 
+4c47:2c42	4c47:2fc9	ffea	?	P3└║
+4c47:2c42	4c47:2ff5	ffea	?	P3└║
+4c47:2c42	4c47:3011	ffea	?	P3└║
+4c47:2c42	4c47:3020	ffc8	?	3└║
+4c47:2c42	4c47:3026	ffc8	?	3└║
+4c47:2c42	4c47:303b	3618	ds	 credits in the bank.
+4c47:2c42	4c47:303f	ffea	ds	P3└║
+4c47:2c42	4c47:3046	35ec	ds	 have returned your investment, giving you 
+4c47:2c42	4c47:3095	3631	ds	 credits have been re-invested because your bank was full.
+4c47:2c42	4c47:30a5	362e	ds	  
+4c47:2c42	4c47:3115	ffc2	?	╟å\\ 
+4c47:32f1	4c47:3316	ffea	?	P3└║
+4c47:32f1	4c47:33b5	ffea	?	P3└║
+4c47:32f1	4c47:33c8	ffea	?	P3└║
+4c47:32f1	4c47:3450	ffc8	?	3└║
+4c47:32f1	4c47:3463	ffc8	?	3└║
+4c47:32f1	4c47:3495	ffc2	?	╟å\\ 
+4c47:32f1	4c47:34a3	ffc2	?	╟å\\ 
+4c47:32f1	4c47:34b8	ffc2	?	╟å\\ 
+4c47:35ce	4c47:369b	ffea	?	P3└║
+4c47:35ce	4c47:36a9	ffea	?	P3└║
+4c47:35ce	4c47:36be	ffea	?	P3└║
+4c47:35ce	4c47:3724	367a	ds	You have no investments.\n
+4c47:39ba	4c47:39cb	3694	ds	 to 
+4c47:3ac7	4c47:3afa	3699	ds	You have no covert agents out on missions.\n
+4c47:3ac7	4c47:3b17	ffc8	?	3└║
+4c47:3ac7	4c47:3b2b	ffc8	?	3└║
+4c47:3bc9	4c47:3c55	ffea	?	P3└║
+4c47:3bc9	4c47:3c83	ffea	?	P3└║
+4c47:3bc9	4c47:3ccd	ffea	?	P3└║
+4c47:3bc9	4c47:3d07	ffea	?	P3└║
+4c47:3bc9	4c47:3d51	ffea	?	P3└║
+4c47:3bc9	4c47:3dad	ffea	?	P3└║
+4c47:3bc9	4c47:3e1e	ffea	?	P3└║
+4c47:3bc9	4c47:3e8f	ffea	?	P3└║
+4c47:3bc9	4c47:3eae	ffc8	?	3└║
+4c47:3bc9	4c47:3eb4	ffc8	?	3└║
+4c47:3bc9	4c47:3f00	ffea	?	P3└║
+4c47:3bc9	4c47:3f22	ffc2	?	╟å\\ 
+4c47:3bc9	4c47:3f28	ffc2	?	╟å\\ 
+4c47:3bc9	4c47:3f71	ffea	?	P3└║
+4c47:3bc9	4c47:3fe2	ffea	?	P3└║
+4c47:3bc9	4c47:4053	ffea	?	P3└║
+4c47:3bc9	4c47:413c	ffea	?	P3└║
+4c47:3bc9	4c47:4169	ffea	?	P3└║
+4c47:3bc9	4c47:4196	ffea	?	P3└║
+4c47:3bc9	4c47:41fd	36c5	ds	 credits were taken from you to pay for for bond payoffs.
+4c47:3bc9	4c47:4238	36ff	ds	  Some of your assets had to be sold to get cash for this expense.
+4c47:4331	4c47:435d	11c8	?	Creating Instructions Files
+4c47:4331	4c47:439b	11c8	?	Creating Instructions Files
+4c47:4331	4c47:43d9	11c8	?	Creating Instructions Files
+4c47:4331	4c47:4417	11c8	?	Creating Instructions Files
+4c47:4331	4c47:4455	11c8	?	Creating Instructions Files
+508f:0000	508f:0009	38e2	ds	You do not have enough 
+508f:0000	508f:0011	38fa	ds	 to be out of protection yet.\n
+508f:0000	508f:0044	3919	ds	defense
+508f:0000	508f:0085	3921	ds	soldiers
+508f:0000	508f:00a9	392a	ds	Your empire is too small
+508f:0000	508f:00b4	3943	ds	Are you sure you would like to void your protection by attacking
+508f:0121	508f:014a	398b	ds	Attack Options
+508f:0121	508f:015d	3984	ds	Attack
+508f:0121	508f:019a	399a	ds	Conventional Invasion
+508f:0121	508f:01d3	39b0	ds	Guerilla Ambush
+508f:0121	508f:020c	39c0	ds	Pirate Raid
+508f:0121	508f:0245	39cc	ds	Spy on Pirates
+508f:0121	508f:027f	39db	ds	Nuclear Offensive
+508f:0121	508f:02bb	39ed	ds	Chemical Warfare
+508f:0121	508f:02f9	39fe	ds	Psionic Attack
+508f:0121	508f:04f7	3a13	ds	Galactic Coordinator
+508f:0121	508f:04fc	3a0e	ds	The 
+508f:0121	508f:0539	3a28	ds	 will not let you attack more than 
+508f:0121	508f:0554	3a4c	ds	 times per 
+508f:0121	508f:058e	3a58	ds	 turns.\n
+508f:0121	508f:05ca	3a61	ds	Attack Empire:\n
+508f:0121	508f:0660	ffea	?	P3└║
+508f:0121	508f:072f	ffea	?	P3└║
+508f:0121	508f:0764	3a71	ds	 has been wiped out by 
+508f:0121	508f:077e	ffea	?	P3└║
+508f:0121	508f:0815	ffc8	?	3└║
+508f:0121	508f:0858	ffc8	?	3└║
+508f:0909	508f:0915	3887	ds	Attacks.Maximum
+508f:0909	508f:092e	3897	ds	Attacks.Conventional
+508f:0909	508f:0947	38ac	ds	Attacks.Guerilla
+508f:0909	508f:0960	38bd	ds	Attacks.PirateRaid
+508f:0909	508f:0979	38d0	ds	Attacks.PirateSpy
+512e:0072	512e:00a1	3be1	ds	very low
+512e:0072	512e:00b6	3bea	ds	low
+512e:0072	512e:00cb	3bee	ds	moderate
+512e:0072	512e:00e0	3bf7	ds	medium
+512e:0072	512e:00f5	3bfe	ds	high
+512e:0072	512e:00fc	3c03	ds	great
+512e:018b	512e:0196	3c09	ds	 credits per megaton, how many megatons of food would you like to 
+512e:018b	512e:019e	3c4c	ds	How much will you give? 
+512e:018b	512e:01ec	3c65	ds	\nWelcome to 
+512e:018b	512e:0266	ffea	?	P3└║
+512e:018b	512e:033a	3c72	ds	Your advisors inform you that your food planets do not produce enough food for you to be self-sufficient.\n
+512e:018b	512e:0370	3cfc	ds	.  
+512e:018b	512e:0382	3cdd	ds	Current quantity available is 
+512e:018b	512e:03b7	3d0c	ds	 demand.\n
+512e:018b	512e:03c2	3d00	ds	Food is in 
+512e:018b	512e:03df	3d2a	ds	 megatons of food.\n
+512e:018b	512e:03f1	3d16	ds	You currently have 
+512e:018b	512e:0426	3d5a	ds	ell, 
+512e:018b	512e:0436	3d53	ds	uy, 
+512e:018b	512e:0446	3d3e	ds	Would you like to 
+512e:018b	512e:04f4	3d60	ds	isit the bank, 
+512e:018b	512e:0551	3d76	ds	ontinue?  
+512e:018b	512e:0561	3d70	ds	or 
+512e:018b	512e:05cc	3d81	ds	CVBS
+512e:018b	512e:0611	3d86	ds	Visit Bank
+512e:018b	512e:06ef	3da6	ds	  
+512e:018b	512e:06fd	3da1	ds	MAX=
+512e:018b	512e:0705	3d9a	ds	buy? \n
+512e:018b	512e:0716	3d95	ds	\nAt 
+512e:018b	512e:071b	3d91	ds	Buy
+512e:018b	512e:0897	3dc0	ds	  
+512e:018b	512e:08ac	3dbb	ds	MAX=
+512e:018b	512e:08b4	3db3	ds	sell? \n
+512e:018b	512e:08d3	3dae	ds	\nAt 
+512e:018b	512e:08d8	3da9	ds	Sell
+512e:018b	512e:0a7c	3dcc	ds	\n\n
+512e:018b	512e:0a81	3dc3	ds	Continue
+512e:018b	512e:0aaf	ffc8	?	3└║
+512e:018b	512e:0ac2	ffc2	?	╟å\\ 
+512e:018b	512e:0af6	ffc2	?	╟å\\ 
+512e:018b	512e:0b50	ffc8	?	3└║
+512e:018b	512e:0b80	3dcf	ds	People:  
+512e:018b	512e:0bb7	3dee	ds	 megatons of food.\n
+512e:018b	512e:0bc2	3dd9	ds	Your people require 
+512e:018b	512e:0c16	ffc8	ds	3└║
+512e:018b	512e:0cc4	ffea	?	P3└║
+512e:018b	512e:0cd3	ffc8	?	3└║
+512e:018b	512e:0cde	ffea	?	P3└║
+512e:018b	512e:0cff	ffea	ds	P3└║
+512e:018b	512e:0d03	3e02	ds	Army:    
+512e:018b	512e:0d3a	3e1e	ds	 megatons of food.\n
+512e:018b	512e:0d41	ffea	ds	P3└║
+512e:018b	512e:0d45	3e0c	ds	\nYour Army needs 
+512e:018b	512e:0d99	ffc8	ds	3└║
+512e:018b	512e:0dcd	ffea	?	P3└║
+512e:018b	512e:0dd3	ffea	?	P3└║
+512e:018b	512e:0e45	3e32	ds	\nFailure to feed your people/army will lead to civil war and/or loss of forces.\n
+512e:018b	512e:0e54	3e83	ds	Do you wish to reconsider your actions
+512e:018b	512e:0ee3	ffc8	?	3└║
+512e:0ef8	512e:0efc	3bcb	ds	the Solar Food Market
+512e:0ef8	512e:0f01	3bbb	ds	FoodMarket.Name
+5221:0112	5221:01d6	03be	?	Chief of Military Maneuvers
+5221:0112	5221:0285	03aa	?	covert-agents
+5221:0112	5221:029d	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+5221:0112	5221:0305	0394	?	no-money
+5221:0112	5221:0327	03b8	?	Your 
+5221:03b4	5221:044c	03b8	?	Your 
+5221:03b4	5221:046f	03b8	?	Your 
+5221:03b4	5221:0496	03b8	?	Your 
+5221:052e	5221:0547	3f67	ds	!\n
+5221:052e	5221:054c	3f4d	ds	Today's Planet Master is 
+5221:052e	5221:05be	ffea	?	P3└║
+5221:052e	5221:05c4	ffea	?	P3└║
+5221:052e	5221:061f	3f83	ds	!\n
+5221:052e	5221:0624	3f6a	ds	Today's Solar Master is 
+5221:052e	5221:06bd	ffc8	?	3└║
+5221:052e	5221:06d4	ffc8	ds	3└║
+5221:052e	5221:06f7	3fa1	ds	!\n
+5221:052e	5221:06fc	3f86	ds	Today's Weapons Master is 
+5221:052e	5221:0731	ffc2	?	╟å\\ 
+5221:052e	5221:0784	ffc2	?	╟å\\ 
+5221:07c8	5221:0804	3fa4	ds	Galaxy not open.\n
+5221:07c8	5221:081c	3fb6	ds	Scores.Colors.Title
+5221:07c8	5221:0835	3fca	ds	Scores.Colors.Line
+5221:07c8	5221:084e	3fdd	ds	Scores.Colors.Key
+5221:07c8	5221:0867	3fef	ds	Scores.Colors.Brackets
+5221:07c8	5221:0880	4006	ds	Scores.Colors.Col0
+5221:07c8	5221:0899	4019	ds	Scores.Colors.Col1
+5221:07c8	5221:08b2	402c	ds	Scores.Colors.Col2
+5221:07c8	5221:08cb	403f	ds	Scores.Colors.Col3
+5221:07c8	5221:08e4	4052	ds	Scores.Colors.Col4
+5221:07c8	5221:0a27	4065	ds	List of Players/Scores:\n
+5221:07c8	5221:0a51	407e	ds	ID
+5221:07c8	5221:0a86	4081	ds	Empire
+5221:07c8	5221:0abb	4088	ds	Planets
+5221:07c8	5221:0af0	4090	ds	Score
+5221:07c8	5221:0b7b	4096	ds	Net Worth
+5221:07c8	5221:0b98	ffc8	?	3└║
+5221:07c8	5221:0bba	ffc8	?	3└║
+5221:07c8	5221:0c5e	40a0	ds	Points
+5221:07c8	5221:1017	40a7	ds	DEAD!
+5221:13bb	5221:140b	40ad	ds	This game cannot be played until 
+5221:13bb	5221:1484	ffea	?	P3└║
+5221:13bb	5221:14b8	40cf	ds	This game has ended.\n
+5221:1666	5221:178f	40e5	ds	No match found.\n
+5221:1666	5221:17c8	40f6	ds	Scores.Colors.Key
+5221:1666	5221:17e1	4108	ds	Scores.Colors.Brackets
+5221:1666	5221:17fa	411f	ds	Scores.Colors.Col0
+5221:1666	5221:180d	4132	ds	Your string matches:\n
+5221:1666	5221:1848	414b	ds	) 
+5221:1666	5221:1861	4148	ds	 (
+5221:19df	5221:19f8	414e	ds	Select empires >> 
+5221:19df	5221:1b22	4161	ds	\nEmpire search: 
+5221:19df	5221:1d15	ffea	?	P3└║
+5221:19df	5221:1dbe	ffea	?	P3└║
+5221:1ecd	5221:1ee0	4181	ds	Choose an empire: 
+5221:1ecd	5221:1eef	4194	ds	 (/ to search) 
+5221:1ecd	5221:1f3d	41a4	ds	List Empires
+5221:1ecd	5221:1fa7	41b1	ds	Search: 
+5221:1ecd	5221:203a	41ba	ds	Abort
+5221:1ecd	5221:2071	41c0	ds	None
+5221:1ecd	5221:20c8	41c5	ds	Scores.Colors.Key
+5221:1ecd	5221:20e1	41d7	ds	Scores.Colors.Brackets
+5221:1ecd	5221:210d	41ee	ds	) 
+5221:1ecd	5221:21ba	ffea	?	P3└║
+5221:1ecd	5221:21c9	ffea	?	P3└║
+5221:2283	5221:2299	3ef2	ds	Game.InactiveTimeOut
+5221:2283	5221:22b2	3f07	ds	News.FailedCovertOps
+5221:2283	5221:22cb	3f1c	ds	News.AttackVictim
+5221:2283	5221:22e3	3f2e	ds	News.PirateRaids
+5221:2283	5221:22fc	3f3f	ds	News.CivilWar
+545d:0000	545d:001a	ffea	?	P3└║
+545d:0000	545d:0042	41fd	ds	 soldiers.\n
+545d:0000	545d:0054	41f3	ds	You have 
+545d:0000	545d:0089	4209	ds	How many soldiers to send?  
+545d:0000	545d:00d5	4226	ds	Withdraw after loss of how many soldiers?  
+545d:0000	545d:0126	4252	ds	ABORTED
+545d:0000	545d:018e	425a	ds	A battle to the death...\n
+545d:0000	545d:0456	4274	ds	Guerilla
+545d:0000	545d:04d3	4287	ds	 soldiers.\n
+545d:0000	545d:04de	427d	ds	You lost 
+545d:0000	545d:05ac	ffc8	?	3└║
+545d:0000	545d:05bf	ffea	?	P3└║
+545d:0000	545d:06ca	ffc8	?	3└║
+545d:0000	545d:06e4	ffea	?	P3└║
+545d:0000	545d:075d	ffea	?	P3└║
+545d:0000	545d:0af3	4293	ds	 attempted a secret guerilla invasion of your empire!
+545d:0000	545d:0b87	42d5	ds	 soldiers defending.
+545d:0000	545d:0b9a	42c9	ds	  You lost 
+545d:0000	545d:0bd0	430d	ds	.\n
+545d:0000	545d:0bd5	42ea	ds	 attempted a guerilla invasion of 
+545d:0000	545d:0c8f	ff70	?	ìå4∙PÜw
+545d:0000	545d:0cc3	ff60	?	╪6â?
+545d:0000	545d:0ccb	ff60	?	╪6â?
+545d:0000	545d:0cde	ff70	?	ìå4∙PÜw
+545d:0000	545d:0d30	431a	ds	 soldiers.\n
+545d:0000	545d:0d3b	4310	ds	You lost 
+545d:0000	545d:0d76	4326	ds	You have weakened the enemy without revealing your identity.\n
+545d:0000	545d:0d88	439c	ds	.\n
+545d:0000	545d:0d8d	4364	ds	Your immoral acts have been discovered and reported to 
+545d:0000	545d:0e2d	439f	ds	Riots break out in your opponent's empire due to your ambush.\n
+5542:0000	5542:00c0	466f	ds	#EOF
+5542:0000	5542:00e6	4674	ds	#key 
+5542:0000	5542:0199	467a	ds	#end
+5542:0000	5542:0237	467f	ds	#end
+5542:02c5	5542:032d	468e	ds	 not found.\n
+5542:02c5	5542:0332	4684	ds	Text for 
+5542:0583	5542:05a1	469d	ds	#key 
+5542:0583	5542:0632	46a3	ds	#EOF
+5542:06d5	5542:07b7	ffea	?	P3└║
+5542:06d5	5542:07bd	ffea	?	P3└║
+5542:06d5	5542:07fa	46a8	ds	(0=Relist; Enter=Quit)  
+5542:0918	5542:0940	46cb	ds	Available Bulletins
+5542:0918	5542:0952	46c1	ds	Bulletins
+5542:0918	5542:0976	46df	ds	bulletin
+5542:09a5	5542:09cd	46ed	ds	Extra Help
+5542:09a5	5542:09df	46e8	ds	Help
+5542:09a5	5542:0a03	46f8	ds	help
+55e6:001d	55e6:0037	4e20	ds	!!!\n
+55e6:001d	55e6:003c	4e0c	ds	Super Daily Lottery
+55e6:001d	55e6:0041	4dfb	ds	\nYou've won the 
+55e6:001d	55e6:0091	4e25	ds	 credits has been placed in your bank account.\n\n
+55e6:001d	55e6:0098	03aa	ds	covert-agents
+55e6:001d	55e6:01a2	4e56	ds	 has won the Super Daily Lottery today!\n
+55e6:001d	55e6:01b1	4e81	ds	 credits)\n
+55e6:001d	55e6:01b8	03aa	ds	covert-agents
+55e6:001d	55e6:022c	4e8c	ds	\nPick-5 Lottery\n
+55e6:001d	55e6:0266	4e9d	ds	Would you like to buy a lottery ticket for 
+55e6:001d	55e6:0294	4ec9	ds	 credits
+55e6:001d	55e6:02a7	ffea	?	P3└║
+55e6:001d	55e6:02cd	4ed2	ds	Enter the five digits you would like to pick:  
+55e6:001d	55e6:037f	4f02	ds	\nThe computer picks: 
+55e6:001d	55e6:0537	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+55e6:001d	55e6:0581	4f1e	ds	\nCongratulations!\n
+55e6:001d	55e6:05ab	4f3f	ds	 credits.\n
+55e6:001d	55e6:05b6	4f31	ds	You have won 
+55e6:001d	55e6:05f7	4f4a	ds	The money will be placed in your bank account.\n\n
+55e6:001d	55e6:0640	4f7b	ds	The bank is full!\n
+55e6:001d	55e6:0666	4f8e	ds	You receive cash.\n
+55e6:001d	55e6:067a	ffc8	?	3└║
+55e6:001d	55e6:0680	ffc8	?	3└║
+55e6:001d	55e6:0698	4fa1	ds	Sorry
+55e6:001d	55e6:06ce	4fa7	ds	\nYou didn't win this time.  Better luck next time!\n\n
+55e6:001d	55e6:06e4	4fdc	ds	Would you like to buy Super Daily Lottery Tickets
+55e6:0713	55e6:071b	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+55e6:0713	55e6:07c2	5022	ds	 tickets.\n
+55e6:0713	55e6:07cf	500e	ds	You currently have 
+55e6:0713	55e6:0804	5047	ds	 credits.\n
+55e6:0713	55e6:081c	502d	ds	The jackpot is currently 
+55e6:0713	55e6:0851	5056	ds	 credits each, how many tickets would you like to buy?  \n
+55e6:0713	55e6:0857	2710	ds	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+55e6:0713	55e6:085d	5052	ds	At 
+55e6:0713	55e6:087a	5095	ds	  
+55e6:0713	55e6:0888	5090	ds	MAX=
+55e6:0713	55e6:0922	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+55e6:0713	55e6:095e	50a9	ds	 tickets for tomorrow's lottery.\n
+55e6:0713	55e6:0966	5098	ds	You have bought 
+5680:0079	5680:00be	5609	ds	.\n
+5680:0079	5680:00c9	55e5	ds	Could not generate backup file for 
+5680:0079	5680:0121	5624	ds	.\n
+5680:0079	5680:012c	560c	ds	Error while backing up 
+5680:0160	5680:0183	5653	ds	Printed Annually\n
+5680:0160	5680:0188	5627	ds	   Farmer Bob's Guide to the Galaxy        
+5680:0160	5680:01de	5665	ds	───────────────────────────────────────────────────────────────────────────\n\n
+5680:0160	5680:0276	56b3	ds	It looks like a good year for crops.\n
+5680:0160	5680:0287	56d9	ds	The space storm passing through this part of the galaxy may lead to crop failures!\n
+5680:0160	5680:0298	572d	ds	Eat your broccoli!\n
+5680:0160	5680:03a5	581e	ds	Centurion Rahad has come out of retirement to take over this news agency.\n
+5680:0160	5680:03c3	ff70	ds	ìå4∙PÜw
+5680:0160	5680:03cc	5869	ds	   Centurion Rahad's Galactic Times        
+5680:0160	5680:042c	5895	ds	═══════════════════════════════════════════════════════════════════════════\n\n
+5680:0160	5680:04cb	58e3	ds	The Yip have been improving their weapon systems, much to the dismay of the Galactic Coordinator.\n
+5680:0160	5680:04dd	5957	ds	 is being converted into a military outpost.\n
+5680:0160	5680:052b	5946	ds	Science Station 
+5680:0160	5680:0551	5985	ds	Military hardware prices may go up as skirmishes in the inner Antarean sector heat up.\n
+5680:0160	5680:0803	5a94	ds	Centurion Rahad is considering retiring!\n
+5680:0160	5680:0821	ff70	ds	ìå4∙PÜw
+5680:0160	5680:082a	5abe	ds	   The Galactic Star                                         
+5680:0160	5680:088a	5afc	ds	___________________________________________________________________________\n\n
+5680:0160	5680:0919	5b72	ds	 car!\n
+5680:0160	5680:091e	5b6b	ds	Reko's
+5680:0160	5680:0923	5b4a	ds	The Galactic Coordinator steals 
+5680:0160	5680:099f	5b96	ds	 daughter!\n
+5680:0160	5680:09a4	5b8f	ds	Reko's
+5680:0160	5680:09a9	5b79	ds	Covert agents kidnap 
+5680:0160	5680:0a25	5bc3	ds	 has picked Abraham Lincoln\n     as heir to his throne!\n
+5680:0160	5680:0a2a	5bb6	ds	Emperor Reko
+5680:0160	5680:0a2f	5ba2	ds	Rumors spread that 
+5680:0160	5680:0aab	5c07	ds	 denounces the use of free trade agreements.\n
+5680:0160	5680:0ab0	5bfc	ds	Ross Perot
+5680:0160	5680:0b4d	5c35	ds	A band of pirates terrorizes the galaxy, news at 11.\n
+5680:0160	5680:0b85	5c6b	ds	Bank managers complain as the number of loans has taken a sharp turn downwards.\n
+5680:0160	5680:0bbc	5cbc	ds	Lottery officials were found 'fixing' the numbers!\n
+5680:0160	5680:0bf3	5cf0	ds	Rumors are that investments are a good buy.\n
+5680:0160	5680:0c2e	5d1d	ds	The Galactic Star is on the verge of bankrupcy.  Can another newspaper take over?\n
+5680:0c52	5680:0cf5	ff60	?	╪6â?
+5680:0c52	5680:0d14	5d70	ds	Running hourly maintenance...
+5680:0c52	5680:0d32	ffea	?	P3└║
+5680:0c52	5680:0e00	ff60	?	╪6â?
+5680:0c52	5680:0e57	ff60	?	╪6â?
+5680:0c52	5680:0ea3	ff60	?	╪6â?
+5680:0c52	5680:0ec3	ff60	?	╪6â?
+5680:0c52	5680:0f01	5d8e	ds	Running daily maintenance...\n
+5680:0c52	5680:0f3f	5dac	ds	Making backups...
+5680:0c52	5680:0f51	5dbe	ds	Backup
+5680:0c52	5680:0f5d	5dd4	ds	Backup/System.II
+5680:0c52	5680:0f62	5dc5	ds	Data/System.II
+5680:0c52	5680:0f6e	5df4	ds	Backup/Empire.II
+5680:0c52	5680:0f73	5de5	ds	Data/Empire.II
+5680:0c52	5680:0f7f	5e14	ds	Backup/Galaxy.II
+5680:0c52	5680:0f84	5e05	ds	Data/Galaxy.II
+5680:0c52	5680:0f90	5e34	ds	Backup/Player.II
+5680:0c52	5680:0f95	5e25	ds	Data/Player.II
+5680:0c52	5680:0fa1	5e54	ds	Backup/Pirate.II
+5680:0c52	5680:0fa6	5e45	ds	Data/Pirate.II
+5680:0c52	5680:0fb2	5e75	ds	Backup/Battles.II
+5680:0c52	5680:0fb7	5e65	ds	Data/Battles.II
+5680:0c52	5680:0fc3	5e97	ds	Backup/Trading.II
+5680:0c52	5680:0fc8	5e87	ds	Data/Trading.II
+5680:0c52	5680:0fd4	5eba	ds	Backup/CovertOp.II
+5680:0c52	5680:0fd9	5ea9	ds	Data/CovertOp.II
+5680:0c52	5680:0fe5	5edd	ds	Backup/Message.II
+5680:0c52	5680:0fea	5ecd	ds	Data/Message.II
+5680:0c52	5680:0ff6	5efe	ds	Backup/Report.II
+5680:0c52	5680:0ffb	5eef	ds	Data/Report.II
+5680:0c52	5680:1007	5f1d	ds	Backup/Event.II
+5680:0c52	5680:100c	5f0f	ds	Data/Event.II
+5680:0c52	5680:1025	5f2d	ds	Updating news files...
+5680:0c52	5680:1037	5f44	ds	News
+5680:0c52	5680:1043	5f49	ds	News/NEWS9.MSG
+5680:0c52	5680:105b	5574	ds	NEWS/NEWS_.MSG
+5680:0c52	5680:106e	5583	ds	NEWS/NEWS_.MSG
+5680:0c52	5680:10d9	5f58	ds	Searching for illegal nuclear bomb traders...
+5680:0c52	5680:119d	5f86	ds	Checking top scores and lottery...
+5680:0c52	5680:11b3	ffc8	?	3└║
+5680:0c52	5680:11b3	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+5680:0c52	5680:11c2	ffc2	?	╟å\\ 
+5680:0c52	5680:1372	03aa	?	covert-agents
+5680:0c52	5680:1396	03aa	?	covert-agents
+5680:0c52	5680:13d7	03aa	?	covert-agents
+5680:0c52	5680:143f	ffc8	?	3└║
+5680:0c52	5680:146f	ffc8	?	3└║
+5680:0c52	5680:14b7	ffc8	?	3└║
+5680:0c52	5680:1564	ffc2	?	╟å\\ 
+5680:0c52	5680:1594	ffc2	?	╟å\\ 
+5680:0c52	5680:15dc	ffc2	?	╟å\\ 
+5680:0c52	5680:1661	5fa9	ds	 has been 
+5680:0c52	5680:1701	5fb4	ds	once again 
+5680:0c52	5680:1710	5fc0	ds	chosen today's Solar Master, and has received a 
+5680:0c52	5680:171f	5ff1	ds	 credit bonus!\n
+5680:0c52	5680:1895	6001	ds	 is still the
+5680:0c52	5680:18a6	600f	ds	 has been chosen today's
+5680:0c52	5680:18b5	6028	ds	 Planet Master!\n
+5680:0c52	5680:191c	6039	ds	 has been chosen the new Weapons Master
+5680:0c52	5680:1da3	6061	ds	, and lost some defense pacts
+5680:0c52	5680:1db2	607f	ds	!\n
+5680:0c52	5680:1deb	609b	ds	% as the galaxy's economy booms!\n
+5680:0c52	5680:1df2	03be	ds	Chief of Military Maneuvers
+5680:0c52	5680:1df8	6082	ds	Interest rates go up to 
+5680:0c52	5680:1e2c	60dd	ds	% as pirate raids increase!\n
+5680:0c52	5680:1e33	03be	ds	Chief of Military Maneuvers
+5680:0c52	5680:1e39	60bd	ds	Interest rates fall sharply to 
+5680:0c52	5680:1e81	611f	ds	% in response to a weakening economy.\n
+5680:0c52	5680:1e88	03be	ds	Chief of Military Maneuvers
+5680:0c52	5680:1e8e	60fa	ds	The galaxy's interest rates fall to 
+5680:0c52	5680:1edc	616c	ds	%.\n
+5680:0c52	5680:1ee3	03be	ds	Chief of Military Maneuvers
+5680:0c52	5680:1ee9	6146	ds	Bank interest rates fall slightly to 
+5680:0c52	5680:1f36	618d	ds	%.\n
+5680:0c52	5680:1f3d	03be	ds	Chief of Military Maneuvers
+5680:0c52	5680:1f43	6170	ds	Bank interest rates rise to 
+5680:1f8f	5680:2099	6199	ds	 has 
+5680:1f8f	5680:209e	6191	ds	Player 
+5680:1f8f	5680:20e7	ffea	?	P3└║
+5680:1f8f	5680:20ed	ffea	?	P3└║
+5680:1f8f	5680:2157	619f	ds	abdicated!\n
+5680:1f8f	5680:2168	61ab	ds	collapsed!\n
+5680:1f8f	5680:21b3	61d7	ds	 days.\n
+5680:1f8f	5680:21c4	61bf	ds	 erased - inactive for 
+5680:1f8f	5680:21c9	61b7	ds	Empire 
+5680:2292	5680:229d	5593	ds	DeleteDeadPlayers
+5680:2292	5680:22b6	55a5	ds	Points.SolarMaster
+5680:2292	5680:22cf	55b8	ds	Points.WeaponsMaster
+5680:2292	5680:22e8	55cd	ds	Points.PlanetMaster
+58b5:054b	58b5:0552	633d	ds	┌──────────────────────────────────────────────────────────────────
+58b5:054b	58b5:05f1	6381	ds	──\n
+58b5:054b	58b5:061a	6389	ds	From:    
+58b5:054b	58b5:061f	6385	ds	│  
+58b5:054b	58b5:06c7	6393	ds	SYSOP\n
+58b5:054b	58b5:06fe	639e	ds	To:      
+58b5:054b	58b5:0703	639a	ds	│  
+58b5:054b	58b5:078e	63ac	ds	Flags:   
+58b5:054b	58b5:0793	63a8	ds	│  
+58b5:054b	58b5:07fd	63b6	ds	(anonymous) 
+58b5:054b	58b5:0820	63c3	ds	(public) 
+58b5:054b	58b5:0843	63cd	ds	(non-player) 
+58b5:054b	58b5:0849	63db	ds	(sysop) 
+58b5:0868	58b5:0886	63e8	ds	Real sender:  
+58b5:0868	58b5:088b	63e4	ds	│  
+58b5:0868	58b5:090f	63fb	ds	Date:         
+58b5:0868	58b5:0914	63f7	ds	│  
+58b5:0961	58b5:0a2d	640a	ds	  
+58b5:0aa4	58b5:0ab6	640d	ds	END
+58b5:0b54	58b5:0b73	6411	ds	   [---+----|----+----|----+----|----+----|----+----|----+----|----+----]\n
+58b5:0b54	58b5:0bf9	0085	?	ä╒
+58b5:0b54	58b5:0d11	0085	?	ä╒
+58b5:0b54	58b5:0d71	0085	?	ä╒
+58b5:0b54	58b5:0ea0	6464	ds	Command 
+58b5:0b54	58b5:0ee9	646d	ds	=save 
+58b5:0b54	58b5:0f29	6474	ds	=abort 
+58b5:0b54	58b5:0f69	647c	ds	=list 
+58b5:0b54	58b5:0fa9	6483	ds	=clear
+58b5:0b54	58b5:1090	64a0	ds	Are you sure?  
+58b5:0b54	58b5:121c	0085	?	ä╒
+58b5:0b54	58b5:1263	0085	?	ä╒
+58b5:0b54	58b5:12dd	0085	?	ä╒
+58b5:0b54	58b5:12fa	0085	?	ä╒
+58b5:0b54	58b5:1322	0085	?	ä╒
+58b5:0b54	58b5:1351	0085	?	ä╒
+58b5:0b54	58b5:136b	0085	?	ä╒
+58b5:15db	58b5:163a	64f3	ds	Publicly post your reply
+58b5:15db	58b5:166d	650c	ds	Send a copy to all original recipients
+58b5:15db	58b5:1745	6535	ds	Destinations: 
+58b5:15db	58b5:1788	6544	ds	Include the original (anonymous) author
+58b5:181e	58b5:183d	656e	ds	Choose Empires [* for a public message] > 
+58b5:181e	58b5:188e	6599	ds	(Public Message)
+58b5:181e	58b5:18cf	65aa	ds	All
+58b5:195c	58b5:1963	65d5	ds	 to save!\n
+58b5:195c	58b5:196b	65d2	ds	/S
+58b5:195c	58b5:1973	65b8	ds	 lines for the message.  
+58b5:195c	58b5:197c	65ae	ds	You have 
+58b5:195c	58b5:1a68	65e0	ds	Anonymous
+58b5:195c	58b5:1a79	65ea	ds	<Anonymous>
+58b5:195c	58b5:1b27	65f6	ds	How many days would you like to leave this public message up? [1-30] 
+58b5:1bee	58b5:1c50	6649	ds	Sorry, there is not enough memory to run the message system.\n
+58b5:1ce9	58b5:1d4b	6687	ds	Sorry, there is not enough memory to run the message system.\n
+58b5:1eb3	58b5:1eff	ffea	?	P3└║
+58b5:1eb3	58b5:1f71	66dd	ds	)\n
+58b5:1eb3	58b5:1f76	66cb	ds	reported by a spy
+58b5:1eb3	58b5:1f7b	66c5	ds	    (
+58b5:1eb3	58b5:208d	66f8	ds	elete?  
+58b5:1eb3	58b5:209b	66e7	ds	uoted reply, or 
+58b5:1eb3	58b5:20a9	66e0	ds	eply, 
+58b5:1eb3	58b5:21ae	6701	ds	KRDQ
+58b5:1eb3	58b5:21c4	6706	ds	Reply
+58b5:1eb3	58b5:21d9	670c	ds	Quoted Reply
+58b5:1eb3	58b5:21ee	6719	ds	Delete
+58b5:1eb3	58b5:2203	6720	ds	Keep
+58b5:1eb3	58b5:22ab	ffc8	?	3└║
+58b5:1eb3	58b5:22c7	ffc8	?	3└║
+58b5:1eb3	58b5:2395	ffc2	?	╟å\\ 
+58b5:2481	58b5:248a	6725	ds	Do you wish to send 
+58b5:2481	58b5:2492	673a	ds	 message
+58b5:2481	58b5:250a	6745	ds	another
+58b5:26ba	58b5:276c	6757	ds	eep?  
+58b5:26ba	58b5:277a	674d	ds	elete or 
+58b5:26ba	58b5:2850	675e	ds	Keep
+58b5:26ba	58b5:28ab	6763	ds	Delete
+58b5:2a51	58b5:2a5f	6319	ds	Messages
+58b5:2a51	58b5:2a78	6322	ds	Messages.Anonymous
+5b69:0000	5b69:00d7	67b8	ds	#date
+5b69:0228	5b69:023f	67c0	ds	News/News
+5b69:0228	5b69:026f	67ca	ds	.MSG
+5b69:0228	5b69:0295	67cf	ds	News
+5b69:0228	5b69:02c5	67d4	ds	.File.ANSI
+5b69:0228	5b69:02f9	67df	ds	News
+5b69:0228	5b69:0329	67e4	ds	.File.Text
+5b69:0929	5b69:0a02	680d	ds	^\\01 ·  ^\\07
+5b69:0929	5b69:0a14	67f4	ds	^\\01─^\\09─^\\03─^\\0B─^\\07
+5b69:0929	5b69:0a66	681e	ds	NEWS/NEWS0.MSG
+5b69:0929	5b69:0a98	682d	ds	#date 
+5b69:0b22	5b69:0b2d	67a6	ds	0123456789ABCDEF
+5b69:0cf7	5b69:0d58	6835	ds	SYSOP.LOG
+5c5b:0000	5c5b:0015	6891	ds	 because that empire is under protection!\n
+5c5b:0000	5c5b:001a	687d	ds	You can not attack 
+5c5b:0000	5c5b:0084	ffea	?	P3└║
+5c5b:0000	5c5b:009b	ffea	ds	P3└║
+5c5b:0000	5c5b:00d6	68bc	ds	You have a 
+5c5b:0000	5c5b:014e	68cf	ds	.\n
+5c5b:0000	5c5b:0153	68c8	ds	 with 
+5c5b:0000	5c5b:019c	ffc8	?	3└║
+5c5b:0000	5c5b:01a2	ffc8	?	3└║
+5c5b:0000	5c5b:0208	68d2	ds	Your Neutrality Treaty prevents you from attacking.\n
+5c5b:0000	5c5b:0237	6907	ds	Do you wish to continue
+5c5b:0000	5c5b:024f	691f	ds	You cannot attack your allies unless you first break the treaty from the Diplomacy Menu.\n
+5c5b:0000	5c5b:0299	6979	ds	That empire has collapsed!\n
+5c5b:060b	5c5b:062e	6995	ds	You have no nuclear weapons!\n
+5c5b:060b	5c5b:065e	69b3	ds	The Galactic Coordinator has outlawed nuclear weapons due to the environmental destruction they cause.  By using the bomb, you will be seriously angering It.\nAre you sure you wish to do this
+5c5b:060b	5c5b:0a47	ffea	?	P3└║
+5c5b:060b	5c5b:0a50	ffea	?	P3└║
+5c5b:060b	5c5b:0a84	6a7f	ds	 own nuclear bomb!\n
+5c5b:060b	5c5b:0a89	6a72	ds	 was hit by 
+5c5b:060b	5c5b:0b57	6ace	ds	 of your own planets with the Nuclear Bomb!\n
+5c5b:060b	5c5b:0b62	6a93	ds	Your bomb was booby-trapped, and you completely destroyed 
+5c5b:060b	5c5b:0c0c	ffea	?	P3└║
+5c5b:060b	5c5b:0c15	ffea	?	P3└║
+5c5b:060b	5c5b:0c60	6b05	ds	 planets in a Nuclear Attack from 
+5c5b:060b	5c5b:0c6b	6afb	ds	You lost 
+5c5b:060b	5c5b:0d52	6b4e	ds	.\n
+5c5b:060b	5c5b:0d57	6b28	ds	 was hit by a nuclear bomb traced to 
+5c5b:060b	5c5b:0d7c	ffc8	?	3└║
+5c5b:060b	5c5b:0dbf	ffc8	?	3└║
+5c5b:060b	5c5b:0eb0	6b51	ds	NukeWar
+5c5b:060b	5c5b:0ed7	6b73	ds	 planets with the Nuclear Bomb!\n
+5c5b:060b	5c5b:0ee2	6b59	ds	You completely destroyed 
+5c5b:0f19	5c5b:0f32	6b94	ds	You have no chemical weapons!\n
+5c5b:0f19	5c5b:0f62	6bb3	ds	The Galactic Coordinator has outlawed chemical weapons.  By using the barrel of chemicals, you will be seriously angering It.  Are you sure you wish to do this
+5c5b:0f19	5c5b:1322	6cbc	ds	 weapon!\n
+5c5b:0f19	5c5b:1327	6c53	ds	 attempted to use chemical weapons on you; your covert intelligence discovered their plot and sabotaged 
+5c5b:0f19	5c5b:13f6	6cea	ds	 own civilians with a chemical weapon!\n
+5c5b:0f19	5c5b:13fb	6cdd	ds	 million of 
+5c5b:0f19	5c5b:1406	6cd4	ds	 killed 
+5c5b:0f19	5c5b:140b	6cc6	ds	The ruler of 
+5c5b:0f19	5c5b:1476	ffc2	?	╟å\\ 
+5c5b:0f19	5c5b:148d	ffc2	ds	╟å\\ 
+5c5b:0f19	5c5b:1503	6d52	ds	 million of your own civilians!\n
+5c5b:0f19	5c5b:150e	6d26	ds	 agents to sabotage your weapon.  You kill 
+5c5b:0f19	5c5b:1513	6d12	ds	Your opponent sent 
+5c5b:0f19	5c5b:15db	6d73	ds	 million civilians were killed by chemical attacks by 
+5c5b:0f19	5c5b:169b	6de0	ds	.\n
+5c5b:0f19	5c5b:16a0	6daa	ds	 used chemical weapons to kill innocent civilians in 
+5c5b:0f19	5c5b:1707	ffc8	?	3└║
+5c5b:0f19	5c5b:171e	ffc8	ds	3└║
+5c5b:0f19	5c5b:174d	ffc2	?	╟å\\ 
+5c5b:0f19	5c5b:1790	ffc2	?	╟å\\ 
+5c5b:0f19	5c5b:17f9	6de3	ds	ChemWar
+5c5b:0f19	5c5b:1820	6df5	ds	 million innocent civilians.\n
+5c5b:0f19	5c5b:182b	6deb	ds	You kill 
+5c5b:1862	5c5b:187d	6e13	ds	You have no psionic bomb!\n
+5c5b:1862	5c5b:18ad	6e2e	ds	Are you sure you wish to attack with the psionic weapon
+5c5b:1862	5c5b:1c1f	6e7d	ds	 devastated your population.\n
+5c5b:1862	5c5b:1c24	6e66	ds	A psionic weapon from 
+5c5b:1862	5c5b:1c6b	ffea	?	P3└║
+5c5b:1862	5c5b:1c71	ffea	?	P3└║
+5c5b:1862	5c5b:1ce5	6ebc	ds	.\n
+5c5b:1862	5c5b:1cea	6e9b	ds	 was hit by a psionic bomb from 
+5c5b:1862	5c5b:1d60	ffc8	?	3└║
+5c5b:1862	5c5b:1d77	ffc8	ds	3└║
+5c5b:1862	5c5b:1da3	ffc2	?	╟å\\ 
+5c5b:1862	5c5b:1db2	ffc2	?	╟å\\ 
+5c5b:1862	5c5b:1e17	6ecc	ds	 down to UNDER COUP.\n
+5c5b:1862	5c5b:1e1c	6ebf	ds	You brought 
+5e47:03f6	5e47:0739	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+5e47:03f6	5e47:0788	ffea	?	P3└║
+5e47:03f6	5e47:07ae	01c7	?	Economic Advisor
+5e47:03f6	5e47:07c4	01c7	?	Economic Advisor
+5e47:09e3	5e47:0a66	6ee3	ds	 credits.\n
+5e47:09e3	5e47:0abb	6eee	ds	Pay how much?  
+5e47:09e3	5e47:0b1e	6f15	ds	 credits.\n
+5e47:09e3	5e47:0b29	6efe	ds	You must pay at least 
+5e47:0b9f	5e47:0bdc	6f55	ds	 credits.\n
+5e47:0b9f	5e47:0bee	6f36	ds	 credits this year.  You have 
+5e47:0b9f	5e47:0bf9	6f20	ds	Your empire requires 
+5e47:0b9f	5e47:0c8a	6f60	ds	Pay everything automatically
+5e47:0b9f	5e47:0cdd	6f7d	ds	Do you wish to visit the bank
+5e47:0b9f	5e47:0d46	ffea	?	P3└║
+5e47:0b9f	5e47:0d5d	6f9b	ds	Maintaining your planets requires
+5e47:0b9f	5e47:0d68	ffc2	?	╟å\\ 
+5e47:0b9f	5e47:0d6e	ffc2	?	╟å\\ 
+5e47:0b9f	5e47:0d9c	6fbd	ds	For your loan, the bank requires that you pay back
+5e47:0b9f	5e47:0dbb	ffc8	ds	3└║
+5e47:0b9f	5e47:0dbf	6ff0	ds	Your military requires
+5e47:0b9f	5e47:0dfe	7007	ds	Violence within your empire can be reduced by spending
+5e47:0b9f	5e47:0e3d	703e	ds	Your Army's effectiveness can be raised by spending
+5e47:0b9f	5e47:0e7c	7072	ds	The Galactic Coordinator asks that you donate
+5e47:0b9f	5e47:0e94	70a0	ds	\nNot paying for maintenance of your empire may lead to DISASTEROUS consequences!  
+5e47:0b9f	5e47:0ea3	70f3	ds	Do you wish to reconsider
+5f37:0000	5f37:01b3	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+5f37:0000	5f37:02fb	ffea	?	P3└║
+5f37:0000	5f37:0311	ffea	?	P3└║
+5f37:0000	5f37:0319	ffea	?	P3└║
+5f37:0000	5f37:048b	ffea	?	P3└║
+5f37:0000	5f37:0596	710f	ds	Your people love thee and hope you rule forever!\n\n
+5f37:0000	5f37:05b3	7142	ds	 million people were born in your empire.\n
+5f37:0000	5f37:05fb	716d	ds	 million citizens die
+5f37:0000	5f37:063d	7190	ds	 million from galactic pollution
+5f37:0000	5f37:0644	ffea	ds	P3└║
+5f37:0000	5f37:0648	7183	ds	, including 
+5f37:0000	5f37:067d	71b1	ds	.\n
+5f37:0000	5f37:069a	71b4	ds	 million people immigrate to your empire.\n
+5f37:0000	5f37:06dc	71df	ds	 million citizens emigrate from your empire.\n
+5f37:0000	5f37:0710	720d	ds	A net population change of 
+5f37:0000	5f37:0764	7229	ds	 million people.\n
+5f37:07ae	5f37:07d8	723b	ds	This is your last turn today.\n
+5f37:07ae	5f37:0893	725a	ds	Donate to the Galactic Coordinator
+5f37:07ae	5f37:08a9	727d	ds	Donate how much?  
+5f37:07ae	5f37:092e	7290	ds	Deposit the rest of your funds into the bank
+5f37:07ae	5f37:095d	ffea	?	P3└║
+5fdf:0000	5fdf:0015	72bf	ds	No pirate teams have been created.\n
+5fdf:0000	5fdf:0056	72eb	ds	Pirate Teams
+5fdf:0000	5fdf:0068	72e3	ds	Pirates
+5fdf:018a	5fdf:0191	72f8	ds	:  
+5fdf:018a	5fdf:01bf	7301	ds	  
+5fdf:018a	5fdf:01cd	72fc	ds	MAX=
+5fdf:0297	5fdf:02cf	7304	ds	Specify your attack fleet:\n
+5fdf:0297	5fdf:0330	7320	ds	Credits
+5fdf:0297	5fdf:03c7	7328	ds	Soldiers
+5fdf:0297	5fdf:03e6	ffea	?	P3└║
+5fdf:0297	5fdf:0407	7331	ds	Fighters
+5fdf:0297	5fdf:0447	733a	ds	Cruisers
+5fdf:0297	5fdf:04ec	ffc8	ds	3└║
+5fdf:0297	5fdf:05f1	ffc8	?	3└║
+5fdf:0297	5fdf:0643	00a4	?	Agricultural Advisor
+5fdf:0297	5fdf:06da	009e	?	Your 
+5fdf:0297	5fdf:081e	ffc8	?	3└║
+5fdf:0297	5fdf:08c7	ffea	?	P3└║
+5fdf:0297	5fdf:0a01	ffea	?	P3└║
+5fdf:0297	5fdf:0acc	009e	?	Your 
+5fdf:0297	5fdf:0b09	00a4	?	Agricultural Advisor
+5fdf:0297	5fdf:0b20	009e	?	Your 
+5fdf:0297	5fdf:0b5d	00a4	?	Agricultural Advisor
+5fdf:0297	5fdf:0bd4	009e	?	Your 
+5fdf:0297	5fdf:0c19	00a4	?	Agricultural Advisor
+5fdf:0297	5fdf:0c34	009e	?	Your 
+5fdf:0297	5fdf:0c57	00a4	?	Agricultural Advisor
+5fdf:0297	5fdf:0cef	7343	ds	soldier
+5fdf:0297	5fdf:0d01	ffea	?	P3└║
+5fdf:0297	5fdf:0d1e	734b	ds	fighter
+5fdf:0297	5fdf:0d4d	7353	ds	heavy cruiser
+5fdf:0297	5fdf:0dbd	7361	ds	RaidWar
+5fdf:0297	5fdf:0f9e	7369	ds	planet
+5fdf:0297	5fdf:0fd8	7370	ds	megatons of food
+5fdf:0297	5fdf:1006	7382	ds	soldier
+5fdf:0297	5fdf:1041	738a	ds	fighter
+5fdf:0297	5fdf:1059	009e	?	Your 
+5fdf:0297	5fdf:107c	7392	ds	defense station
+5fdf:0297	5fdf:10b7	73a2	ds	heavy cruiser
+5fdf:0297	5fdf:10d4	00a4	?	Agricultural Advisor
+5fdf:0297	5fdf:10f2	73b0	ds	carrier
+5fdf:0297	5fdf:112d	73b8	ds	general
+5fdf:0297	5fdf:1168	73c0	ds	covert agent
+5fdf:0297	5fdf:11a3	73cd	ds	credit
+5fdf:0297	5fdf:11fb	009e	?	Your 
+5fdf:0297	5fdf:124a	00a4	?	Agricultural Advisor
+5fdf:0297	5fdf:138f	009e	?	Your 
+5fdf:0297	5fdf:13d8	009e	?	Your 
+5fdf:0297	5fdf:145a	00a4	?	Agricultural Advisor
+5fdf:0297	5fdf:14a9	00a4	?	Agricultural Advisor
+5fdf:0297	5fdf:159f	ff70	?	ìå4∙PÜw
+5fdf:0297	5fdf:15aa	ff70	?	ìå4∙PÜw
+5fdf:0297	5fdf:1618	73dd	ds	.\n
+5fdf:0297	5fdf:162c	73d4	ds	 raided 
+5fdf:0297	5fdf:1734	73e0	ds	RaidWar
+5fdf:0297	5fdf:1761	73e8	ds	You lost 
+5fdf:0297	5fdf:177a	73f2	ds	, and you 
+5fdf:0297	5fdf:178f	73fd	ds	slaughtered
+5fdf:0297	5fdf:17a6	7409	ds	crushed
+5fdf:0297	5fdf:17bd	7411	ds	humiliated
+5fdf:0297	5fdf:17ce	741c	ds	defeated
+5fdf:0297	5fdf:17dd	742b	ds	.  
+5fdf:0297	5fdf:17e8	7425	ds	 the 
+5fdf:0297	5fdf:1814	743d	ds	.\n
+5fdf:0297	5fdf:181f	742f	ds	You captured 
+5fdf:0297	5fdf:1879	7454	ds	, but failed.\n
+5fdf:0297	5fdf:188d	7440	ds	 attempted to raid 
+5fdf:0297	5fdf:195b	7463	ds	You lost 
+5fdf:0297	5fdf:1974	748e	ds	.\n
+5fdf:0297	5fdf:197f	746d	ds	; you were unable to defeat the 
+5fdf:19d9	5fdf:1a0a	749b	ds	Spy Report on Pirate Teams
+5fdf:19d9	5fdf:1a1d	7491	ds	PirateSpy
+5fdf:19d9	5fdf:1a44	74b6	ds	Team
+5fdf:19d9	5fdf:1a61	74bb	ds	Planets
+5fdf:19d9	5fdf:1a8a	74c3	ds	Net Worth
+5fdf:19d9	5fdf:1b3a	ffea	?	P3└║
+5fdf:19d9	5fdf:1b52	ffea	?	P3└║
+61a6:0000	61a6:0009	74d7	ds	FURPOSTAGE
+61a6:0000	61a6:0011	74e2	ds	3740582961
+61a6:010a	61a6:0183	7505	ds	!\n
+61a6:010a	61a6:0188	74ed	ds	You can not afford any 
+61a6:010a	61a6:01f3	750c	ds	 are available to buy this year.\n
+61a6:010a	61a6:01f8	7508	ds	No 
+61a6:010a	61a6:0246	7545	ds	  
+61a6:010a	61a6:0254	7540	ds	MAX=
+61a6:010a	61a6:025c	753c	ds	?  
+61a6:010a	61a6:0261	752e	ds	Buy how many 
+61a6:0384	61a6:0399	7548	ds	You have already completed work on your command ship!\n
+61a6:0384	61a6:03c4	757f	ds	You can't afford to start your command ship now.\n
+61a6:0384	61a6:03e3	75b1	ds	You added some strength to your command ship.\n
+61a6:0384	61a6:045b	75e0	ds	You started work on your command ship.  Your workers will automatically 
+61a6:0384	61a6:046a	7629	ds	add 5% to the strength of the command ship each year.\n
+61a6:04d2	61a6:04eb	7673	ds	!\n
+61a6:04d2	61a6:04f0	7660	ds	You don't own any 
+61a6:04d2	61a6:0565	768f	ds	  
+61a6:04d2	61a6:0577	768a	ds	MAX=
+61a6:04d2	61a6:057f	7686	ds	?  
+61a6:04d2	61a6:0584	767b	ds	 how many 
+61a6:04d2	61a6:0589	7676	ds	Sell
+61a6:071e	61a6:0725	76ab	ds	  
+61a6:071e	61a6:0737	76a6	ds	MAX=
+61a6:071e	61a6:073f	7692	ds	How many planets?  
+61a6:083d	61a6:0844	76c7	ds	  
+61a6:083d	61a6:0852	76c2	ds	MAX=
+61a6:083d	61a6:085a	76ae	ds	How many planets?  
+61a6:0902	61a6:0906	76ca	ds	You receive NO money from releasing planets.\n
+61a6:091b	61a6:0962	7704	ds	Release Planets
+61a6:091b	61a6:0974	76f8	ds	SellPlanets
+61a6:091b	61a6:0a4b	ffea	?	P3└║
+61a6:091b	61a6:0a54	ffea	?	P3└║
+61a6:0aab	61a6:0aaf	7714	ds	Current earnings:  [Ore = 
+61a6:0aab	61a6:0aca	772f	ds	] [Tourism = 
+61a6:0aab	61a6:0b03	773d	ds	] [Petroleum = 
+61a6:0aab	61a6:0b3c	774d	ds	].\n
+61a6:0b7f	61a6:0b88	0394	?	no-money
+61a6:0b7f	61a6:0c2f	7751	ds	There are no planets available to be colonized.\n
+61a6:0b7f	61a6:0c7d	778d	ds	 planets available.\n
+61a6:0b7f	61a6:0c88	7782	ds	There are 
+61a6:0b7f	61a6:0d0c	77af	ds	 planets per turn.\n
+61a6:0b7f	61a6:0d19	77a2	ds	You may buy 
+61a6:0b7f	61a6:0d8e	77ce	ds	Buy Planets
+61a6:0b7f	61a6:0da0	77c3	ds	BuyPlanets
+61a6:0b7f	61a6:0ddd	ffc8	?	3└║
+61a6:0b7f	61a6:0e3e	77da	ds	Planet
+61a6:0b7f	61a6:0ea9	77e1	ds	planet
+61a6:0b7f	61a6:0eec	77f3	ds	 exatons of pollution in the atmosphere.\n
+61a6:0b7f	61a6:0efe	77e8	ds	There are 
+61a6:0b7f	61a6:0f39	783b	ds	 megatons of food each year.\n
+61a6:0b7f	61a6:0f49	781d	ds	Each food planet can produce 
+61a6:0b7f	61a6:0f84	7877	ds	 military units per year.  Soldiers count as 1 unit, fighters 1.3, defense stations 1.7, generals 7, carriers 9.5, and cruisers 12.\n
+61a6:0b7f	61a6:0f96	7859	ds	Each supply planet can train 
+61a6:0b7f	61a6:1012	ffea	?	P3└║
+61a6:0b7f	61a6:105f	0394	?	no-money
+62b0:0000	62b0:00ad	7922	ds	Galaxy Menu
+62b0:0000	62b0:00bf	791b	ds	Galaxy
+62b0:0000	62b0:00e5	792e	ds	Status
+62b0:0000	62b0:0111	7935	ds	New News
+62b0:0000	62b0:0137	793e	ds	Daily News
+62b0:0000	62b0:0168	ffea	?	P3└║
+62b0:0000	62b0:01a6	7949	ds	See Tournament Results
+62b0:0000	62b0:01d5	7960	ds	Join this Game
+62b0:0000	62b0:0209	796f	ds	Play SRE!
+62b0:0000	62b0:02d5	7979	ds	See Your Status
+62b0:0000	62b0:0309	7989	ds	Read Messages
+62b0:0000	62b0:032f	7997	ds	Send Messages
+62b0:0000	62b0:0362	79a5	ds	Scores
+62b0:0000	62b0:044c	79ac	ds	Diplomacy
+62b0:0000	6e3e:14c8	acec	ds	, you must send back 
+62b0:0000	6e3e:1527	ad02	ds	.\n
+62b0:0000	6e3e:1559	ad05	ds	However, since you are in protection, you cannot trade with other empires.\n
+62b0:0000	6e3e:1589	ad51	ds	However, you can not meet the demands right now.\n
+62b0:0000	6e3e:1598	ad93	ds	eep for later or 
+62b0:0000	6e3e:15a6	ad83	ds	Do you wish to 
+62b0:0000	6e3e:1601	ada5	ds	eject?  
+62b0:0000	6e3e:166e	adae	ds	KR
+62b0:0000	6e3e:168e	adb1	ds	Keep for later
+62b0:0000	6e3e:16a3	adc0	ds	Reject
+62b0:0000	6e3e:16f6	adc7	ds	However, you no longer have any relations with that empire.\n
+62b0:0000	6e3e:1715	ae04	ds	Accept this deal?  
+62b0:0000	6e3e:1724	ae18	ds	es, 
+62b0:0000	6e3e:1781	ae1d	ds	o, or 
+62b0:0000	6e3e:17de	ae24	ds	gnore for now:  
+62b0:0000	6e3e:184b	ae35	ds	YNI
+62b0:0000	6e3e:1870	ae39	ds	Accept\n
+62b0:0000	6e3e:1881	ae41	ds	Reject Offer\n
+62b0:0000	6e3e:1892	ae4f	ds	Ignore for now\n
+62b0:0000	6e3e:1902	ffc2	?	╟å\\ 
+62b0:0000	6e3e:19a5	ffc2	?	╟å\\ 
+62b0:05b9	62b0:05c0	79c0	ds	.\n
+62b0:05b9	62b0:05cb	79b6	ds	\nThis is 
+62b0:05b9	62b0:061b	79ce	ds	 turns per day.\n
+62b0:05b9	62b0:0628	79c3	ds	There are 
+62b0:05b9	62b0:0668	7a0c	ds	 real days.\n
+62b0:05b9	62b0:0675	79df	ds	Each \"day\" (maintenance interval) lasts for 
+62b0:05b9	62b0:06aa	7a2f	ds	 turns of protection.\n
+62b0:05b9	62b0:06b7	7a19	ds	Each empire receives 
+62b0:05b9	62b0:06ec	7a46	ds	 planets are available.\n
+62b0:05b9	62b0:06f3	0394	ds	no-money
+62b0:05b9	62b0:0727	7a5f	ds	 megatons of food are available.\n
+62b0:05b9	62b0:0777	7a81	ds	 planets can be bought each turn.\n
+62b0:05b9	62b0:07b9	7aba	ds	%.\n
+62b0:05b9	62b0:07c0	03be	ds	Chief of Military Maneuvers
+62b0:05b9	62b0:07c6	7aa4	ds	The interest rate is 
+62b0:05b9	62b0:07e3	7abe	ds	This game is set up with 
+62b0:05b9	62b0:07fd	7ad8	ds	traditional inflationary economics.\n
+62b0:05b9	62b0:080e	7afd	ds	non-inflationary prices.\n
+62b0:05b9	62b0:0876	7b17	ds	This is a tournament game that 
+62b0:05b9	62b0:089d	ffea	?	P3└║
+62b0:05b9	62b0:08b0	ffea	?	P3└║
+62b0:05b9	62b0:08ce	7b37	ds	started 
+62b0:05b9	62b0:08df	7b40	ds	starts 
+62b0:05b9	62b0:08ee	7b54	ds	.\n
+62b0:05b9	62b0:0915	7b48	ds	, and ends 
+62b0:0964	62b0:099b	7b67	ds	:\n
+62b0:0964	62b0:09c3	7b57	ds	New news since 
+62b0:0964	62b0:09ee	78fc	ds	News/NEWS0.MSG
+62b0:0a82	62b0:0a89	7b9d	ds	  
+62b0:0a82	62b0:0a91	7b8d	ds	0=Today, or 1-9
+62b0:0a82	62b0:0a99	7b6a	ds	See news from how many days ago?  
+62b0:0a82	62b0:0b1b	7ba0	ds	Quit\n
+62b0:0a82	62b0:0b3f	7ba6	ds	 day
+62b0:0a82	62b0:0b7d	790b	ds	News/NEWS_.MSG
+62b0:0a82	62b0:0bd9	7bbf	ds	 days ago is missing.\n
+62b0:0a82	62b0:0be2	7bab	ds	The news file from 
+62b0:0c07	62b0:0c58	7bd6	ds	No new players can join this game.\n\n
+62b0:0c07	62b0:0c6a	7bfb	ds	Are you sure you would like to join this game
+62b0:0c07	62b0:0cb8	7c29	ds	Sorry, SRE is unable to add you to the system.\n
+62b0:0c07	62b0:0cef	7c59	ds	Creating New Player
+62b0:0c07	62b0:0d04	7c6d	ds	reset-new-player
+62b0:0c07	62b0:0d1c	7c7e	ds	Enter the name of your ruler:\n> 
+62b0:0c07	62b0:0d5d	7c9f	ds	Ruler not created.\n
+62b0:0c07	62b0:0dcd	7cb3	ds	Are you 
+62b0:0c07	62b0:0e2d	7cc6	ds	ale?  
+62b0:0c07	62b0:0e3b	7cbc	ds	emale or 
+62b0:0c07	62b0:0ee7	7ccd	ds	Male
+62b0:0c07	62b0:0eec	7cd2	ds	Female
+62b0:0c07	62b0:0f35	7cd9	ds	You will be:  
+62b0:0c07	62b0:0f4e	7ce8	?	Emperor
+62b0:0c07	62b0:0f53	7cf0	?	Emperess
+62b0:0c07	62b0:0fc6	ff70	?	ìå4∙PÜw
+62b0:0c07	62b0:0fe0	ff70	ds	ìå4∙PÜw
+62b0:0c07	62b0:100b	7cf9	ds	Is this correct
+62b0:0c07	62b0:1028	7d09	ds	NewPlaye
+62b0:0c07	62b0:1087	7d12	ds	There is a problem with SRE:  error #<galaxy:joingame>.\n
+62b0:0c07	62b0:10b4	7d55	ds	!\n\n
+62b0:0c07	62b0:10bc	7d4b	ds	Welcome, 
+62b0:0c07	62b0:10f0	7d59	?	Emperor
+62b0:0c07	62b0:10f5	7d61	?	Emperess
+62b0:0c07	62b0:1194	7d6a	ds	Do you wish to view the instructions
+62b0:0c07	62b0:11a9	7d8f	ds	Text/Player.Msg
+62b0:0c07	62b0:121b	7d9f	ds	GameFull
+62b0:0c07	62b0:123d	7da8	ds	Sorry - this game is full.\n
+62b0:0c07	62b0:126a	7dcf	ds	 open slots for new players:\n    
+62b0:0c07	62b0:1272	7dc4	ds	There are 
+62b0:0c07	62b0:12f1	7df1	ds	\nWhich one would you like?  [ENTER to pick the first slot]  
+62b0:0c07	62b0:1339	7e2e	ds	Aborted!
+62b0:0c07	62b0:13d8	7e37	ds	[first slot]
+62b0:0c07	62b0:1471	7e44	ds	Creating New Empire
+62b0:0c07	62b0:1483	7e58	ds	Choose a name for your new empire:\n> 
+62b0:0c07	62b0:14c4	7e7e	ds	An empire was not created.\n
+62b0:0c07	62b0:158c	7e9a	ds	Please use a name rather than symbols.\n
+62b0:0c07	62b0:15a4	7ec2	ds	Please use a longer name.\n
+62b0:0c07	62b0:1687	7edd	ds	That name is already being used by empire 
+62b0:0c07	62b0:16c6	7f1c	ds	'.  Please choose another name.\n
+62b0:0c07	62b0:16cb	7f10	ds	 is named '
+62b0:0c07	62b0:16d6	7f08	ds	Empire 
+62b0:0c07	62b0:17a7	7f57	ds	'.  To avoid confusion, please choose a different name.\n
+62b0:0c07	62b0:17ac	7f3d	ds	That name is similar to '
+62b0:0c07	62b0:17ca	ff60	?	╪6â?
+62b0:0c07	62b0:1825	ff60	?	╪6â?
+62b0:0c07	62b0:186d	7f90	ds	Name your empire 
+62b0:0c07	62b0:18fb	7fa3	ds	You are:  
+62b0:0c07	62b0:1914	7fae	?	Emperor
+62b0:0c07	62b0:1919	7fb6	?	Emperess
+62b0:0c07	62b0:19cc	7fd3	ds	.\n
+62b0:0c07	62b0:19d1	7fbf	ds	, and you now rule 
+62b0:1b59	62b0:1ba4	7fd6	ds	Visitor: 
+62b0:1bd7	62b0:1be0	7fe0	ds	\nTournament Results\n
+62b0:1bd7	62b0:1c61	7ff5	ds	Tournament started:  
+62b0:1bd7	62b0:1ce0	800b	ds	Tournament ended:    
+62b0:1bd7	62b0:1d35	ffea	?	P3└║
+62b0:1bd7	62b0:1d3d	ffea	?	P3└║
+62b0:1bd7	62b0:1d47	ffea	?	P3└║
+62b0:1bd7	62b0:1d4d	ffea	?	P3└║
+62b0:1bd7	62b0:1d65	ffea	?	P3└║
+62b0:1bd7	62b0:1d88	ffea	?	P3└║
+62b0:1bd7	62b0:1d9d	ffea	?	P3└║
+62b0:1bd7	62b0:1dc1	ffea	?	P3└║
+62b0:1bd7	62b0:1dec	ffea	?	P3└║
+62b0:1bd7	62b0:1df9	ffea	?	P3└║
+62b0:1bd7	62b0:1e24	ffea	?	P3└║
+62b0:1bd7	62b0:1e2c	ffea	?	P3└║
+62b0:1bd7	62b0:1e36	ffea	?	P3└║
+62b0:1bd7	62b0:1e6a	ffea	?	P3└║
+62b0:1bd7	62b0:1e98	ffea	?	P3└║
+62b0:1bd7	62b0:1ec6	ffea	?	P3└║
+62b0:1bd7	62b0:1ee3	ffea	?	P3└║
+62b0:1bd7	62b0:1f1d	ffea	?	P3└║
+62b0:1bd7	62b0:1f24	ffea	?	P3└║
+62b0:1bd7	62b0:1f40	ffea	?	P3└║
+62b0:1bd7	62b0:1f56	8021	ds	There were no winners.\n
+62b0:1bd7	62b0:1f68	8039	ds	\nEmpires are listed by rank:\n
+62b0:1bd7	62b0:1f77	8057	ds	 #      Empire name                          Points\n
+62b0:1bd7	62b0:1f8a	ffea	?	P3└║
+62b0:1bd7	62b0:1fc8	808c	ds	:  
+62b0:1bd7	62b0:1ffc	8090	ds	  
+62b0:1bd7	62b0:2000	ffea	?	P3└║
+62b0:1bd7	62b0:206b	ffea	?	P3└║
+62b0:1bd7	62b0:20aa	ffc2	?	╟å\\ 
+62b0:1bd7	62b0:20b0	ffc2	?	╟å\\ 
+62b0:1bd7	62b0:20e3	ffea	?	P3└║
+62b0:1bd7	62b0:213e	ffea	?	P3└║
+62b0:1bd7	62b0:216c	ffea	?	P3└║
+62b0:1bd7	62b0:2176	ffea	?	P3└║
+64d1:0000	64d1:009c	80cc	ds	!\n
+64d1:0000	64d1:00a4	80a8	ds	Tried to open non-existent player #
+64d1:0000	64d1:010b	80e6	ds	!\n
+64d1:0000	64d1:0113	80cf	ds	Error reading player #
+64d1:0183	64d1:0202	8108	ds	!\n
+64d1:0183	64d1:020d	80e9	ds	Error writing invalid player #
+64d1:0394	64d1:03b1	810b	ds	he
+64d1:0394	64d1:03c9	810e	ds	she
+64d1:0394	64d1:03d5	8112	ds	him
+64d1:0394	64d1:03db	8116	ds	her
+64d1:0394	64d1:03e7	811a	ds	his
+64d1:0394	64d1:03ed	811e	ds	her
+64d1:0394	64d1:03f3	8142	ds	)\n
+64d1:0394	64d1:03fb	8122	ds	Unknown pronountype in Pronoun(
+64d1:0394	64d1:0418	8145	ds	??it??
+64d1:0926	64d1:092d	814c	ds	You are 
+64d1:0926	64d1:0955	8155	?	Emperor
+64d1:0926	64d1:095a	815d	?	Emperess
+64d1:0926	64d1:0983	8166	ds	.\n
+6571:0000	6571:0007	81c0	ds	■ 
+6571:0040	6571:0047	81c3	ds	■ 
+6571:00ac	6571:0154	81c6	ds	Revolt
+6571:00ac	6571:02fe	81cd	ds	 planets revolt under the leadership of 
+6571:00ac	6571:0516	ffc2	?	╟å\\ 
+6571:00ac	6571:055c	ffc2	?	╟å\\ 
+6571:00ac	6571:05c5	8256	ds	.\n
+6571:00ac	6571:0694	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+6571:00ac	6571:0761	8259	ds	Thieves
+6571:00ac	6571:078b	827a	ds	!\n
+6571:00ac	6571:0796	8261	ds	 credits were stolen by 
+6571:00ac	6571:0916	00a4	ds	Agricultural Advisor
+6571:00ac	6571:0924	8297	ds	.\n
+6571:00ac	6571:092f	827d	ds	 cruisers were stolen by 
+6571:00ac	6571:0a33	829a	ds	 cruisers were given to you by Aunt Edna!\n
+6571:00ac	6571:0cdf	82c5	ds	HighTax
+6571:00ac	6571:0d09	82cd	ds	 million people were killed in riots due to high tax rates!\n
+6571:00ac	6571:0d47	830a	ds	Violence increases in your empire!\n
+6571:00ac	6571:10a6	840e	ds	 megatons of food!\n
+6571:00ac	6571:10b1	8408	ds	 ate 
+6571:00ac	6571:117b	8422	ds	FoodLost
+6571:00ac	6571:11a5	844d	ds	!\n
+6571:00ac	6571:11b0	842b	ds	 megatons of food were stolen by 
+6571:00ac	6571:12d3	8450	ds	 megatons of food were destroyed due to harsh weather.\n
+6571:00ac	6571:1385	8496	ds	 megatons of 
+6571:00ac	6571:1390	8488	ds	You received 
+6571:00ac	6571:144a	84ec	ds	 for your birthday.\n
+6571:00ac	6571:1507	8501	ds	 exatons of toxic fumes were released due to a pumping accident.\n
+6571:00ac	6571:15e9	8543	ds	 exatons of toxic fumes were released when one of your advisors burped.\n
+6571:00ac	6571:174c	858c	ds	 soldiers desert your training camps.\n
+6571:00ac	6571:17ed	85b3	ds	 soldiers joined your army.\n
+6571:00ac	6571:18be	85ea	ds	.\n
+6571:00ac	6571:18c9	85d0	ds	 general was captured by 
+6571:00ac	6571:1972	85ed	ds	 general lost a game of Solar Hangman, and was hanged.\n
+6571:00ac	6571:19fe	8625	ds	 general was lost bungee-jumping off the cliffs of Raekel IV.\n
+6571:00ac	6571:1b43	8685	ds	.\n
+6571:00ac	6571:1b4e	8664	ds	 covert agents were captured by 
+6571:00ac	6571:1cb9	86b0	ds	 force.\n
+6571:00ac	6571:1cc4	8688	ds	 soldiers have been forced to join the 
+6571:00ac	6571:1e2d	86df	ds	]\n
+6571:00ac	6571:1e35	86dc	ds	 [
+6571:00ac	6571:1e4d	86d8	ds	 > 
+6571:00ac	6571:1e55	86b9	ds	random() - planets lost @14:  
+6571:00ac	6571:1f2d	86e2	ds	Planets
+6571:00ac	6571:1f63	86f2	ds	 was 
+6571:00ac	6571:1f68	86f8	ds	s were 
+6571:00ac	6571:1f6d	86ea	ds	 planet
+6571:00ac	6571:21e2	8832	ds	captured by 
+6571:00ac	6571:2221	ffc8	?	3└║
+6571:00ac	6571:2233	ffc2	?	╟å\\ 
+6571:00ac	6571:227b	ffc8	?	3└║
+6571:00ac	6571:229c	ffc2	?	╟å\\ 
+6571:00ac	6571:22b8	883f	ds	!\n
+6571:2459	6571:2513	8861	ds	.\n
+6571:2459	6571:2527	884c	ds	 ) in random() is 
+6571:2459	6571:252f	8842	ds	R.index( 
+6571:2459	6571:2605	ffea	?	P3└║
+6571:2459	6571:2608	ffea	?	P3└║
+6571:2459	6571:261f	ffea	?	P3└║
+6571:2459	6571:2660	ffea	?	P3└║
+6571:2459	6571:2677	ffea	?	P3└║
+6571:2459	6571:2755	8864	ds	Your research planets develop a Mothership carrier capable of carrying 100,000 fighters into battle.\n
+6571:2459	6571:28ed	88ca	ds	 covert agents are killed in covert civil wars caused by spy overpopulation.\n
+6571:2459	6571:292f	8918	ds	 generals kill each other in military conflicts caused by overpopulation of generals.\n
+6571:2459	6571:2965	896f	ds	Withdraw funds from the bank for this purchase
+6571:2459	6571:2a40	899e	ds	Nuclear
+6571:2459	6571:2a67	89a6	ds	You are approached by 
+6571:2459	6571:2afb	8a2e	ds	!\n
+6571:2459	6571:2b00	8a21	ds	Nuclear Bomb
+6571:2459	6571:2b05	8a0e	ds	 who offers you a 
+6571:2459	6571:2b8e	8a31	ds	Buy a nuclear bomb for 3,000,000 credits
+6571:2459	6571:2bf5	ffea	?	P3└║
+6571:2459	6571:2bfb	ffea	?	P3└║
+6571:2459	6571:2c11	8a5a	ds	You have bought one nuclear bomb from the underground trading market.\n
+6571:2459	6571:2caa	8aa1	ds	But you can't afford it right now.\n
+6571:2459	6571:2d90	8ac5	ds	Chemical
+6571:2459	6571:2db7	8b1e	ds	 for chemical warfare.\n
+6571:2459	6571:2dbc	8b14	ds	Chemicals
+6571:2459	6571:2dc1	8ace	ds	A well-dressed trader approaches you and offers to sell a megaton of 
+6571:2459	6571:2e4a	8b36	ds	Buy a barrel of chemicals for 1,000,000 credits
+6571:2459	6571:2eb1	ffea	?	P3└║
+6571:2459	6571:2eb7	ffea	?	P3└║
+6571:2459	6571:2ecd	8b66	ds	You have bought one barrel of chemicals from the underground trading market.\n
+6571:2459	6571:2f66	8bb4	ds	But you can't afford it.\n
+6571:2459	6571:3054	8bce	ds	Psionic
+6571:2459	6571:307b	8c28	ds	 to you.\n
+6571:2459	6571:3080	8c1b	ds	Psionic Bomb
+6571:2459	6571:3085	8bd6	ds	A well-known smuggler approaches you and offers to sell a one-pound 
+6571:2459	6571:310e	8c4a	ds	 credits
+6571:2459	6571:3119	8c32	ds	Buy a psionic bomb for 
+6571:2459	6571:319d	ffea	?	P3└║
+6571:2459	6571:31a3	ffea	?	P3└║
+6571:2459	6571:31b9	8c54	ds	You have bought a psionic bomb from the smuggler.\n
+6571:2459	6571:326c	8c87	ds	You tell him that you cannot afford it.\n
+6571:3288	6571:3293	818f	ds	Attacks.Nuclear
+6571:3288	6571:32ac	819f	ds	Attacks.Chemical
+6571:3288	6571:32c5	81b0	ds	Attacks.Psionic
+68a2:0124	68a2:012e	8cdc	ds	First Intergalactic Bank of The Solar Realm
+68a2:0500	68a2:0526	8d0c	ds	\nRegistration of the new SRE\n 
+68a2:0500	68a2:0577	8d3f	ds	:  
+68a2:0500	68a2:057f	8d2b	ds	Registration Line #
+68a2:0500	68a2:064b	8d43	ds	\nInvalid registration line.\n
+68a2:0500	68a2:0675	8d60	ds	SRE is currently unregistered.\n
+68a2:0500	68a2:06d6	8d80	ds	\n 
+68a2:0500	68a2:0732	8d83	ds	This program is registered to:  
+68a2:0500	68a2:0782	8da4	ds	Bank name is:  \"
+68a2:0500	68a2:079d	8db5	ds	\"\n
+68a2:0500	68a2:07e0	8db8	ds	\nThank you for registering this program!\n
+6923:0000	6923:0025	8df2	ds	?  
+6923:0000	6923:0069	8df6	ds	MAX=
+6923:0128	6923:0135	8dfb	ds	System.LocalOnly
+6923:0128	6923:0159	8e0c	ds	DATA
+6923:0128	6923:0165	8e11	ds	BACKUP
+6923:0128	6923:017c	8e18	ds	This game is configured for LOCAL PLAY ONLY.\n\n
+6923:0128	6923:018b	8e47	ds	You will be able to play an unlimited number of turns.\n
+6923:0128	6923:019d	8e7f	ds	reset-inflation
+6923:0128	6923:01b4	8e8f	ds	Do you want Inflation
+6923:0128	6923:01cd	8ea5	ds	reset-maintenance-interval
+6923:0128	6923:01f0	8ec0	ds	How many days before maintenance runs
+6923:0128	6923:0217	8ee6	ds	How many turns should be allowed per maintenance interval
+6923:0128	6923:0236	8f20	ds	How many turns of protection
+6923:0128	6923:0254	8f3d	ds	reset-galactic-coordinator-taxes
+6923:0128	6923:0276	8f5e	ds	What is the galactic tax rate [per 1000 credits]
+6923:0128	6923:0294	8f8f	ds	reset-planet-market
+6923:0128	6923:02b6	8fa3	ds	How many planets are initially available
+6923:0128	6923:02c5	0394	ds	no-money
+6923:0128	6923:02d3	8fcc	ds	reset-planet-limit
+6923:0128	6923:02f6	8fdf	ds	How many planets per turn can be bought
+6923:0128	6923:031a	9007	ds	reset-planet-regeneration
+6923:0128	6923:033d	9021	ds	How many seconds
+6923:0128	6923:0354	9032	ds	reset-food-market
+6923:0128	6923:0376	9044	ds	How many thousands of megatons of food
+6923:0128	6923:03a9	8de2	ds	NEWS/NEWS_.MSG
+6923:0128	6923:03e9	906b	ds	\\   The Galactic Times                                        
+6923:0128	6923:043f	90ac	ds	\\___________________________________________________________________________\n\n
+6923:0128	6923:0475	90fb	ds	The game was reset.\n
+6923:0128	6923:04d5	9110	ds	Would you like new pirate names
+6923:052c	6923:0530	9131	ds	\nEnter the date that users can start playing:  
+6923:052c	6923:0556	9161	ds	\nEnter the last date that users can play:      
+6923:057d	6923:094a	9191	ds	Data/Battles
+6923:057d	6923:0971	919e	ds	Data/CovertOp
+6923:0993	6923:099b	91ac	ds	DATA
+6923:0993	6923:09a7	91b1	ds	BACKUP
+6923:0993	6923:09b3	91b8	ds	NEWS
+6923:0993	6923:09cb	91bd	ds	\nSysop: 
+6923:0993	6923:0a1f	91c6	ds	BBS:   
+69d6:0362	69d6:0369	9203	ds	]──
+69d6:0362	69d6:0371	91ff	ds	──[
+69d6:0362	69d6:03fd	ffea	ds	P3└║
+69d6:0362	69d6:0404	9207	ds	      
+69d6:0920	69d6:0978	923b	ds	 in constructor.\n
+69d6:0920	69d6:0980	921a	ds	Warning:  ReportOut received ID 
+69d6:0acd	69d6:0ad8	91e7	ds	0123456789ABCDEF
+6a9a:0000	6a9a:002e	929e	ds	Operations Menu
+6a9a:0000	6a9a:0041	9293	ds	Operations
+6a9a:0000	6a9a:0074	92ae	ds	Visit the Bank
+6a9a:0000	6a9a:00b0	92bd	ds	Covert Operations
+6a9a:0000	6a9a:00f0	92cf	ds	Trading
+6a9a:0000	6a9a:0117	92d7	ds	Display Status
+6a9a:0000	6a9a:014c	92e6	ds	Communications
+6a9a:0000	6a9a:0188	92f5	ds	Buy Super Lottery Tickets
+6a9a:0000	6a9a:01af	930f	ds	See Scores
+6a9a:0000	6a9a:01e4	931a	ds	Diplomacy
+6a9a:0000	6a9a:020b	9324	ds	Visit Advisors
+6a9a:0000	6a9a:0232	9333	ds	Tax & Draft Rates
+6a9a:0000	6a9a:026e	9345	ds	Supply Planet Production
+6a9a:0000	6a9a:0295	935e	ds	Preferences
+6a9a:0000	6a9a:02bc	936a	ds	Instructions File
+6a9a:0000	6a9a:02e3	937c	ds	More Help
+6a9a:0000	6a9a:030a	9386	ds	Abdicate
+6a9a:0000	6bd0:0337	a044	ds	\n\nWe only register to your real name, so if you do not wish your real name to appear to your users, please do not register.\n
+6a9a:0000	6e3e:1b94	ae5f	ds	 accepted your trade agreement.\n
+6a9a:06c1	6a9a:06ca	947f	ds	The tax rate is 
+6a9a:06c1	6a9a:06d0	9490	ds	How much do want the tax rate to be (0%-100%)?  
+6a9a:06c1	6a9a:076b	94c6	ds	%.\n
+6a9a:06c1	6a9a:077a	94c1	ds	now 
+6a9a:06c1	6a9a:07fe	94ca	ds	A high tax rate may cause violent revolts in your empire.\n
+6a9a:06c1	6a9a:084f	9505	ds	A high tax rate will cause your citizens to leave the empire.\n
+6a9a:06c1	6a9a:089f	9544	ds	The citizens are unhappy with the tax rate.\n
+6a9a:06c1	6a9a:08b0	9571	ds	The draft rate is 
+6a9a:06c1	6a9a:08b6	9584	ds	How much do want the draft rate to be (0%-30%)?  
+6a9a:06c1	6a9a:0951	95bb	ds	%.\n
+6a9a:06c1	6a9a:0960	95b6	ds	now 
+6a9a:09a8	6a9a:09d0	95cb	ds	Player Preferences
+6a9a:09a8	6a9a:09e2	95bf	ds	Preferences
+6a9a:09a8	6a9a:0a1a	95de	?	Redisplay Menus
+6a9a:09a8	6a9a:0a1f	95ee	?	Don't redisplay Menus
+6a9a:09a8	6a9a:0a45	9604	ds	Automatic Payment
+6a9a:09a8	6a9a:0a6b	9616	ds	Galactic Coordinator Donations
+6a9a:09a8	6a9a:0a98	9635	ds	Bank Deposits
+6a9a:09a8	6a9a:0abe	9643	ds	Report Dates
+6a9a:09a8	6a9a:0ae4	9650	ds	Exiting the Spending Menu
+6a9a:09a8	6a9a:0b0a	966a	ds	ANSI Color
+6a9a:09a8	6a9a:0b30	9675	ds	IBM Character Set
+6a9a:0f63	6a9a:0f8b	9a7f	ds	Supply Production
+6a9a:0f63	6a9a:0f9d	9a74	ds	Production
+6a9a:0f63	6a9a:0fc3	9a91	ds	Soldiers
+6a9a:0f63	6a9a:0fe9	9a9a	ds	Fighters
+6a9a:0f63	6a9a:100f	9aa3	ds	Defense Stations
+6a9a:0f63	6a9a:1035	9ab4	ds	Generals
+6a9a:0f63	6a9a:105b	9abd	ds	Heavy Cruisers
+6a9a:0f63	6a9a:1081	9acc	ds	Carriers
+6a9a:0f63	6a9a:1146	9ad7	ds	\nEnter the percent of supply production dedicated to\n
+6a9a:0f63	6a9a:1206	9b12	ds	  
+6a9a:0f63	6a9a:1211	9b0d	ds	MAX=
+6bd0:0000	6bd0:0028	9ef9	ds	Sysop
+6bd0:0000	6bd0:003a	9ef3	ds	Sysop
+6bd0:0000	6bd0:0060	9eff	ds	Status
+6bd0:0000	6bd0:0086	9f06	ds	Reset the Game
+6bd0:0000	6bd0:00ac	9f15	ds	Reset and set up a Tournament
+6bd0:0000	6bd0:00d2	9f33	ds	Change System Names
+6bd0:0000	6bd0:00f8	9f47	ds	Read Messages
+6bd0:0000	6bd0:011e	9f55	ds	Send a Message
+6bd0:0000	6bd0:0144	9f64	ds	Empire Viewer
+6bd0:0000	6bd0:016a	9f72	ds	Player Editor
+6bd0:0000	6bd0:0190	9f80	ds	Pirate Editor
+6bd0:0000	6bd0:01bd	9f8e	ds	What happens if I register
+6bd0:0389	6bd0:0390	a0c1	ds	Enter the name of your galaxy:\n> 
+6bd0:0389	6bd0:03d1	a0e3	ds	The galaxy was not created.\n
+6bd0:0389	6bd0:03ea	a100	ds	Name your galaxy 
+6bd0:0389	6bd0:042f	a113	ds	Are you sure you want to reset the game
+6bd0:048d	6bd0:0491	a13b	ds	Tournament setup\n
+6bd0:04c7	6bd0:04cf	a14d	ds	Change names\n
+6bd0:04c7	6bd0:04de	a15b	ds	Sysop: 
+6bd0:04c7	6bd0:055b	a163	ds	BBS:   
+6bd0:04c7	6bd0:05d8	a16b	ds	Enter the name of your galaxy:\n> 
+6bd0:04c7	6bd0:064f	a18d	ds	The name was not changed.\n
+6c37:01f8	6c37:01ff	a1c8	ds	\nSystem Information\n
+6c37:01f8	6c37:0242	a1dd	ds	BBS:   
+6c37:01f8	6c37:0280	a1e5	ds	Sysop: 
+6c37:0349	6c37:045d	a21a	ds	: It appears that the data files for this game have been tampered with.\n
+6c37:0349	6c37:0494	a263	ds	:  Game data files corrupt!\n
+6c37:0349	6c37:0525	a280	ds	:  FATAL ERROR!  Empire file format has changed!  This version of SRE cannot handle files created by newer versions!\n
+6c37:0349	6c37:0577	a2f6	ds	:  NOTICE!  Empire file format has changed.  SRE is assuming you have recently installed a newer version.\n
+6c37:0349	6c37:06f2	a388	ds	 have been tampered with!\n
+6c37:0349	6c37:06f7	a361	ds	:  It appears that the data files for 
+6c37:0349	6c37:0724	ffea	?	P3└║
+6c37:0349	6c37:0773	ffea	?	P3└║
+6c37:0349	6c37:07a1	a3b7	ds	!\n
+6c37:0349	6c37:07a9	a3a3	ds	: Resetting EMPIRE 
+6c37:0e04	6c37:0e35	a3ba	ds	Main Menu
+6c37:0e04	6c37:0e68	a3cb	ds	System
+6c37:0e04	6c37:0e7a	a3c4	ds	System
+6c37:0e04	6c37:0ea0	a3d2	ds	Status
+6c37:0e04	6c37:0ec6	a3d9	ds	Visit the Galaxy
+6c37:0e04	6c37:0ef2	a3ea	ds	Who am I?
+6c37:0e04	6c37:0f18	a3f4	ds	Bulletins
+6c37:0e04	6c37:0f3e	a3fe	ds	Rankings
+6c37:0e04	6c37:0f6a	a407	ds	Change your settings
+6c37:0e04	6c37:0f90	a41c	ds	More Help
+6c37:0e04	6c37:0fb6	a426	ds	Quit
+6c37:0e04	6c37:1017	10d9	?	BIOS
+6c37:0e04	6c37:10b9	a42c	ds	Return
+6c37:110a	6c37:111a	a433	ds	The game has not been reset.  Please inform the sysop.\n
+6c37:126b	6c37:12a7	a46b	ds	Rankings
+6c37:126b	6c37:1427	ffea	?	P3└║
+6c37:1486	6c37:15ad	a477	ds	There are no empires in this galaxy.\n
+6c37:1486	6c37:15d4	a49d	ds	\nEmpires Sorted by Planets
+6c37:1486	6c37:1632	a4b8	ds	\nEmpires Sorted by Net Worth
+6c37:1486	6c37:1690	a4d5	ds	\nEmpires Sorted by Score
+6c37:1486	6c37:1734	a4ee	ds	\nEmpires Sorted by Tournament Points
+6db2:0000	6db2:0079	a555	ds	...
+6db2:0000	6db2:0086	a550	ds	 to 
+6db2:0000	6db2:0093	a543	ds	Recompiling 
+6db2:0000	6db2:019e	a568	ds	:  5 items needed.\n
+6db2:0000	6db2:01a9	a559	ds	Error on line 
+6db2:0000	6db2:0263	ffc8	?	3└║
+6db2:0000	6db2:0269	ffc8	?	3└║
+6db2:0000	6db2:02aa	ffc2	?	╟å\\ 
+6db2:0000	6db2:02c0	a58b	ds	:  item 1 should be a name.\n
+6db2:0000	6db2:02cb	a57c	ds	Error on line 
+6db2:0000	6db2:02e4	a5b7	ds	:  item 2 should be a name.\n
+6db2:0000	6db2:02ef	a5a8	ds	Error on line 
+6db2:0000	6db2:0308	a5e3	ds	:  item 3 should be a number.\n
+6db2:0000	6db2:0313	a5d4	ds	Error on line 
+6db2:0000	6db2:032c	a611	ds	:  item 4 should be a number.\n
+6db2:0000	6db2:0337	a602	ds	Error on line 
+6db2:0000	6db2:033d	ffc2	?	╟å\\ 
+6db2:0000	6db2:0350	a63f	ds	:  item 5 should be a string.\n
+6db2:0000	6db2:035b	a630	ds	Error on line 
+6db2:0000	6db2:03ab	ffc2	?	╟å\\ 
+6db2:0000	6db2:03ca	a65e	ds	permanent
+6db2:0000	6db2:03e2	a668	ds	temporary
+6db2:0000	6db2:03fa	a672	ds	menu
+6db2:0000	6db2:0413	a686	ds	:  duration must be 'temporary' or 'permanent'.\n
+6db2:0000	6db2:041e	a677	ds	Error on line 
+6db2:0000	6db2:052b	a6c6	ds	:  planet type not found.\n
+6db2:0000	6db2:0536	a6b7	ds	Error on line 
+6db2:0000	6db2:0595	a6e1	ds	\n\n
+6db2:05da	6db2:05e8	a51c	?	  
+6db2:05da	6db2:0618	a51c	?	  
+6db2:05da	6db2:061b	a51c	?	  
+6e3e:0271	6e3e:0285	aabe	ds	megatons of food
+6e3e:0271	6e3e:02b0	aacf	ds	soldier
+6e3e:0271	6e3e:02da	aad7	ds	fighter
+6e3e:0271	6e3e:0305	aadf	ds	heavy cruiser
+6e3e:0271	6e3e:0330	aaed	ds	general
+6e3e:0271	6e3e:035b	aaf5	ds	carrier
+6e3e:0271	6e3e:0386	aafd	ds	covert agent
+6e3e:0271	6e3e:03b1	ab0a	ds	credit
+6e3e:03da	6e3e:0450	2710	?	Player record not found.  If you wish to change the handle of a user, use the Player Editor; if you wish to transfer control, the second player must create a player record by Joining the Game but not entering an Empire name; then the player will have a record and you can return here to change the empire's controlling player.\n
+6e3e:0658	6e3e:065f	ab11	ds	New amount of 
+6e3e:0658	6e3e:069b	ab31	ds	  
+6e3e:0658	6e3e:06a9	ab2c	ds	MAX=
+6e3e:0658	6e3e:06b1	ab20	ds	 to send?  
+6e3e:0658	6e3e:0725	ab34	ds	 to demand?  
+6e3e:0791	6e3e:07af	ab5a	ds	 carriers.\n
+6e3e:0791	6e3e:07ba	ab42	ds	Current fleet requires 
+6e3e:0791	6e3e:0828	ab6f	ds	 more carriers than you have.\n
+6e3e:0791	6e3e:0833	ab66	ds	This is 
+6e3e:087f	6e3e:08eb	abdb	ds	Your Offer
+6e3e:087f	6e3e:08fe	abcd	ds	Trading.Offer
+6e3e:087f	6e3e:0933	ffea	?	P3└║
+6e3e:087f	6e3e:0939	ffea	?	P3└║
+6e3e:087f	6e3e:094f	abe6	ds	Item
+6e3e:087f	6e3e:09d1	abeb	ds	Sending
+6e3e:087f	6e3e:09fb	abf3	ds	Owned
+6e3e:087f	6e3e:0c94	abf9	ds	You don't have enough carriers to send the fleet.\n
+6e3e:087f	6e3e:0cc9	ac3b	ds	Your Demands
+6e3e:087f	6e3e:0cdc	ac2c	ds	Trading.Demand
+6e3e:087f	6e3e:0d11	ffea	?	P3└║
+6e3e:087f	6e3e:0d17	ffea	?	P3└║
+6e3e:087f	6e3e:0d2d	ac48	ds	Item
+6e3e:087f	6e3e:0daf	ac4d	ds	Demand
+6e3e:087f	6e3e:0f81	ac54	ds	You don't have enough carriers to send the fleet.\n
+6e3e:108f	6e3e:10d9	ac87	ds	Send this trade deal
+6e3e:108f	6e3e:113b	ffea	?	P3└║
+6e3e:108f	6e3e:11e6	ac9c	ds	Attach a message
+6e3e:108f	6e3e:1267	acad	ds	Trading fleet sent.\n
+6e3e:1290	6e3e:1351	ffea	?	P3└║
+6e3e:1290	6e3e:1357	ffea	?	P3└║
+6e3e:1a10	6e3e:1b4e	ffc2	?	╟å\\ 
+6e3e:1b9a	6e3e:1bd3	ffea	?	P3└║
+6e3e:1b9a	6e3e:1bd9	ffea	?	P3└║
+6e3e:1f14	6e3e:1f4f	ffea	?	P3└║
+6e3e:1f14	6e3e:2005	af22	ds	 from the trading file.\n
+6e3e:1f14	6e3e:201d	af10	ds	 Error@1: read a 
+6e3e:1f14	6e3e:20d3	af3b	ds	Message
+6e3e:1f14	6e3e:20fc	af55	ds	 from the trading file (expecting a Message).\n
+6e3e:1f14	6e3e:2114	af43	ds	 Error@1: read a 
+6e3e:1f14	6e3e:21b2	ff70	?	ìå4∙PÜw
+6e3e:1f14	6e3e:21d9	ffea	?	P3└║
+6e3e:1f14	6e3e:2235	af88	ds	]──\n
+6e3e:1f14	6e3e:223d	af84	ds	──[
+6e3e:2497	6e3e:2553	af9f	ds	 from the trading file.\n
+6e3e:2497	6e3e:256b	af8d	ds	 Error@2: read a 
+6e3e:2497	6e3e:261e	afb8	ds	Message
+6e3e:2497	6e3e:2647	afd2	ds	 from the trading file (expecting a Message).\n
+6e3e:2497	6e3e:265f	afc0	ds	 Error@2: read a 
+6e3e:2497	6e3e:26ad	ffc8	?	3└║
+6e3e:2497	6e3e:26b3	ffc8	?	3└║
+6e3e:2497	6e3e:271f	ffc2	?	╟å\\ 
+6e3e:2497	6e3e:272d	ffc2	?	╟å\\ 
+6e3e:2497	6e3e:2742	ffc2	?	╟å\\ 
+6e3e:27a1	6e3e:27af	aa8f	ds	Trading
+6e3e:27a1	6e3e:27c8	aa97	ds	Trade.Expire
+70d1:0000	70d1:0039	b134	ds	Diplomacy
+70d1:0000	70d1:004b	b12a	ds	Diplomacy
+70d1:0000	70d1:01eb	b13e	ds	Break Treaty
+70d1:0000	70d1:0211	b14b	ds	View Relations
+70d1:0000	70d1:0245	b15a	ds	Propose Other Treaty
+70d1:0399	70d1:039d	b16f	ds	What would you like to do?  
+70d1:03bd	70d1:03ef	b19f	ds	's treaty.  
+70d1:03bd	70d1:03f4	b18c	ds	You just rejected 
+70d1:03bd	70d1:042e	ffea	?	P3└║
+70d1:03bd	70d1:0434	ffea	?	P3└║
+70d1:03bd	70d1:0476	b1ac	ds	Do you wish to send a new treaty instead
+70d1:03bd	70d1:04a7	b1d5	ds	 is the Weapons Master; you cannot get a defense treaty with today's Weapons Master.\n
+70d1:03bd	70d1:0543	b22b	ds	You have already proposed a 
+70d1:03bd	70d1:057f	ffc8	?	3└║
+70d1:03bd	70d1:0657	b24e	ds	 turns
+70d1:03bd	70d1:0677	b248	ds	 for 
+70d1:03bd	70d1:0694	b25a	ds	!\n
+70d1:03bd	70d1:0699	b255	ds	 to 
+70d1:03bd	70d1:0742	b25d	ds	You have sent word that you would like to break a treaty!\n
+70d1:03bd	70d1:07c0	b298	ds	You already have a 
+70d1:03bd	70d1:08f1	b2b2	ds	 turns
+70d1:03bd	70d1:091f	b2ac	ds	 for 
+70d1:03bd	70d1:093c	b2c0	ds	!\n
+70d1:03bd	70d1:0941	b2b9	ds	 with 
+70d1:03bd	70d1:09d8	b2c3	ds	Replace previous actions
+70d1:0a10	70d1:0a2f	b2dc	ds	You cannot get a defense treaty while you are the Weapons Master!\n
+70d1:0a10	70d1:0a43	ffea	?	P3└║
+70d1:0a10	70d1:0a46	ffea	?	P3└║
+70d1:0a10	70d1:0af8	b350	ds	% cruiser defense.\n
+70d1:0a10	70d1:0b08	b339	ds	% soldier defense and 
+70d1:0a10	70d1:0b16	b31f	ds	This treaty will provide 
+70d1:0a10	70d1:0c6b	b37b	ds	  
+70d1:0a10	70d1:0c77	b376	ds	MAX=
+70d1:0a10	70d1:0c7f	b365	ds	How many days?  
+70d1:0a10	70d1:0d17	b37e	ds	In a Custom Treaty, you may set the percentage of soldiers and 
+70d1:0a10	70d1:0d26	b3be	ds	heavy cruisers that are sent in the event of your treaty partner 
+70d1:0a10	70d1:0d35	b400	ds	being attacked.  
+70d1:0a10	70d1:0d44	b412	ds	The total percentage of cruisers and soldiers can be up to 60%.\n
+70d1:0a10	70d1:0d53	b453	ds	Percentage of soldiers to send:  
+70d1:0a10	70d1:0d93	b475	ds	Percentage of cruisers to send:  
+70d1:0a10	70d1:0e03	b497	ds	: 
+70d1:0a10	70d1:1084	b49a	ds	 proposed
+70d1:0a10	70d1:10de	b4aa	ds	 days
+70d1:0a10	70d1:10e6	b4a4	ds	 for 
+70d1:0a10	70d1:111b	b4b0	ds	.\n
+70d1:1139	70d1:1244	b4b4	ds	: 
+70d1:1139	70d1:12ba	ffea	?	P3└║
+70d1:1139	70d1:12f1	b4d3	ds	!\n
+70d1:1139	70d1:12f6	b4b7	ds	You have no relations with 
+70d1:1139	70d1:13a2	b4d6	ds	You break the 
+70d1:1139	70d1:13bd	b4e5	ds	.\n
+70d1:1139	70d1:13cd	ffea	?	P3└║
+70d1:1139	70d1:13d0	ffc8	?	3└║
+70d1:1139	70d1:1587	b502	ds	.  
+70d1:1139	70d1:158c	b4fd	ds	 to 
+70d1:1139	70d1:1591	b4e8	ds	You have proposed a 
+70d1:1139	70d1:16fb	b506	ds	Do you wish to cancel the proposal
+70d1:1139	70d1:1749	b529	ds	You have already sent word that you wish to break the treaty!\n
+70d1:1139	70d1:1769	b568	ds	You send word that you wish to break the treaty.\n
+70d1:17b1	70d1:17b8	b59a	ds	\nRelations with other empires\n
+70d1:17b1	70d1:195a	b5b9	ds	   
+70d1:17b1	70d1:1a04	ffc8	?	3└║
+70d1:17b1	70d1:1a07	ffc8	?	3└║
+70d1:1ddf	70d1:1e6e	b5e6	ds	 has 
+70d1:1ddf	70d1:1f1d	b5ec	ds	dishonorably 
+70d1:1ddf	70d1:1f2c	b5fa	ds	broken a treaty with you!\n
+70d1:1ddf	70d1:214c	b615	ds	Because you are the Weapons Master, the treaty has been changed to Neutrality.\n
+70d1:1ddf	70d1:2241	b665	ds	 proposes a 
+70d1:1ddf	70d1:2266	ffc8	?	3└║
+70d1:1ddf	70d1:22a9	ffc8	?	3└║
+70d1:1ddf	70d1:233d	b678	ds	 days
+70d1:1ddf	70d1:234c	b672	ds	 for 
+70d1:1ddf	70d1:2381	b67e	ds	.\n
+70d1:1ddf	70d1:23a2	b68e	ds	% soldier defense and 
+70d1:1ddf	70d1:23b4	b681	ds	It involves 
+70d1:1ddf	70d1:23e9	b6a5	ds	% cruiser defense.\n
+70d1:1ddf	70d1:2426	b6b9	ds	Do you accept
+70d1:1ddf	70d1:2438	b6c7	ds	Treaty Accepted
+70d1:1ddf	70d1:248b	ff60	ds	╪6â?
+70d1:1ddf	70d1:2490	b6d7	ds	Treaty Rejected
+70d1:1ddf	70d1:24c3	ff60	?	╪6â?
+70d1:1ddf	70d1:25bb	b6e7	ds	.\n
+70d1:1ddf	70d1:25ec	b6f8	ds	.\n
+70d1:1ddf	70d1:25f1	b6ea	ds	 accepts the 
+70d1:1ddf	70d1:2787	b709	ds	 proposal.\n
+70d1:1ddf	70d1:278c	b6fb	ds	 rejects the 
+70d1:1ddf	70d1:27fa	ff70	?	ìå4∙PÜw
+70d1:1ddf	70d1:2814	ff70	ds	ìå4∙PÜw
+70d1:2932	70d1:293d	b08f	ds	Diplomacy
+70d1:2932	70d1:2956	b099	ds	Treaty.Neutrality
+70d1:2932	70d1:296f	b0ab	ds	Treaty.FreeTrade
+70d1:2932	70d1:2988	b0bc	ds	Treaty.MinorAlliance
+70d1:2932	70d1:29a1	b0d1	ds	Treaty.ArmedDefense
+70d1:2932	70d1:29ba	b0e5	ds	Treaty.CruiserDefense
+70d1:2932	70d1:29d3	b0fb	ds	Treaty.TotalDefense
+70d1:2932	70d1:29ec	b10f	ds	Treaty.Break
+70d1:2932	70d1:2a05	b11c	ds	Treaty.Custom
+7388:0000	7388:0044	0960	?	 lost 
+7388:006f	7388:01f4	bc21	ds	Ansi
+7388:006f	7388:0210	bc26	ds	IBMCharacters
+7388:006f	7388:0229	bc34	ds	CheckTimeLimit
+7388:006f	7388:0241	bc43	ds	Local
+7388:006f	7388:0259	bc49	ds	LockBaudRate
+7388:006f	7388:0271	bc56	ds	TimeOut
+7388:006f	7388:0353	bc74	ds	 baud.\n
+7388:006f	7388:035f	bc5e	ds	Locking baud rate at 
+7388:006f	7388:03b6	bc7c	ds	Invalid resource 'LockBaudRate':  baud rate must be from 300 to 65535 baud.\n
+7388:04b1	7388:04c4	bcc9	ds	 not found.  Please run the install program!\n
+7388:04b1	7388:055f	bcf7	ds	Do you have ANSI color?  [Y/n] 
+7388:07c6	7388:0876	bd17	ds	\nAborted\n
+7457:00c0	7457:010d	c160	ds	  
+7494:0000	7494:0015	ffea	?	P3└║
+7494:003e	7494:0071	ffea	?	P3└║
