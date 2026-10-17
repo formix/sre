@@ -274,3 +274,36 @@ operation's cost, choose the target (`409b:033d`), confirm, pay
 ... was caught spying on your empire and was terminated!"). The success
 rules and effects of each operation are not transcribed yet; "Insurgent
 aid" presumably feeds the riots of `civil-war.md` (Empire `+0x223`).
+
+### Success test (`409b:0197`)
+
+Used by the operations that can fail (agents caught: "... was caught
+spying on your empire and was terminated!"):
+
+```
+if me == target: success
+a = my.agents     * (target.planets + 300)
+d = target.agents * (my.planets + 300)
+a, d = a + d / 5, d + a / 5          # both computed from the original values
+while a > 32000 or d > 32000: a /= 2; d /= 2      # unsigned 16-bit after this
+if a == 0: fail
+if d == 0: success
+success = a + rnd(d) > d + rnd(a)    # rnd(d) is drawn first
+```
+
+### Operations (code `409b:0e40`..`2849`)
+
+What each one does, from its messages; the exact effects are not
+transcribed yet (`RE-CHECK(logic)`):
+
+| Operation | Effect (from the messages) |
+|---|---|
+| Send spy | shows the target's status ("Your spy was successful. Spy results are...") |
+| Insurgent aid | raises the target's insurgency ("Your spy was successful in raising X's insurgency to ..."); feeds the riots of `civil-war.md` (Empire `+0x223`) |
+| Set up | makes one empire appear to attack another (choose an "attacker" and a "defender" empire) |
+| Support dissension | agent sent to support dissension (violence) |
+| Demoralize troops | agent sent to demoralize troops (army effectiveness) |
+| Bombing operations | destroys some or all of the target's food ("A bomb blew up food supplies!", "CovBomb" screen); a failed agent may blow himself up or be electrocuted |
+| Infiltration | "Intercept Messages" or "Diplomatic Status" (discover the target's treaties) |
+| Take hostages | agent sent to take hostages |
+| Bribe spy | turns one of the target's agents ("You have successfully bribed an agent from ..."); needs the target to have agents and no spy of yours already there |
