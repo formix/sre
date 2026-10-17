@@ -19,6 +19,7 @@ import bisect
 import csv
 import json
 import os
+import re
 import struct
 import subprocess
 import sys
@@ -38,6 +39,21 @@ def real_segments(mapfile):
     segs = {s["seg"] for s in m["resident_segments"] if s["flags"] == 1}
     segs |= {o["new_seg"] for o in m["overlays"]}
     return sorted(segs)
+
+
+FAR_CALL = re.compile(r"call\s+0x([0-9a-f]+):0x([0-9a-f]+)$")
+
+
+def stub_target(image, segs, insn):
+    """' ; -> SEG:OFF' when a far call lands on an overlay stub (JMP FAR)."""
+    m = FAR_CALL.search(insn.strip())
+    if not m:
+        return ""
+    lin_target = int(m.group(1), 16) * 16 + int(m.group(2), 16)
+    if lin_target + 5 > len(image) or image[lin_target] != 0xEA:
+        return ""
+    off, seg = struct.unpack_from("<HH", image, lin_target + 1)
+    return "    ; -> %04x:%04x" % (seg + GHIDRA_BASE, off)
 
 
 def main(export, exe, mapfile, *addrs):
@@ -69,7 +85,8 @@ def main(export, exe, mapfile, *addrs):
         for line in body.splitlines():
             parts = line.split("\t")
             if len(parts) >= 3:
-                print("  %s:%s  %s" % (seg, parts[0].strip().rstrip(":").zfill(4), parts[2]))
+                print("  %s:%s  %s%s" % (seg, parts[0].strip().rstrip(":").zfill(4), parts[2],
+                                         stub_target(image, segs, parts[2])))
 
 
 if __name__ == "__main__":

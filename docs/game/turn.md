@@ -1,0 +1,50 @@
+# One turn (SRE 0.994b)
+
+The turn driver is `1e7b:0731` (resident code, so its decompilation is
+reliable; the steps it calls live in overlays and are reached through
+stubs, resolved by `tools/disasm.py`). It runs these steps in order for the
+current empire; field names refer to `docs/formats/empire.md`.
+
+Most steps are followed by a call to `48cb:2454`, which adjusts the turn
+counters (`+0x194`, `+0x196`) and `+0x1BA` (reset to 21); probably the
+rollback when the player aborts the turn (`RE-CHECK(logic)`).
+
+| # | Call site | Step | Function | Evidence |
+|---|---|---|---|---|
+| 1 | `079c` | empire status screen | `48cb:11be` | "Empire Status" |
+| 2 | `07c8` | command ship upkeep (0..100 %) | `48cb:2488` | reads/clamps `+0x171` to 0..100 |
+| 3 | `07d5` | bank balance check (negative balance; limit -500,000,000) | `48cb:2598` | compares `+0x19C` with 0 and `0xE2329B00` (-500,000,000) |
+| 4 | `07eb` | trade messages | `6e3e:1f14` | "from the trading file" |
+| 5 | `07f3` | investments | `4c47:32f1` | "You have no investments." |
+| 6 | `0811` | reports / operations menu | `69d6:0777` | "ReportOut", "Operations Menu" |
+| 7 | `0832` | desertions | `43df:0f44` | "troops desert you", "generals leave your army" |
+| 8 | `084c` | **production**: food, taxes, research | `4629:0b58` | "megatons of food grown", "credits in taxes", "trade taxes on urban planets", "light cruisers were produced by your research planets" |
+| 9 | `0870` | random events / research results | `6571:2459` | "Your research planets develop a Mothership carrier ..." |
+| 10 | `0893` | ? | `48cb:240a` | (22 bytes) |
+| 11 | `08bc` | **expenses**: upkeep bill | `5e47:0b9f` | "Your empire requires ... credits", "Pay everything automatically" |
+| 12 | `08e6` | food market | `512e:018b` | "your food planets do not produce enough", "Current quantity available" |
+| 13 | `08fb`..`091d` | 3 × `14f6:0267` (command-ship class) | `14f6:0267` | |
+| 14 | `0940` | covert operations menu | `409b:0a6d` | "Covert Operations", "Send spy", "Insurgent aid" |
+| 15 | `0971` | Solar Bank | `3e40:0000` | "Welcome to <bank>" |
+| 16 | `099b` | buy/sell | `1af6:07dd` | "Soldiers", "Fighters", "Generals" |
+| 17 | `09b2` | double agents | `432e:006f` | "ALERT! Double Agents" |
+| 18 | `0d4f` | ? (only out of protection) | `6e3e:2429` | tests `+0x194` |
+| 19 | `0d76` | messages | `58b5:1ce9` | "not enough memory to run the message system"; decrements `+0x2D3` |
+| 20 | `0d92` | attack menu | `508f:0121` | "Attack Options", "Conventional Invasion", "Guerilla Ambush", "Pirate Raid", "Nuclear Offensive", "Chemical Warfare" |
+| 21 | `0ddf` | end of turn: last-turn notice, income | `5f37:07ae` | "This is your last turn today."; reads money, `+0x1BC` |
+| 22 | `0dfc` | **population** | `5f37:0000` | "A net population change of"; uses population, state, urban planets |
+| 23 | `0e0d` | score update | `48cb:26b0` | adds to `+0x174` from population / (`+0x1AA` + 10) |
+| 24 | `0e1a` | ? counter `+0x1B0` (+1 / −2) | `48cb:2731` | |
+| 25 | `0e30` | **economy**: planet market regeneration, advisor | `44e1:07cc` | "Economic Advisor"; adds to Galaxy planets in market |
+| 26 | `0e44` | ? clamps `+0x170` to 0..100 | `44e1:0000` | |
+| 27 | `0e55` | ? | `48cb:267c` | |
+| 28 | `0eb6`, `0ec3` | release the game state (save) and announce the day's Masters | `5221:04f9`, `5221:052e` | "Today's Solar Master is", "Planet Master", Galaxy `+0x396..0x39A` |
+
+Steps between `09c5` and `0d22` print the end-of-turn summary table
+(`43df:0b60` asks y/n questions there).
+
+## Next
+
+Transcribe the formulas of the bold steps (production, expenses,
+population, economy), the same way the net worth was transcribed and
+checked against a sample (`docs/formats/empire.md`).

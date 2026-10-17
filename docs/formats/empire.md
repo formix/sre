@@ -56,6 +56,7 @@ Sources:
 | 0x1B8 | uint16 | option flags (Galaxy `+0x386` is OR-ed in at load) | code | | `6c37:07f2` |
 | 0x1BC | int32 | income subject to the galactic tax, probably | code | 0 → 625 | taxed by Galaxy `+0x3B0` in `5e47:0384` |
 | 0x22B | int32 | covert agents | code | 0 | `1cf7:09c8` |
+| 0x2F0 | int32 | light cruisers (built by research planets) | code | 0 → 41 | `1c59:0613`; "light cruisers were produced by your research planets" `4629:0b58` |
 
 Everything not listed is unknown so far (mostly zero in both samples).
 
@@ -93,9 +94,31 @@ and exits.
 ## Computed values
 
 - Planets = sum of `Planets[i].count` (`1c59:004b`).
-- Net worth (`1c59:028b`, 3900 in the sample) combines planets, the
-  0x0EC entries, military, money, population, bank and loan; formula to
-  be transcribed.
+- Net worth (`1c59:028b`), **verified**: gives 3900 on the turn-5 sample,
+  as in `SRESCORE.TXT`. All arithmetic is 32-bit signed, divisions truncate
+  toward zero (Borland `LDIV@`):
+
+  ```
+  nw = 0
+  for i in 0..24:                       # relation entries at 0x0EC
+      kind = byte[0xED + 4i] & 0x1F
+      if kind != 0:
+          nw += (byte[0xEC + 4i] + 5) / 3
+          if kind != 1 and kind != 2: nw += 1
+  nw += planets * (10 - state)          # state = int16 0x190
+  nw += money / 100000                  # 0x17C
+  nw += agents * 7                      # 0x22B
+  nw += soldiers + fighters             # 0x154, 0x158
+  nw += cruisers * 3 + light_cruisers * 3   # 0x160, 0x2F0
+  nw += defense_stations * 2            # 0x15C
+  nw += carriers * 3 + generals * 2     # 0x164, 0x168
+  nw += population / (int8[0x1AA] + 10) # 0x184
+  nw += int8[0x171]                     # command ship byte
+  nw += bank / 110000 - loan            # 0x19C, 0x188
+  nw += int32[0x16C] / 2
+  return max(nw, 0)
+  ```
+
 - Petroleum price, probably (`5221:03b4`): over all 25 slots,
   `300 * Σ planets / (Σ petroleum planets + 10)`, clamped to 700..100000
   and stored as a long at `+0x3B6` of the object passed in.
