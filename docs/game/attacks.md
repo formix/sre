@@ -271,9 +271,8 @@ Common preparation (`409b:084d`): check that the empire can pay the
 operation's cost, choose the target (`409b:033d`), confirm, pay
 (`money -= cost`) and log the operation in a history object at Empire
 `+0x22F`. A caught agent is reported to the target ("A covert agent from
-... was caught spying on your empire and was terminated!"). The success
-rules and effects of each operation are not transcribed yet; "Insurgent
-aid" presumably feeds the riots of `civil-war.md` (Empire `+0x223`).
+... was caught spying on your empire and was terminated!"). The operation
+costs are not read yet.
 
 ### Success test (`409b:0197`)
 
