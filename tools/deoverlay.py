@@ -58,9 +58,18 @@ def main(src, dst, mapfile=None):
         newseg = next_seg
         next_seg += para(codesz)
 
-        # Fixup words already hold image-relative paragraph numbers, exactly
-        # like MZ relocation targets, so they only need registering.
+        # Each fixup word in the code holds the byte offset of the target's
+        # entry in the segment table (index * 8), not a paragraph: replace it
+        # with that segment's image-relative paragraph, then register it as an
+        # ordinary MZ relocation.
         for (off,) in struct.iter_unpack("<H", fix):
+            if off + 2 > codesz:
+                sys.exit("overlay %d: fixup at %04x outside code" % (idx, off))
+            (ref,) = struct.unpack_from("<H", code, off)
+            if ref % 8 or ref // 8 >= segcnt:
+                sys.exit("overlay %d: fixup at %04x holds %04x, not a segment "
+                         "table offset" % (idx, off, ref))
+            struct.pack_into("<H", code, off, segs[ref // 8][0])
             relocs.append((newseg, off))
 
         entries = []
