@@ -25,8 +25,8 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 12 | `08e6` | food market and feeding (`food.md`) | `512e:018b` | "your food planets do not produce enough", "Current quantity available" |
 | 13 | `08fb`..`091d` | 3 × `14f6:0267` (command-ship class) | `14f6:0267` | |
 | 14 | `0940` | covert operations menu | `409b:0a6d` | "Covert Operations", "Send spy", "Insurgent aid" |
-| 15 | `0971` | Solar Bank | `3e40:0000` | "Welcome to <bank>" |
-| 16 | `099b` | buy/sell | `1af6:07dd` | "Soldiers", "Fighters", "Generals" |
+| 15 | `0971` | Solar Bank (`bank.md`) | `3e40:0000` | "Welcome to <bank>" |
+| 16 | `099b` | buy/sell (`buysell.md`) | `1af6:07dd` | "Soldiers", "Fighters", "Generals" |
 | 17 | `09b2` | double agents | `432e:006f` | "ALERT! Double Agents" |
 | 18 | `0d4f` | ? (only out of protection) | `6e3e:2429` | tests `+0x194` |
 | 19 | `0d76` | messages | `58b5:1ce9` | "not enough memory to run the message system"; decrements `+0x2D3` |

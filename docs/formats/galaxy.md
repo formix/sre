@@ -38,7 +38,7 @@ straight into the Galaxy; the "Your value" column is from the samples
 | 0x3B4 | int16 | ? nuclear-weapons divisor, decremented while > 3 | code (meaning unknown) | 20 | `5c5b:0616` |
 | 0x3B6 | int32 | ? | code (meaning unknown) | 0 → 2502 | `48cb:1196` |
 | 0x3BA | uint32 | time_t, reset time | sample | | |
-| 0x3BE | int16 | ? | code (meaning unknown) | 3 | `48cb:2598` |
+| 0x3BE | int16 | bank interest rate, % (deposits "daily", loans "annual") | code | 3 | bank `3e40:07e3`, `3e40:0eee`; `48cb:2598` |
 | 0x3C0 | int16 | newspaper state (1 = The Galactic Star, 2 = Star near bankruptcy, 3 = Centurion Rahad's Galactic Times) | code | 0 | daily news `5680:0160` |
 | 0x3C2 | int32 | ? money pot ("you cannot afford it") | code (meaning unknown) | 10,000,000 | `6571:3261` |
 

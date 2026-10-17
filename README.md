@@ -19,9 +19,10 @@ Analysis stage; the C++ remake has not started yet.
   the Empire, Galaxy, System, Player and Pirate records.
 - **Game logic:** the order of a turn is mapped, and production, expenses
   and bill payment, population, civil war and the food market are
-  transcribed. The net worth formula is verified against the original.
+  transcribed, with the unit and planet prices and part of the bank.
+  The net worth formula is verified against the original.
 - **Not yet:** checking the turn formulas against turn-by-turn samples;
-  the bank, buy/sell, covert operations, attacks and daily maintenance.
+  the rest of the bank, covert operations, attacks and daily maintenance.
 
 Recovered values that are guesses are marked as such; in the future C++
 code they will carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.

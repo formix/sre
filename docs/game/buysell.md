@@ -1,0 +1,40 @@
+# Buying and selling (turn step 16)
+
+`1af6:07dd` (step 16 of `turn.md`) is the "Government Spending" screen
+("Buying" / "Selling", columns Item, Price, Owned; "Release Planets").
+Prices come from nine functions in segment `1af6` (resident code),
+listed in menu order. The **sell price is the buy price / 3** for every
+item (`1af6:08f1`). Transcribed from the disassembly, **not yet checked
+against the game's screen**: `RE-CHECK(formula)` in the port.
+
+Notation: `nw` = net worth (`1c59:028b`, see `docs/formats/empire.md`),
+`planets` = total planets, `turn` = Empire `+0x194` (negative while in
+protection, so prices are lower then), `score` = `+0x174`. All int32,
+divisions truncate toward zero. The **inflation** setting (Galaxy
+`+0x384`, asked at reset) selects the formula.
+
+| Item | Function | Without inflation | With inflation |
+|---|---|---|---|
+| Soldiers | `1af6:0006` | 180 + nw/1000 | 180 + 2·turn + soldiers/1800 + fighters/12400 + nw/5000 |
+| Fighters | `1af6:00b8` | 240 + nw/800 | 240 + (5·turn)/2 + soldiers/7000 + fighters/1690 + nw/400 |
+| Defense stations | `1af6:0172` | 320 + nw/700 | 320 + 3·turn + soldiers/7500 + fighters/9000 + stations/1460 + nw/300 |
+| Generals | `1af6:024c` | 670 + nw/300 | 670 + 14·turn + soldiers/1790 + generals/170 + planets/10 |
+| Command ship | `1af6:0307` | 8800 + nw/100 | 5000 + soldiers/850 + fighters/950 |
+| Colonize planets | `1af6:0379` | 13000 + planets + nw/100 | see below |
+| Covert agents | `1af6:0495` | 4300 + nw/200 | 2218 + 18·turn + agents + 7·planets + score/10 |
+| Heavy cruisers | `1af6:0542` | 1100 + nw/600 | 1100 + 7·turn + fighters/1220 + planets/5 + stations/2500 + nw/150 |
+| Carriers | `1af6:0624` | 850 + nw/700 | 850 + 7·turn + planets/10 + nw/100 |
+
+`(5·turn)/2` truncates toward zero (computed as `(x - sign) >> 1`).
+
+Colonizing a planet with inflation:
+
+```
+d = 3 if turn < 0 (protection) else 2 if planets < 300 else 1
+price = ((planets + score/2 + nw/10 + max(turn, 0)) * 97 + 50000) / d / 10
+```
+
+The purchase/sale itself, quantity limits ("MAX="), the per-turn planet
+limit (Galaxy `+0x38E`), the planet market (Galaxy `+0x392`), "Release
+Planets" and the command-ship purchase are in the rest of `1af6:07dd` and
+helpers `1af6:06ba` / `073d` / `076a`; not transcribed yet.
