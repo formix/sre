@@ -1,0 +1,106 @@
+# Galaxy names offered when a galaxy is created without an explicit name.
+# One name per line; blank lines and lines starting with '#' are ignored.
+
+# Real galaxies (common names, no catalogue numbers)
+Andromeda
+Milky Way
+Triangulum
+Large Magellanic Cloud
+Small Magellanic Cloud
+Whirlpool
+Sombrero
+Pinwheel
+Southern Pinwheel
+Cartwheel
+Black Eye
+Sunflower
+Cigar
+Bode's Galaxy
+Phantom
+Centaurus A
+Cygnus A
+Hercules A
+Virgo A
+Fornax A
+Tadpole
+Antennae
+Mice
+Hoag's Object
+Sculptor
+Fornax
+Draco
+Carina
+Sextans
+Ursa Minor
+Leo I
+Leo T
+Phoenix
+Pegasus
+Sagittarius
+Canis Major
+Bootes
+Tucana
+Aquarius
+Cetus
+Antlia
+Crater
+Barnard's Galaxy
+Wolf-Lundmark-Melotte
+Maffei
+Dwingeloo
+Malin 1
+Comet Galaxy
+Condor
+Fireworks
+Needle
+Spindle
+Cocoon
+Hockey Stick
+Penguin
+Bear Paw
+Backward Galaxy
+Cosmic Horseshoe
+Spiderweb
+Silver Dollar
+
+# Invented
+Ember Reach
+Obsidian Veil
+Halcyon Drift
+Starfall Expanse
+Aurelian Spiral
+Cinder Crown
+Vesper Gulf
+Nyx Lantern
+Solace Wheel
+Tempest Rim
+Iron Tide
+Gilded Maw
+Hollow Sun
+Azure Cascade
+Crimson Lattice
+Silent Forge
+Wyrm's Coil
+Glass Throne
+Last Harbor
+Ninefold Ring
+Duskmere
+Pale Concord
+Shattered Aegis
+Thornspire
+Velvet Abyss
+Kestrel's Eye
+Amber Verge
+Frost Meridian
+Ashen Reliquary
+Lumen Basin
+Serpent's Crown
+Twilight Arbor
+Quiet Ember
+Radiant Schism
+Wandering Choir
+Hyperion Deep
+Ivory Tempest
+Sable Dominion
+Celestine Maze
+Outer Dark

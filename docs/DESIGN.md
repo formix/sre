@@ -1,0 +1,76 @@
+# SRE for Linux — design decisions
+
+Goal: a C++ reimplementation of Solar Realms Elite 0.994b (Amit Patel, 1995)
+that builds on Linux, runs standalone (no BBS), uses the Linux login as the
+player name, and stays multiplayer through shared game data.
+
+## Original program (reverse-engineering facts)
+
+- `SRE.EXE`: Borland C++ 3.0, large memory model, 16-bit real mode.
+- Borland VROOMM overlays: 45 overlay modules (~237 KB code, 435 entry points)
+  in an `FBOV` block appended at file offset `0x2DF60`.
+  `tools/deoverlay.py` flattens them into one MZ image for static analysis.
+- Text resources load at runtime from `TEXT/`, `SCREENS/`, `DATA/` and
+  `RESOURCE.DAT`; many more strings are hard-coded in the executable.
+- The original was single-player-at-a-time (lock file `INUSE.SR`), with up to
+  25 empires per galaxy and a daily maintenance run.
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| Language / build | C++20, CMake, system SQLite3 |
+| Player identity | Current Linux login name |
+| Shared data | `/var/games/sre`, group `games`, mode 2775; binary installed setgid `games`. Path overridable by config/env for development. |
+| Galaxies | Multi-galaxy: `sre [galaxy]`. One SQLite file per galaxy, `/var/games/sre/galaxies/<slug>.db` (slug = lowercased name, non-alphanumerics → `-`; display name kept as typed). Each galaxy has its own lock, RNG state, maintenance clock and settings. A user may own one empire per galaxy. Without a name, `sre` enters the default galaxy set in the system config. |
+| Galaxy names | `sre reset` without a name picks an unused name from `data/galaxy-names.txt` (100 names: real galaxies, no `M###` catalogue numbers, plus invented ones). |
+| Concurrency | Per galaxy: exclusive lock (`flock`), like `INUSE.SR`, plus a waiting queue: a second user sees who is playing and may wait. Different galaxies can be played at the same time. |
+| Storage | SQLite. Original binary layouts are recovered for field semantics only; a DOS→SQLite importer may exist as a test tool. |
+| Terminal UI | Direct ANSI output + termios raw input; CP437→UTF-8 conversion so original `.ANS`/`.TXT` screens display unchanged. |
+| Maintenance | Lazy catch-up of missed intervals on launch (inside the lock), plus `sre maint` for cron. |
+| Randomness | Modern, seedable, deterministic PRNG (no true-random sources such as `std::random_device`). One RNG object is passed explicitly to game logic, never global. Range mapping is implemented in-house rather than with `std::*_distribution`, so a given seed gives identical results across compilers and standard libraries. Unit tests always seed explicitly and assert exact outcomes. In play, the RNG state is persisted in the galaxy's SQLite database: it is seeded once, at galaxy creation (`sre reset`, from the clock or from `--seed`), is never re-seeded afterwards, and every session resumes from the saved state and writes it back. A copy of the database plus the same keystrokes therefore replays a session exactly. Not a replica of Borland `rand()`, so no replay against the original. |
+| Registration | Everything unlocked; no nag screens or key code. |
+| Text | Two string catalogs with stable IDs: `original` (Amit Patel's text, including strings hard-coded in `SRE.EXE`) and `rewritten` (new text). Chosen at compile time (CMake option). Originals are committed while the repo is private and kept separable pending licensing discussion with the author. |
+| Flavors and settings | Original `RESOURCE.DAT` / `TRANSLAT.DAT` formats and alternate screens supported. Global defaults in the system config; per-galaxy overrides (flavor, game options) chosen at creation and stored in the galaxy DB. |
+| Admin | `sre reset [galaxy]` (create or wipe), `sre sysop <galaxy>`, `sre maint [galaxy]` (all galaxies if omitted), restricted to root or an admin group from the config. Sysop editor keeps the original menu UI. |
+
+## Integer types
+
+All integers use `<cstdint>` fixed-width names with the same width as in the
+original Borland C++ 3.0 16-bit build:
+
+| Borland C++ 3.0 | Port |
+|---|---|
+| `char` (signed by default) used as a number | `int8_t` |
+| `unsigned char` | `uint8_t` |
+| `int`, `short` | `int16_t` |
+| `unsigned int`, `unsigned short` | `uint16_t` |
+| `long` | `int32_t` |
+| `unsigned long` | `uint32_t` |
+
+Rules:
+
+- Plain `int`, `short`, `long`, `unsigned` are not used in game code. A check
+  script run by CTest rejects them in `src/` (outside library-interop shims).
+- Widths come from the decompiled code (Ghidra reports exact operand sizes), not
+  from guesses about the value range.
+- C++ promotes 16-bit operands to 32-bit `int`, while the original computed in 16
+  bits. Where that changes a result (an intermediate that overflows before being
+  widened, compared or divided, or `int16_t`/`uint16_t` mixed so that Borland's
+  usual arithmetic conversions picked unsigned), the code reproduces the
+  original explicitly with helpers such as `wrap16()` / `as_u16()`, with a
+  comment naming the original function address.
+- Built with `-Wall -Wextra -Wconversion -Wsign-conversion -Wsign-compare` so
+  implicit narrowing and sign mixing are visible.
+- Exceptions, kept at the boundary: `char` for text, `bool`, `size_t` for
+  container sizes and indices, and whatever types SQLite and POSIX APIs require.
+- Floating point: Borland used x87 80-bit intermediates; any `double` formula
+  whose result is rounded or truncated gets a unit test at its boundary values.
+
+## Repository layout
+
+- `src/` — the C++ port
+- `tools/` — reverse-engineering scripts (`deoverlay.py`, Ghidra scripts)
+- `docs/` — recovered specifications and design notes
+- `data/` — original-free game data (e.g. `galaxy-names.txt`)
+- `sre0994b/`, `re/` — original distribution and analysis outputs (not committed)
