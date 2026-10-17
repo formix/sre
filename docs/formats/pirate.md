@@ -21,7 +21,8 @@ the sysop "Enemy Name Editor" (`4739:16eb`). Raids are in `5fdf:0297`
 | 0xA8 | int32 | carriers | code | | `5fdf:110a` |
 | 0xAC | int32 | generals | code | | `5fdf:1145` |
 | 0xB0 | int32 | covert agents | code | | `5fdf:1180` |
-| 0xB4 | int16 | planets | code | | `5fdf:0e85`, `5fdf:0f13` |
+| 0xB4 | int16[10] | planets by type (`PETFROGUSA`), revolting planets join here | code | | `5fdf:0e85`, `6571:0549` |
+| 0xD4 | int16 | weight when a pirate team is picked for random events | code | | `6571:2339` |
 
 The pirate's stock is all zero after a reset and after 5 turns; it fills as
 the game runs. Unlisted offsets are unknown.

@@ -9,7 +9,7 @@ Notation as in `production.md`.
 ```
 if any pirate team is active (4b5f:0bdf > 0):
     p = pick a pirate (6571:230c)
-    pirate_event(p)                       # 6571:00ac, not transcribed (7 KB)
+    random_events(p)                      # 6571:00ac, see below
 if rnd(3) == 0: research()
 else:           mothership()
 overpopulation()
@@ -92,3 +92,38 @@ from money and the rest from the bank ("But you can't afford it" when
 both are short). After a psionic bomb is sold, its price becomes
 `price * 3 + 1,000,000`; the daily maintenance lowers it to 75 % per day,
 never below 5,000,000.
+
+## Random events (`6571:00ac`)
+
+Run with one active pirate team `p`, chosen at random weighted by Pirate
+int16 `+0xD4` (`6571:230c`). Each event below is an independent check, in
+this order. Many move what is lost to the pirate team (the pirate's
+credits `+0x90`, food `+0x94`, soldiers `+0x98`, heavy cruisers `+0xA4`,
+generals `+0xAC`, agents `+0xB0`, planets by type `+0xB4..+0xC6`).
+Triggers are transcribed; the effect sizes are only sketched
+(`RE-CHECK(formula)` on every amount). `turn > 0` = out of protection.
+
+| # | Event | Trigger | Effect (sketch) |
+|---|---|---|---|
+| 1 | Planets revolt "under the leadership of" a random leader (Amit Patel, Emperor Reko, Bill Clinton, Gengher Kahn, King Jello, a Talking Horse, Ziggy the Dinosaur; `rnd(40)` table) | turns used today = turns per day / 2, `turn > 0`, and the empire is the Planet Master or `planets / 100 > pirate strength` (`4b5f:01ed`) | per planet type, about `min(count, 300) * (tax / 10) / 100` (≤ 20) planets join the pirate; "Revolt" screen 1 in 5 |
+| 2 | Thieves: "N credits were stolen by <pirate>" | `net_worth / 20 > pirate strength 2` (`4b5f:022f`), `rnd(5) == 0`, planets ≥ 60, `turn > 0` | `money * rnd(100) / 10000` to the pirate; "Thieves" screen 1 in 15 |
+| 3 | "N cruisers were stolen by <pirate>" | `rnd(45) == 0`, net worth ≥ 10,000, `turn > 0` | about `cruisers * rnd(10) / 100`, at most `cruisers / 5`, to the pirate |
+| 4 | "N cruisers were given to you by Aunt Edna!" | `rnd(45) == 0`, net worth < 100,000 | heavy cruisers += a random amount based on planets |
+| 5 | "N million people were killed in riots due to high tax rates!", "Violence increases in your empire!" | `rnd(8000)` below a value growing with the tax rate, population ≥ 500 | population loss scaled by tax and score; violence + 1 with further chances `rnd(3)`, `rnd(7)`, `rnd(15)`; "HighTax" screen 1 in 15 |
+| 6 | Food eaten by velociraptors / destroyed by crop disease / swallowed by Arcadian locusts / eaten by the Sysop (`rnd(10)` table) | `rnd(30) == 0`, planets ≥ 30, `turn > 0` | about `food * rnd(100) / 700` lost |
+| 7 | "N megatons of food were stolen by <pirate>" | `rnd(15)` | food to the pirate; "FoodLost" screen |
+| 8 | "N megatons of food were destroyed due to harsh weather." | `rnd(1000) < 50`, food planets ≥ 100, `turn > 0` | food loss up to `rnd(5000)`-scaled amount, capped at the stock |
+| 9 | "You received N megatons of potatoes and onions / carrots and peas / leafy vegetables / candy bars / cheese for your birthday." | `rnd(1000) < 30` | food += `rnd(5000)`-based amount |
+| 10 | "N exatons of toxic fumes were released due to a pumping accident." | `rnd(1000) < 30`, petroleum planets ≥ 10, `turn > 0` | pollution += petroleum planets × random |
+| 11 | "... released when one of your advisors burped" | `rnd(1000) < 10`, petroleum planets ≥ 100, `turn > 0` | pollution += petroleum planets × random |
+| 12 | "N soldiers desert your training camps." | `rnd(1000) < 50`, supply planets ≥ 5, `turn > 0` | soldiers lost (to the pirate), scaled by supply planets and `rnd(25)` |
+| 13 | "N soldiers joined your army." | `rnd(1000) < 10` | soldiers += planets × `rnd(5)`-based amount |
+| 14 | "A general was captured by <pirate>" | `rnd(1000) < 50`, generals ≥ 50, `turn > 0` | generals − 1, pirate generals + 1 |
+| 15 | "A general lost a game of Solar Hangman, and was hanged." | `rnd(1000) < 10`, generals ≥ 50, `turn > 0` | generals − 1 |
+| 16 | "A general was lost bungee-jumping off the cliffs of Raekel IV." | `rnd(1000) < 10`, generals ≥ 50, `turn > 0` | generals − 1 |
+| 17 | "N covert agents were captured by <pirate>" | `rnd(1000) < 30`, agents ≥ 500, `turn > 0` | agents lost to the pirate, `rnd(20)`-scaled, using at most 3000 agents |
+| 18 | "N soldiers have been forced to join the <pirate> force." | `rnd(1000) < 50`, soldiers ≥ 1000, `turn > 0` | soldiers lost to the pirate, `rnd(20)`-scaled |
+
+Events 6 and 7 are a pair: the eater/thief choice comes from one
+`rnd(10)` jump table (`6571:0e4f`); the "Sysop" entry depends on
+`DS:beea` (remote session) and prints the sysop name from System `+0x00`.
