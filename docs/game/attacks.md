@@ -11,7 +11,12 @@ Transcribed from the disassembly, **not checked against the game**:
 Nuclear Offensive (`5c5b:060b`), Chemical Warfare (`5c5b:0f19`), Psionic
 Attack (`5c5b:1862`). The target is chosen with `5221:1539` / `14d3`;
 "The Galactic Coordinator will not let you attack more than N times per M
-turns" limits attacks (`508f:04f7`, values not yet read). Nuclear and
+turns": attacks (other than pirate raids) are counted in Empire `+0x229`
+and refused once it reaches the resource `Attacks.Maximum` (default -1 =
+no limit; `508f:04b9`). Resources `Attacks.Conventional`, `Guerilla`,
+`PirateRaid`, `PirateSpy`, `Nuclear`, `Chemical` enable each type
+(`RESOURCE.DOC`; for nuclear and chemical they control acquiring the
+weapons, not using them). Nuclear and
 chemical attacks anger the Coordinator. Only the conventional invasion is
 transcribed so far.
 
@@ -156,7 +161,7 @@ Needs a bomb: bit 0 of Empire byte `+0x227` ("You have no nuclear
 weapons!"); the Galactic Coordinator's warning is shown first. Using it:
 
 ```
-attacker.flags_227 &= ~1;  attacker.nukes_used (+0x229) += 1
+attacker.flags_227 &= ~1;  attacker.attacks (+0x229) += 1
 if galaxy.nuke_power (+0x3B2) > 50: galaxy.nuke_power -= 30
 if galaxy.x3B4 > 3: galaxy.x3B4 -= 1
 
@@ -176,7 +181,7 @@ Needs bit 1 of `+0x227` ("You have no chemical weapons!"). Accepting the
 Coordinator's warning sets the attacker's favor to 0. Then:
 
 ```
-attacker.flags_227 &= ~2;  attacker.nukes_used (+0x229) += 1
+attacker.flags_227 &= ~2;  attacker.attacks += 1
 if rnd(10) == 0 and target.agents > 0:          # sabotage
     attacker.population -= attacker.population / 2
     # "Your opponent sent N agents to sabotage your weapon. You kill N
@@ -190,7 +195,7 @@ else:
 Needs bit 2 of `+0x227` ("You have no psionic bomb!"); no randomness:
 
 ```
-attacker.flags_227 &= ~4;  attacker.nukes_used += 1
+attacker.flags_227 &= ~4;  attacker.attacks += 1
 target.violence (+0x190) = 7                     # "UNDER COUP"
 target.army_eff = 0
 attacker.favor /= 2
