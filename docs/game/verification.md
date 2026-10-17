@@ -28,6 +28,7 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Food grown − people's and army's needs (`production.md`, `food.md`) | `turn5` → `turn6` | exact (2427 − 387 − 4 = 2036); the army's need uses soldiers after production |
 | Population (`population.md`) | `turn5` → `turn6` | +249, inside the formula's range for this turn (+246..+284; births and deaths are random) |
 | Taxable income | `turn5` → `turn6` | 668, consistent with a tourism roll inside its random range |
+| Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:
 

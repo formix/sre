@@ -33,7 +33,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 20 | `0d92` | attack menu (`attacks.md`) | `508f:0121` | "Attack Options", "Conventional Invasion", "Guerilla Ambush", "Pirate Raid", "Nuclear Offensive", "Chemical Warfare" |
 | 21 | `0ddf` | end of turn: last-turn notice, income | `5f37:07ae` | "This is your last turn today."; reads money, `+0x1BC` |
 | 22 | `0dfc` | **population** (`population.md`) | `5f37:0000` | "A net population change of"; uses population, state, urban planets |
-| 23 | `0e0d` | score update | `48cb:26b0` | adds to `+0x174` from population / (`+0x1AA` + 10) |
+| 23 | `0e0d` | **score**: `score -= score / 19; score += planets / 6 + population / (tax + 10)` (verified, `verification.md`) | `48cb:26b0` | |
 | 24 | `0e1a` | Coordinator favor update (`civil-war.md`) | `48cb:2731` | `+0x1B0` |
 | 25 | `0e30` | **civil war / riots**, Coordinator aid (`civil-war.md`) | `44e1:07cc` | "CIVIL WAR", "riots"; lost planets return to the Galaxy market |
 | 26 | `0e44` | army effectiveness, desertions from unpaid military (`expenses.md`) | `44e1:0000` | "troops desert you" |

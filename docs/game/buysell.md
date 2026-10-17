@@ -38,3 +38,19 @@ The purchase/sale itself, quantity limits ("MAX="), the per-turn planet
 limit (Galaxy `+0x38E`), the planet market (Galaxy `+0x392`), "Release
 Planets" and the command-ship purchase are in the rest of `1af6:07dd` and
 helpers `1af6:06ba` / `073d` / `076a`; not transcribed yet.
+
+## Colonizing planets (`61a6:0b7f`)
+
+"Buy Planets": "There are N planets available" (Galaxy `+0x392`), "You
+may buy N planets per turn" (Galaxy `+0x38E`, -1 = unlimited). Buying `N`
+planets of a type (`61a6:071e`):
+
+```
+available -= N                      # the planets-in-market counter passed in
+score += N * 3                      # verified on the turn5 -> turn6 sample
+money -= N * price                  # money class 28ec:0199
+```
+
+The screen also reports pollution and food production per year
+(`61a6:0eec`, `0f39`). `RE-CHECK(logic)`: how the per-turn limit is
+counted, and which planet types can be bought.
