@@ -40,7 +40,9 @@ Sources:
 | 0x16C | int32 | ? (used in net worth, /2) | code (meaning unknown) | 0 | `1c59:028b` |
 | 0x170 | int8 | army effectiveness, % (0..100) | code | 100 → 100 | expenses `5e47:014b`; clamped by `44e1:0000` |
 | 0x171 | object | command ship (printed by `14f6:03d5`); first byte signed, used in net worth | code | 0 | `1cf7:0b4f` |
+| 0x172 | int16 | lottery tickets bought today | code | | `5680:1414` |
 | 0x174 | int32 | score | code | 0 → 1092 | `1c59:072c` |
+| 0x178 | int32 | tournament points (Masters) | code | | `5680:1656`; resources `Points.*` |
 | 0x17C | int32 | money | code | 10000 → 0 | `1cf7` |
 | 0x184 | int32 | population | code | 40 → 1019 | `1cf7` |
 | 0x188 | int32 | pollution (exatons) | code | 0 → 214 | production `4629:0000` (+ petroleum planets, − anti-pollution); subtracted in net worth |

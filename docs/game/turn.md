@@ -13,7 +13,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 |---|---|---|---|---|
 | 1 | `079c` | empire status screen | `48cb:11be` | "Empire Status" |
 | 2 | `07c8` | command ship upkeep (0..100 %) | `48cb:2488` | reads/clamps `+0x171` to 0..100 |
-| 3 | `07d5` | bank balance check (negative balance; limit -500,000,000) | `48cb:2598` | compares `+0x19C` with 0 and `0xE2329B00` (-500,000,000) |
+| 3 | `07d5` | **bank interest** (`bank.md`) | `48cb:2598` | uses `+0x19C` and Galaxy `+0x3BE` |
 | 4 | `07eb` | trade messages | `6e3e:1f14` | "from the trading file" |
 | 5 | `07f3` | investments | `4c47:32f1` | "You have no investments." |
 | 6 | `0811` | reports / operations menu | `69d6:0777` | "ReportOut", "Operations Menu" |
@@ -47,4 +47,6 @@ Steps between `09c5` and `0d22` print the end-of-turn summary table
 
 The bold steps are transcribed in their own files but not yet checked
 against a sample: that needs per-turn snapshots (save before and after
-one turn) to replay a turn and compare. Remaining: the market and bank steps, attacks, covert operations, and the daily maintenance.
+one turn) to replay a turn and compare. The maintenance (between sessions) is in `maintenance.md`. Remaining:
+the rest of the bank and buy/sell, attacks, covert operations, random
+events, investments, and the hourly pirate update.

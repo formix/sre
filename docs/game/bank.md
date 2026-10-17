@@ -28,9 +28,20 @@ if n[A] * 100 > planets + 8 * n[P]:           # "This bank rewards environmental
 # sum of money for loan."
 ```
 
+## Interest (every turn, turn step 3, `48cb:2598`)
+
+```
+if -500,000,000 <= bank < 0:          # loan: the debt grows
+    bank += bank / 100 * rate
+if 0 < bank <= 1,000,000,000:         # savings
+    bank += bank / 500 * rate
+```
+
+So with the default 3 %, savings earn 0.6 % per turn and a loan costs 3 %
+per turn, on top of the yearly repayment billed by the expenses step.
+
 `RE-CHECK(logic)`: not yet transcribed: the base loan limit, what the
 finance charge is taken from, how `yearly_payment` reaches Empire
 `+0x1A4`, withdrawals ("Your credit is overdrawn"), repayment ("How much
 do you wish to pay back?"), bonds, and investments (`Bank.Investments`,
-step 5 `4c47`). Interest on savings and loans is presumably applied by
-the daily maintenance.
+step 5 `4c47`).

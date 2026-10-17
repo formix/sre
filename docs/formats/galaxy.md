@@ -12,11 +12,11 @@ straight into the Galaxy; the "Your value" column is from the samples
 | Offset | Type | Name | Confidence | Your value | Source |
 |---|---|---|---|---|---|
 | 0x000 | char[64] | galaxy name | sample + code | "Andromedae" | loader `6c37:0349` tests the first byte |
-| 0x040 | uint32 | time_t, reset time | sample | | |
+| 0x040 | uint32 | time_t, last daily maintenance | code | | `5680:1f69` |
 | 0x044 | uint32 | time_t | sample | | |
 | 0x048 | uint32 | time_t, last update (changes while playing) | sample | | |
 | 0x04C | uint32 | time_t, 0x7FFEC750 (Jan 2038) = "never" | sample | | |
-| 0x050 | uint32 | time_t, same sentinel | sample | | |
+| 0x050 | uint32 | time_t, end of game: no maintenance after it; 0x7FFEC750 = never | code | | `5680:0c6c` |
 | 0x054 | Signature[25] | one per `EMPIRE.II` record | code + verified | | `II.md` |
 | 0x2AC | Signature[9] | one per `PIRATE.II` record | code + verified | | `II.md` |
 | 0x384 | int16 | inflation on (bool) | code | 1 | reset "Do you want Inflation"; checked by buy/sell `1af6` |
@@ -31,16 +31,18 @@ straight into the Galaxy; the "Your value" column is from the samples
 | 0x39C | int16 | days between maintenance runs | code | 1 | reset (1..14) |
 | 0x39E | int16 | turns per maintenance interval | code | 5 | reset; "Turns Left" `1cf7` |
 | 0x3A0 | int16 | turns of protection for new empires | code | 20 | reset; new empires start at turn -20 |
-| 0x3A6 | int16 | ? | sample | -1 | |
+| 0x3A4 | int16 | lottery tickets sold today | code | 0 | `5680:120b` |
+| 0x3A6 | int16 | last lottery winner (empire #), -1 = none | code | -1 | `5680:1358` |
+| 0x3A8 | int32 | last lottery prize, probably | code | | `5680:1372` |
 | 0x3AC | int32 | Galactic Coordinator treasury (taxes stop above 1.5e9) | code + sample | 10000 → 10018 | `5e47:03a0`, `5e47:0925` |
 | 0x3B0 | int16 | galactic tax rate per 1000 credits | code | 15 | reset (15..100); applied to Empire `+0x1BC` in `5e47:037b` |
-| 0x3B2 | int16 | ? nuclear-weapons related, -30 when ≥ 50 | code (meaning unknown) | 300 | `5c5b:097c` |
-| 0x3B4 | int16 | ? nuclear-weapons divisor, decremented while > 3 | code (meaning unknown) | 20 | `5c5b:0616` |
+| 0x3B2 | int16 | nuclear weapons supply, probably (+15/+5/+2 per day; -30 per use when ≥ 50) | code | 300 | `5680:10ed`, `5c5b:097c` |
+| 0x3B4 | int16 | ? nuclear-weapons divisor (+1 per day up to 30; -1 per use while > 3) | code | 20 | `5680:1124`, `5c5b:0616` |
 | 0x3B6 | int32 | ? | code (meaning unknown) | 0 → 2502 | `48cb:1196` |
-| 0x3BA | uint32 | time_t, reset time | sample | | |
+| 0x3BA | uint32 | time_t, last hourly maintenance | code | | `5680:0e1a` |
 | 0x3BE | int16 | bank interest rate, % (deposits "daily", loans "annual") | code | 3 | bank `3e40:07e3`, `3e40:0eee`; `48cb:2598` |
 | 0x3C0 | int16 | newspaper state (1 = The Galactic Star, 2 = Star near bankruptcy, 3 = Centurion Rahad's Galactic Times) | code | 0 | daily news `5680:0160` |
-| 0x3C2 | int32 | ? money pot ("you cannot afford it") | code (meaning unknown) | 10,000,000 | `6571:3261` |
+| 0x3C2 | int32 | lottery jackpot (×0.75 per day, min 5,000,000) | code | 10,000,000 | `5680:1134`; `6571:3261` |
 
 Unlisted offsets in `0x384..0x3C6` are unknown (zero or -1 in the samples).
 
