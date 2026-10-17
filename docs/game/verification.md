@@ -28,12 +28,12 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Food grown − people's and army's needs (`production.md`, `food.md`) | `turn5` → `turn6` | exact (2427 − 387 − 4 = 2036); the army's need uses soldiers after production |
 | Population (`population.md`) | `turn5` → `turn6` | +249, inside the formula's range for this turn (+246..+284; births and deaths are random) |
 | Taxable income | `turn5` → `turn6` | 668, consistent with a tourism roll inside its random range |
+| Production drift (`production.md`, step 27) | `turn5` → `turn6` | exact for all types (Ore 2447, Tourism 3019, Education 33, Food 47, Urban 204) |
 | Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:
 
-- Current production per planet drifted down by about 0.3 % to 1 % per
-  type in one turn (e.g. Ore 2455 → 2447).
+
 - The Coordinator treasury went from 10018 to 9999.
 - (explained) Galaxy planets in the market went from 44 to 28544: planet
   regeneration, one planet per 4 seconds of game clock (`maintenance.md`).

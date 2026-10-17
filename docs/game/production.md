@@ -109,3 +109,21 @@ conditions in your empire"), "credits were collected as trade taxes on
 urban planets", "credits have been earned from petroleum pumping",
 "exatons of pollutants have been ... the galactic atmosphere", "You
 collect ... credits in taxes".
+
+## Production drift (turn step 27, `14f6:02a6`), verified
+
+After the turn, each planet type's current production per planet
+(`Planets[t] +0x8`) moves toward its base value (`+0x4`):
+
+```
+for t in 0..9:
+    d = base - current if base >= 0 else 0
+    if d >= 30 or d <= -30: current += d / 30      # truncates toward zero
+    elif base > current:    current += 1
+    elif base < current:    current -= 1
+```
+
+On the `turn5` → `turn6` sample this gives exactly the observed values
+(Ore 2455 → 2447, Tourism 3031 → 3019, Education 34 → 33, Food 48 → 47,
+Urban 205 → 204). Current production starts above base after a reset and
+is raised by research (`events.md`), then decays back.

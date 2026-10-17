@@ -37,7 +37,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 24 | `0e1a` | Coordinator favor update (`civil-war.md`) | `48cb:2731` | `+0x1B0` |
 | 25 | `0e30` | **civil war / riots**, Coordinator aid (`civil-war.md`) | `44e1:07cc` | "CIVIL WAR", "riots"; lost planets return to the Galaxy market |
 | 26 | `0e44` | army effectiveness, desertions from unpaid military (`expenses.md`) | `44e1:0000` | "troops desert you" |
-| 27 | `0e55` | ? | `48cb:267c` | |
+| 27 | `0e55` | **production drift**: each planet type's current production moves toward its base (verified, `production.md`) | `48cb:267c` → `14f6:02a6` | |
 | 28 | `0eb6`, `0ec3` | release the game state (save) and announce the day's Masters | `5221:04f9`, `5221:052e` | "Today's Solar Master is", "Planet Master", Galaxy `+0x396..0x39A` |
 
 Steps between `09c5` and `0d22` print the end-of-turn summary table

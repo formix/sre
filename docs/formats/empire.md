@@ -120,8 +120,8 @@ The 10 entries are in the order of the type letters at `DS:9d69`,
 | 0x4 | int32 | base production per planet (constant after reset: 1900, 17, 2650, 46, 9, 2200, 2, 200, 11, 10) | sample |
 | 0x8 | int32 | current production per planet; production multiplies the count by it (e.g. Ore 2500 → 2455) | code (`4629:0000`) |
 
-How field 0x8 drifts from field 0x4 (it fell while planets were bought)
-is not yet known; probably the economy step (`44e1`).
+Field 0x8 drifts toward field 0x4 by a thirtieth of the gap each turn
+(`docs/game/production.md`, verified).
 
 The table at `DS:9d48` holds the offsets as `0x2D + 12*i`, and the code
 subtracts 1; an index outside 0..9 prints "FATAL ERROR @Empire::Planets"
