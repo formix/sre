@@ -67,6 +67,26 @@ Rules:
 - Floating point: Borland used x87 80-bit intermediates; any `double` formula
   whose result is rounded or truncated gets a unit test at its boundary values.
 
+## Marking reverse-engineering guesses
+
+The C++ port is written by hand from the decompiled output, and some readings
+are uncertain (for example which string a 16-bit offset refers to, a field's
+type, or a function's argument list). Every such guess carries a tagged comment
+at the exact spot:
+
+```cpp
+// RE-CHECK(<kind>): <what was guessed and why> [orig <seg:off>]
+```
+
+- `<kind>`: `string`, `type`, `width`, `signature`, `formula`, `flow`, `field`, ...
+- `[orig seg:off]`: address in the Ghidra project of the flattened `SRE.EXE`, so
+  the original instructions can be inspected.
+- `grep -rn RE-CHECK src/` lists everything still to verify. Remove the tag once
+  the behaviour is confirmed by testing.
+
+Testing and fixing happen on the readable C++ code, not on the intermediate
+decompiled C.
+
 ## Repository layout
 
 - `src/` — the C++ port
