@@ -38,24 +38,32 @@ Sources:
 | 0x164 | int32 | carriers | code | 0 → 4 | `1cf7` |
 | 0x168 | int32 | generals | code | 0 → 7 | `1cf7` |
 | 0x16C | int32 | ? (used in net worth, /2) | code (meaning unknown) | 0 | `1c59:028b` |
-| 0x170 | uint8 | ? | sample | 100 → 100 | |
+| 0x170 | int8 | army effectiveness, % (0..100) | code | 100 → 100 | expenses `5e47:014b`; clamped by `44e1:0000` |
 | 0x171 | object | command ship (printed by `14f6:03d5`); first byte signed, used in net worth | code | 0 | `1cf7:0b4f` |
 | 0x174 | int32 | score | code | 0 → 1092 | `1c59:072c` |
 | 0x17C | int32 | money | code | 10000 → 0 | `1cf7` |
 | 0x184 | int32 | population | code | 40 → 1019 | `1cf7` |
-| 0x188 | int32 | loan (subtracted in net worth) | code + sample | 0 → 214 | `1c59:028b` |
-| 0x190 | int16 | empire state, 0..7 (selects a status text) | code | 0 | `1c59:0740`, `1c59:002a` decrements it |
+| 0x188 | int32 | pollution (exatons) | code | 0 → 214 | production `4629:0000` (+ petroleum planets, − anti-pollution); subtracted in net worth |
+| 0x18C | int32 | food stock (megatons) | code | | production adds food grown |
+| 0x190 | int16 | violence/unrest level 0..7 (selects a status text) | code | 0 | `1c59:0740`; `1c59:002a` decrements it; drives the violence bill (`expenses.md`) |
 | 0x192 | int16 | ? | sample | 0 → 61 | |
 | 0x194 | int16 | turn number; < 0 = under protection | code | -20 → -15 | `1cf7` |
 | 0x196 | int16 | turns used in this maintenance interval | code | 0 → 5 | `1cf7` (turns left = `DS:07e8` − this) |
 | 0x198 | int16 | ? | sample | 5 → 5 | |
 | 0x19A | int16 | ? (follows the turn number) | sample | -20 → -15 | |
-| 0x19C | int32 | bank savings | code | 0 | `1cf7` |
-| 0x1AA | int8 | ? (used in net worth as `pop / (x + 10)`) | code (meaning unknown) | 23 | `1c59:028b` |
+| 0x19C | int32 | bank balance; negative = loan | code | 0 | `1cf7`; expenses `5e47:01e5` |
+| 0x1A4 | int32 | loan payment due per year | code | | expenses `5e47:01fa` |
+| 0x1AA | int8 | tax rate (%) | code | 23 | taxes = pop × rate × 3 / (state + 1) in `4629:0000`; net worth uses `pop / (rate + 10)` |
+| 0x1B0 | int32 | Galactic Coordinator favor | code | | `civil-war.md`; per turn `48cb:2731` |
 | 0x1B4 | int32 | efficiency | code | 0 → 1090 | `1cf7` |
 | 0x1B8 | uint16 | option flags (Galaxy `+0x386` is OR-ed in at load) | code | | `6c37:07f2` |
-| 0x1BC | int32 | income subject to the galactic tax, probably | code | 0 → 625 | taxed by Galaxy `+0x3B0` in `5e47:0384` |
+| 0x1BC | int32 | taxable income of the last turn (sum of income / 1000) | code | 0 → 625 | set by production `4629:0b4e`; taxed by Galaxy `+0x3B0` in `5e47:0384` |
+| 0x1C4 | uint8 | event flags: bit 0 planned civil war, bit 1 insurgent riots, bits 2-3 ? | code | | `44e1:07cc`, `5f37:0520` |
+| 0x1C7 | int32[10] | planets per type to lose in the planned civil war | code | | `44e1:089f` |
+| 0x223 | int32 | insurgent strength (riot size = this × 100 / population %) | code | | `44e1:0ac9` |
 | 0x22B | int32 | covert agents | code | 0 | `1cf7:09c8` |
+| 0x293 | int32 | research points (max 100000) | code | | production `4629:098c` |
+| 0x297 | int8[6] | supply-planet allocation %: soldiers, fighters, defense stations, heavy cruisers, carriers, generals | code | 20,20,20,20,10,10 after reset | production `4629:0285`..`0366` |
 | 0x2F0 | int32 | light cruisers (built by research planets) | code | 0 → 41 | `1c59:0613`; "light cruisers were produced by your research planets" `4629:0b58` |
 
 Everything not listed is unknown so far (mostly zero in both samples).
@@ -81,11 +89,11 @@ The 10 entries are in the order of the type letters at `DS:9d69`,
 | Offset | Type | Field | Confidence |
 |---|---|---|---|
 | 0x0 | int32 | count | code (`1c59:004b` sums it; 357 in the sample = score file) |
-| 0x4 | int32 | ? constant per type after reset (1900, 17, 2650, 46, 9, 2200, 2, 200, 11, 10) | sample |
-| 0x8 | int32 | ? starts above field 0x4 and drops as planets are bought (e.g. Ore 2500 → 2455) | sample |
+| 0x4 | int32 | base production per planet (constant after reset: 1900, 17, 2650, 46, 9, 2200, 2, 200, 11, 10) | sample |
+| 0x8 | int32 | current production per planet; production multiplies the count by it (e.g. Ore 2500 → 2455) | code (`4629:0000`) |
 
-`RE-CHECK(field)`: fields 0x4 and 0x8 look like a base and a current value
-of something per type (production or price); to confirm from the turn code.
+How field 0x8 drifts from field 0x4 (it fell while planets were bought)
+is not yet known; probably the economy step (`44e1`).
 
 The table at `DS:9d48` holds the offsets as `0x2D + 12*i`, and the code
 subtracts 1; an index outside 0..9 prints "FATAL ERROR @Empire::Planets"
@@ -105,7 +113,7 @@ and exits.
       if kind != 0:
           nw += (byte[0xEC + 4i] + 5) / 3
           if kind != 1 and kind != 2: nw += 1
-  nw += planets * (10 - state)          # state = int16 0x190
+  nw += planets * (10 - state)          # state = violence level, int16 0x190
   nw += money / 100000                  # 0x17C
   nw += agents * 7                      # 0x22B
   nw += soldiers + fighters             # 0x154, 0x158
@@ -114,7 +122,7 @@ and exits.
   nw += carriers * 3 + generals * 2     # 0x164, 0x168
   nw += population / (int8[0x1AA] + 10) # 0x184
   nw += int8[0x171]                     # command ship byte
-  nw += bank / 110000 - loan            # 0x19C, 0x188
+  nw += bank / 110000 - pollution       # 0x19C, 0x188
   nw += int32[0x16C] / 2
   return max(nw, 0)
   ```
