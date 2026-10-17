@@ -30,7 +30,7 @@ Sources:
 | 0x024 | uint32 | time_t, created? | sample | | |
 | 0x028 | uint32 | time_t, last played? | sample | | |
 | 0x02C | Planets[10] | planets by type, 12 bytes each | code | | `1c59:0152`, `1c59:004b` |
-| 0x0EC | uint8[25][4] | per-empire relation entry; low 5 bits of byte 1 = kind | code (meaning unknown) | all 0 | net worth `1c59:028b` |
+| 0x0EC | Treaty[25] | treaty with each other empire, 4 bytes each (below) | code | all 0 | net worth `1c59:028b`; attacks `5c5b:0000` |
 | 0x154 | int32 | soldiers | code | 0 → 118 | `1cf7` |
 | 0x158 | int32 | fighters | code | 0 → 89 | `1cf7` |
 | 0x15C | int32 | defense stations | code | 0 → 67 | `1cf7` |
@@ -66,6 +66,8 @@ Sources:
 | 0x1C6 | int8 | army effectiveness after the shortfall; < 0 = desertions | code | | `5e47:046e`, `44e1:0009` |
 | 0x1C7 | int32[10] | planets per type to lose in the planned civil war | code | | `44e1:089f` |
 | 0x223 | int32 | insurgent strength (riot size = this × 100 / population %) | code | | `44e1:0ac9` |
+| 0x227 | uint8 | weapon flags: bit 0 = owns a nuclear bomb | code | | `5c5b:0621` |
+| 0x229 | int16 | nuclear bombs used | code | | `5c5b:0977` |
 | 0x22B | int32 | covert agents | code | 0 | `1cf7:09c8` |
 | 0x22F | object | covert operations history (14f6 class) | code | | `409b:096c` |
 | 0x293 | int32 | research points (max 100000) | code | | production `4629:098c` |
@@ -73,6 +75,26 @@ Sources:
 | 0x2F0 | int32 | light cruisers (built by research planets) | code | 0 → 41 | `1c59:0613`; "light cruisers were produced by your research planets" `4629:0b58` |
 
 Everything not listed is unknown so far (mostly zero in both samples).
+
+## `Treaty` (4 bytes, at `+0x0EC + 4 × other empire`)
+
+Bit fields over the 4 bytes (byte 0 is the lowest):
+
+| Bits | Field |
+|---|---|
+| 0..7 | ? (byte 0; used in net worth as `(x + 5) / 3`) |
+| 8..12 | treaty kind (below) |
+| 13..17 | ? |
+| 18..24 | heavy cruisers sent by this ally when you are attacked, % |
+| 25..31 | soldiers sent by this ally when you are attacked, % |
+
+Kinds (names from `DS:1ca9`): 0 No Relations, 1 Neutrality/Peace Treaty,
+2 Free Trade Agreement (pays trade taxes, `production.md`), 3 Minor
+Alliance Pact (20 % / 20 %), 4 Armed Defense Pact (60 % soldiers), 5
+Cruiser Protection Plan (60 % cruisers), 6 Total Defense Pact (40 % /
+40 %), 7 Custom Treaty. The percentages are what the attack code writes
+(`3b7a:0884`); `RE-CHECK(field)`: which 7-bit field is soldiers and which
+cruisers follows from the Armed Defense / Cruiser Protection names.
 
 ## `Planets` (12 bytes)
 

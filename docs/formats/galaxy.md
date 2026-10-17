@@ -36,7 +36,7 @@ straight into the Galaxy; the "Your value" column is from the samples
 | 0x3A8 | int32 | last lottery prize, probably | code | | `5680:1372` |
 | 0x3AC | int32 | Galactic Coordinator treasury (taxes stop above 1.5e9) | code + sample | 10000 → 10018 | `5e47:03a0`, `5e47:0925` |
 | 0x3B0 | int16 | galactic tax rate per 1000 credits | code | 15 | reset (15..100); applied to Empire `+0x1BC` in `5e47:037b` |
-| 0x3B2 | int16 | nuclear weapons supply, probably (+15/+5/+2 per day; -30 per use when ≥ 50) | code | 300 | `5680:10ed`, `5c5b:097c` |
+| 0x3B2 | int16 | nuclear bomb power: planets one bomb destroys (+15/+5/+2 per day; -30 per use when > 50) | code | 300 | `5680:10ed`, `5c5b:097c`, `5c5b:09e6` |
 | 0x3B4 | int16 | ? nuclear-weapons divisor (+1 per day up to 30; -1 per use while > 3) | code | 20 | `5680:1124`, `5c5b:0616` |
 | 0x3B6 | int32 | ? | code (meaning unknown) | 0 → 2502 | `48cb:1196` |
 | 0x3BA | uint32 | time_t, last hourly maintenance | code | | `5680:0e1a` |

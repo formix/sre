@@ -100,14 +100,78 @@ if score > 0:                                  # attacker wins
         if take == 0 and count > 0: take = 1
         if take == 1 and count > 1: take = 2
         take = min(take, count)                # "pl/planets incorrect assignment"
+
+    # top up at random to at least defender.planets / divisor in total
+    while sum(take) < defender.planets / divisor:
+        t = rnd(10)
+        if defender.Planets[t].count > take[t]: take[t] += 1
+    credits = defender.money / divisor
+
+    attacker.army_eff -= 13;  attacker.cmd_ship -= 7          # clamped 0..100
+    defender.army_eff -= 3;   defender.cmd_ship -= rnd(5) + 2
+    move take[t] planets of each type and `credits` from defender to attacker
+    attacker.score += defender.score * score / 10 + sum(take) * 17
+    defender.score = max(defender.score - defender.score * score / 20
+                         - sum(take) * 7, 0)
+    if defender.planets == 0:                    # wiped out
+        attacker.score += defender.score;  defender.score = 0
+else:                                            # attacker loses
+    attacker.cmd_ship -= rnd(7) + rnd(3) + 3
+    attacker.army_eff += score                   # score <= 0
+    defender.cmd_ship -= 5;  defender.army_eff -= 4
+    attacker.score = max(attacker.score - (rnd(100) + 110), 0)
 ```
 
-Victory report `3b7a:023b` ("You have won the battle! You capture N
-planets and N credits"; the WinWar screen 1 time in 5); defeat: "You have
-lost the battle. You lost ...", LoseWar screen; a defender with nothing
-left "is completely destroyed!!!". The transfer of planets and credits,
-the losses applied to the real empires, and the defender's report ("You
-defended against ...") are after `3b7a:1729`; not transcribed.
+Real losses are a **third** of the battle casualties (`3b7a:1f7a`):
+
+```
+for each attacker pool: loss = (sent - remaining) / 3
+attacker.generals -= (soldier_loss + 50) / 200
+attacker.carriers -= min(attacker.carriers, (fighter_loss + 200) / 1000)
+for each defender pool: loss = (initial - remaining) / 3
+    # soldiers counted with the drafted and allied ones
+```
+
+`3f61:0209` is called with both empires and the result (news / report;
+not transcribed). Victory report `3b7a:023b` ("You have won the battle!
+You capture N planets and N credits"; the WinWar screen 1 time in 5);
+defeat: "You have lost the battle. You lost ...", LoseWar screen; a
+defender with nothing left "is completely destroyed!!!"; the defender is
+told "You defended against ...". `RE-CHECK(logic)`: how the defender's
+losses are subtracted (allies' share, drafted soldiers) is not fully
+traced.
+
+## Permission check (`5c5b:0000`)
+
+Before any attack: "You can not attack X because that empire is under
+protection!" (target turn < 0); the treaty with the target is shown ("You
+have a <treaty> with X"); a Neutrality/Peace Treaty forbids the attack;
+allies cannot be attacked "unless you first break the treaty from the
+Diplomacy Menu"; "That empire has collapsed!" when it has no planets or
+population. Treaty kinds: see `docs/formats/empire.md` (`+0x0EC`).
+
+## Nuclear offensive (`5c5b:060b`)
+
+Needs a bomb: bit 0 of Empire byte `+0x227` ("You have no nuclear
+weapons!"); the Galactic Coordinator's warning is shown first. Using it:
+
+```
+attacker.flags_227 &= ~1;  attacker.nukes_used (+0x229) += 1
+if galaxy.nuke_power (+0x3B2) > 50: galaxy.nuke_power -= 30
+if galaxy.x3B4 > 3: galaxy.x3B4 -= 1
+
+victim = attacker if rnd(33) == 0 else target     # "Your bomb was booby-trapped"
+# destroy about min(planets, nuke_power) planets, spread over all types
+k = smallest k in [k0 .. 100) with victim.planets / k <= nuke_power
+for each planet type t: victim.Planets[t].count -= count / k
+```
+
+When the bomb is traced, the attacker's Coordinator favor is halved
+(`+0x1B0 /= 2`; "X was hit by a nuclear bomb traced to Y"), and the NukeWar
+screen is shown. `RE-CHECK(logic)`: the starting `k0`, the tracing chance
+and the exact report branches (`5c5b:0b81`..`0ee2`) are not transcribed.
+Chemical warfare (`5c5b:0f19`) and the psionic attack (`5c5b:1862`) have
+the same structure and are not transcribed yet.
 
 ## Covert operations (step 14, `409b:0a6d`)
 
