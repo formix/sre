@@ -19,7 +19,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 6 | `0811` | reports / operations menu | `69d6:0777` | "ReportOut", "Operations Menu" |
 | 7 | `0832` | desertions | `43df:0f44` | "troops desert you", "generals leave your army" |
 | 8 | `084c` | **production** (`production.md`) | `4629:0b58` | "megatons of food grown", "credits in taxes", "trade taxes on urban planets", "light cruisers were produced by your research planets" |
-| 9 | `0870` | random events / research results | `6571:2459` | "Your research planets develop a Mothership carrier ..." |
+| 9 | `0870` | pirate event, research, overpopulation, weapon traders (`events.md`) | `6571:2459` | "Your research planets develop a Mothership carrier ..." |
 | 10 | `0893` | ? | `48cb:240a` | (22 bytes) |
 | 11 | `08bc` | **expenses** (`expenses.md`) | `5e47:0b9f` | "Your empire requires ... credits", "Pay everything automatically" |
 | 12 | `08e6` | food market and feeding (`food.md`) | `512e:018b` | "your food planets do not produce enough", "Current quantity available" |

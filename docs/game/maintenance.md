@@ -32,7 +32,7 @@ this order:
    g.x3B2 += 2 if g.x3B2 > 400 else 5 if g.x3B2 > 300 else 15
    if g.x3B4 < 30: g.x3B4 += 1
    ```
-5. **Lottery jackpot** (Galaxy `+0x3C2`): `jackpot = max(jackpot * 15 / 20, 5,000,000)`.
+5. **Psionic bomb price** (Galaxy `+0x3C2`, `events.md`): `price = max(price * 15 / 20, 5,000,000)`.
 6. **"Checking top scores and lottery..."**:
    - The lottery draw: `winner_ticket = rand() * tickets / 32768` with
      `tickets` = Galaxy `+0x3A4` (no draw when 0); each empire's tickets
