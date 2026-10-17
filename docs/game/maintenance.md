@@ -13,9 +13,34 @@ reset it is `0x7FFEC750`, Jan 2038, i.e. "never").
 
 ```
 while now - galaxy.last_hourly (+0x3BA) > 3600:
-    for p in 1..9: pirate_hourly(p)       # 4b5f:034a, not transcribed
+    for p in 1..9: pirate_hourly(p)       # 4b5f:034a, below
     galaxy.last_hourly += 3600
 ```
+
+### Pirate growth (`4b5f:034a`)
+
+For each pirate team `n` (its number `+0x20`, 1..9), once per elapsed
+hour (its own time stamp is `+0x22`). `pl[t]` = the pirate's planets of
+type `t` (`+0xB4 + 2*t`, `PETFROGUSA`). Each line applies only while the
+stock is below its cap. Caps and constants are transcribed; the exact
+form of the growth terms is `RE-CHECK(formula)` (the `/ 10` and shift
+operands were read from compact listings).
+
+| Stock | Cap | Growth per hour |
+|---|---|---|
+| soldiers `+0x98` | n × 3000 | `rnd(100)` + supply planets × 5 / 10 |
+| fighters `+0x9C` | n × 3000 | `rnd(100)` + supply planets (shifted) / 10 |
+| heavy cruisers `+0xA4` | n × 3000 | `rnd(100)` + supply planets / 10 |
+| defense stations `+0xA0` | n × 3000 | `rnd(100)` + supply planets (shifted) / 10 |
+| carriers `+0xA8` | n × 300 | `rnd(10)` + supply planets / 10 |
+| generals `+0xAC` | n × 300 | `rnd(10)` + supply planets / 10 |
+| covert agents `+0xB0` | n × 500 | `rnd(10)` |
+| food `+0x94` | n × 10,000,000 | `rnd(30)` + food planets × 6 |
+| credits `+0x90` | n × 10,000,000 | n × 10000 + pl[P] × 230 + pl[E] × 50 + pl[T] × 260 + pl[O] × 210 + pl[U] × 70 |
+| covert agents `+0xB0` (again) | n × 10000 | + pl[G] |
+
+So higher-numbered teams grow bigger, and the planets they take in
+revolts (`events.md`) make them richer.
 
 ## Daily ("Running daily maintenance...")
 
