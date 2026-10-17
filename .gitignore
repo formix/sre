@@ -3,3 +3,4 @@
 /re/
 # Build output
 /build/
+__pycache__/
