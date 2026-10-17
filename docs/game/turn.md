@@ -24,13 +24,13 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 11 | `08bc` | **expenses** (`expenses.md`) | `5e47:0b9f` | "Your empire requires ... credits", "Pay everything automatically" |
 | 12 | `08e6` | food market and feeding (`food.md`) | `512e:018b` | "your food planets do not produce enough", "Current quantity available" |
 | 13 | `08fb`..`091d` | 3 × `14f6:0267` (command-ship class) | `14f6:0267` | |
-| 14 | `0940` | covert operations menu | `409b:0a6d` | "Covert Operations", "Send spy", "Insurgent aid" |
+| 14 | `0940` | covert operations menu (`attacks.md`) | `409b:0a6d` | "Covert Operations", "Send spy", "Insurgent aid" |
 | 15 | `0971` | Solar Bank (`bank.md`) | `3e40:0000` | "Welcome to <bank>" |
 | 16 | `099b` | buy/sell (`buysell.md`) | `1af6:07dd` | "Soldiers", "Fighters", "Generals" |
 | 17 | `09b2` | double agents | `432e:006f` | "ALERT! Double Agents" |
 | 18 | `0d4f` | ? (only out of protection) | `6e3e:2429` | tests `+0x194` |
 | 19 | `0d76` | messages | `58b5:1ce9` | "not enough memory to run the message system"; decrements `+0x2D3` |
-| 20 | `0d92` | attack menu | `508f:0121` | "Attack Options", "Conventional Invasion", "Guerilla Ambush", "Pirate Raid", "Nuclear Offensive", "Chemical Warfare" |
+| 20 | `0d92` | attack menu (`attacks.md`) | `508f:0121` | "Attack Options", "Conventional Invasion", "Guerilla Ambush", "Pirate Raid", "Nuclear Offensive", "Chemical Warfare" |
 | 21 | `0ddf` | end of turn: last-turn notice, income | `5f37:07ae` | "This is your last turn today."; reads money, `+0x1BC` |
 | 22 | `0dfc` | **population** (`population.md`) | `5f37:0000` | "A net population change of"; uses population, state, urban planets |
 | 23 | `0e0d` | score update | `48cb:26b0` | adds to `+0x174` from population / (`+0x1AA` + 10) |

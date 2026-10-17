@@ -56,6 +56,7 @@ Sources:
 | 0x19C | int32 | bank balance; negative = loan | code | 0 | `1cf7`; expenses `5e47:01e5` |
 | 0x1A4 | int32 | loan payment due per year | code | | expenses `5e47:01fa` |
 | 0x1AA | int8 | tax rate (%) | code | 23 | taxes = pop × rate × 3 / (state + 1) in `4629:0000`; net worth uses `pop / (rate + 10)` |
+| 0x1AD | int8 | draft rate (soldiers drafted = population / 100 × rate when attacked) | code | | `3b7a:0e7a` |
 | 0x1B0 | int32 | Galactic Coordinator favor | code | | `civil-war.md`; per turn `48cb:2731` |
 | 0x1B4 | int32 | efficiency = (taxable × 1000 − bill) / planets | code | 0 → 1090 | `1cf7`; set in `5e47:09d4` |
 | 0x1B8 | uint16 | option flags (Galaxy `+0x386` is OR-ed in at load) | code | | `6c37:07f2` |
@@ -66,6 +67,7 @@ Sources:
 | 0x1C7 | int32[10] | planets per type to lose in the planned civil war | code | | `44e1:089f` |
 | 0x223 | int32 | insurgent strength (riot size = this × 100 / population %) | code | | `44e1:0ac9` |
 | 0x22B | int32 | covert agents | code | 0 | `1cf7:09c8` |
+| 0x22F | object | covert operations history (14f6 class) | code | | `409b:096c` |
 | 0x293 | int32 | research points (max 100000) | code | | production `4629:098c` |
 | 0x297 | int8[6] | supply-planet allocation %: soldiers, fighters, defense stations, heavy cruisers, carriers, generals | code | 20,20,20,20,10,10 after reset | production `4629:0285`..`0366` |
 | 0x2F0 | int32 | light cruisers (built by research planets) | code | 0 → 41 | `1c59:0613`; "light cruisers were produced by your research planets" `4629:0b58` |

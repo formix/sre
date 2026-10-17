@@ -1,0 +1,122 @@
+# Attacks and covert operations (turn steps 14 and 20)
+
+Transcribed from the disassembly, **not checked against the game**:
+`RE-CHECK(formula)` in the port. Notation as in `production.md`;
+`rnd(k)` = `rand() * k / 32768`.
+
+## Attack menu (step 20, `508f:0121`)
+
+"Attack Options": Conventional Invasion (`3b7a:0325`), Guerilla Ambush
+(`545d:0000`), Pirate Raid (`5fdf:0297`), Spy on Pirates (`5fdf:19d9`),
+Nuclear Offensive (`5c5b:060b`), Chemical Warfare (`5c5b:0f19`), Psionic
+Attack (`5c5b:1862`). The target is chosen with `5221:1539` / `14d3`;
+"The Galactic Coordinator will not let you attack more than N times per M
+turns" limits attacks (`508f:04f7`, values not yet read). Nuclear and
+chemical attacks anger the Coordinator. Only the conventional invasion is
+transcribed so far.
+
+## Conventional invasion (`3b7a:0325`)
+
+`5c5b:0000` first checks that the attack is allowed. The attacker then
+chooses how many soldiers, fighters, light cruisers and heavy cruisers to
+send ("Take how many ...?"; enough generals and carriers are needed to
+lead them, "You do not have enough generals and carriers to lead all your
+forces into battle"). Attacking changes the treaty entries between the two
+empires (Empire `+0x0EC`, `3b7a:0884`..`0b5b`; not transcribed).
+
+### Forces
+
+Four pools per side, paired:
+
+| Pool | Attacker | Defender |
+|---|---|---|
+| 0 | soldiers sent | soldiers + drafted + allies' soldiers |
+| 1 | fighters sent | defense stations |
+| 2 | heavy cruisers sent | heavy cruisers + allies' cruisers |
+| 3 | light cruisers sent | light cruisers |
+
+The defender drafts `drafted = population / 100 * draft_rate` soldiers
+(Empire int8 `+0x1AD`; "N soldiers are drafted") and loses `drafted / 10`
+million people. Allies send soldiers and heavy cruisers ("'s allies send
+N soldiers and N heavy cruisers"; amounts not transcribed).
+
+For each pool pair, a hit removes `chunk[i] = (attacker[i] +
+defender[i]) / 50 + 1` units (computed once, before the battle).
+
+### Battle
+
+```
+init_att = sum(attacker pools); init_def = sum(defender pools)
+round = 0
+repeat:
+    # eight duels; "loses(order)" removes chunk[i] from the first pool in
+    # `order` that is not empty (3b7a:0035), never below 0
+    if round >= 3 and rnd(200) < defender.army_eff + 90:
+        attacker loses (soldiers, heavy, fighters, light)
+    if round >= 3 and rnd(200) < attacker.army_eff + 90:
+        defender loses (soldiers, heavy, stations, light)
+    if round >= 2 and rnd(200) < 100:
+        attacker loses (fighters, soldiers, heavy, light)
+    if round >= 2 and rnd(200) < 100:
+        defender loses (stations, soldiers, heavy, light)
+    if round >= 5 and rnd(200) < defender.cmd_ship / 2 + 50:
+        attacker loses (heavy, DEFENDER light, fighters, soldiers)   # see note
+    if round >= 5 and rnd(200) < attacker.cmd_ship / 2 + 50:
+        defender loses (heavy, light, stations, soldiers)
+    if rnd(200) < 100:
+        attacker loses (light, heavy, fighters, soldiers)
+    if rnd(200) < 100:
+        defender loses (light, heavy, stations, soldiers)
+    round += 1
+until round > 77
+   or sum(attacker pools) <= init_att / 10
+   or sum(defender pools) <= init_def / 10
+```
+
+`army_eff` is Empire int8 `+0x170`; `cmd_ship` is the signed byte at
+`+0x171` (`(x - sign) >> 1`, i.e. division by 2 toward zero).
+
+Note: in the fifth duel the original passes a pointer to the
+**defender's** light-cruiser pool in the attacker's loss list
+(`3b7a:1289`), so when the attacker has no heavy cruisers left the
+defender loses light cruisers instead. `RE-CHECK(bug)`: probably a
+typo in the original; keep it for fidelity or fix it, to decide when
+testing (`docs/original-bugs.md`).
+
+### Outcome
+
+```
+score = 0
+for each pool pair (a, d):
+    score += (a > 0) + (a > 2*d) - (d > 0) - (d > 2*a)
+if score > 0:                                  # attacker wins
+    score *= 2
+    if attacker.net_worth > defender.net_worth and
+       attacker.planets > defender.planets:
+        score = score / 3 + 1                  # big empires capture less
+    divisor = max(20 / score + 1, 3)
+    for each planet type t:
+        take = defender.Planets[t].count / divisor
+        if take == 0 and count > 0: take = 1
+        if take == 1 and count > 1: take = 2
+        take = min(take, count)                # "pl/planets incorrect assignment"
+```
+
+Victory report `3b7a:023b` ("You have won the battle! You capture N
+planets and N credits"; the WinWar screen 1 time in 5); defeat: "You have
+lost the battle. You lost ...", LoseWar screen; a defender with nothing
+left "is completely destroyed!!!". The transfer of planets and credits,
+the losses applied to the real empires, and the defender's report ("You
+defended against ...") are after `3b7a:1729`; not transcribed.
+
+## Covert operations (step 14, `409b:0a6d`)
+
+Menu: Send spy, Insurgent aid, Set up, Support dissension, Demoralize
+troops, Bombing operations, Infiltration, Take hostages, Bribe spy.
+Common preparation (`409b:084d`): check that the empire can pay the
+operation's cost, choose the target (`409b:033d`), confirm, pay
+(`money -= cost`) and log the operation in a history object at Empire
+`+0x22F`. A caught agent is reported to the target ("A covert agent from
+... was caught spying on your empire and was terminated!"). The success
+rules and effects of each operation are not transcribed yet; "Insurgent
+aid" presumably feeds the riots of `civil-war.md` (Empire `+0x223`).

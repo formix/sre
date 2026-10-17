@@ -41,3 +41,12 @@ or write original `.II` files.
   stays 0 and units keep deserting even when paid in full.
 - **Port:** decide when testing against the original; if confirmed, clear
   the shortfall at the start of each turn and tag it `RE-CHECK(bug)`.
+
+## Conventional attack: wrong pool in one loss list (suspected)
+
+- **Code:** in the battle loop of `3b7a:0325`, the fifth duel (defender's
+  command ship hits) passes the defender's light-cruiser pool (`bp-0x38`)
+  in the attacker's loss list (`3b7a:1289`).
+- **Effect (from reading):** once the attacker has no heavy cruisers,
+  those hits destroy the defender's own light cruisers.
+- **Port:** decide when testing; see `docs/game/attacks.md`.
