@@ -170,8 +170,56 @@ When the bomb is traced, the attacker's Coordinator favor is halved
 (`+0x1B0 /= 2`; "X was hit by a nuclear bomb traced to Y"), and the NukeWar
 screen is shown. `RE-CHECK(logic)`: the starting `k0`, the tracing chance
 and the exact report branches (`5c5b:0b81`..`0ee2`) are not transcribed.
-Chemical warfare (`5c5b:0f19`) and the psionic attack (`5c5b:1862`) have
-the same structure and are not transcribed yet.
+## Chemical warfare (`5c5b:0f19`)
+
+Needs bit 1 of `+0x227` ("You have no chemical weapons!"). Accepting the
+Coordinator's warning sets the attacker's favor to 0. Then:
+
+```
+attacker.flags_227 &= ~2;  attacker.nukes_used (+0x229) += 1
+if rnd(10) == 0 and target.agents > 0:          # sabotage
+    attacker.population -= attacker.population / 2
+    # "Your opponent sent N agents to sabotage your weapon. You kill N
+    #  million of your own civilians!"
+else:
+    target.population -= target.population / 2   # "ChemWar" screen
+```
+
+## Psionic attack (`5c5b:1862`)
+
+Needs bit 2 of `+0x227` ("You have no psionic bomb!"); no randomness:
+
+```
+attacker.flags_227 &= ~4;  attacker.nukes_used += 1
+target.violence (+0x190) = 7                     # "UNDER COUP"
+target.army_eff = 0
+attacker.favor /= 2
+```
+
+## Guerilla ambush (`545d:0000`)
+
+Soldiers only. The attacker sends `A` soldiers and sets a withdrawal
+threshold ("Withdraw after loss of how many soldiers?"); `F = A - threshold`.
+`D` = the defender's soldiers.
+
+```
+round = 0
+while A > F and D > 0 and round < 78:            # "A battle to the death..."
+    if rnd(min(A,30000)) < rnd(min(D,30000)): A -= D / 300 + 1
+    if rnd(min(A,30000)) < rnd(min(A,30000)): A -= A / 500 + 1   # attrition
+    if rnd(min(D,30000)) < rnd(min(A,30000)): D -= A / 100 + 1
+    round += 1
+result = (A > F) - (A < F) - (D > 0)             # > 0: attacker wins
+# the "Guerilla" screen is shown 1 time in 13
+```
+
+The ambush favors the attacker (hits remove `A/100` against `D/300`).
+Afterwards the soldier losses, score, army effectiveness and violence
+changes are applied (`545d:04a9`..; not transcribed); `+0x229` is also
+incremented here.
+
+`RE-CHECK(logic)`: `rnd(n)` here is `rand() * n / 32768` with `n` capped
+at 30000 (int16).
 
 ## Covert operations (step 14, `409b:0a6d`)
 
