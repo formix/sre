@@ -6,6 +6,10 @@
 # the previous one is kept as re/decomp.prev. Cheap annotation passes then run
 # over the result and can be re-run alone at any time:
 #     python3 -I tools/annotate_strings.py re/decomp re/flat/SRE_FLAT.EXE 1d55
+#     python3 -I tools/annotate_calls.py re/decomp re/flat/SRE_FLAT.EXE \
+#         re/flat2/SRE_FLAT.EXE re/flat2/overlay_map.json
+# annotate_calls.py is only needed while the project is built from re/flat
+# (the image with wrong overlay fixups); drop it after a re-import of re/flat2.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -39,3 +43,5 @@ fi
 mv "$TMP" "$OUT"
 
 python3 -I "$ROOT/tools/annotate_strings.py" "$OUT" "$ROOT/re/flat/SRE_FLAT.EXE" "$DGROUP"
+python3 -I "$ROOT/tools/annotate_calls.py" "$OUT" "$ROOT/re/flat/SRE_FLAT.EXE" \
+    "$ROOT/re/flat2/SRE_FLAT.EXE" "$ROOT/re/flat2/overlay_map.json"
