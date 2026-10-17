@@ -1,0 +1,52 @@
+# `Galaxy` record (`GALAXY.II`)
+
+A single encrypted record holding the whole file (966 bytes after a reset),
+signed from `SYSTEM.II` (see `II.md`). In memory it is the global at
+`DS:cd6a`, so code addresses it directly (`DS:cd6a + offset`).
+
+Conventions, sources and confidence levels as in `empire.md`. Most settings
+come from the reset questions (`6923:0128`), which store each answer
+straight into the Galaxy; the "Your value" column is from the samples
+(`reset1` → `turn5`).
+
+| Offset | Type | Name | Confidence | Your value | Source |
+|---|---|---|---|---|---|
+| 0x000 | char[64] | galaxy name | sample + code | "Andromedae" | loader `6c37:0349` tests the first byte |
+| 0x040 | uint32 | time_t, reset time | sample | | |
+| 0x044 | uint32 | time_t | sample | | |
+| 0x048 | uint32 | time_t, last update (changes while playing) | sample | | |
+| 0x04C | uint32 | time_t, 0x7FFEC750 (Jan 2038) = "never" | sample | | |
+| 0x050 | uint32 | time_t, same sentinel | sample | | |
+| 0x054 | Signature[25] | one per `EMPIRE.II` record | code + verified | | `II.md` |
+| 0x2AC | Signature[9] | one per `PIRATE.II` record | code + verified | | `II.md` |
+| 0x384 | int16 | inflation on (bool) | code | 1 | reset "Do you want Inflation"; checked by buy/sell `1af6` |
+| 0x386 | uint16 | option flags OR-ed into every Empire's `+0x1B8` at load | code | 0 | `6c37:07ef`, `1e7b:0291` |
+| 0x388 | int32 | food in the market, megatons (asked in thousands) | code + sample | 70000 → 69605 | reset "How many thousands of megatons of food" |
+| 0x38C | int16 | planet regeneration interval, seconds | code | 3 | reset "How many seconds" (range 1..32000) |
+| 0x38E | int32 | planets buyable per turn, -1 = unlimited | code | -1 | reset; "You may buy N planets per turn" `61a6` |
+| 0x392 | int32 | planets in the market | code + sample | 106 → 44 | reset "How many planets are initially available" (100..25000); regenerated in `44e1` |
+| 0x396 | int16 | empire # of today's Solar Master, -1 = none | code | -1 | `1e7b:0311` |
+| 0x398 | int16 | empire # of the Planet Master | code | -1 | `1e7b` |
+| 0x39A | int16 | empire # of the Weapons Master | code | -1 | `1e7b`; "cannot get a defense treaty while you are the ..." |
+| 0x39C | int16 | days between maintenance runs | code | 1 | reset (1..14) |
+| 0x39E | int16 | turns per maintenance interval | code | 5 | reset; "Turns Left" `1cf7` |
+| 0x3A0 | int16 | turns of protection for new empires | code | 20 | reset; new empires start at turn -20 |
+| 0x3A6 | int16 | ? | sample | -1 | |
+| 0x3AC | int32 | Galactic Coordinator treasury (taxes stop above 1.5e9) | code + sample | 10000 → 10018 | `5e47:03a0`, `5e47:0925` |
+| 0x3B0 | int16 | galactic tax rate per 1000 credits | code | 15 | reset (15..100); applied to Empire `+0x1BC` in `5e47:037b` |
+| 0x3B2 | int16 | ? nuclear-weapons related, -30 when ≥ 50 | code (meaning unknown) | 300 | `5c5b:097c` |
+| 0x3B4 | int16 | ? nuclear-weapons divisor, decremented while > 3 | code (meaning unknown) | 20 | `5c5b:0616` |
+| 0x3B6 | int32 | ? | code (meaning unknown) | 0 → 2502 | `48cb:1196` |
+| 0x3BA | uint32 | time_t, reset time | sample | | |
+| 0x3BE | int16 | ? | code (meaning unknown) | 3 | `48cb:2598` |
+| 0x3C0 | int16 | newspaper state (1 = The Galactic Star, 2 = Star near bankruptcy, 3 = Centurion Rahad's Galactic Times) | code | 0 | daily news `5680:0160` |
+| 0x3C2 | int32 | ? money pot ("you cannot afford it") | code (meaning unknown) | 10,000,000 | `6571:3261` |
+
+Unlisted offsets in `0x384..0x3C6` are unknown (zero or -1 in the samples).
+
+## Open points
+
+- Whether the record length (966) is fixed; the loader takes it from the
+  file length and only rejects an empty file.
+- The reset question ranges and defaults (`6923:0128` pushes three values
+  per question; their order is not confirmed).

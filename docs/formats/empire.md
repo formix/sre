@@ -24,9 +24,9 @@ Sources:
 
 | Offset | Type | Name | Confidence | Reset → turn 5 | Source |
 |---|---|---|---|---|---|
-| 0x000 | int16 | controlling player # (-1 = free slot) | sample | -1 → 0 | |
-| 0x002 | char[32] | empire name | sample | "" → "Gregorious" | |
-| 0x022 | int16 | ? (-1 when free) | sample | -1 → 0 | |
+| 0x000 | int16 | empire # (slot index), -1 = free slot | sample | -1 → 0 | |
+| 0x002 | char[32] | empire name; empty = no empire | code + sample | "" → "Gregorious" | Player Editor `4739:1283` |
+| 0x022 | int16 | controlling player # (`PLAYER.II` index), -1 = none | code | -1 → 0 | "This player is currently controlling empire" `4739:12a3` |
 | 0x024 | uint32 | time_t, created? | sample | | |
 | 0x028 | uint32 | time_t, last played? | sample | | |
 | 0x02C | Planets[10] | planets by type, 12 bytes each | code | | `1c59:0152`, `1c59:004b` |
@@ -53,7 +53,8 @@ Sources:
 | 0x19C | int32 | bank savings | code | 0 | `1cf7` |
 | 0x1AA | int8 | ? (used in net worth as `pop / (x + 10)`) | code (meaning unknown) | 23 | `1c59:028b` |
 | 0x1B4 | int32 | efficiency | code | 0 → 1090 | `1cf7` |
-| 0x1BC | int32 | ? | sample | 0 → 625 | |
+| 0x1B8 | uint16 | option flags (Galaxy `+0x386` is OR-ed in at load) | code | | `6c37:07f2` |
+| 0x1BC | int32 | income subject to the galactic tax, probably | code | 0 → 625 | taxed by Galaxy `+0x3B0` in `5e47:0384` |
 | 0x22B | int32 | covert agents | code | 0 | `1cf7:09c8` |
 
 Everything not listed is unknown so far (mostly zero in both samples).

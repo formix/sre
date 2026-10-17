@@ -10,7 +10,10 @@ near jump/call targets only make sense relative to the real segment. Output
 addresses are therefore normalized to the real segment from the TLINK segment
 table and overlay map, in Ghidra numbering (paragraph + 0x1000).
 
-Usage: disasm.py EXPORT_DIR SRE_FLAT.EXE OVERLAY_MAP.json SEG:OFF [SEG:OFF ...]
+Usage: disasm.py EXPORT_DIR SRE_FLAT.EXE OVERLAY_MAP.json SEG:OFF[+LEN] [...]
+
+LEN (hex) disassembles exactly that many bytes instead of up to the next
+function entry (capped at 0x400).
 """
 import bisect
 import csv
@@ -45,9 +48,13 @@ def main(export, exe, mapfile, *addrs):
     with open(os.path.join(export, "functions.tsv"), encoding="utf-8") as f:
         starts = sorted(lin(r["address"]) for r in csv.DictReader(f, delimiter="\t"))
     for a in addrs:
+        a, _, length = a.partition("+")
         start = lin(a)
-        end = next((s for s in starts if s > start), start + 0x100)
-        end = min(end, start + 0x400)
+        if length:
+            end = start + int(length, 16)
+        else:
+            end = next((s for s in starts if s > start), start + 0x100)
+            end = min(end, start + 0x400)
         real = segs[bisect.bisect_right(segs, start // 16) - 1]
         seg, off = "%04x" % (real + GHIDRA_BASE), "%x" % (start - real * 16)
         with tempfile.NamedTemporaryFile(suffix=".bin") as t:
