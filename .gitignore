@@ -10,7 +10,6 @@ __pycache__/
 re/dosbox/dosbox.local.conf
 re/dosbox/capture/
 re/dosbox/game/DOORFILE.SR
-re/dosbox/newgalaxy/
 re/dosbox/game/DATA/
 re/dosbox/game/BACKUP/
 re/dosbox/game/NEWS/
