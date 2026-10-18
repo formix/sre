@@ -39,7 +39,9 @@ result so that it can be compared with the documented formulas.
 
 ## 2. Running a test
 
-1. Open the issue and read **Test** and **Prediction**.
+1. Open the issue and read **Test**. The **Prediction** is there for
+   reference only: you do not need to judge whether the result matches it,
+   just report what the game did.
 2. **Quit SRE** (the data files are written at the end of each turn), then
    save the "before" state:
 
@@ -87,8 +89,6 @@ N million people were killed in the riots.
 ...
 ```
 
-**Matches the prediction?** yes / no / partly (what differed)
-
 **Attachments:** issue<#>-before.zip, issue<#>-after.zip, screenshots
 (say which screen each shows)
 
@@ -101,8 +101,12 @@ population, soldiers, planets, army effectiveness, score).
 
 ## 4. What happens next
 
-The snapshots are decoded (`tools/ii_decode.py`, `tools/check_turn.py`)
-and compared with the documented formulas. The issue is closed when the
-rule is confirmed (its `RE-CHECK` tags are removed or updated) or the
-documentation is corrected; `docs/game/verification.md` records what was
-verified.
+The maintainer runs the analysis with Claude Code on the attached
+snapshots: they are decoded (`tools/ii_decode.py`, `tools/check_turn.py`)
+and compared with the documented formulas and the prediction. Then, for
+each difference, the maintainer decides either to **fix** the
+documentation (the reverse-engineered rule was wrong) or to **accept** it
+as an intended difference of the C++ port. The decision and its reasons
+are posted as a comment on the issue, the documentation and the
+`RE-CHECK` tags are updated (`docs/game/verification.md` records what was
+verified), and the issue is closed.
