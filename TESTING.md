@@ -43,39 +43,42 @@ result so that it can be compared with the documented formulas.
    reference only: you do not need to judge whether the result matches it,
    just report what the game did.
 2. **Quit SRE** (the data files are written at the end of each turn), then
-   save the "before" state:
+   start the test:
 
    ```
    tools/snapshot.sh <issue#> before
    ```
 
-   This copies `DATA/*.II` and `NEWS/` to `re/samples/issue<#>-before/` and
-   makes `re/samples/issue<#>-before.zip`. Without the script (e.g. on
-   Windows), zip the game's `DATA` and `NEWS` folders yourself and name the
-   file `issue<#>-before.zip`.
-3. Start the game and play **only what the test describes**, usually one
-   turn. **Press Ctrl+F5 on every screen that shows messages or numbers**,
-   before pressing a key to continue (DOSBox saves each screenshot as a PNG
-   in `re/dosbox/capture/`). There is no need to copy any text by hand: the
-   screenshots are read during the analysis. When a screen fills up and
-   scrolls, take one screenshot per page.
-4. Quit SRE and save the "after" state:
+   This saves the game data and forgets any earlier run of the same issue.
+3. Start the game (`re/dosbox/run.sh`) and play **only what the test
+   describes**, usually one turn. **Press Ctrl+F5 on every screen that shows
+   messages or numbers**, before pressing a key to continue; when a screen
+   fills up and scrolls, take one screenshot per page. There is no need to
+   copy any text by hand or to rename anything.
+4. Quit SRE and save the result:
 
    ```
    tools/snapshot.sh <issue#> after
    ```
 
-5. If the test spans several turns or empires, take one snapshot per step
-   and name them in order: `tools/snapshot.sh 5 after-A`,
-   `tools/snapshot.sh 5 after-B`, ...
+   It saves the game data and picks up, by date, the screenshots taken
+   since the previous snapshot (older ones in `re/dosbox/capture/` are
+   ignored).
+5. **Tests with several steps** (several turns or empires): repeat steps
+   3 and 4, running `tools/snapshot.sh <issue#> after` once after each
+   step. The steps are numbered automatically (`after-1`, `after-2`, ...).
+
+Everything ends up in **one file, `re/samples/issue<#>.zip`**, ready to
+attach. Without the script (e.g. on Windows), zip the game's `DATA` and
+`NEWS` folders before and after the test and attach those zips and the
+screenshots instead.
 
 ## 3. Reporting the result
 
-Post **one comment on the issue** with the template below and attach the
-files (drag them into the comment box; GitHub accepts `.zip` and `.png`).
-The screenshots carry the messages and numbers; the zips let the result be
-checked field by field. Attach the screenshots in the order they were taken
-(the file names in `re/dosbox/capture/` are numbered).
+Post **one comment on the issue** with the template below and attach
+`re/samples/issue<#>.zip` (drag it into the comment box). It holds the game
+data before and after each step and the screenshots, so nothing else needs
+to be attached or described.
 
 ````markdown
 ### Result
@@ -85,18 +88,17 @@ checked field by field. Attach the screenshots in the order they were taken
 - **What I did:** (the exact choices and amounts, e.g. "fed people 900 of
   1000 megatons, army 50 of 50; answered No to reconsider")
 
-**Attachments:** issue<#>-before.zip, issue<#>-after.zip, and the
-screenshots in order (no need to describe them)
+**Attachment:** issue<#>.zip
 
 **Anything unexpected:** ...
 ````
 
-If you cannot attach the zips, the screenshots alone are still valuable;
+If you cannot attach the zip, screenshots alone are still valuable;
 include one of the status screen before and one after the turn.
 
 ## 4. What happens next
 
-The maintainer runs the analysis with Claude Code on the attachments:
+The maintainer runs the analysis with Claude Code on the attached zip:
 the screenshots are read for the messages and numbers, and the snapshots
 are decoded (`tools/ii_decode.py`, `tools/check_turn.py`)
 and compared with the documented formulas and the prediction. Then, for
