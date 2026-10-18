@@ -101,18 +101,18 @@ this order. Many move what is lost to the pirate team (the pirate's
 credits `+0x90`, food `+0x94`, soldiers `+0x98`, heavy cruisers `+0xA4`,
 generals `+0xAC`, agents `+0xB0`, planets by type `+0xB4..+0xC6`).
 Triggers are transcribed (note `<=`: e.g. `rnd(1000) <= 30` is a 31/1000
-chance). Effect sizes are exact for events 8, 9, 12 and 14..18; the
-others are sketched (`RE-CHECK(formula)`). `turn > 0` = out of protection.
+chance). Effect sizes are exact except the multipliers of events 10, 11 and 13
+(`RE-CHECK(formula)`). `turn > 0` = out of protection.
 
 | # | Event | Trigger | Effect (sketch) |
 |---|---|---|---|
-| 1 | Planets revolt "under the leadership of" a random leader (Amit Patel, Emperor Reko, Bill Clinton, Gengher Kahn, King Jello, a Talking Horse, Ziggy the Dinosaur; `rnd(40)` table) | turns used today = turns per day / 2, `turn > 0`, and the empire is the Planet Master or `planets / 100 > pirate strength` (`4b5f:01ed`) | per planet type, about `min(count, 300) * (tax / 10) / 100` (≤ 20) planets join the pirate; "Revolt" screen 1 in 5 |
-| 2 | Thieves: "N credits were stolen by <pirate>" | `net_worth / 20 > pirate strength 2` (`4b5f:022f`), `rnd(5) == 0`, planets ≥ 60, `turn > 0` | `money * rnd(100) / 10000` to the pirate; "Thieves" screen 1 in 15 |
-| 3 | "N cruisers were stolen by <pirate>" | `rnd(45) == 0`, net worth ≥ 10,000, `turn > 0` | about `cruisers * rnd(10) / 100`, at most `cruisers / 5`, to the pirate |
-| 4 | "N cruisers were given to you by Aunt Edna!" | `rnd(45) == 0`, net worth < 100,000 | heavy cruisers += a random amount based on planets |
-| 5 | "N million people were killed in riots due to high tax rates!", "Violence increases in your empire!" | `rnd(8000)` below a value growing with the tax rate, population ≥ 500 | population loss scaled by tax and score; violence + 1 with further chances `rnd(3)`, `rnd(7)`, `rnd(15)`; "HighTax" screen 1 in 15 |
-| 6 | Food eaten by velociraptors / destroyed by crop disease / swallowed by Arcadian locusts / eaten by the Sysop (`rnd(10)` table) | `rnd(30) == 0`, planets ≥ 30, `turn > 0` | about `food * rnd(100) / 700` lost |
-| 7 | "N megatons of food were stolen by <pirate>" | `rnd(15)` | food to the pirate; "FoodLost" screen |
+| 1 | Planets revolt "under the leadership of" a random leader (Amit Patel, Emperor Reko, Bill Clinton, Gengher Kahn, King Jello, a Talking Horse, Ziggy the Dinosaur; `rnd(40)` table) | turns used today = turns per day / 2, `turn > 0`, and the empire is the Planet Master or `planets / 100 > pirate planets` (`4b5f:01ed`) | per type: `c = min(count, 300)`, `m = min(c * (tax / 10) / 100, 20)`, `revolt = clamp(rnd(m), 0, count - 1)`; revolting planets join the pirate (`+0xB4 + 2t`); "Revolt" screen 1 in 5 |
+| — | **Gate for events 2..18** | `net_worth > pirate_net_worth / 20` (`4b5f:022f`), otherwise no further event this turn | |
+| 2 | Thieves: "N credits were stolen by <pirate>" | `rnd(5) == 0`, planets > 60, `turn > 0` | `stolen = rnd(100) * (money / 10000)`, to the pirate's credits; "Thieves" screen 1 in 15 |
+| 3 | "N cruisers were stolen by <pirate>" | `rnd(45) == 0`, net worth > 10,000, `turn > 0` | `stolen = cruisers * rnd(10) / 100`, applied only if `stolen <= cruisers / 5`; to the pirate's heavy cruisers |
+| 4 | "N cruisers were given to you by Aunt Edna!" | `rnd(45) == 0`, net worth < 100,000 | heavy cruisers += `rnd(planets * 10)` |
+| 5 | "N million people were killed in riots due to high tax rates!", "Violence increases in your empire!" | `tax * tax > rnd(8000)` (about 6.6 % at 23 % tax), population > 500, planets > 0 | `killed = rnd(tax) * (pop / 200)`; with `r = score * 3 / planets`: halve if `r > 100`, then −1/5 if `r > 50`, −1/11 if `r > 10`, −1/17 if `r > 1`; violence + 1 (if < 7), + 1 more on `rnd(3) == 0` and on `rnd(7) == 0`; "HighTax" screen 1 in 15 |
+| 6 | Food lost: eaten by velociraptors / destroyed by crop disease / swallowed by Arcadian locusts / eaten by the Sysop (local play), or stolen by <pirate> | `rnd(30) == 0`, planets > 30, `turn > 0` | `loss = rnd(100) * (food / 700)`; then `rnd(10)`: 0..4 = destroyed by a creature (jump table `6571:0e4f`), 5..9 = goes to the pirate's food ("FoodLost" screen 1 in 15) |
 | 8 | "N megatons of food were destroyed due to harsh weather." | `rnd(1000) <= 50`, food planets ≥ 100, `turn > 0` | `loss = food_planets * (rnd(5000) / 3)`; applied only if the stock is at least `loss` |
 | 9 | "You received N megatons of potatoes and onions / carrots and peas / leafy vegetables / candy bars / cheese for your birthday." (`rnd(5)` picks the food) | `rnd(1000) <= 30` | food += `rnd(5000)` |
 | 10 | "N exatons of toxic fumes were released due to a pumping accident." | `rnd(1000) <= 30`, petroleum planets ≥ 10, `turn > 0` | pollution += `rnd(petroleum planets)` / k (`k` not read) |
@@ -125,6 +125,9 @@ others are sketched (`RE-CHECK(formula)`). `turn > 0` = out of protection.
 | 17 | "N covert agents were captured by <pirate>" | `rnd(1000) <= 30`, agents ≥ 500, `turn > 0` | `lost = rnd(min(agents, 3000) / 20)` (200 when agents > 3000); to the pirate's agents |
 | 18 | "N soldiers have been forced to join the <pirate> force." | `rnd(1000) <= 50`, soldiers ≥ 1000, `turn > 0` | `lost = rnd(soldiers / 20)`; to the pirate's soldiers |
 
-Events 6 and 7 are a pair: the eater/thief choice comes from one
-`rnd(10)` jump table (`6571:0e4f`); the "Sysop" entry depends on
-`DS:beea` (remote session) and prints the sysop name from System `+0x00`.
+The "Sysop" eater depends on `DS:beea` (remote session) and prints the
+sysop name from System `+0x00`. Pirate planets and net worth used by the
+triggers: `4b5f:01ed` = sum of the pirate's planets; `4b5f:022f` =
+planets × 10 + credits / 100000 + agents × 7 + soldiers + fighters +
+food / 10000 + heavy cruisers × 3 + defense stations × 2 + carriers × 2 +
+generals × 5.
