@@ -168,7 +168,8 @@ lost  = (pool0 - remaining0) / 3
 for each ally e: e.soldiers -= muldiv(lost, ally_soldiers[e], pool0)
 defender.soldiers -= muldiv(lost, defender.soldiers, pool0)
 # same for heavy cruisers with pool2 and ally_cruisers;
-# the drafted soldiers' share of the losses is simply not charged
+# RE-CHECK(logic): whether the drafted soldiers were added to
+# defender.soldiers first (else their share of the losses is not charged)
 if score < 0: each helping ally's army effectiveness -= 1 (min 0)
 ```
 
