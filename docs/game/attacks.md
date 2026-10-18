@@ -316,17 +316,22 @@ success = a + rnd(d) > d + rnd(a)    # rnd(d) is drawn first
 What each one does, from its messages; the exact effects are not
 transcribed yet (`RE-CHECK(logic)`):
 
-| Operation | Effect (from the messages) |
-|---|---|
-| Send spy | shows the target's status ("Your spy was successful. Spy results are...") |
-| Insurgent aid | raises the target's insurgency ("Your spy was successful in raising X's insurgency to ..."); feeds the riots of `civil-war.md` (Empire `+0x223`) |
-| Set up | makes one empire appear to attack another (choose an "attacker" and a "defender" empire) |
-| Support dissension | agent sent to support dissension (violence) |
-| Demoralize troops | agent sent to demoralize troops (army effectiveness) |
-| Bombing operations | destroys some or all of the target's food ("A bomb blew up food supplies!", "CovBomb" screen); a failed agent may blow himself up or be electrocuted |
-| Infiltration | "Intercept Messages" or "Diplomatic Status" (discover the target's treaties) |
-| Take hostages | agent sent to take hostages |
-| Bribe spy | turns one of the target's agents ("You have successfully bribed an agent from ..."); needs the target to have agents and no spy of yours already there |
+| Operation | Cost | Effect |
+|---|---|---|
+| Send spy | 3,100 (880 while protected) | shows the target's status ("Your spy was successful. Spy results are...") |
+| Insurgent aid | 10,000 | on success the target's violence level rises (`1c59:0009`; "Your spy was successful in raising X's insurgency to <state>"; refused when it is already at the top) |
+| Set up | 20,000 | delayed (below): makes one empire believe another attacked it |
+| Support dissension | 25,000 | delayed (below) |
+| Demoralize troops | 30,000 | delayed (below) |
+| Bombing operations | 30,000 | on success: 2 in 3 the target loses **all** its food, otherwise half (`409b:1ceb`; "CovBomb" screen 1 in 8); on failure the agent may also blow himself up or be electrocuted |
+| Infiltration | 30,000 | "Intercept Messages" (plants a spy that reports the target's messages) or "Diplomatic Status" (shows its treaties) |
+| Take hostages | 50,000 | delayed (below) |
+| Bribe spy | 50,000 | turns one of the target's agents ("You have successfully bribed an agent from ..."); needs the target to have agents and no spy of yours already there |
+
+Costs are set at `409b:0a87`. Every operation runs the success test;
+a failed operation costs the attacker one covert agent (`+0x22B` − 1) and
+the target is told ("A covert agent from X was caught ... and was
+terminated/executed!").
 
 ### Delayed effects (`4c47`, `CovertOp.II`)
 
