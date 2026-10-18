@@ -13,7 +13,7 @@ recovers the game's data formats and rules from the executable instead.
 ## How it was made
 
 The reverse engineering was done with [Claude](https://claude.com/claude-code)
-(Anthropic's Claude Code agent) and [morluto/rea](https://github.com/morluto/rea)
+(Anthropic's Claude Code agent, running the Claude Opus 5.5 model) and [morluto/rea](https://github.com/morluto/rea)
 ("Reverse engineer anything with agents, from app behavior down to native
 binaries"). REA ran the first analysis of `SRE.EXE` through its Ghidra
 provider; the full export then runs [Ghidra](https://ghidra-sre.org/)
