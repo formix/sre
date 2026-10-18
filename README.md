@@ -77,6 +77,13 @@ data, so the work can be resumed on any machine:
 
 Solar Realms Elite is Amit Patel's work; the files above are his.
 
+## Helping with tests
+
+The documented rules still need checks in the original game. See
+[TESTING.md](TESTING.md) for the setup, how to run a test and how to
+report the result, and the issues labelled
+[`re-check`](https://github.com/formix/reverse-engineer-sre/labels/re-check).
+
 ## License
 
 The tools and documentation in this repository are released under the
