@@ -82,11 +82,21 @@ this order:
    ```
 5. **Psionic bomb price** (Galaxy `+0x3C2`, `events.md`): `price = max(price * 15 / 20, 5,000,000)`.
 6. **"Checking top scores and lottery..."**:
-   - The lottery draw: `winner_ticket = rand() * tickets / 32768` with
-     `tickets` = Galaxy `+0x3A4` (no draw when 0); each empire's tickets
-     are Empire int16 `+0x172`, cleared after the draw; the winner and
-     prize are stored in Galaxy `+0x3A6..0x3AA`. `RE-CHECK(logic)`: the
-     payout itself is not transcribed.
+   - First, for every empire: if its last-played time (`+0x28`) is older
+     than Galaxy `+0x44` it is set to Galaxy `+0x44`; then the per-empire
+     daily update below runs.
+   - The lottery draw (`5680:1213`):
+     ```
+     w = rand() * tickets / 32768        # tickets = Galaxy +0x3A4
+     if tickets <= 0: w = -1, tickets = 0
+     for each empire e (in slot order):
+         if w >= 0 and e.tickets (+0x172) > w:
+             winner = e; galaxy.last_winner (+0x3A6) = e
+             prize = tickets * 11000 + 3,000,000           # 55e6:0000
+             galaxy.last_prize (+0x3A8) = prize
+             bank += prize if bank < 2,000,000,000 else money += prize
+         w -= e.tickets;  e.tickets = 0
+     ```
    - The day's Masters, one pass over all empires:
      ```
      best = {solar: 10000, planet: 300, weapons: 50000}   # minimums
@@ -125,5 +135,28 @@ this order:
 9. `galaxy.last_daily = now`, `galaxy.last_hourly = now`.
 
 Bank interest is not part of the maintenance: it is applied every turn
-(`bank.md`). `RE-CHECK(logic)`: the deletion of dead and inactive players (`DeleteDeadPlayers`,
-`InactiveTimeOut`) and the turn reset are not found in this function yet.
+(`bank.md`). 
+
+## Per-empire daily update (`5680:1f8f`)
+
+Run for each existing empire during the daily maintenance:
+
+```
+e.turns_per_day (+0x198) = galaxy.turns_per_interval (+0x39E)
+e.turns_used (+0x196) = 0
+e.inactive_days_left (+0x2A1) -= 1
+e.attacks (+0x229) = 0
+for objects at +0x23B, +0x23F, +0x247: 14f6:0267      # also turn step 13
+for each treaty t: if t.byte0 > 0: t.byte0 -= 1     # days left on the treaty
+if resource DeleteDeadPlayers (default yes):
+    if e has a name and (planets == 0 or population == 0):
+        "Player X has collapsed!" / "has abdicated!"; erase
+    elif e.inactive_days_left <= 0:
+        "Empire X erased - inactive for N days."     # N = InactiveTimeOut
+        erase
+erase = 6923:057d (remove from the galaxy) + 48cb:0254 (re-initialize slot)
+```
+
+`inactive_days_left` is refilled from the resource `InactiveTimeOut`
+(default 10) every time the player plays (`1e7b:0569`), and starts at 4
+for a new slot.

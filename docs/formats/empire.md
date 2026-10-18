@@ -104,7 +104,7 @@ A new or free slot is initialized by `48cb:0254`; all 25 slots of the
 | tax rate `+0x1AA` | 23 |
 | draft rate `+0x1AD` | 5 |
 | supply allocation `+0x297..+0x29C` | 20, 20, 20, 20, 10, 10 |
-| `+0x2A1` | 4 |
+| inactive days left `+0x2A1` | 4 (refilled from `InactiveTimeOut` when playing) |
 
 So a new empire has 27 planets. The percentage fields are clamped to
 0..100 when set (`48cb:0bc2`..).
@@ -115,7 +115,7 @@ Bit fields over the 4 bytes (byte 0 is the lowest):
 
 | Bits | Field |
 |---|---|
-| 0..7 | ? (byte 0; used in net worth as `(x + 5) / 3`) |
+| 0..7 | days left on the treaty (byte 0; −1 per day in the maintenance; net worth adds `(x + 5) / 3`) |
 | 8..12 | treaty kind (below) |
 | 13..17 | ? |
 | 18..24 | heavy cruisers sent by this ally when you are attacked, % |
