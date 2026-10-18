@@ -43,3 +43,26 @@ you!" (`70d1:1e6e`). Breaking is needed before attacking an ally
 `RE-CHECK(logic)`: where pending proposals and breaks are stored (likely
 a stream file such as `Trading.II` or `Message.II`) and any penalty for
 breaking a treaty are not transcribed.
+
+# Trading (segment `6e3e`)
+
+Player-to-player trade deals. "Your Offer" (resource `Trading.Offer`)
+and "Your Demands" (`Trading.Demand`) list megatons of food, soldiers,
+fighters, heavy cruisers, generals, carriers, covert agents and credits
+("New amount of <item> to send? / to demand?"). "Send this trade deal",
+optionally "Attach a message", then "Trading fleet sent." Deals expire
+after the resource `Trade.Expire`; pending deals and their messages are
+read from the trading file (`Trading.II`, stream format) at the start of
+the partner's turn (turn step 4, `6e3e:1f14`).
+
+The goods travel by carrier fleet ("Current fleet requires N carriers.",
+"You don't have enough carriers to send the fleet."):
+
+```
+carriers(side) = ceil((soldiers + fighters + 3 * heavy_cruisers) / 150)
+               + ceil(food / 500) + ceil(credits / 10000) + ...   # 6e3e:03da
+fleet = max(carriers(offer), carriers(demand))                    # 6e3e:05fe
+```
+
+`RE-CHECK(formula)`: the exact field-to-item mapping of the deal record
+and the remaining terms; how an accepted deal moves the goods.
