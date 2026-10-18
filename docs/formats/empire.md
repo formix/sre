@@ -76,6 +76,39 @@ Sources:
 
 Everything not listed is unknown so far (mostly zero in both samples).
 
+## Starting values (`48cb:0254`), verified
+
+A new or free slot is initialized by `48cb:0254`; all 25 slots of the
+`reset1` sample hold exactly these values. Everything not listed is 0.
+
+| Field | Value |
+|---|---|
+| empire # `+0x000`, controlling player `+0x022` | -1 |
+| name `+0x002` | "" |
+| time stamps `+0x024`, `+0x028` | now |
+| Petroleum (count, base, current) | 0, 1900, 1900 |
+| Education | 3, 17, 39 |
+| Tourism | 9, 2650, 3100 |
+| Food | 1, 46, 53 |
+| Research | 1, 9, 11 |
+| Ore | 9, 2200, 2500 |
+| Government | 1, 2, 3 |
+| Urban | 3, 200, 210 |
+| Supply | 0, 11, 15 |
+| Anti-pollution | 0, 10, 10 |
+| army effectiveness `+0x170` | 100 |
+| money `+0x17C` | 10,000 |
+| population `+0x184` | 40 |
+| turn `+0x194`, `+0x19A` | −(Galaxy turns of protection `+0x3A0`), -20 without a Galaxy |
+| `+0x198` | Galaxy turns per interval `+0x39E` (5 without a Galaxy) |
+| tax rate `+0x1AA` | 23 |
+| draft rate `+0x1AD` | 5 |
+| supply allocation `+0x297..+0x29C` | 20, 20, 20, 20, 10, 10 |
+| `+0x2A1` | 4 |
+
+So a new empire has 27 planets. The percentage fields are clamped to
+0..100 when set (`48cb:0bc2`..).
+
 ## `Treaty` (4 bytes, at `+0x0EC + 4 × other empire`)
 
 Bit fields over the 4 bytes (byte 0 is the lowest):

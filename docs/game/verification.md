@@ -19,6 +19,7 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 
 | Formula | Check | Result |
 |---|---|---|
+| Empire starting values (`docs/formats/empire.md`) | `reset1`, all 25 slots | exact |
 | Net worth (`docs/formats/empire.md`) | `turn5` vs `SRESCORE.TXT` | exact (3900) |
 | Planet total | `turn5` vs `SRESCORE.TXT` | exact (357) |
 | Supply planet output, all six units (`production.md`) | `turn5` → `turn6` | exact (+44, +33, +25, +3, +2, +3) |
