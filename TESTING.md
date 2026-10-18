@@ -61,6 +61,9 @@ only: you do not need to judge the result). Then:
    tools/snapshot.sh <issue#> after
    ```
 
+   If it prints a **WARNING** that the game still has its files open, leave
+   SRE (back to the DOS prompt, DOSBox can stay open) and run the same
+   command again.
 4. **Report** the result (section 3), attaching the one file the script
    made: `re/samples/issue<#>.zip`.
 
