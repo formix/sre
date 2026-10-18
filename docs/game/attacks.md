@@ -150,8 +150,26 @@ for each defender pool: loss = (initial - remaining) / 3
     # soldiers counted with the drafted and allied ones
 ```
 
-`3f61:0209` is called with both empires and the result (news / report;
-not transcribed). Victory report `3b7a:023b` ("You have won the battle!
+Reports (`3f61`, also used by the other attack kinds and by the covert
+set-up). The defender's report (`3f61:00cb`) depends on the battle score:
+
+| score | "X ..." |
+|---|---|
+| > 10 | "demolished your empire and spread terror throughout the land!" |
+| 5..10 | "invaded your empire and caused devastation!" |
+| 3..4 | "caused considerable damage to your land in a fierce attack." |
+| 1..2 | "attacked you and defeated your forces." |
+| -2..0 | "attacked but was repelled by your forces." |
+| -5..-3 | "attempted an invasion but was unable to penetrate your defenses." |
+| ≤ -6 | "made a feeble attempt to invade your lands." |
+
+The news line (`3f61:0209`): "X <verb> Y" with verb by score: > 10
+"pulverized", 9..10 "devastated", 5..8 "demolished", 3..4 "invaded",
+1..2 "defeated", "completely destroyed" when Y has no planets or people
+left, and "unsuccessfully attacked" when score ≤ 0. If the resource
+`News.AttackVictim` (default 1) is 0, Y is not named: "a smaller empire"
+when X has more planets and a higher net worth, "a larger empire" when
+fewer of both, otherwise "another empire". Victory report `3b7a:023b` ("You have won the battle!
 You capture N planets and N credits"; the WinWar screen 1 time in 5);
 defeat: "You have lost the battle. You lost ...", LoseWar screen; a
 defender with nothing left "is completely destroyed!!!"; the defender is
@@ -227,14 +245,23 @@ if galaxy.x3B4 > 3: galaxy.x3B4 -= 1
 
 victim = attacker if rnd(33) == 0 else target     # "Your bomb was booby-trapped"
 # destroy about min(planets, nuke_power) planets, spread over all types
+k0 = 100 / galaxy.x3B4 + 1          # x3B4 read before its -1; 6 with the default 20
 k = smallest k in [k0 .. 100) with victim.planets / k <= nuke_power
 for each planet type t: victim.Planets[t].count -= count / k
 ```
 
-When the bomb is traced, the attacker's Coordinator favor is halved
-(`+0x1B0 /= 2`; "X was hit by a nuclear bomb traced to Y"), and the NukeWar
-screen is shown. `RE-CHECK(logic)`: the starting `k0`, the tracing chance
-and the exact report branches (`5c5b:0b81`..`0ee2`) are not transcribed.
+So one bomb destroys at most `1/k0` of each planet type (a sixth with
+the defaults), less when `nuke_power` is the limit. Reports
+(`5c5b:0a66`..`0ee2`):
+
+- Booby-trapped (the attacker is the victim): "Your bomb was
+  booby-trapped, and you completely destroyed N of your own planets with
+  the Nuclear Bomb!"; news "X was hit by X's own nuclear bomb!".
+- Otherwise the bomb is **always traced**: the attacker's Coordinator
+  favor is halved (`+0x1B0 /= 2`), the news says "Y was hit by a nuclear
+  bomb traced to X.", the victim's report says "You lost N planets in a
+  Nuclear Attack from X", the attacker sees "You completely destroyed N
+  planets with the Nuclear Bomb!" and the NukeWar screen 1 time in 3.
 ## Chemical warfare (`5c5b:0f19`)
 
 Needs bit 1 of `+0x227` ("You have no chemical weapons!"). Accepting the
