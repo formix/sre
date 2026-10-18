@@ -58,5 +58,35 @@ the need), and on confirmation writes the copy back together with the
 remaining food stock (`512e:0e75`). A shortfall is turned into events in
 that copy (civil war / losses, applied by later turn steps).
 
-`RE-CHECK(logic)`: the exact starvation consequences (`512e:0c40` ..
-`0e16`) are not transcribed yet.
+## Starvation (`512e:0c2a` .. `0e16`)
+
+The player types how much to give each side (people first, capped by
+the need and the stock). A shortfall only sets fields in the turn
+state; the damage is done by later turn steps:
+
+```
+if fed_people < need_people:
+    flags(+0x1C4) |= 2                                   # insurgents
+    int32 +0x223 = max(0, population * (need_people - fed_people)
+                          / need_people)                 # insurgent strength
+if fed_army < need_army:
+    s = -(39 * (need_army - fed_army) / need_army)       # 0 .. -39
+    int8 +0x1C5 = min(int8 +0x1C5, s)                    # effectiveness change
+    flags(+0x1C4) |= 8
+```
+
+- **People** (turn step 25, `civil-war.md`, insurgents branch): the
+  riots kill and take planets and military in proportion to
+  `+0x223 * 100 / population`, capped at **30 %**; violence + 1. Feeding
+  nobody gives the full 30 % riot; feeding half gives about 30 % too
+  (`50 %` capped), feeding 90 % gives 10 %.
+- **Army** (turn step 26, `expenses.md`): army effectiveness drops by up
+  to 39 points. Desertions also need the military **payment** shortfall
+  (`+0x1C6 < 0`), so an army that is paid but hungry loses effectiveness
+  only.
+- Before confirming, "Failure to feed your people/army will lead to
+  civil war and/or loss of forces." / "Do you wish to reconsider your
+  actions" loops back to the screen.
+
+`+0x223` is overwritten, not added to, so it keeps only this turn's
+shortfall.

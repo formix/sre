@@ -20,8 +20,8 @@ chemical weapons "seriously angers It" (attack code, not yet read).
 
 ## Civil war (step 25, `44e1:07cc`)
 
-Two kinds, flagged in Empire byte `+0x1C4` by earlier events (attacks,
-covert operations; not yet traced). `violence_up()` is `1c59:0009`
+Two kinds, flagged in Empire byte `+0x1C4` by earlier turn steps: bit 0
+by unpaid planets (`expenses.md`), bit 1 by starving people (`food.md`). `violence_up()` is `1c59:0009`
 (violence level + 1, max 7).
 
 ```
