@@ -37,7 +37,7 @@ Sources:
 | 0x160 | int32 | heavy cruisers | code | 0 → 8 | `1cf7` |
 | 0x164 | int32 | carriers | code | 0 → 4 | `1cf7` |
 | 0x168 | int32 | generals | code | 0 → 7 | `1cf7` |
-| 0x16C | int32 | ? (used in net worth, /2) | code (meaning unknown) | 0 | `1c59:028b` |
+| 0x16C | int32 | value of own goods travelling in trade deals (net worth counts it /2; `diplomacy.md`) | code | 0 | `1c59:028b`, `6e3e:117a` |
 | 0x170 | int8 | army effectiveness, % (0..100) | code | 100 → 100 | expenses `5e47:014b`; clamped by `44e1:0000` |
 | 0x171 | object | command ship (printed by `14f6:03d5`); first byte signed, used in net worth | code | 0 | `1cf7:0b4f` |
 | 0x172 | int16 | lottery tickets bought today | code | | `5680:1414` |

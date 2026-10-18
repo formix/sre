@@ -74,23 +74,77 @@ copies it back from A's side) are read, not tested.
 
 # Trading (segment `6e3e`)
 
-Player-to-player trade deals. "Your Offer" (resource `Trading.Offer`)
-and "Your Demands" (`Trading.Demand`) list megatons of food, soldiers,
-fighters, heavy cruisers, generals, carriers, covert agents and credits
-("New amount of <item> to send? / to demand?"). "Send this trade deal",
-optionally "Attach a message", then "Trading fleet sent." Deals expire
-after the resource `Trade.Expire`; pending deals and their messages are
-read from the trading file (`Trading.II`, stream format) at the start of
-the partner's turn (turn step 4, `6e3e:1f14`).
+Player-to-player trade deals, enabled by the resource `Trading`
+(default 1; turn step 18). Deals travel as stream records in `Trading.II`
+and expire after the resource `Trade.Expire` (default 4).
 
-The goods travel by carrier fleet ("Current fleet requires N carriers.",
-"You don't have enough carriers to send the fleet."):
+## The deal record (`6e3e:04b0`, `0x52` bytes in a `0x56` wrapper)
+
+| Offset | Content |
+|---|---|
+| `+0x08` / `+0x0A` | empire the record is addressed to / the other side (swapped each time the record travels back) |
+| `+0x0C` | status: 1 pending at the receiver, 2 accepted, 4 rejected or refused, 0 void (an empire is gone, `6e3e:0088`) |
+| `+0x0E` | **offer**: goods block (below) |
+| `+0x2E` | **demand**: goods block |
+| `+0x3C` | expiry, from `Trade.Expire` |
+| `+0x44`, `+0x46` | -1 at creation |
+
+Goods block (`0x20` bytes, `6e3e:0152`; item tables `DS:aa36` = Empire
+field, `DS:aa4a` = block offset, both stored + 1):
+
+| Block | Item | Empire field |
+|---|---|---|
+| `+0x00` | soldiers | `+0x154` |
+| `+0x04` | fighters | `+0x158` |
+| `+0x08` | heavy cruisers | `+0x160` |
+| `+0x0C` | generals | `+0x168` |
+| `+0x10` | carriers | `+0x164` |
+| `+0x14` | credits | money `+0x17C` |
+| `+0x18` | food | `+0x18C` |
+| `+0x1C` | covert agents | `+0x22B` |
+
+## Formulas
 
 ```
-carriers(side) = ceil((soldiers + fighters + 3 * heavy_cruisers) / 150)
-               + ceil(food / 500) + ceil(credits / 10000) + ...   # 6e3e:03da
-fleet = max(carriers(offer), carriers(demand))                    # 6e3e:05fe
+# carriers needed for one block (6e3e:03da); heavy cruisers and credits
+# need none, carriers in the block carry themselves
+carriers(g) = max(0, ceil((g.fighters + g.generals + 3 * g.agents) / 150)
+                   + ceil(g.soldiers / 500) + ceil(g.food / 10000)
+                   - g.carriers)
+fleet = max(carriers(offer), carriers(demand))        # 6e3e:05fe
+# "Current fleet requires N carriers." / "This is N more carriers than
+#  you have." / "You don't have enough carriers to send the fleet."
+
+# value of a block (6e3e:01c5): goods in transit, Empire +0x16C
+value(g) = g.credits / 100000 + 7 * g.agents + g.soldiers + g.fighters
+         + 3 * g.heavy_cruisers + 3 * g.carriers + 2 * g.generals
 ```
 
-`RE-CHECK(formula)`: the exact field-to-item mapping of the deal record
-and the remaining terms; how an accepted deal moves the goods.
+`+0x16C` counts in the net worth at half value, so goods in transit
+still count for their owner.
+
+## Life of a deal
+
+1. **Send** (`6e3e:108f`, "Send this trade deal", optional message,
+   "Trading fleet sent."): the offered goods and credits leave the
+   sender at once; `sender[+0x16C] += value(offer)`.
+2. **Receive** (turn step 4, `6e3e:1f14` → accept code `6e3e:13c4`):
+   "X has sent a trading deal: ... In return for ..., you must send back
+   ...". Automatic refusals (status 4): the receiver is in protection
+   ("since you are in protection, you cannot trade with other empires"),
+   or the two empires have no treaty at all (kind 0: "you no longer have
+   any relations with that empire"). If the receiver cannot pay
+   (`6e3e:1290`: for every item `demand - offer <= owned`, credits
+   included), it may only keep the deal for later or reject it.
+   - **Accept**: for every item `owned += offer - demand`; credits
+     `money += offer - demand`, the part above 2,000,000,000 into the
+     bank; `receiver[+0x16C] += value(demand) - value(offer)` while the
+     demanded goods travel; status 2, record sent back.
+   - **Reject**: status 4, record sent back.
+   - **Ignore for now / Keep for later**: stays pending (status 1).
+3. **Back at the sender** (`6e3e:1b9a`): the goods in the record are
+   added (accepted: the demanded goods; rejected or expired: the offer
+   comes back), credits to money then bank, and `+0x16C -= value`.
+
+`RE-CHECK(logic)`: which block step 3 adds in each case and the expiry
+handling are read from the code, not tested.
