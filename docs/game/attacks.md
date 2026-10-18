@@ -257,10 +257,31 @@ loop:
 ```
 
 (pirate values clamped at 0). The attacker loses everything that fell in
-the raid (not a third, unlike an invasion). On a win the plunder list
-shows planets, food, soldiers, fighters, defense stations, heavy
-cruisers, carriers, generals, covert agents and credits taken from the
-pirate (`5fdf:0f9e`..; amounts not transcribed), and the "RaidWar" screen.
+the raid (not a third, unlike an invasion).
+
+Outcome (`5fdf:0a96`..`0d78`): a score built like the invasion's, from
+comparisons of what is left on each side for fighters, soldiers and
+heavy cruisers, plus ±5 from a heavy-cruiser ×13 comparison; a score > 0
+is a win ("RaidWar" screen 1 time in 13). Plunder (`5fdf:0d81`):
+
+```
+d = 3
+if attacker.turn < 0:          d += 3
+if attacker.score > 100000:    d += 2
+if attacker.planets > 500:     d += 2
+if attacker.net_worth > 100000: d += 4
+d -= (score > 3) + (score > 6) + (score > 9)
+d = max(d, 2)
+for each planet type t:
+    take = clamp(pirate.planets[t] / d, 0, 100)
+    attacker.Planets[t].count += take;  pirate.planets[t] -= take
+for soldiers, fighters, defense stations, heavy cruisers, carriers,
+    generals, covert agents: attacker gets pirate.stock / d
+```
+
+`RE-CHECK(logic)`: food and credits are shown undivided in the plunder
+list (`5fdf:0fea`, `11b5`); whether they are taken whole, and the exact
+outcome score, are not fully traced.
 "Spy on Pirates" (`5fdf:19d9`) shows a pirate's stock; not transcribed.
 
 ## Covert operations (step 14, `409b:0a6d`)
