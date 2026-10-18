@@ -39,38 +39,38 @@ result so that it can be compared with the documented formulas.
 
 ## 2. Running a test
 
-1. Open the issue and read **Test**. The **Prediction** is there for
-   reference only: you do not need to judge whether the result matches it,
-   just report what the game did.
-2. **Quit SRE** (the data files are written at the end of each turn), then
-   start the test:
+Read the issue's **Test** section (the **Prediction** is for reference
+only: you do not need to judge the result). Then:
+
+1. **Snapshot before**, before starting the game:
 
    ```
    tools/snapshot.sh <issue#> before
    ```
 
-   This saves the game data and forgets any earlier run of the same issue.
-3. Start the game (`re/dosbox/run.sh`) and play **only what the test
-   describes**, usually one turn. **Press Ctrl+F5 on every screen that shows
-   messages or numbers**, before pressing a key to continue; when a screen
-   fills up and scrolls, take one screenshot per page. There is no need to
-   copy any text by hand or to rename anything.
-4. Quit SRE and save the result:
+2. **Play all the test steps** (`re/dosbox/run.sh`), pressing **Ctrl+F5 on
+   every screen that shows messages or numbers**, before pressing a key to
+   continue; when a screen scrolls, take one screenshot per page. Play the
+   whole test in one go, even when it spans several turns or several
+   empires (quitting to the DOS prompt and running `SRDOOR LOCAL` with
+   another name is part of the test, not a reason to snapshot).
+3. **Snapshot after**, once the last step is done (the game may still be
+   open, as long as the last turn is finished):
 
    ```
    tools/snapshot.sh <issue#> after
    ```
 
-   It saves the game data and picks up, by date, the screenshots taken
-   since the previous snapshot (older ones in `re/dosbox/capture/` are
-   ignored).
-5. **Tests with several steps** (several turns or empires): repeat steps
-   3 and 4, running `tools/snapshot.sh <issue#> after` once after each
-   step. The steps are numbered automatically (`after-1`, `after-2`, ...).
+4. **Report** the result (section 3), attaching the one file the script
+   made: `re/samples/issue<#>.zip`.
 
-Everything ends up in **one file, `re/samples/issue<#>.zip`**, ready to
-attach. Without the script (e.g. on Windows), zip the game's `DATA` and
-`NEWS` folders before and after the test and attach those zips and the
+Nothing to copy, rename or name: between `before` and `after` the script
+watches the game data in the background and keeps a copy of every save
+(each turn), and `after` collects the screenshots taken since `before`.
+To start over, run `before` again.
+
+Without the script (e.g. on Windows), zip the game's `DATA` and `NEWS`
+folders before and after the test and attach those zips and the
 screenshots instead.
 
 ## 3. Reporting the result

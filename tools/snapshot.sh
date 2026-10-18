@@ -1,15 +1,19 @@
 #!/bin/sh
-# Save the SRE game state for a re-check test (see TESTING.md).
+# Record a re-check test (see TESTING.md). The tester only runs:
 #
-#   tools/snapshot.sh ISSUE before   start the test: saves the game data and
-#                                    forgets any earlier run of this issue
-#   tools/snapshot.sh ISSUE after    after each step: saves the game data and
-#                                    the DOSBox screenshots taken since the
-#                                    previous snapshot; run it once per step
+#   tools/snapshot.sh ISSUE before   before starting: saves the game data, then
+#                                    keeps watching it in the background and
+#                                    saves a copy each time the game writes it
+#                                    (end of every turn), so no step is lost
+#   tools/snapshot.sh ISSUE after    when the test is over (the game may still
+#                                    be open): stops watching, saves the final
+#                                    data and the DOSBox screenshots taken
+#                                    since "before", and makes the zip
 #
-# Everything goes to re/samples/issue<ISSUE>/ (before/, after-1/, after-2/,
-# ... each with its screenshots/) and is zipped into re/samples/issue<ISSUE>.zip,
-# the one file to attach to the issue.
+# Result: re/samples/issue<ISSUE>/ with before/, save-01/, save-02/, ...
+# (one per game save, each with a TIME file), after/ and screenshots/
+# (modification times kept), zipped into re/samples/issue<ISSUE>.zip, the one
+# file to attach to the issue. Running "before" again restarts the test.
 #
 # GAME_DIR (default re/dosbox/game) and CAPTURE_DIR (default re/dosbox/capture,
 # where Ctrl+F5 saves screenshots when DOSBox is started with re/dosbox/run.sh)
@@ -21,39 +25,72 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 game=${GAME_DIR:-$root/re/dosbox/game}
 capture=${CAPTURE_DIR:-$root/re/dosbox/capture}
 dir=$root/re/samples/issue$issue
-marker=$dir/.last-snapshot
+pidfile=$dir/.watcher.pid
 
 save_data() {
     mkdir -p "$1"
-    cp "$game"/DATA/*.II "$1"/
-    if [ -d "$game/NEWS" ]; then cp -r "$game/NEWS" "$1"/; fi
+    cp -p "$game"/DATA/*.II "$1"/
+    if [ -d "$game/NEWS" ]; then cp -rp "$game/NEWS" "$1"/; fi
+    date '+%Y-%m-%d %H:%M:%S' > "$1/TIME"
+}
+
+# Fingerprint of the game data: changes whenever the game writes a file.
+data_sig() {
+    ls -l --time-style=+%s.%N "$game"/DATA/*.II 2>/dev/null | cksum
+}
+
+stop_watcher() {
+    if [ -f "$pidfile" ]; then
+        kill "$(cat "$pidfile")" 2>/dev/null || true
+        rm -f "$pidfile"
+    fi
+}
+
+watch_saves() {
+    last=$(data_sig); n=0; end=$(( $(date +%s) + 6 * 3600 ))   # gives up after 6 h
+    while [ "$(date +%s)" -lt "$end" ]; do
+        sleep 2
+        sig=$(data_sig)
+        [ "$sig" != "$last" ] || continue
+        # wait until the game has finished writing (no change for 3 s)
+        while sleep 3; do
+            now=$(data_sig); [ "$now" != "$sig" ] || break; sig=$now
+        done
+        n=$((n + 1))
+        save_data "$dir/$(printf 'save-%02d' "$n")"
+        last=$sig
+    done
 }
 
 case $stage in
 before)
+    stop_watcher
     rm -rf "$dir" "$dir.zip"
     save_data "$dir/before"
+    watch_saves > /dev/null 2>&1 &
+    echo $! > "$pidfile"
+    echo "test $issue started: play the test (Ctrl+F5 on every screen with"
+    echo "messages), then run: tools/snapshot.sh $issue after"
     ;;
 after)
-    [ -f "$marker" ] || { echo "run '$0 $issue before' first" >&2; exit 1; }
-    n=1
-    while [ -d "$dir/after-$n" ]; do n=$((n + 1)); done
-    save_data "$dir/after-$n"
+    [ -d "$dir/before" ] || { echo "run '$0 $issue before' first" >&2; exit 1; }
+    stop_watcher
+    rm -rf "$dir/after" "$dir/screenshots"
+    save_data "$dir/after"
     shots=0
     if [ -d "$capture" ]; then
-        for f in $(find "$capture" -maxdepth 1 -type f -newer "$marker" | sort); do
-            mkdir -p "$dir/after-$n/screenshots"
-            cp -p "$f" "$dir/after-$n/screenshots/"
+        for f in $(find "$capture" -maxdepth 1 -type f -newer "$dir/before/TIME" | sort); do
+            mkdir -p "$dir/screenshots"
+            cp -p "$f" "$dir/screenshots/"
             shots=$((shots + 1))
         done
     fi
-    echo "step after-$n: $shots screenshot(s)"
+    saves=$(find "$dir" -maxdepth 1 -name 'save-*' | wc -l)
+    (cd "$root/re/samples" && rm -f "issue$issue.zip" &&
+        zip -qr "issue$issue.zip" "issue$issue" -x "issue$issue/.*")
+    echo "test $issue recorded: $saves game save(s), $shots screenshot(s)"
+    echo "attach re/samples/issue$issue.zip to issue #$issue"
     ;;
 *)
     echo "usage: $0 ISSUE before|after" >&2; exit 1 ;;
 esac
-
-touch "$marker"
-(cd "$root/re/samples" && rm -f "issue$issue.zip" &&
-    zip -qr "issue$issue.zip" "issue$issue" -x "issue$issue/.last-snapshot")
-echo "saved $dir; attach re/samples/issue$issue.zip to the issue"
