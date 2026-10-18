@@ -4,26 +4,23 @@ Behaviour of the original that the port must **not** reproduce (or must
 reproduce only where file compatibility needs it). Each entry says how it was
 found and what is still unknown.
 
-## Y2K: game "not reset" with a current date
+## Y2K: game "not reset" with a current date (cause found)
 
-- **Seen:** in DOSBox with the host date (2026), `SRE RESET` completes, but
-  `SRE` then prints "The game has not been reset. Please inform the sysop."
-  With the date faked to 1999 (`faketime`), reset and play work.
-- **Code:** the message is printed by `6c37:110a` when `DS:3ee6` is 0.
-  `DS:3ee6` is a reference count on the loaded game: `5221:04a8` (acquire)
-  calls the loader `6c37:0349` when it is 0 and stores its result (0 =
-  failed); `5221:04c2` (release) saves via `6c37:0a9a` when it drops to 0.
-  So under the real date the loader fails. Its failure paths print
-  "data files ... tampered with" (Galaxy signature), "Game data files
-  corrupt!", or "Empire file format has changed" (Empire file length vs.
-  25 × 764) to the screen only; no log file is written.
-- **Cause:** not yet found. Suspects: a date comparison in the load step
-  (reset date vs. today, or a year stored in too few bits), or a
-  timestamp/signature mismatch between `SYSTEM.II` and `GALAXY.II`. To
-  locate after the corrected overlay re-import.
-- **Port:** use 64-bit `time_t` throughout; any date check must work past
-  2038. If the cause is a stored-format field, keep the field width in the
-  file layer only.
+- **Seen:** in DOSBox with the host date (2026), `SRE RESET` completes,
+  but `SRE` then says the game has not been reset. With the date faked to
+  1999 (`faketime`), reset and play work.
+- **Cause:** the System record check `6c37:02c9`, called by `main`
+  (`1848:04d3`), accepts `SYSTEM.II` only when both of its time stamps
+  (`+0x120`, `+0x124`, written at reset by `6c37:011d`) lie strictly
+  between `0x12C684C0` (315,000,000 s = 1979-12-25) and `0x38538E40`
+  (945,000,000 s = **1999-12-12**), and the registered flag `+0x128` is
+  0..5. A reset made after 12 December 1999 stores a time stamp above the
+  window, so the check fails and `main` prints "Sorry, this game has not
+  been reset." Any date before 12 Dec 1999 works (the samples are stamped
+  13 Jan 1999).
+- **Port:** no such window; use 64-bit `time_t`. `RE-CHECK(bug)` if the
+  check is kept for imported original files: widen or drop the upper
+  bound.
 
 ## `checksum16` loses its high word
 
