@@ -107,9 +107,12 @@ this order:
      treasury only loses 1 % (`treasury -= treasury / 100`); as in the
      original. ("... has been chosen today's Solar Master, and has
      received a N credit bonus!")
-7. Relation entries (Empire `+0x0EC`) are cleared in two loops
-   (`5680:1a56` .. `1d71`, "... and lost some defense pacts");
-   `RE-CHECK(logic)`: conditions not transcribed.
+7. **Defense pacts of a new Weapons Master** (`5680:19b4`..`1d71`): when
+   the Weapons Master changes ("X has been chosen the new Weapons Master")
+   and the new one has more than 500 planets, each of its treaties that
+   carries an ally contribution (soldiers % or cruisers % > 0, i.e. the
+   defense pacts) is turned into a Neutrality/Peace Treaty (kind 1) on
+   both sides, keeping byte 0 (", and lost some defense pacts").
 8. **Interest rate** (Galaxy `+0x3BE`), only when the game is registered
    (`System +0x128`; the port is always "registered"):
    ```
