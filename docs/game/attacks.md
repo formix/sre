@@ -26,8 +26,8 @@ transcribed so far.
 chooses how many soldiers, fighters, light cruisers and heavy cruisers to
 send ("Take how many ...?"; enough generals and carriers are needed to
 lead them, "You do not have enough generals and carriers to lead all your
-forces into battle"). Attacking changes the treaty entries between the two
-empires (Empire `+0x0EC`, `3b7a:0884`..`0b5b`; not transcribed).
+forces into battle"). The treaty between the two empires is then reset
+(`3b7a:0884`, same rule as below).
 
 ### Forces
 
@@ -154,6 +154,36 @@ have a <treaty> with X"); a Neutrality/Peace Treaty forbids the attack;
 allies cannot be attacked "unless you first break the treaty from the
 Diplomacy Menu"; "That empire has collapsed!" when it has no planets or
 population. Treaty kinds: see `docs/formats/empire.md` (`+0x0EC`).
+
+### Treaty rules for attacks
+
+```
+t = target.treaty[attacker]                    # Empire +0x0EC + 4 * attacker
+if t.kind == 1:  refuse  "Your Neutrality Treaty prevents you from attacking."
+elif t.days > 0: refuse  "You cannot attack your allies unless you first
+                          break the treaty from the Diplomacy Menu."
+else:            ask     "Do you wish to continue"   # no treaty, or one run out
+# then the attack limit check (508f:0000) and, if the attack goes ahead:
+reset(target.treaty[attacker]); reset(attacker.treaty[target])
+reset(e) = kind 0 (No Relations), days 0, defense percentages 0
+           (the second entry also loses its pending status)
+```
+
+The reset is done by the permission check (`5c5b:02d1`) and again by
+each attack (`3b7a:0884` invasion, `5c5b:060b` nuclear, `5c5b:0f19`
+chemical, `5c5b:1862` psionic, `545d:0000` guerilla). Each copy is
+followed by a block that sets the percentages for kinds 3..6, which
+never fires because the kind was just set to 0 (dead code, harmless).
+Covert operations reset the treaty with the target the same way, right
+after paying (`409b:0508`), for insurgent aid, set-up (both empires
+involved), dissension, demoralize, bombing and hostages; spying,
+infiltration and bribing a spy leave it alone. The daily maintenance
+(`5680:0c52`) and empire deletion (`6923:057d`) use the same reset when
+a treaty runs out or an empire disappears.
+
+So a treaty never survives an attack, and an ally must first break the
+treaty (which takes effect at the partner's next turn, `diplomacy.md`)
+and wait for it to be applied before attacking.
 
 ## Nuclear offensive (`5c5b:060b`)
 
