@@ -45,7 +45,7 @@ if planets + 8 * n[P] < 100 * n[A]:                  # "This bank rewards
     available += available / 2                       #  environmentalists ..."
 # "At a R% annual interest rate, how much do you wish to borrow?" MAX=available
 finance_charge = amount / 100 * rate                 # "That will require a N finance charge"
-yearly_payment = amount / 70 * rate                  # "The yearly payment is N"
+yearly_payment = amount / 70 * rate + 1              # "The yearly payment is N"
 # "Are you sure you want a loan"
 bank  -= amount + finance_charge                     # the charge is added to the debt
 money += amount
