@@ -45,3 +45,15 @@ finance charge is taken from, how `yearly_payment` reaches Empire
 `+0x1A4`, withdrawals ("Your credit is overdrawn"), repayment ("How much
 do you wish to pay back?"), bonds, and investments (`Bank.Investments`,
 step 5 `4c47`).
+
+## Investments (partial)
+
+Investments are stream objects (segment `4c47`, saved through the
+`1629` stream classes) listed with Credits / Turn / Hours (`4c47:29cb`).
+A record holds the owner empire # (`+0x02`), its current value (`+0x10`)
+and a name (`+0x18`). When one matures, `4c47:2c42` credits the value to
+the bank in chunks that never pass 2,000,000,000 ("Your ... have returned
+your investment, giving you N credits" / "have crashed, giving you only N
+credits in the bank"). Turn step 5 (`4c47:32f1`) walks the list through
+virtual methods. `RE-CHECK(logic)`: where the value grows or crashes is
+not found yet.
