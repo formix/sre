@@ -69,6 +69,10 @@ data, so the work can be resumed on any machine:
 - `re/dosbox/`: a playable copy of the game for DOSBox. `SRE RESET`
   must run under a date before 1999-12-12 (e.g. with `faketime`); playing
   afterwards works with the real date (`docs/original-bugs.md`).
+  `re/dosbox/dosbox.conf` is used when DOSBox is started from `re/dosbox`;
+  `re/dosbox/home/dosbox-0.74-3.conf` is the same config with an absolute
+  game path, to copy to `~/.dosbox/` so `dosbox` works from anywhere
+  (adjust the path and `windowresolution` to the machine).
 - `re/samples/`: game data snapshots used for verification.
 
 Solar Realms Elite is Amit Patel's work; the files above are his.
