@@ -394,7 +394,14 @@ for soldiers, fighters, defense stations, heavy cruisers, carriers,
 `RE-CHECK(logic)`: food and credits are shown undivided in the plunder
 list (`5fdf:0fea`, `11b5`); whether they are taken whole, and the exact
 outcome score, are not fully traced.
-"Spy on Pirates" (`5fdf:19d9`) shows a pirate's stock; not transcribed.
+"Spy on Pirates" (`5fdf:19d9`, attack menu choice 4) is free and only
+shows a table, "Spy Report on Pirate Teams" (PirateSpy screen): one row
+per existing team (pirate # `+0x20 > 0` and a non-empty name, at most 9,
+counted by `4b5f:0bdf`) with its number, name (resource
+`Pirate<n>.Name`, else the record's name; `4b5f:0c38`) in its color
+(`Pirate<n>.Color`, else `+0x8F`; `4b5f:0ced`), its planets (sum of the
+planet counts, `4b5f:01ed`) and its net worth (`4b5f:022f`, formula in
+`events.md`). It does not show the units, and nothing is changed.
 
 ## Covert operations (step 14, `409b:0a6d`)
 
