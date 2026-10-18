@@ -10,6 +10,17 @@ The original source code is lost; its author writes on his
 that he would give it out for free if he still had it. This project
 recovers the game's data formats and rules from the executable instead.
 
+## How it was made
+
+The reverse engineering was done with [Claude](https://claude.com/claude-code)
+(Anthropic's Claude Code agent) and [morluto/rea](https://github.com/morluto/rea)
+("Reverse engineer anything with agents, from app behavior down to native
+binaries"). REA ran the first analysis of `SRE.EXE` through its Ghidra
+provider; the full export then runs [Ghidra](https://ghidra-sre.org/)
+headless directly (`tools/export.sh`). The small tools in `tools/` were
+written along the way (overlay flattening, string and call annotation,
+disassembly, `.II` decoding).
+
 ## Status
 
 Analysis stage; the C++ remake has not started yet.
@@ -17,13 +28,14 @@ Analysis stage; the C++ remake has not started yet.
 - **Data files:** the `.II` save format is decoded and verified on real
   files (signatures, encryption, record chain), with field layouts for
   the Empire, Galaxy, System, Player and Pirate records.
-- **Game logic:** the order of a turn is mapped, and production, expenses
-  and bill payment, population, civil war and the food market are
-  transcribed, with the unit and planet prices, bank interest and the
-  daily maintenance (Masters, lottery, interest rate).
-  The net worth formula is verified against the original.
-- **Not yet:** checking the turn formulas against turn-by-turn samples;
-  the rest of the bank, covert operations, attacks and random events.
+- **Game logic:** fully transcribed in `docs/game/`: the turn order,
+  production, expenses, population, food and starvation, civil war, the
+  bank and bonds, buying and selling, attacks, covert operations,
+  diplomacy and trading, random events and the daily maintenance. The
+  net worth, score and production formulas are verified against the
+  original.
+- **Next:** checking the remaining formulas in the original game (see
+  [TESTING.md](TESTING.md)), then the C++ remake.
 
 Recovered values that are guesses are marked as such; in the future C++
 code they will carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
