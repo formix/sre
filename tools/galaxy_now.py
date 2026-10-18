@@ -14,6 +14,12 @@ requires them to stay before 1999-12-12.
 The game's clock is the DOS local time read as US Eastern time (Borland's
 default TZ), so "now" is the local wall-clock time + 5 h, minus 2 h of
 margin (a couple of hourly maintenance runs at most, never a future time).
+GALAXY +0x40 (last daily maintenance) and +0x44 (start date: "This game
+cannot be played until ...", 5221:13bb) are compared with the game's day
+value DS:bbb9, which is rounded down to midnight (RE-CHECK(logic): deduced
+from a reset at 00:00:52 writing exactly 00:00 and a 4:18 pm session still
+refused a 3:15 pm start); they get yesterday's midnight instead, so the
+game starts at once and runs one daily maintenance.
 
 Usage: galaxy_now.py DATA_DIR
 """
@@ -29,6 +35,7 @@ from ii_decode import (SIG, SYSTEM_GALAXY_SIG, EMPIRE_SIZE, PIRATE_SIZE,  # noqa
                        crc32, checksum16, decrypt, open_sig, rol8)
 
 SYSTEM_RESET_TIME = 0x120
+GALAXY_DAY_CLOCKS = (0x40, 0x44)   # last daily maintenance, start date
 
 
 def encrypt(plain, key):
@@ -110,7 +117,12 @@ def main(data_dir):
     # The galaxy's own clocks; its signature blocks (random keys) are skipped.
     signatures = ((GALAXY_EMPIRE_SIGS, GALAXY_EMPIRE_SIGS + SIG * 25),
                   (GALAXY_PIRATE_SIGS, GALAXY_PIRATE_SIGS + SIG * 9))
+    midnight = calendar.timegm(local.replace(hour=0, minute=0, second=0)
+                               .timetuple()) + 5 * 3600 - 86400
+    for off in GALAXY_DAY_CLOCKS:
+        struct.pack_into("<I", galaxy, off, midnight)
     galaxy, n = retime(bytes(galaxy), reset_time, now, signatures)
+    n += len(GALAXY_DAY_CLOCKS)
     total += n
     enc, gsig = seal(galaxy, gsig)
     with open(path(data_dir, "GALAXY.II"), "wb") as f:
