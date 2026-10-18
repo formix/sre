@@ -54,3 +54,26 @@ money -= N * price                  # money class 28ec:0199
 The screen also reports pollution and food production per year
 (`61a6:0eec`, `0f39`). `RE-CHECK(logic)`: how the per-turn limit is
 counted, and which planet types can be bought.
+
+## Command ship (`61a6:0384`, `48cb:2488`)
+
+Empire int8 `+0x171` is the command ship's completion, 0..100 %. Buying it
+on the spending screen (price from `1af6:0307`):
+
+```
+if ship >= 100: "You have already completed work on your command ship!"
+elif money < price: "You can't afford to start your command ship now."
+else:
+    ship = 5 if ship == 0 else ship + 5      # "You added some strength ..."
+    money -= price
+```
+
+Once started it builds itself every turn (turn step 2):
+
+```
+if ship > 0: ship += 5 if ship < 90 else 3 if ship < 95 else 1
+ship = clamp(ship, 0, 100)
+```
+
+Its value counts in net worth and in the battle hit chance
+(`attacks.md`, `ship / 2 + 50` out of 200).
