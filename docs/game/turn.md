@@ -20,15 +20,15 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 7 | `0832` | status bar refresh (UI helper; the desertion messages belong to step 26) | `43df:0f44` | |
 | 8 | `084c` | **production** (`production.md`) | `4629:0b58` | "megatons of food grown", "credits in taxes", "trade taxes on urban planets", "light cruisers were produced by your research planets" |
 | 9 | `0870` | pirate event, research, overpopulation, weapon traders (`events.md`) | `6571:2459` | "Your research planets develop a Mothership carrier ..." |
-| 10 | `0893` | ? | `48cb:240a` | (22 bytes) |
+| 10 | `0893` | short status summary (score, turns left, food) | `48cb:240a` → `48cb:14ec` | |
 | 11 | `08bc` | **expenses** (`expenses.md`) | `5e47:0b9f` | "Your empire requires ... credits", "Pay everything automatically" |
 | 12 | `08e6` | food market and feeding (`food.md`) | `512e:018b` | "your food planets do not produce enough", "Current quantity available" |
-| 13 | `08fb`..`091d` | 3 × `14f6:0267` (command-ship class) | `14f6:0267` | |
+| 13 | `08fb`..`091d` | zero three per-turn counters (Empire int32 `+0x23B`, `+0x23F`, `+0x247`; also cleared daily) | `14f6:0267` | |
 | 14 | `0940` | covert operations menu (`attacks.md`) | `409b:0a6d` | "Covert Operations", "Send spy", "Insurgent aid" |
 | 15 | `0971` | Solar Bank (`bank.md`) | `3e40:0000` | "Welcome to <bank>" |
 | 16 | `099b` | buy/sell (`buysell.md`) | `1af6:07dd` | "Soldiers", "Fighters", "Generals" |
 | 17 | `09b2` | double agents | `432e:006f` | "ALERT! Double Agents" |
-| 18 | `0d4f` | ? (only out of protection) | `6e3e:2429` | tests `+0x194` |
+| 18 | `0d4f` | trading menu, when trading is enabled (resource `DS:aa0a`) and out of protection (`diplomacy.md`) | `6e3e:2429` | |
 | 19 | `0d76` | messages (`messages.md`) | `58b5:1ce9` | "not enough memory to run the message system"; decrements `+0x2D3` |
 | 20 | `0d92` | attack menu (`attacks.md`) | `508f:0121` | "Attack Options", "Conventional Invasion", "Guerilla Ambush", "Pirate Raid", "Nuclear Offensive", "Chemical Warfare" |
 | 21 | `0ddf` | end of turn: last-turn notice, income | `5f37:07ae` | "This is your last turn today."; reads money, `+0x1BC` |
