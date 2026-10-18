@@ -66,8 +66,9 @@ data, so the work can be resumed on any machine:
   correct overlay fixups) and their overlay maps.
 - `re/ghidra/`: the Ghidra project (built from `re/flat`).
 - `re/decomp/`: the exported listing, decompiled C and annotations.
-- `re/dosbox/`: a playable copy of the game for DOSBox (run it under a
-  1999 date, see `docs/original-bugs.md`).
+- `re/dosbox/`: a playable copy of the game for DOSBox. `SRE RESET`
+  must run under a date before 1999-12-12 (e.g. with `faketime`); playing
+  afterwards works with the real date (`docs/original-bugs.md`).
 - `re/samples/`: game data snapshots used for verification.
 
 Solar Realms Elite is Amit Patel's work; the files above are his.

@@ -18,9 +18,16 @@ found and what is still unknown.
   window, so the check fails and `main` prints "Sorry, this game has not
   been reset." Any date before 12 Dec 1999 works (the samples are stamped
   13 Jan 1999).
-- **Port:** no such window; use 64-bit `time_t`. `RE-CHECK(bug)` if the
-  check is kept for imported original files: widen or drop the upper
-  bound.
+- **Workaround for the original:** only the reset needs the fake date.
+  The check reads the two time stamps written into `SYSTEM.II` by
+  `SRE RESET`, which never change afterwards, so once the galaxy is reset
+  under a pre-1999-12-12 date (e.g. `faketime '1999-01-13' dosbox ...`),
+  `SRE` can be played with the real date. Confirmed in practice: the
+  galaxy here was reset with a fake date and the turns were then played.
+- **Port (required fix):** the remake must not have this window. Use
+  64-bit `std::chrono` / `time_t` everywhere, never reject a galaxy because
+  of its creation date, and when importing original `.II` files accept any
+  time stamp. See `DESIGN.md`.
 
 ## `checksum16` loses its high word
 
