@@ -54,3 +54,12 @@ or write original `.II` files.
 - **Effect (from reading):** once the attacker has no heavy cruisers,
   those hits destroy the defender's own light cruisers.
 - **Port:** decide when testing; see `docs/game/attacks.md`.
+
+## Capped loans add no yearly payment (suspected)
+
+- **Code:** when a loan would push money past 2,000,000,000, the bank
+  (`3e40:1002`) pays it out in chunks and then jumps to the end of the
+  loan code (`3e40:1116`), skipping `Empire[+0x1A4] += yearly_payment`.
+- **Effect (from reading):** that loan is never billed through the
+  yearly payment; only the per-turn interest grows the debt.
+- **Port:** always add the yearly payment for what was actually lent.

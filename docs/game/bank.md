@@ -13,20 +13,52 @@ through the yearly bill (`expenses.md`). One rate serves both savings and
 loans: Galaxy int16 `+0x3BE` (3 in the sample), shown as a "daily
 interest rate" for deposits and an "annual interest rate" for loans.
 
-```
-# Deposit (3e40:0771)
-max_deposit = 0 if bank < 0 else min(money, 2,000,000,000 - bank)
-              # "[SRE can only handle numbers up to ..., so some money
-              #  will have to stay in the bank.]"
+Menu keys: **D** deposits (or, with a loan, repays), **W** withdraws
+(only with savings), **L** takes a loan (only when the balance is ≤ 0),
+**I** lists investments, **B** bonds (both `Investments` below).
 
-# Loan ('L', only when bank <= 0)
-finance_charge = amount / 100 * rate          # "That will require a N finance charge"
-yearly_payment = amount / 70 * rate + 1       # "The yearly payment is N"
-if n[A] * 100 > planets + 8 * n[P]:           # "This bank rewards environmentalists ..."
-    limit += limit / 2
-# "Are you sure you want a loan"; "The bank is unable to find the full
-# sum of money for loan."
 ```
+# Deposit / repay ('D', 3e40:0761)
+if bank >= 0:   max = min(money, 2,000,000,000 - bank)
+                # "[SRE can only handle numbers up to ..., so some money
+                #  will have to stay in the bank.]"
+else:           max = money        # "You have loaned N credits at R%
+                                   #  annual interest rate. How much do
+                                   #  you wish to pay back?"
+money -= amount; bank += amount    # paying more than the loan leaves savings
+
+# Withdraw ('W', only when bank > 0, 3e40:09e3)
+max = min(bank, 2,000,000,000 - money)
+# moved in steps of 10,000,000 while money < 1,990,000,000, then of
+# 10,000 while money < 2,000,000,000 (avoids overflow); same result.
+
+# Loan ('L', only when bank <= 0, 3e40:0c8a)
+limit = turns_played * 35                           # Empire +0x194
+      + soldiers * 3 + fighters * 8 + stations * 10
+      + heavy_cruisers * 10 + generals * 13 + food / 31
+      + 230 * (n[E] + n[T] + n[U]) + 500 * (n[O] + n[F])
+      + 400 * n[S] + 330 * n[G] + 50 * n[R] + 1100 * n[A]
+      + 150,000                                      # 3e40:00f0..02d5
+available = limit + bank                             # bank <= 0 here
+if available <= 0: "Your credit is overdrawn."
+if planets + 8 * n[P] < 100 * n[A]:                  # "This bank rewards
+    available += available / 2                       #  environmentalists ..."
+# "At a R% annual interest rate, how much do you wish to borrow?" MAX=available
+finance_charge = amount / 100 * rate                 # "That will require a N finance charge"
+yearly_payment = amount / 70 * rate                  # "The yearly payment is N"
+# "Are you sure you want a loan"
+bank  -= amount + finance_charge                     # the charge is added to the debt
+money += amount
+Empire[+0x1A4] += yearly_payment                     # billed by expenses.md
+```
+
+If the loan would push money past 2,000,000,000 ("The bank is unable to
+find the full sum of money for loan."), it is paid out in steps of
+10,000,000 (debt + 10,000,000 + 100,000 × rate each) while money <
+1,990,000,000, then of 10,000 (debt + 10,000 + 100 × rate each) until money
+reaches 2,000,000,000 or the amount is used up. That path skips the
+`+0x1A4` update (`3e40:1116` jumps past it), so a capped loan adds no
+yearly payment: a bug of the original (`original-bugs.md`).
 
 ## Interest (every turn, turn step 3, `48cb:2598`)
 
@@ -40,10 +72,9 @@ if 0 < bank <= 1,000,000,000:         # savings
 So with the default 3 %, savings earn 0.6 % per turn and a loan costs 3 %
 per turn, on top of the yearly repayment billed by the expenses step.
 
-`RE-CHECK(logic)`: not yet transcribed: the base loan limit, what the
-finance charge is taken from, how `yearly_payment` reaches Empire
-`+0x1A4`, withdrawals ("Your credit is overdrawn"), repayment ("How much
-do you wish to pay back?"). Bonds and investments: below.
+`RE-CHECK(formula)`: all of the above is read from the disassembly, not
+yet checked against a game; planet letters as in `empire.md`
+(`PETFROGUSA`).
 
 ## Investments (bonds)
 
