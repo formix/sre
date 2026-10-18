@@ -306,9 +306,31 @@ result = (A > F) - (A < F) - (D > 0)             # > 0: attacker wins
 ```
 
 The ambush favors the attacker (hits remove `A/100` against `D/300`).
-Afterwards the soldier losses, score, army effectiveness and violence
-changes are applied (`545d:04a9`..; not transcribed); `+0x229` is also
-incremented here.
+`result` is 1 (win) or -2..0 (failure). Aftermath (`545d:0480`..`0e3b`):
+
+```
+attacker.soldiers -= min(A0 - A, attacker.soldiers)    # full losses
+attacker.attacks += 1                                  # +0x229
+defender.soldiers -= (D0 - D) / 3                      # a third, min 0
+if result > 0:                                         # success, anonymous
+    attacker.score += 10
+    attacker.army_eff -= 10;  defender.army_eff -= 5   # clamped 0..100
+    if defender.violence < 7 and rnd(2) == 0:
+        violence_up(defender)                          # "Riots break out in
+                                                       #  your opponent's empire"
+    # attacker: "You have weakened the enemy without revealing your identity."
+    # defender: "Someone attempted a secret guerilla invasion of your empire!
+    #            You lost N soldiers defending."
+else:                                                  # discovered
+    attacker.army_eff += 2 * result                    # result <= 0
+    attacker.score = max(attacker.score - (rnd(200) + 220 - 40 * result), 0)
+    reset both treaty entries (as for every attack)
+    # "Your immoral acts have been discovered and reported to Y."
+    # news / defender: "X attempted a guerilla invasion of Y."
+```
+
+So a successful ambush keeps the treaty and stays anonymous; only a
+failed one breaks relations (the permission check still applies before).
 
 `RE-CHECK(logic)`: `rnd(n)` here is `rand() * n / 32768` with `n` capped
 at 30000 (int16).
