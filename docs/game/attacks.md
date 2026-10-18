@@ -351,4 +351,5 @@ Investments are in the same segment: a listing with Credits / Turn /
 Hours (`4c47:29cb`) and a payout (`4c47:2c42`, "Your ... have returned
 your investment" / "have crashed, giving you only N credits in the
 bank") that credits the bank in chunks of 10,000,000 and 10,000 so it
-never passes 2,000,000,000. The crash/return rule is not transcribed.
+never passes 2,000,000,000. They are bonds, fully described in
+`bank.md` ("Investments (bonds)").
