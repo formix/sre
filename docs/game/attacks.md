@@ -345,7 +345,7 @@ empire #, `+0x12` success flag:
 | Dissension | `4c47:052e` | success: target soldiers -= soldiers / (`rnd(7)` + 9) ("N soldiers dissented from your army due to propaganda"), the sender's agent comes back (+1); failure: the agent "was caught trying to support dissension and was executed!" |
 | Demoralize | `4c47:0bf3` | success: target army effectiveness -= effectiveness / (`rnd(7)` + 7), clamped 0..100 ("Mysterious shipments of alcohol demoralized your troops."); the sender's agent comes back (+1) |
 | Hostages | `4c47:1292` | success: ransom = money / (`rnd(3)` + 5) + bank / (`rnd(5)` + 7), taken from the target and paid to the sender ("Terrorists took hostages and you had to pay N credits as ransom."), money capped at 2,000,000,000 |
-| Setup | `4c47:1bc9` | makes one empire believe another attacked it ("... was caught trying to make you think X attacked you") |
+| Setup | `4c47:1bc9` | record: `+0x10` sender, `+0x14` framed "attacker", target = "defender". Success: the treaty between attacker and defender is cleared on both sides exactly as after a real attack (same bit-field updates as `3b7a:0884`), the attack is reported as if it happened (`3f61`), the sender's agent comes back. Failure: "Your covert agent was caught setting up ..." / the target learns "X was caught trying to make you think Y attacked you" |
 
 Investments are in the same segment: a listing with Credits / Turn /
 Hours (`4c47:29cb`) and a payout (`4c47:2c42`, "Your ... have returned
