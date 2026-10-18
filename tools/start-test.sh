@@ -1,7 +1,8 @@
 #!/bin/sh
 # Run a whole re-check test (see TESTING.md):
 #   1. takes the "before" snapshot (and keeps recording every game save),
-#   2. opens DOSBox with the game started (type the empire name),
+#   2. opens DOSBox with the game started as the last empire played
+#      (to play another empire: quit the game, type PLAY and its name),
 #   3. when DOSBox is closed, takes the "after" snapshot and makes the zip,
 #   4. opens the issue page and the folder holding the zip, ready to attach.
 set -e
@@ -11,7 +12,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 SNAPSHOT_FROM_START_TEST=1 "$root/tools/snapshot.sh" "$issue" before
 echo "DOSBox is opening. When the test is over, quit the game and type 'exit'"
 echo "(or close the DOSBox window)."
-"$root/re/dosbox/run.sh" -c "SRDOOR LOCAL" > /dev/null 2>&1 || true
+"$root/re/dosbox/run.sh" -c "SRE" > /dev/null 2>&1 || true
 "$root/tools/snapshot.sh" "$issue" after
 
 # Open the issue and the zip's folder when a desktop is available.

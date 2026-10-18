@@ -24,10 +24,11 @@ result so that it can be compared with the documented formulas.
 
    Alt+Enter toggles full screen.
 3. **Playing outside a test:** `re/dosbox/run.sh` opens DOSBox on drive
-   `C:` (the game directory). Type `SRDOOR LOCAL`, then enter a name. That
-   name is your empire.
-   - **A second empire** (for treaty, trade and attack tests): quit, run
-     `SRDOOR LOCAL` again and enter a different name.
+   `C:` (the game directory). Type `SRE` to play as the last empire played,
+   or `PLAY` to choose the empire: it asks for a name (a new name creates a
+   new empire), then starts the game.
+   - **A second empire** (for treaty, trade and attack tests): quit the
+     game, type `PLAY` and enter a different name.
    - New empires are **protected** for their first turns: they cannot trade,
      attack or be attacked until protection ends.
 4. **Resetting the galaxy** (only if the test asks for a fresh galaxy): the
@@ -50,12 +51,12 @@ folder:
    tools/start-test.sh <issue#>
    ```
 
-   DOSBox opens with the game started: type the empire name it asks for.
+   DOSBox opens with the game started as the last empire played.
 2. **Play all the test steps**, pressing **Ctrl+F5 on every screen that
    shows messages or numbers**, before pressing a key to continue (one
    screenshot per page when a screen scrolls). Play the whole test in one
-   go, even over several turns or empires (to switch empire, quit the game
-   and type `SRDOOR LOCAL` again with the other name).
+   go, even over several turns or empires (to switch empire, quit the game,
+   type `PLAY` and enter the other name).
 3. **When the test is over, quit the game and type `exit`** (or close the
    DOSBox window). The script then saves the result in one file,
    `re/samples/issue<#>.zip`, and opens the issue page and the folder
