@@ -21,8 +21,7 @@ in `docs/formats/empire.md` (`+0x0EC`). Partly transcribed:
   either side ("You cannot get a defense treaty while you are the Weapons
   Master!", "X is the Weapons Master; you cannot get a defense treaty with
   today's Weapons Master").
-- Only one pending action per empire ("You have already proposed a ...",
-  "Replace previous actions").
+- Only one pending action per pair of empires (below).
 
 ## Answering (`70d1:1ddf`, at the start of the partner's turn)
 
@@ -40,9 +39,38 @@ when the partner next plays: "X has dishonorably broken a treaty with
 you!" (`70d1:1e6e`). Breaking is needed before attacking an ally
 (`attacks.md`). "View Relations" (`70d1:17b1`) lists every treaty.
 
-`RE-CHECK(logic)`: where pending proposals and breaks are stored (likely
-a stream file such as `Trading.II` or `Message.II`) and any penalty for
-breaking a treaty are not transcribed.
+## Where proposals and breaks are stored
+
+Nowhere else than the treaty entries themselves: there is no file for
+them. Each pair of empires has two entries, `A.treaty[B]` and
+`B.treaty[A]` (Empire `+0xEC + 4 × other`, `empire.md`), and bits 13..17
+hold the pending action:
+
+| Status | Label | Set by | Handled |
+|---|---|---|---|
+| 0 | — | | |
+| 1 | Proposed | A proposes to B (`70d1:0a10`): written into **B's** entry for A, with the proposed kind, days and percentages | B's next turn (`70d1:1ddf`): "A proposes a ..." |
+| 2 | Rejected | B rejects (`70d1:25b5`) | A's next turn: "B rejects the ... proposal", then cleared |
+| 3 | Accepted | B accepts (`70d1:2463`); both entries get the new treaty | A's next turn: "B accepts the ...", then cleared |
+| 4 | Treaty Broken | A breaks (`70d1:1139`, "You send word ...") | B's next turn (`70d1:1e65`): "A has (dishonorably) broken a treaty with you!"; the kind is reset to 0 and the defense percentages to that kind's values |
+
+Consequences:
+
+- One pending action per pair: proposing again over a status 1 asks
+  "You have already proposed a <kind> for N turns to X ... Replace
+  previous actions"; a break already sent says "You have already sent
+  word that you wish to break the treaty!", and proposing over it
+  cancels it.
+- After rejecting A's proposal, proposing to A first asks "You just
+  rejected A's treaty. Do you wish to send a new treaty instead".
+- Proposing the treaty already in force says "You already have a ...".
+- Breaking has **no penalty** besides the message: no score, Coordinator
+  favor or trade effect is applied (`70d1:1e40..2009`).
+
+`RE-CHECK(logic)`: which side keeps the old treaty while a proposal is
+pending (the proposal overwrites B's entry; A's entry still has the
+treaty in force) and how a rejection restores B's entry (`70d1:26dd`
+copies it back from A's side) are read, not tested.
 
 # Trading (segment `6e3e`)
 

@@ -124,7 +124,7 @@ Bit fields over the 4 bytes (byte 0 is the lowest):
 |---|---|
 | 0..7 | days left on the treaty (byte 0; −1 per day in the maintenance; net worth adds `(x + 5) / 3`) |
 | 8..12 | treaty kind (below) |
-| 13..17 | ? |
+| 13..17 | pending action: 0 none, 1 Proposed, 2 Rejected, 3 Accepted, 4 Treaty Broken (labels of "View Relations"; `diplomacy.md`) |
 | 18..24 | heavy cruisers sent by this ally when you are attacked, % |
 | 25..31 | soldiers sent by this ally when you are attacked, % |
 
