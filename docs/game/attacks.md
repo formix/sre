@@ -329,8 +329,11 @@ else:                                                  # discovered
     # news / defender: "X attempted a guerilla invasion of Y."
 ```
 
-So a successful ambush keeps the treaty and stays anonymous; only a
-failed one breaks relations (the permission check still applies before).
+The second treaty reset sits on the failure path only, but the
+permission check (`5c5b:02d1`) has already reset the treaty before the
+ambush, so relations end either way; a success only keeps the attacker
+anonymous in the reports. `RE-CHECK(logic)`: that the guerilla menu goes
+through the permission check like the other attacks.
 
 `RE-CHECK(logic)`: `rnd(n)` here is `rand() * n / 32768` with `n` capped
 at 30000 (int16).
