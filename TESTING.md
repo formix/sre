@@ -10,7 +10,11 @@ result so that it can be compared with the documented formulas.
 ## 1. Setup
 
 1. **Get the repository** and install DOSBox 0.74 (`sudo apt install dosbox`
-   on Debian/Ubuntu). The game itself is already in `re/dosbox/game/`.
+   on Debian/Ubuntu). The game itself is already in `re/dosbox/game/`. The
+   first time the game is started (by `re/dosbox/run.sh` or
+   `tools/start-test.sh`), a fresh galaxy named "Test" is installed from
+   `re/dosbox/galaxy/`; your empires and turns then stay on your machine
+   (the game data is not committed).
 2. **Start DOSBox** with `re/dosbox/run.sh` (it works from any directory
    and uses `re/dosbox/dosbox.conf`, which mounts the game with a relative
    path). If the window is too small or too large, create
@@ -31,11 +35,12 @@ result so that it can be compared with the documented formulas.
      game, type `PLAY` and enter a different name.
    - New empires are **protected** for their first turns: they cannot trade,
      attack or be attacked until protection ends.
-4. **Resetting the galaxy** (only if the test asks for a fresh galaxy): the
-   original has a Y2K bug, so the reset must run with a date before
-   12 December 1999: `faketime '1999-01-14' re/dosbox/run.sh`, then
-   `SRE RESET`.
-   Playing afterwards works with the real date (`docs/original-bugs.md`).
+4. **Starting over with a fresh galaxy:** delete `re/dosbox/game/DATA`,
+   `NEWS` and `BACKUP`; the template is installed again at the next start.
+   (A real `SRE RESET` is not needed. If you ever run one, the original's
+   Y2K bug requires a date before 12 December 1999:
+   `faketime '1999-01-14' re/dosbox/run.sh`, then `SRE RESET`;
+   `docs/original-bugs.md`.)
 5. **Unregistered limits:** the bank (loans, bonds) and the lottery are
    disabled in this copy. Tests that need them say so.
 

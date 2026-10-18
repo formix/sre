@@ -130,7 +130,11 @@ def main(data_dir, out_dir):
                         GALAXY_PIRATE_SIGS, "PIRATE.II")
     failed += n
 
-    player = read(data_dir, "PLAYER.II")
+    # PLAYER.II only exists once the first player has joined.
+    if os.path.exists(os.path.join(data_dir, "PLAYER.II")):
+        player = read(data_dir, "PLAYER.II")
+    else:
+        player = b""
     print("  PLAYER.II: plain, %d records of %d bytes" % (len(player) // PLAYER_SIZE,
                                                          PLAYER_SIZE))
 

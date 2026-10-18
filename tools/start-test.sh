@@ -10,6 +10,7 @@ set -e
 [ $# -eq 1 ] || { echo "usage: $0 ISSUE" >&2; exit 1; }
 issue=$1
 root=$(cd "$(dirname "$0")/.." && pwd)
+"$root/re/dosbox/prepare.sh"
 SNAPSHOT_FROM_START_TEST=1 "$root/tools/snapshot.sh" "$issue" before
 echo "DOSBox is opening. When the test is over, quit the game and type 'exit'"
 echo "(or close the DOSBox window)."
