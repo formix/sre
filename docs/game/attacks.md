@@ -43,7 +43,20 @@ Four pools per side, paired:
 The defender drafts `drafted = population / 100 * draft_rate` soldiers
 (Empire int8 `+0x1AD`; "N soldiers are drafted") and loses `drafted / 10`
 million people. Allies send soldiers and heavy cruisers ("'s allies send
-N soldiers and N heavy cruisers"; amounts not transcribed).
+N soldiers and N heavy cruisers", `3b7a:0bc4`):
+
+```
+for each live empire e (all 25 slots):
+    t = e.treaty[defender]                  # the ally's own entry
+    if t.status == 0:                       # no proposal/break pending
+        ally_soldiers[e] = e.soldiers / 100 * t.soldier_pct        # bits 25..31
+        ally_cruisers[e] = e.heavy_cruisers / 100 * t.cruiser_pct  # bits 18..24
+```
+
+The treaty kind is not tested: the percentages are only non-zero for
+defense treaties (Minor Alliance 20/20, Armed Defense 60/0, Cruiser
+Protection 0/60, Total Defense 40/40, Custom as set). An ally whose own
+army is busy elsewhere still sends its full share (nothing is reserved).
 
 For each pool pair, a hit removes `chunk[i] = (attacker[i] +
 defender[i]) / 50 + 1` units (computed once, before the battle).
@@ -142,9 +155,25 @@ not transcribed). Victory report `3b7a:023b` ("You have won the battle!
 You capture N planets and N credits"; the WinWar screen 1 time in 5);
 defeat: "You have lost the battle. You lost ...", LoseWar screen; a
 defender with nothing left "is completely destroyed!!!"; the defender is
-told "You defended against ...". `RE-CHECK(logic)`: how the defender's
-losses are subtracted (allies' share, drafted soldiers) is not fully
-traced.
+told "You defended against ...".
+
+The defender's soldier and heavy-cruiser losses are shared with the
+allies in proportion to what each put in (`3b7a:231b`..`27b0`;
+`muldiv(a, b, c) = a * b / c`, `3b7a:00a9`, scales the operands down to
+avoid overflow):
+
+```
+pool0 = defender.soldiers + drafted + sum(ally_soldiers)
+lost  = (pool0 - remaining0) / 3
+for each ally e: e.soldiers -= muldiv(lost, ally_soldiers[e], pool0)
+defender.soldiers -= muldiv(lost, defender.soldiers, pool0)
+# same for heavy cruisers with pool2 and ally_cruisers;
+# the drafted soldiers' share of the losses is simply not charged
+if score < 0: each helping ally's army effectiveness -= 1 (min 0)
+```
+
+`RE-CHECK(logic)`: the effectiveness line (the sign test on the battle
+score) is read, not tested.
 
 ## Permission check (`5c5b:0000`)
 
