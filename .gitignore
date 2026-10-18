@@ -9,3 +9,4 @@
 __pycache__/
 re/dosbox/dosbox.local.conf
 re/dosbox/capture/
+re/dosbox/game/DOORFILE.SR

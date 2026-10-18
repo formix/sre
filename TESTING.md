@@ -51,7 +51,8 @@ folder:
    tools/start-test.sh <issue#>
    ```
 
-   DOSBox opens with the game started as the last empire played.
+   DOSBox opens with the game started as the last empire you played (the
+   first time, it asks for your empire name).
 2. **Play all the test steps**, pressing **Ctrl+F5 on every screen that
    shows messages or numbers**, before pressing a key to continue (one
    screenshot per page when a screen scrolls). Play the whole test in one
