@@ -100,8 +100,9 @@ int16 `+0xD4` (`6571:230c`). Each event below is an independent check, in
 this order. Many move what is lost to the pirate team (the pirate's
 credits `+0x90`, food `+0x94`, soldiers `+0x98`, heavy cruisers `+0xA4`,
 generals `+0xAC`, agents `+0xB0`, planets by type `+0xB4..+0xC6`).
-Triggers are transcribed; the effect sizes are only sketched
-(`RE-CHECK(formula)` on every amount). `turn > 0` = out of protection.
+Triggers are transcribed (note `<=`: e.g. `rnd(1000) <= 30` is a 31/1000
+chance). Effect sizes are exact for events 8, 9, 12 and 14..18; the
+others are sketched (`RE-CHECK(formula)`). `turn > 0` = out of protection.
 
 | # | Event | Trigger | Effect (sketch) |
 |---|---|---|---|
@@ -112,17 +113,17 @@ Triggers are transcribed; the effect sizes are only sketched
 | 5 | "N million people were killed in riots due to high tax rates!", "Violence increases in your empire!" | `rnd(8000)` below a value growing with the tax rate, population ≥ 500 | population loss scaled by tax and score; violence + 1 with further chances `rnd(3)`, `rnd(7)`, `rnd(15)`; "HighTax" screen 1 in 15 |
 | 6 | Food eaten by velociraptors / destroyed by crop disease / swallowed by Arcadian locusts / eaten by the Sysop (`rnd(10)` table) | `rnd(30) == 0`, planets ≥ 30, `turn > 0` | about `food * rnd(100) / 700` lost |
 | 7 | "N megatons of food were stolen by <pirate>" | `rnd(15)` | food to the pirate; "FoodLost" screen |
-| 8 | "N megatons of food were destroyed due to harsh weather." | `rnd(1000) < 50`, food planets ≥ 100, `turn > 0` | food loss up to `rnd(5000)`-scaled amount, capped at the stock |
-| 9 | "You received N megatons of potatoes and onions / carrots and peas / leafy vegetables / candy bars / cheese for your birthday." | `rnd(1000) < 30` | food += `rnd(5000)`-based amount |
-| 10 | "N exatons of toxic fumes were released due to a pumping accident." | `rnd(1000) < 30`, petroleum planets ≥ 10, `turn > 0` | pollution += petroleum planets × random |
-| 11 | "... released when one of your advisors burped" | `rnd(1000) < 10`, petroleum planets ≥ 100, `turn > 0` | pollution += petroleum planets × random |
-| 12 | "N soldiers desert your training camps." | `rnd(1000) < 50`, supply planets ≥ 5, `turn > 0` | soldiers lost (to the pirate), scaled by supply planets and `rnd(25)` |
-| 13 | "N soldiers joined your army." | `rnd(1000) < 10` | soldiers += planets × `rnd(5)`-based amount |
-| 14 | "A general was captured by <pirate>" | `rnd(1000) < 50`, generals ≥ 50, `turn > 0` | generals − 1, pirate generals + 1 |
-| 15 | "A general lost a game of Solar Hangman, and was hanged." | `rnd(1000) < 10`, generals ≥ 50, `turn > 0` | generals − 1 |
-| 16 | "A general was lost bungee-jumping off the cliffs of Raekel IV." | `rnd(1000) < 10`, generals ≥ 50, `turn > 0` | generals − 1 |
-| 17 | "N covert agents were captured by <pirate>" | `rnd(1000) < 30`, agents ≥ 500, `turn > 0` | agents lost to the pirate, `rnd(20)`-scaled, using at most 3000 agents |
-| 18 | "N soldiers have been forced to join the <pirate> force." | `rnd(1000) < 50`, soldiers ≥ 1000, `turn > 0` | soldiers lost to the pirate, `rnd(20)`-scaled |
+| 8 | "N megatons of food were destroyed due to harsh weather." | `rnd(1000) <= 50`, food planets ≥ 100, `turn > 0` | `loss = food_planets * (rnd(5000) / 3)`; applied only if the stock is at least `loss` |
+| 9 | "You received N megatons of potatoes and onions / carrots and peas / leafy vegetables / candy bars / cheese for your birthday." (`rnd(5)` picks the food) | `rnd(1000) <= 30` | food += `rnd(5000)` |
+| 10 | "N exatons of toxic fumes were released due to a pumping accident." | `rnd(1000) <= 30`, petroleum planets ≥ 10, `turn > 0` | pollution += `rnd(petroleum planets)` / k (`k` not read) |
+| 11 | "... released when one of your advisors burped" | `rnd(1000) <= 10`, petroleum planets ≥ 100, `turn > 0` | pollution += `rnd(petroleum planets)` / k |
+| 12 | "N soldiers desert your training camps." | `rnd(1000) <= 50`, supply planets ≥ 5, `turn > 0` | `lost = min(rnd(25) * (supply_planets / 3), soldiers)`; to the pirate's soldiers |
+| 13 | "N soldiers joined your army." | `rnd(1000) <= 10` | soldiers += a `rnd(5)`-scaled amount (multiplier not read) |
+| 14 | "A general was captured by <pirate>" | `rnd(1000) <= 50`, generals ≥ 50, `turn > 0` | generals − 1, pirate generals + 1 |
+| 15 | "A general lost a game of Solar Hangman, and was hanged." | `rnd(1000) <= 10`, generals ≥ 50, `turn > 0` | generals − 1 |
+| 16 | "A general was lost bungee-jumping off the cliffs of Raekel IV." | `rnd(1000) <= 10`, generals ≥ 50, `turn > 0` | generals − 1 |
+| 17 | "N covert agents were captured by <pirate>" | `rnd(1000) <= 30`, agents ≥ 500, `turn > 0` | `lost = rnd(min(agents, 3000) / 20)` (200 when agents > 3000); to the pirate's agents |
+| 18 | "N soldiers have been forced to join the <pirate> force." | `rnd(1000) <= 50`, soldiers ≥ 1000, `turn > 0` | `lost = rnd(soldiers / 20)`; to the pirate's soldiers |
 
 Events 6 and 7 are a pair: the eater/thief choice comes from one
 `rnd(10)` jump table (`6571:0e4f`); the "Sysop" entry depends on
