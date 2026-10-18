@@ -54,9 +54,11 @@ result so that it can be compared with the documented formulas.
    Windows), zip the game's `DATA` and `NEWS` folders yourself and name the
    file `issue<#>-before.zip`.
 3. Start the game and play **only what the test describes**, usually one
-   turn. Write down every message and number the test mentions, exactly as
-   shown. Take screenshots of the important screens: in DOSBox, **Ctrl+F5**
-   saves a PNG in `re/dosbox/capture/`.
+   turn. **Press Ctrl+F5 on every screen that shows messages or numbers**,
+   before pressing a key to continue (DOSBox saves each screenshot as a PNG
+   in `re/dosbox/capture/`). There is no need to copy any text by hand: the
+   screenshots are read during the analysis. When a screen fills up and
+   scrolls, take one screenshot per page.
 4. Quit SRE and save the "after" state:
 
    ```
@@ -71,9 +73,9 @@ result so that it can be compared with the documented formulas.
 
 Post **one comment on the issue** with the template below and attach the
 files (drag them into the comment box; GitHub accepts `.zip` and `.png`).
-Text is the most useful part: type the messages exactly as shown, numbers
-included. Screenshots back the text up; the zips let the result be checked
-field by field.
+The screenshots carry the messages and numbers; the zips let the result be
+checked field by field. Attach the screenshots in the order they were taken
+(the file names in `re/dosbox/capture/` are numbered).
 
 ````markdown
 ### Result
@@ -83,26 +85,20 @@ field by field.
 - **What I did:** (the exact choices and amounts, e.g. "fed people 900 of
   1000 megatons, army 50 of 50; answered No to reconsider")
 
-**Messages and numbers seen** (copied exactly):
-```
-N million people were killed in the riots.
-...
-```
-
-**Attachments:** issue<#>-before.zip, issue<#>-after.zip, screenshots
-(say which screen each shows)
+**Attachments:** issue<#>-before.zip, issue<#>-after.zip, and the
+screenshots in order (no need to describe them)
 
 **Anything unexpected:** ...
 ````
 
-If you cannot attach files, the text alone is still valuable: give the
-values shown on the status screen before and after the turn (money, food,
-population, soldiers, planets, army effectiveness, score).
+If you cannot attach the zips, the screenshots alone are still valuable;
+include one of the status screen before and one after the turn.
 
 ## 4. What happens next
 
-The maintainer runs the analysis with Claude Code on the attached
-snapshots: they are decoded (`tools/ii_decode.py`, `tools/check_turn.py`)
+The maintainer runs the analysis with Claude Code on the attachments:
+the screenshots are read for the messages and numbers, and the snapshots
+are decoded (`tools/ii_decode.py`, `tools/check_turn.py`)
 and compared with the documented formulas and the prediction. Then, for
 each difference, the maintainer decides either to **fix** the
 documentation (the reverse-engineered rule was wrong) or to **accept** it
