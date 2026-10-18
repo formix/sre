@@ -34,10 +34,24 @@ d = 3 if turn < 0 (protection) else 2 if planets < 300 else 1
 price = ((planets + score/2 + nw/10 + max(turn, 0)) * 97 + 50000) / d / 10
 ```
 
-The purchase/sale itself, quantity limits ("MAX="), the per-turn planet
-limit (Galaxy `+0x38E`), the planet market (Galaxy `+0x392`), "Release
-Planets" and the command-ship purchase are in the rest of `1af6:07dd` and
-helpers `1af6:06ba` / `073d` / `076a`; not transcribed yet.
+## Buying and selling a quantity (`61a6:010a`, `61a6:04d2`)
+
+```
+# buy ("Buy how many <item>?", MAX shown)
+max = min(money / price, limit)          # limit: per item, -1 = none
+if limit == 0: "No <item> are available to buy this year."
+elif max == 0: "You can not afford any <item>!"
+money -= n * price; owned += n
+
+# sell ("Sell how many <item>?")
+max = min(owned, (2,000,000,000 - money) / sell_price)   # sell_price = price / 3
+money += n * sell_price; owned -= n
+```
+
+Military purchases can be turned off with the resource
+`Spending.Military` (forcing supply-planet production). "Release
+Planets" (`61a6:091b`) gives planets back to the Galaxy market and
+lowers `+0x192`. `RE-CHECK(logic)`: which limit applies to each item.
 
 ## Colonizing planets (`61a6:0b7f`)
 
