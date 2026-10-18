@@ -306,3 +306,23 @@ transcribed yet (`RE-CHECK(logic)`):
 | Infiltration | "Intercept Messages" or "Diplomatic Status" (discover the target's treaties) |
 | Take hostages | agent sent to take hostages |
 | Bribe spy | turns one of the target's agents ("You have successfully bribed an agent from ..."); needs the target to have agents and no spy of yours already there |
+
+### Delayed effects (`4c47`, `CovertOp.II`)
+
+Several operations do not act at once: they create a record (stream
+format, `II.md`) in `CovertOp.II`, resolved later for the target. The
+record classes found so far share `+0x02` target empire #, `+0x10` sender
+empire #, `+0x12` success flag:
+
+| Class | Resolved by | Effect (sketch, `RE-CHECK(formula)`) |
+|---|---|---|
+| Dissension | `4c47:052e` | success: target soldiers -= soldiers / (`rnd(7)` + 9) ("N soldiers dissented from your army due to propaganda"); failure: the agent "was caught trying to support dissension and was executed!" |
+| Demoralize | `4c47:0bf3` | success: target army effectiveness lowered by an `rnd(7)`-based amount ("Mysterious shipments of alcohol demoralized your troops.") |
+| Hostages | `4c47:1292` | success: a ransom from the target's money (`rnd(3)`-based share) and bank (`rnd(5)`-based share) goes to the sender ("Terrorists took hostages and you had to pay N credits as ransom."); money capped at 2,000,000,000 |
+| Setup | `4c47:1bc9` | makes one empire believe another attacked it ("... was caught trying to make you think X attacked you") |
+
+Investments are in the same segment: a listing with Credits / Turn /
+Hours (`4c47:29cb`) and a payout (`4c47:2c42`, "Your ... have returned
+your investment" / "have crashed, giving you only N credits in the
+bank") that credits the bank in chunks of 10,000,000 and 10,000 so it
+never passes 2,000,000,000. The crash/return rule is not transcribed.
