@@ -103,8 +103,10 @@ before)
     save_data "$dir/before"
     watch_saves > /dev/null 2>&1 &
     echo $! > "$pidfile"
-    echo "test $issue started: play the test (Ctrl+F5 on every screen with"
-    echo "messages), then run: tools/snapshot.sh $issue after"
+    echo "test $issue started (Ctrl+F5 on every screen with messages)"
+    if [ -z "$SNAPSHOT_FROM_START_TEST" ]; then
+        echo "when the test is over, run: tools/snapshot.sh $issue after"
+    fi
     ;;
 after)
     [ -d "$dir/before" ] || { echo "run '$0 $issue before' first" >&2; exit 1; }
@@ -145,7 +147,7 @@ after)
         echo "note: $bad copy/copies failed the consistency check (marked FAIL);"
         echo "nothing to do, they are ignored in the analysis."
     fi
-    echo "attach re/samples/issue$issue.zip to issue #$issue"
+    echo "attach re/samples/issue$issue.zip to the issue"
     ;;
 *)
     echo "usage: $0 ISSUE before|after" >&2; exit 1 ;;

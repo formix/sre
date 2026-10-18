@@ -23,8 +23,9 @@ result so that it can be compared with the documented formulas.
    ```
 
    Alt+Enter toggles full screen.
-3. **Start the game.** DOSBox opens on drive `C:` (the game directory). Type
-   `SRDOOR LOCAL`, then enter a name. That name is your empire.
+3. **Playing outside a test:** `re/dosbox/run.sh` opens DOSBox on drive
+   `C:` (the game directory). Type `SRDOOR LOCAL`, then enter a name. That
+   name is your empire.
    - **A second empire** (for treaty, trade and attack tests): quit, run
      `SRDOOR LOCAL` again and enter a different name.
    - New empires are **protected** for their first turns: they cannot trade,
@@ -40,37 +41,30 @@ result so that it can be compared with the documented formulas.
 ## 2. Running a test
 
 Read the issue's **Test** section (the **Prediction** is for reference
-only: you do not need to judge the result). Then:
+only: you do not need to judge the result). Then, from the repository
+folder:
 
-1. **Snapshot before**, before starting the game:
-
-   ```
-   tools/snapshot.sh <issue#> before
-   ```
-
-2. **Play all the test steps** (`re/dosbox/run.sh`), pressing **Ctrl+F5 on
-   every screen that shows messages or numbers**, before pressing a key to
-   continue; when a screen scrolls, take one screenshot per page. Play the
-   whole test in one go, even when it spans several turns or several
-   empires (quitting to the DOS prompt and running `SRDOOR LOCAL` with
-   another name is part of the test, not a reason to snapshot).
-3. **Snapshot after**, once the last step is done (the game may still be
-   open, as long as the last turn is finished):
+1. **Start the test:**
 
    ```
-   tools/snapshot.sh <issue#> after
+   tools/start-test.sh <issue#>
    ```
 
-   If it prints a **WARNING** that the game still has its files open, leave
-   SRE (back to the DOS prompt, DOSBox can stay open) and run the same
-   command again.
-4. **Report** the result (section 3), attaching the one file the script
-   made: `re/samples/issue<#>.zip`.
+   DOSBox opens with the game started: type the empire name it asks for.
+2. **Play all the test steps**, pressing **Ctrl+F5 on every screen that
+   shows messages or numbers**, before pressing a key to continue (one
+   screenshot per page when a screen scrolls). Play the whole test in one
+   go, even over several turns or empires (to switch empire, quit the game
+   and type `SRDOOR LOCAL` again with the other name).
+3. **When the test is over, quit the game and type `exit`** (or close the
+   DOSBox window). The script then saves the result in one file,
+   `re/samples/issue<#>.zip`, and opens the issue page and the folder
+   holding the zip.
+4. **Report:** drag the zip into a new comment on the issue (section 3).
 
-Nothing to copy, rename or name: between `before` and `after` the script
-watches the game data in the background and keeps a copy of every save
-(each turn), and `after` collects the screenshots taken since `before`.
-To start over, run `before` again.
+That is all: the script records every game save in the background, picks
+up the screenshots by date, and checks each copy. To start over, run
+`tools/start-test.sh <issue#>` again.
 
 Without the script (e.g. on Windows), zip the game's `DATA` and `NEWS`
 folders before and after the test and attach those zips and the
@@ -86,14 +80,11 @@ to be attached or described.
 ````markdown
 ### Result
 
-- **Empire name(s):** ...
-- **Game turn / day:** ... (from the status screen)
-- **What I did:** (the exact choices and amounts, e.g. "fed people 900 of
-  1000 megatons, army 50 of 50; answered No to reconsider")
+- **What I did:** (only what the screenshots cannot show, e.g. "fed
+  people 900 of 1000 megatons, answered No to reconsider")
+- **Anything unexpected:** ...
 
 **Attachment:** issue<#>.zip
-
-**Anything unexpected:** ...
 ````
 
 If you cannot attach the zip, screenshots alone are still valuable;
