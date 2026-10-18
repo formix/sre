@@ -72,6 +72,13 @@ Sources:
 | 0x22F | object | covert operations history (14f6 class) | code | | `409b:096c` |
 | 0x293 | int32 | research points (max 100000) | code | | production `4629:098c` |
 | 0x297 | int8[6] | supply-planet allocation %: soldiers, fighters, defense stations, heavy cruisers, carriers, generals | code | 20,20,20,20,10,10 after reset | production `4629:0285`..`0366` |
+| 0x2A3 | char[32] | name of the bonds this empire offers (plural) | code | | `1719:0be7` |
+| 0x2C3 | int16 | own bonds outstanding | code | | `1719:0ad4`, `4c47:284e` |
+| 0x2C5 | int16 | maximum bonds outstanding (1..1000) | code | | `1719:0fe4` |
+| 0x2C7 | int32 | bond price (0 = not offering) | code | | `1719:0bf6` |
+| 0x2CB | int32 | bond payout | code | | `1719:0c07` |
+| 0x2CF | int16 | bond maturity, hours | code | | `1719:0c1b` |
+| 0x2D1 | int16 | bond maturity, turns | code | | `1719:0c11` |
 | 0x2F0 | int32 | light cruisers (built by research planets) | code | 0 → 41 | `1c59:0613`; "light cruisers were produced by your research planets" `4629:0b58` |
 
 Everything not listed is unknown so far (mostly zero in both samples).

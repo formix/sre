@@ -49,4 +49,4 @@ The bold steps are transcribed in their own files but not yet checked
 against a sample: that needs per-turn snapshots (save before and after
 one turn) to replay a turn and compare. The maintenance (between sessions) is in `maintenance.md`. Remaining:
 the rest of the bank and buy/sell, attacks, covert operations, random
-events, investments, and the hourly pirate update.
+events and the hourly pirate update.
