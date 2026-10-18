@@ -11,12 +11,18 @@ result so that it can be compared with the documented formulas.
 
 1. **Get the repository** and install DOSBox 0.74 (`sudo apt install dosbox`
    on Debian/Ubuntu). The game itself is already in `re/dosbox/game/`.
-2. **Configure DOSBox** so the window is readable without full screen:
-   - start DOSBox from `re/dosbox/` (it then uses `re/dosbox/dosbox.conf`), or
-   - copy `re/dosbox/home/dosbox-0.74-3.conf` to `~/.dosbox/` and fix the
-     `mount c` path inside it; then `dosbox` works from any directory.
-   - Adjust `windowresolution` to your screen (keep a 4:3 ratio, e.g.
-     `1600x1200`). Alt+Enter toggles full screen.
+2. **Start DOSBox** with `re/dosbox/run.sh` (it works from any directory
+   and uses `re/dosbox/dosbox.conf`, which mounts the game with a relative
+   path). If the window is too small or too large, create
+   `re/dosbox/dosbox.local.conf` (not committed) with your size, keeping a
+   4:3 ratio:
+
+   ```
+   [sdl]
+   windowresolution=1200x900
+   ```
+
+   Alt+Enter toggles full screen.
 3. **Start the game.** DOSBox opens on drive `C:` (the game directory). Type
    `SRDOOR LOCAL`, then enter a name. That name is your empire.
    - **A second empire** (for treaty, trade and attack tests): quit, run
@@ -25,7 +31,8 @@ result so that it can be compared with the documented formulas.
      attack or be attacked until protection ends.
 4. **Resetting the galaxy** (only if the test asks for a fresh galaxy): the
    original has a Y2K bug, so the reset must run with a date before
-   12 December 1999: `faketime '1999-01-14' dosbox`, then `SRE RESET`.
+   12 December 1999: `faketime '1999-01-14' re/dosbox/run.sh`, then
+   `SRE RESET`.
    Playing afterwards works with the real date (`docs/original-bugs.md`).
 5. **Unregistered limits:** the bank (loans, bonds) and the lottery are
    disabled in this copy. Tests that need them say so.
@@ -47,7 +54,7 @@ result so that it can be compared with the documented formulas.
 3. Start the game and play **only what the test describes**, usually one
    turn. Write down every message and number the test mentions, exactly as
    shown. Take screenshots of the important screens: in DOSBox, **Ctrl+F5**
-   saves a PNG in `~/.dosbox/capture/`.
+   saves a PNG in `re/dosbox/capture/`.
 4. Quit SRE and save the "after" state:
 
    ```

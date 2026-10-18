@@ -10,10 +10,15 @@
 #         re/flat2/SRE_FLAT.EXE re/flat2/overlay_map.json
 # annotate_calls.py is only needed while the project is built from re/flat
 # (the image with wrong overlay fixups); drop it after a re-import of re/flat2.
+#
+# Needs Ghidra: set GHIDRA_INSTALL_DIR to its install directory (the one that
+# contains support/analyzeHeadless); ~/tools/ghidra is only a fallback.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 GHIDRA=${GHIDRA_INSTALL_DIR:-$HOME/tools/ghidra}
+[ -x "$GHIDRA/support/analyzeHeadless" ] || {
+    echo "Ghidra not found in $GHIDRA; set GHIDRA_INSTALL_DIR" >&2; exit 1; }
 DGROUP=1d55
 OUT=$ROOT/re/decomp
 TMP=$OUT.tmp

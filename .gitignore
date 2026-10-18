@@ -7,3 +7,5 @@
 # Build output
 /build/
 __pycache__/
+re/dosbox/dosbox.local.conf
+re/dosbox/capture/
