@@ -1,4 +1,4 @@
-# reverse-engineer-sre
+# sre-re
 
 Reverse engineering of **Solar Realms Elite 0.994b** (Amit Patel, 1995), a
 DOS BBS door game, toward a C++ remake that builds and runs on Linux:
@@ -94,7 +94,7 @@ Solar Realms Elite is Amit Patel's work; the files above are his.
 The documented rules still need checks in the original game. See
 [TESTING.md](TESTING.md) for the setup, how to run a test and how to
 report the result, and the issues labelled
-[`re-check`](https://github.com/formix/reverse-engineer-sre/labels/re-check).
+[`re-check`](https://github.com/formix/sre-re/labels/re-check).
 
 ## License
 

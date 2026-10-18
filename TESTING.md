@@ -3,7 +3,7 @@
 The game rules in `docs/game/` were read from the disassembly of SRE.EXE.
 Many are tagged `RE-CHECK`: they still need to be confirmed by playing the
 original game. Each such check is a GitHub issue with the
-[`re-check`](https://github.com/formix/reverse-engineer-sre/labels/re-check)
+[`re-check`](https://github.com/formix/sre-re/labels/re-check)
 label. This page explains how to set up the game, run a test and report the
 result so that it can be compared with the documented formulas.
 
