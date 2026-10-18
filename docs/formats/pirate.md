@@ -11,6 +11,7 @@ the sysop "Enemy Name Editor" (`4739:16eb`). Raids are in `5fdf:0297`
 | 0x00 | char[32] | team name | code + sample | "Planetary Nimwits" | |
 | 0x20 | int16 | pirate # (1..9), 0 = not created | code | 1 | `4b5f:0896`, `4b5f:0a1d` |
 | 0x22 | uint32 | time_t, last hourly growth | code | | `4b5f:03ad` |
+| 0x22 | uint32 | time_t (set to the reset time; unaligned, after the int16 pirate #) | sample | | `tools/galaxy_now.py` |
 | 0x8F | uint8 | ANSI color (0..15) | code | 10 | Enemy Name Editor "Change the color number" `4739:1909` |
 | 0x90 | int32 | credits | code | | plunder list `5fdf:11b5` |
 | 0x94 | int32 | food (megatons) | code | | `5fdf:0fea` |

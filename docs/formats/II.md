@@ -172,3 +172,12 @@ security check failed"). Files are written to `<name>.$$$` and renamed
 - Confirm the stream format on non-empty Battles/Message/... files.
 - Exact use of `rand()` to derive keys (`14f6:005c`); only needed to
   reproduce files byte for byte.
+
+## Clocks after a reset
+
+A reset writes the current time into SYSTEM `+0x120`/`+0x124`, GALAXY
+`+0x40`, `+0x44`, `+0x48`, `+0x3BA`, EMPIRE `+0x24`/`+0x28` of every slot
+and PIRATE `+0x22` of every team, over a few seconds (values within about
+a minute of each other). `tools/galaxy_now.py` moves all but SYSTEM's to the
+present and re-signs the files; `re/dosbox/prepare.sh` runs it when it
+installs the galaxy template, which had to be reset under a 1999 date.

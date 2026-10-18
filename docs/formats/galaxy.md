@@ -13,7 +13,7 @@ straight into the Galaxy; the "Your value" column is from the samples
 |---|---|---|---|---|---|
 | 0x000 | char[64] | galaxy name | sample + code | "Andromedae" | loader `6c37:0349` tests the first byte |
 | 0x040 | uint32 | time_t, last daily maintenance | code | | `5680:1f69` |
-| 0x044 | uint32 | time_t | sample | | |
+| 0x044 | uint32 | time_t (set to the reset time) | sample | | |
 | 0x048 | uint32 | time_t, last planet regeneration | code | | `1c59:0855` |
 | 0x04C | uint32 | time_t, 0x7FFEC750 (Jan 2038) = "never" | sample | | |
 | 0x050 | uint32 | time_t, end of game: no maintenance after it; 0x7FFEC750 = never | code | | `5680:0c6c` |
