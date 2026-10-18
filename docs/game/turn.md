@@ -14,8 +14,8 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 1 | `079c` | empire status screen | `48cb:11be` | "Empire Status" |
 | 2 | `07c8` | command ship builds itself: +5 while < 90 %, +3 while < 95 %, then +1, up to 100 (`buysell.md`) | `48cb:2488` | `+0x171` |
 | 3 | `07d5` | **bank interest** (`bank.md`) | `48cb:2598` | uses `+0x19C` and Galaxy `+0x3BE` |
-| 4 | `07eb` | trade messages | `6e3e:1f14` | "from the trading file" |
-| 5 | `07f3` | investments | `4c47:32f1` | "You have no investments." |
+| 4 | `07eb` | trade deals and diplomacy messages (`diplomacy.md`) | `6e3e:1f14` | "from the trading file" |
+| 5 | `07f3` | investments (`bank.md`) and delayed covert effects (`attacks.md`) | `4c47:32f1` | "You have no investments." |
 | 6 | `0811` | reports / operations menu | `69d6:0777` | "ReportOut", "Operations Menu" |
 | 7 | `0832` | status bar refresh (UI helper; the desertion messages belong to step 26) | `43df:0f44` | |
 | 8 | `084c` | **production** (`production.md`) | `4629:0b58` | "megatons of food grown", "credits in taxes", "trade taxes on urban planets", "light cruisers were produced by your research planets" |
@@ -29,7 +29,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 16 | `099b` | buy/sell (`buysell.md`) | `1af6:07dd` | "Soldiers", "Fighters", "Generals" |
 | 17 | `09b2` | double agents | `432e:006f` | "ALERT! Double Agents" |
 | 18 | `0d4f` | ? (only out of protection) | `6e3e:2429` | tests `+0x194` |
-| 19 | `0d76` | messages | `58b5:1ce9` | "not enough memory to run the message system"; decrements `+0x2D3` |
+| 19 | `0d76` | messages (`messages.md`) | `58b5:1ce9` | "not enough memory to run the message system"; decrements `+0x2D3` |
 | 20 | `0d92` | attack menu (`attacks.md`) | `508f:0121` | "Attack Options", "Conventional Invasion", "Guerilla Ambush", "Pirate Raid", "Nuclear Offensive", "Chemical Warfare" |
 | 21 | `0ddf` | end of turn: last-turn notice, income | `5f37:07ae` | "This is your last turn today."; reads money, `+0x1BC` |
 | 22 | `0dfc` | **population** (`population.md`) | `5f37:0000` | "A net population change of"; uses population, state, urban planets |
