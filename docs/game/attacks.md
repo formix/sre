@@ -340,11 +340,11 @@ format, `II.md`) in `CovertOp.II`, resolved later for the target. The
 record classes found so far share `+0x02` target empire #, `+0x10` sender
 empire #, `+0x12` success flag:
 
-| Class | Resolved by | Effect (sketch, `RE-CHECK(formula)`) |
+| Class | Resolved by | Effect |
 |---|---|---|
-| Dissension | `4c47:052e` | success: target soldiers -= soldiers / (`rnd(7)` + 9) ("N soldiers dissented from your army due to propaganda"); failure: the agent "was caught trying to support dissension and was executed!" |
-| Demoralize | `4c47:0bf3` | success: target army effectiveness lowered by an `rnd(7)`-based amount ("Mysterious shipments of alcohol demoralized your troops.") |
-| Hostages | `4c47:1292` | success: a ransom from the target's money (`rnd(3)`-based share) and bank (`rnd(5)`-based share) goes to the sender ("Terrorists took hostages and you had to pay N credits as ransom."); money capped at 2,000,000,000 |
+| Dissension | `4c47:052e` | success: target soldiers -= soldiers / (`rnd(7)` + 9) ("N soldiers dissented from your army due to propaganda"), the sender's agent comes back (+1); failure: the agent "was caught trying to support dissension and was executed!" |
+| Demoralize | `4c47:0bf3` | success: target army effectiveness -= effectiveness / (`rnd(7)` + 7), clamped 0..100 ("Mysterious shipments of alcohol demoralized your troops."); the sender's agent comes back (+1) |
+| Hostages | `4c47:1292` | success: ransom = money / (`rnd(3)` + 5) + bank / (`rnd(5)` + 7), taken from the target and paid to the sender ("Terrorists took hostages and you had to pay N credits as ransom."), money capped at 2,000,000,000 |
 | Setup | `4c47:1bc9` | makes one empire believe another attacked it ("... was caught trying to make you think X attacked you") |
 
 Investments are in the same segment: a listing with Credits / Turn /
