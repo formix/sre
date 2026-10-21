@@ -7,7 +7,7 @@ Continue), then the feeding screen ("Your people require N megatons",
 war and/or loss ...", "Do you wish to reconsider your actions").
 Transcribed from the disassembly, **not yet checked against a sample**
 (except buying food, the food needs and the people's starvation:
-verified in issues #1 and #3, `verification.md`):
+verified in issues #1, #3 and #9, `verification.md`):
 `RE-CHECK(formula)` in the port. Notation as in `production.md`.
 
 ## Helpers

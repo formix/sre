@@ -52,7 +52,7 @@ Sources:
 | 0x194 | int16 | turn number; < 0 = under protection | code | -20 → -15 | `1cf7` |
 | 0x196 | int16 | turns used in this maintenance interval | code | 0 → 5 | `1cf7` (turns left = `DS:07e8` − this) |
 | 0x198 | int16 | ? | sample | 5 → 5 | |
-| 0x19A | int16 | ? (follows the turn number) | sample | -20 → -15 | |
+| 0x19A | int16 | turn at which the next Coordinator allowance is due (`civil-war.md`) | code + sample | -20 → -15 | `48cb:232d` |
 | 0x19C | int32 | bank balance; negative = loan | code | 0 | `1cf7`; expenses `5e47:01e5` |
 | 0x1A4 | int32 | loan payment due per year | code | | expenses `5e47:01fa` |
 | 0x1AA | int8 | tax rate (%) | code | 23 | taxes = pop × rate × 3 / (state + 1) in `4629:0000`; net worth uses `pop / (rate + 10)` |

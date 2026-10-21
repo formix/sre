@@ -19,6 +19,25 @@ if (planets - n[P]) / 10 < n[A]: favor += 1     # enough anti-pollution
 Favor pays for the Coordinator's recovery aid below; using nuclear or
 chemical weapons "seriously angers It" (attack code, not yet read).
 
+## Coordinator's allowance (session start, `48cb:232d`)
+
+Paid by `1e7b:0f61`, once per play session before the turn loop
+("You receive N credits from the Galactic Coordinator!"):
+
+```
+if turn (+0x194) >= next_allowance (+0x19A):
+    divisor = 400 if turn < -25 else 300 if turn < 1 else 100
+    amount = max(coordinator_treasury (Galaxy +0x3AC) / divisor, 0)
+    money += amount;  coordinator_treasury -= amount
+    next_allowance = turn + turns_per_interval (Galaxy +0x39E)
+```
+
+So an empire gets it at most once per day's worth of turns, and
+protected empires (turn < 1) get a third of what established ones get.
+Verified exactly (issue #9, `verification.md`): a new empire at turn -20
+got 9980 / 300 = 33 and `+0x19A` went from -20 to -15; the other
+empire, at turn -16 with `+0x19A` = -15, got nothing.
+
 ## Civil war (step 25, `44e1:07cc`)
 
 Two kinds, flagged in Empire byte `+0x1C4` by earlier turn steps: bit 0
