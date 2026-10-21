@@ -16,3 +16,5 @@ re/dosbox/game/NEWS/
 re/dosbox/game/SRESCORE.*
 # test recordings (tools/snapshot.sh): attached to issues, not committed
 re/samples/issue*
+# Ghidra export log (tools/export.sh): holds local absolute paths
+re/decomp/headless.log
