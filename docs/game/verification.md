@@ -11,6 +11,7 @@ file records which ones were checked against data saved by the real game
 | `reset1` | `SRE RESET` |
 | `turn5` | one empire ("Gregorious") created and 5 turns played, with purchases |
 | `turn6` | exactly one more turn after `turn5` (with purchases: 57 supply planets bought) |
+| `issue1` | issue #1: one turn feeding 54 of 60 megatons to the people (159 M), answering No to reconsider; 129 planets bought; protection still on |
 
 Snapshots live in `re/samples/` (not committed: they are produced by the
 original game). `tools/ii_decode.py` decodes and verifies them.
@@ -30,6 +31,7 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Population (`population.md`) | `turn5` → `turn6` | +249, inside the formula's range for this turn (+246..+284; births and deaths are random) |
 | Taxable income | `turn5` → `turn6` | 668, consistent with a tourism roll inside its random range |
 | Production drift (`production.md`, step 27) | `turn5` → `turn6` | exact for all types (Ore 2447, Tourism 3019, Education 33, Food 47, Urban 204) |
+| Starvation riot (`food.md`, `civil-war.md` insurgents branch) | `issue1` | exact: `+0x223` = 159 × 6 / 60 = 15, flag bit 1 set; riot 15 × 100 / 316 = 4 % (population after growth); 12 M people killed (304 left), planets Tourism 1, Food 2, Research 1, Urban 1 (5), 4 of 106 heavy cruisers (rounded down), violence 0 → 1, "inconsequential" |
 | Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:

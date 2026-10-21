@@ -5,7 +5,8 @@ demand", "Current quantity available is ...", Buy / Sell / Visit Bank /
 Continue), then the feeding screen ("Your people require N megatons",
 "Your Army needs N", "Failure to feed your people/army will lead to civil
 war and/or loss ...", "Do you wish to reconsider your actions").
-Transcribed from the disassembly, **not yet checked against a sample**:
+Transcribed from the disassembly, **not yet checked against a sample**
+(except the people's starvation, below: verified, issue #1):
 `RE-CHECK(formula)` in the port. Notation as in `production.md`.
 
 ## Helpers
@@ -77,9 +78,12 @@ if fed_army < need_army:
 
 - **People** (turn step 25, `civil-war.md`, insurgents branch): the
   riots kill and take planets and military in proportion to
-  `+0x223 * 100 / population`, capped at **30 %**; violence + 1. Feeding
-  nobody gives the full 30 % riot; feeding half gives about 30 % too
-  (`50 %` capped), feeding 90 % gives 10 %.
+  `+0x223 * 100 / population`, capped at **30 %**; violence + 1. The
+  population there is the one **after** this turn's growth (step 22), so
+  the riot is smaller than the share left unfed: feeding 90 % of 159 M
+  people (`+0x223` = 15) with +157 M growth gave 15 × 100 / 316 = 4 %.
+  Feeding nobody or half usually gives the full 30 %. Protection does not
+  prevent the riot. Verified exactly (issue #1, `verification.md`).
 - **Army** (turn step 26, `expenses.md`): army effectiveness drops by up
   to 39 points. Desertions also need the military **payment** shortfall
   (`+0x1C6 < 0`), so an army that is paid but hungry loses effectiveness

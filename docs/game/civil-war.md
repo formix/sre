@@ -1,7 +1,8 @@
 # Civil war, riots and the Coordinator's aid (turn steps 24-25)
 
-Transcribed from the disassembly, **not yet checked against a sample**:
-every formula is `RE-CHECK(formula)` in the port. Notation as in
+Transcribed from the disassembly, **not yet checked against a sample**
+(except the insurgent riots, verified in issue #1): every other formula is
+`RE-CHECK(formula)` in the port. Notation as in
 `production.md`.
 
 ## Coordinator favor (step 24, `48cb:2731`)
@@ -38,19 +39,19 @@ if flags(+0x1C4) & 1:                         # planned civil war
     size = "minor" if pct < 20 else "small" if pct < 30 else
            "large" if pct < 50 else "major" if pct < 70 else (string 0x2076)
 
-elif flags(+0x1C4) & 2:                       # insurgents (riots)
-    pct = clamp(int32(+0x223) * 100 / pop, 0, 30)
+elif flags(+0x1C4) & 2:                       # insurgents (riots), verified
+    pct = clamp(int32(+0x223) * 100 / pop, 0, 30)   # pop after step 22
     pop -= pop * pct / 100
     violence_up()
     for t in 0..9:
         loss = Planets[t].count * pct / 100
         galaxy.planets_in_market += loss;  Planets[t].count -= loss
     lose_military(pct)
-    size by pct: < 10, < 20, else (strings 0x209A, 0x20AA, 0x20B0)
+    size by pct: < 10 "inconsequential", < 20, else (strings 0x209A, 0x20AA, 0x20B0)
 
 lose_military(pct) (44e1:04f2): each of soldiers, fighters, defense
 stations, heavy cruisers, generals, carriers and light cruisers loses
-unit * pct / 100.                               # RE-CHECK: exact rounding
+unit * pct / 100, rounded down (verified: 106 heavy cruisers at 4 % lose 4).
 ```
 
 Reports: "Your people are in riots due to ...", "N million people were
