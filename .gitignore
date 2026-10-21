@@ -14,3 +14,5 @@ re/dosbox/game/DATA/
 re/dosbox/game/BACKUP/
 re/dosbox/game/NEWS/
 re/dosbox/game/SRESCORE.*
+# test recordings (tools/snapshot.sh): attached to issues, not committed
+re/samples/issue*
