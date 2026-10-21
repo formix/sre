@@ -6,7 +6,8 @@ Continue), then the feeding screen ("Your people require N megatons",
 "Your Army needs N", "Failure to feed your people/army will lead to civil
 war and/or loss ...", "Do you wish to reconsider your actions").
 Transcribed from the disassembly, **not yet checked against a sample**
-(except the people's starvation, below: verified, issue #1):
+(except buying food, the food needs and the people's starvation:
+verified in issues #1 and #3, `verification.md`):
 `RE-CHECK(formula)` in the port. Notation as in `production.md`.
 
 ## Helpers
@@ -29,8 +30,8 @@ food_price(q):
 
 ```
 surplus   = food_stock (+0x18C) - need_people - need_army
-buy_price = food_price(surplus)        # your own surplus moves the price
-sell_price = buy_price / 2
+buy_price = food_price(surplus)        # your own surplus moves the price (verified)
+sell_price = buy_price / 2             # RE-CHECK: selling not yet tested
 
 Buy N  (N <= min(money / buy_price, galaxy.food_market);
         the suggested amount is the shortfall, clamped to that maximum):

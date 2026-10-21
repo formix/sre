@@ -11,6 +11,7 @@ file records which ones were checked against data saved by the real game
 | `reset1` | `SRE RESET` |
 | `turn5` | one empire ("Gregorious") created and 5 turns played, with purchases |
 | `turn6` | exactly one more turn after `turn5` (with purchases: 57 supply planets bought) |
+| `issue3` | issue #3: one turn buying 50 megatons of food (no selling); expenses and feeding fully paid |
 | `issue1` | issue #1: one turn feeding 54 of 60 megatons to the people (159 M), answering No to reconsider; 129 planets bought; protection still on |
 
 Snapshots live in `re/samples/` (not committed: they are produced by the
@@ -32,6 +33,8 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Taxable income | `turn5` → `turn6` | 668, consistent with a tourism roll inside its random range |
 | Production drift (`production.md`, step 27) | `turn5` → `turn6` | exact for all types (Ore 2447, Tourism 3019, Education 33, Food 47, Urban 204) |
 | Starvation riot (`food.md`, `civil-war.md` insurgents branch) | `issue1` | exact: `+0x223` = 159 × 6 / 60 = 15, flag bit 1 set; riot 15 × 100 / 316 = 4 % (population after growth); 12 M people killed (304 left), planets Tourism 1, Food 2, Research 1, Urban 1 (5), 4 of 106 heavy cruisers (rounded down), violence 0 → 1, "inconsequential" |
+| Food needs, buy price, buy maximum, purchase (`food.md`) | `issue3` | exact: needs 304 × 38 / 100 = 115 and 46 × 3 / 100 = 1; price 85 − (70000 + 2379 surplus) / 2000 = 49; MAX = 124,763 / 49 = 2546; money − 2450, market 70000 → 69950, food 48 + 2447 + 50 − 116 = 2429 |
+| Coordinator treasury share of food purchases and donations (`food.md`, `expenses.md`) | `issue3` | exact: + 2450/1000 + 5505/1000 + 607/1000 = +7 (9973 → 9980) |
 | Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:
