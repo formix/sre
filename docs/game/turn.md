@@ -38,15 +38,23 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 25 | `0e30` | **civil war / riots**, Coordinator aid (`civil-war.md`) | `44e1:07cc` | "CIVIL WAR", "riots"; lost planets return to the Galaxy market |
 | 26 | `0e44` | army effectiveness, desertions from unpaid military (`expenses.md`) | `44e1:0000` | "troops desert you" |
 | 27 | `0e55` | **production drift**: each planet type's current production moves toward its base (verified, `production.md`) | `48cb:267c` → `14f6:02a6` | |
-| 28 | `0eb6`, `0ec3` | release the game state (save) and announce the day's Masters | `5221:04f9`, `5221:052e` | "Today's Solar Master is", "Planet Master", Galaxy `+0x396..0x39A` |
+| 28 | `0eb6`, `0ec3` | release the game state and announce the day's Masters (nothing reaches the disk here, see below) | `5221:04f9`, `5221:052e` | "Today's Solar Master is", "Planet Master", Galaxy `+0x396..0x39A` |
 
 Steps between `09c5` and `0d22` print the end-of-turn summary table
 (`43df:0b60` asks y/n questions there).
+
+**When the files are written** (observed in DOSBox, 2026-10-21): during a
+session the game keeps the galaxy in memory. Across a whole turn, and the
+start of the next one, `EMPIRE.II`, `GALAXY.II`, `PIRATE.II` and
+`SYSTEM.II` stayed byte for byte the same on disk; only `PLAYER.II` and the
+message, trading, event and news files were rewritten. The four were
+written together when the player left the game. A snapshot of a given
+turn therefore needs the player to quit right after it.
 
 ## Next
 
 The bold steps are transcribed in their own files but not yet checked
 against a sample: that needs per-turn snapshots (save before and after
-one turn) to replay a turn and compare. The maintenance (between sessions) is in `maintenance.md`. Remaining:
+one turn, quitting the game right after it) to replay a turn and compare. The maintenance (between sessions) is in `maintenance.md`. Remaining:
 the rest of the bank and buy/sell, attacks, covert operations, random
 events and the hourly pirate update.

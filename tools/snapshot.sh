@@ -4,7 +4,9 @@
 #   tools/snapshot.sh ISSUE before   before starting: saves the game data, then
 #                                    keeps watching it in the background and
 #                                    saves a copy each time the game writes it
-#                                    (end of every turn), so no step is lost
+#                                    (EMPIRE, GALAXY, PIRATE and SYSTEM.II are
+#                                    only written when the player quits the
+#                                    game: docs/game/turn.md)
 #   tools/snapshot.sh ISSUE after    when the test is over (the game may still
 #                                    be open): stops watching, saves the final
 #                                    data and the DOSBox screenshots taken

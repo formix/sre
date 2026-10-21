@@ -1,6 +1,7 @@
 #!/bin/sh
 # Run a whole re-check test (see TESTING.md):
-#   1. takes the "before" snapshot (and keeps recording every game save),
+#   1. takes the "before" snapshot (and keeps recording every game save:
+#      the game writes its files when the player quits it),
 #   2. opens DOSBox with the game started as the last empire played, or
 #      asks for the empire name the first time
 #      (to play another empire: quit the game, type PLAY and its name),

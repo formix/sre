@@ -63,14 +63,20 @@ folder:
    screenshot per page when a screen scrolls). Play the whole test in one
    go, even over several turns or empires (to switch empire, quit the game,
    type `PLAY` and enter the other name).
+
+   The game writes its files only when you quit it, not at the end of
+   each turn. So when the Test section says **snapshot**, quit the game
+   to the `C:\>` prompt and type `SRE` to continue: the copy is recorded
+   automatically.
 3. **When the test is over, quit the game and type `exit`** (or close the
    DOSBox window). The script then saves the result in one file,
    `re/samples/issue<#>.zip`, and opens the issue page and the folder
    holding the zip.
 4. **Report:** drag the zip into a new comment on the issue (section 3).
 
-That is all: the script records every game save in the background, picks
-up the screenshots by date, and checks each copy. To start over, run
+That is all: the script records a copy in the background every time the
+game writes its files (each time you quit it), picks up the screenshots by
+date, and checks each copy. To start over, run
 `tools/start-test.sh <issue#>` again.
 
 Without the script (e.g. on Windows), zip the game's `DATA` and `NEWS`
