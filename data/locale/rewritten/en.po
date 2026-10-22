@@ -1,0 +1,620 @@
+# Solar Realms Elite for Linux: the "rewritten" text set, English.
+# Our own wording, free of the original's text (docs/DESIGN.md, "Text").
+# Placeholders: {0}, {1}, ... are filled by the program.
+msgid ""
+msgstr ""
+"Project-Id-Version: sre\n"
+"PO-Revision-Date: 2026-10-21 00:00+0000\n"
+"Last-Translator: sre-re\n"
+"Language-Team: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- prompts (new)
+msgid "ui.yes_no"
+msgstr "[Y/n]"
+
+msgid "ui.no_yes"
+msgstr "[y/N]"
+
+msgid "ui.yes"
+msgstr "Yes"
+
+msgid "ui.no"
+msgstr "No"
+
+msgid "ui.range"
+msgstr "  [{0} to {1}, Enter={2}]"
+
+msgid "ui.invalid_amount"
+msgstr "Please enter an amount from 0 to {0} (K = thousand, M = million, > = maximum)."
+
+msgid "ui.out_of_range"
+msgstr "Please enter a number from {0} to {1}."
+
+msgid "ui.press_key"
+msgstr "[Press a key]"
+
+msgid "list.separator"
+msgstr ", "
+
+msgid "list.pair"
+msgstr " and "
+
+msgid "list.last"
+msgstr ", and "
+
+# --- choosing a galaxy (new)
+msgid "choose.none"
+msgstr "No galaxy exists yet.  Ask an administrator to run 'sre reset'."
+
+msgid "choose.title"
+msgstr "Galaxies"
+
+msgid "choose.entry"
+msgstr "[{0}] {1}"
+
+msgid "choose.prompt"
+msgstr "Which one?"
+
+msgid "choose.unknown"
+msgstr "There is no galaxy named {0}."
+
+# --- galaxy lock (new)
+msgid "lock.busy"
+msgstr "{0} is playing {1} since {2}."
+
+msgid "lock.wait"
+msgstr "Do you want to wait"
+
+msgid "lock.waiting"
+msgstr "Waiting for the galaxy to be free (Ctrl+C to give up)..."
+
+# --- reset
+msgid "reset.not_allowed"
+msgstr "Only root may create or wipe a galaxy."
+
+msgid "reset.bad_name"
+msgstr "A galaxy name needs letters or digits."
+
+msgid "reset.title"
+msgstr "Reset"
+
+msgid "reset.galaxy"
+msgstr "Galaxy: {0}"
+
+msgid "reset.exists"
+msgstr "{0} exists already.  Wipe it and create a new galaxy"
+
+msgid "reset.inflation"
+msgstr "Should prices rise over time (inflation)"
+
+msgid "reset.days"
+msgstr "Days between two maintenance runs"
+
+msgid "reset.turns"
+msgstr "Turns each empire gets per maintenance interval"
+
+msgid "reset.protection"
+msgstr "Protected turns for a new empire"
+
+msgid "reset.tax"
+msgstr "Coordinator tax, in credits per 1000 earned"
+
+msgid "reset.planets"
+msgstr "Planets for sale at the start"
+
+msgid "reset.planet_limit"
+msgstr "Most planets one empire may buy per turn (-1 = any number)"
+
+msgid "reset.regeneration"
+msgstr "Seconds for a new planet to appear on the market"
+
+msgid "reset.food"
+msgstr "Food on the market at the start, in thousands of megatons"
+
+msgid "reset.done"
+msgstr "The galaxy is ready."
+
+# --- session
+msgid "session.welcome"
+msgstr "You enter the galaxy {0}."
+
+msgid "maintenance.hourly"
+msgstr "Hourly upkeep of the galaxy..."
+
+msgid "maintenance.daily"
+msgstr "Daily upkeep of the galaxy..."
+
+msgid "maintenance.erased"
+msgstr "{0} vanished from the galaxy after {1} days without a ruler."
+
+msgid "maintenance.collapsed"
+msgstr "{0} has fallen apart!"
+
+msgid "session.resume"
+msgstr "Picking up the turn you left unfinished..."
+
+msgid "session.allowance"
+msgstr "The Galactic Coordinator grants you {0} credits."
+
+msgid "session.no_turns"
+msgstr "You have no turns left for today."
+
+msgid "session.turns_every"
+msgstr "(Every {1} days bring {0} new turns.)"
+
+msgid "session.last_turn"
+msgstr "This is the last turn you can play today."
+
+msgid "session.continue"
+msgstr "Play another turn"
+
+# --- creating an empire
+msgid "create.title"
+msgstr "A New Empire"
+
+msgid "create.full"
+msgstr "No room is left in this galaxy."
+
+msgid "create.prompt"
+msgstr "Name of your empire:"
+
+msgid "create.none"
+msgstr "No empire was founded."
+
+msgid "create.symbols"
+msgstr "The name needs some letters."
+
+msgid "create.longer"
+msgstr "That name is too short."
+
+msgid "create.used"
+msgstr "{0} already carries that name.  Pick another one."
+
+msgid "create.confirm"
+msgstr "Found the empire {0}"
+
+msgid "create.done"
+msgstr "{0} is yours to rule."
+
+# --- galaxy menu
+msgid "menu.galaxy"
+msgstr "Galaxy"
+
+msgid "menu.play"
+msgstr "[4] Play a turn"
+
+msgid "menu.status"
+msgstr "[5] Your empire"
+
+msgid "menu.scores"
+msgstr "[8] Rankings"
+
+msgid "menu.quit"
+msgstr "[Q] Leave"
+
+msgid "menu.which"
+msgstr "Choice  [Enter=4]"
+
+# --- status screen
+msgid "status.title"
+msgstr "State of the Empire"
+
+msgid "status.score"
+msgstr "Score:"
+
+msgid "status.turns"
+msgstr "Turns left:"
+
+msgid "status.money"
+msgstr "Money:"
+
+msgid "status.bank_savings"
+msgstr "Bank Savings={0}"
+
+msgid "status.bank_loan"
+msgstr "Bank Loan={0}"
+
+msgid "status.population"
+msgstr "People:"
+
+msgid "status.population_value"
+msgstr "{0} million   (taxes {1}%)"
+
+msgid "status.food"
+msgstr "Food:"
+
+msgid "status.food_value"
+msgstr "{0} megatons"
+
+msgid "status.covert"
+msgstr "Spies:"
+
+msgid "status.covert_value"
+msgstr "{0} agents"
+
+msgid "status.insurgency"
+msgstr "Unrest:"
+
+msgid "status.command_ship"
+msgstr "Flagship:"
+
+msgid "status.command_ship_value"
+msgstr "{0}% built"
+
+msgid "status.military"
+msgstr "Forces:"
+
+msgid "status.soldier"
+msgid_plural "status.soldiers"
+msgstr[0] "Soldier"
+msgstr[1] "Soldiers"
+
+msgid "status.fighter"
+msgid_plural "status.fighters"
+msgstr[0] "Fighter"
+msgstr[1] "Fighters"
+
+msgid "status.defense_station"
+msgid_plural "status.defense_stations"
+msgstr[0] "Defense Station"
+msgstr[1] "Defense Stations"
+
+msgid "status.general"
+msgid_plural "status.generals"
+msgstr[0] "General"
+msgstr[1] "Generals"
+
+msgid "status.heavy_cruiser"
+msgid_plural "status.heavy_cruisers"
+msgstr[0] "Heavy Cruiser"
+msgstr[1] "Heavy Cruisers"
+
+msgid "status.light_cruiser"
+msgid_plural "status.light_cruisers"
+msgstr[0] "Light Cruiser"
+msgstr[1] "Light Cruisers"
+
+msgid "status.carrier"
+msgid_plural "status.carriers"
+msgstr[0] "Carrier"
+msgstr[1] "Carriers"
+
+msgid "status.effectiveness"
+msgstr "Effectiveness"
+
+msgid "status.net_worth"
+msgstr "worth {0}"
+
+msgid "status.planets"
+msgstr "Planets:"
+
+msgid "status.total"
+msgstr "{0} in all"
+
+msgid "status.protection_left"
+msgid_plural "status.protection_left.plural"
+msgstr[0] "You have {0} turn of protection left."
+msgstr[1] "You have {0} turns of protection left."
+
+msgid "status.last_protection"
+msgstr "This is your final protected turn!"
+
+msgid "status.year"
+msgstr "Your empire has been on its own for {0} turns."
+
+msgid "status.turns_today"
+msgstr "{0} turns remain today."
+
+msgid "violence.0"
+msgstr "Calm"
+
+msgid "violence.1"
+msgstr "Some unrest"
+
+msgid "violence.2"
+msgstr "Riots now and then"
+
+msgid "violence.3"
+msgstr "Angry crowds"
+
+msgid "violence.4"
+msgstr "Political strife"
+
+msgid "violence.5"
+msgstr "Open violence"
+
+msgid "violence.6"
+msgstr "Revolution"
+
+msgid "violence.7"
+msgstr "Military coup"
+
+msgid "violence.unknown"
+msgstr "(unknown)"
+
+msgid "planet.petroleum"
+msgstr "Petroleum"
+
+msgid "planet.education"
+msgstr "Education"
+
+msgid "planet.tourism"
+msgstr "Tourism"
+
+msgid "planet.food"
+msgstr "Food"
+
+msgid "planet.research"
+msgstr "Research"
+
+msgid "planet.ore"
+msgstr "Ore"
+
+msgid "planet.government"
+msgstr "Government"
+
+msgid "planet.urban"
+msgstr "Urban"
+
+msgid "planet.supply"
+msgstr "Supply"
+
+msgid "planet.anti_pollution"
+msgstr "Cleaner"
+
+# --- production
+msgid "production.food"
+msgstr "Your farms grew {0} megatons of food."
+
+msgid "production.food_polluted"
+msgstr "Pollution held the harvest down to {0} megatons of food."
+
+msgid "production.light_cruisers"
+msgstr "Research planets built {0} light cruisers."
+
+msgid "production.supply"
+msgstr "Supply planets built {0} soldiers, {1} fighters, {2} defense stations, {3} heavy cruisers, {4} generals and {5} carriers, and earned {6} credits."
+
+msgid "production.ore"
+msgstr "Mining earned {0} credits."
+
+msgid "production.tourism"
+msgstr "Tourists spent {0} credits."
+
+msgid "production.urban"
+msgstr "Urban planets paid {0} credits of trade taxes."
+
+msgid "production.petroleum"
+msgstr "Petroleum sales earned {0} credits."
+
+msgid "production.pollution_released"
+msgstr "Pollution rose by {0} exatons."
+
+msgid "production.pollution_removed"
+msgstr "Pollution fell by {0} exatons."
+
+msgid "production.taxes"
+msgstr "Taxes brought in {0} credits."
+
+# --- expenses
+msgid "expenses.total"
+msgstr "This year's bill is {0} credits; your treasury holds {1}."
+
+msgid "expenses.automatic"
+msgstr "Pay the whole bill"
+
+msgid "expenses.planets"
+msgstr "Planet upkeep: {0} credits."
+
+msgid "expenses.loan"
+msgstr "Loan repayment due: {0} credits."
+
+msgid "expenses.military"
+msgstr "Military upkeep: {0} credits."
+
+msgid "expenses.violence"
+msgstr "Calming the unrest would cost {0} credits."
+
+msgid "expenses.effectiveness"
+msgstr "Training the army back up would cost {0} credits."
+
+msgid "expenses.donation"
+msgstr "The Galactic Coordinator expects {0} credits."
+
+msgid "expenses.pay"
+msgstr "Amount:"
+
+msgid "expenses.reconsider"
+msgstr "Bills left unpaid can tear your empire apart.  Change your payments"
+
+# --- food market and feeding
+msgid "market.welcome"
+msgstr "The Food Market"
+
+msgid "market.available"
+msgstr "{0} megatons are for sale; demand is {1}."
+
+msgid "market.demand.very_low"
+msgstr "very low"
+
+msgid "market.demand.low"
+msgstr "low"
+
+msgid "market.demand.moderate"
+msgstr "moderate"
+
+msgid "market.demand.medium"
+msgstr "medium"
+
+msgid "market.demand.high"
+msgstr "high"
+
+msgid "market.demand.great"
+msgstr "great"
+
+msgid "market.refused"
+msgstr "That trade cannot be made."
+
+msgid "market.stock"
+msgstr "Your stores hold {0} megatons."
+
+msgid "market.choice"
+msgstr "[B]uy, [S]ell or [C]ontinue?"
+
+msgid "market.buy"
+msgstr "Price {0} credits a megaton.  Buy how many?  [MAX={1}]"
+
+msgid "market.sell"
+msgstr "Price {0} credits a megaton.  Sell how many?  [MAX={1}]"
+
+msgid "feed.people"
+msgstr "Your people need {0} megatons of food."
+
+msgid "feed.army"
+msgstr "Your army needs {0} megatons of food."
+
+msgid "feed.give"
+msgstr "Give:"
+
+msgid "feed.warning"
+msgstr "Hungry people revolt and a hungry army weakens."
+
+msgid "feed.reconsider"
+msgstr "Change the rations"
+
+# --- population
+msgid "population.born"
+msgstr "{0} million births."
+
+msgid "population.died"
+msgstr "{0} million deaths."
+
+msgid "population.died_pollution"
+msgstr "{0} million deaths, {1} million of them from pollution."
+
+msgid "population.immigrated"
+msgstr "{0} million people moved in."
+
+msgid "population.emigrated"
+msgstr "{0} million people left."
+
+msgid "population.net"
+msgstr "Population change: {0} million."
+
+msgid "population.love"
+msgstr "Your people adore you!"
+
+# --- civil war
+msgid "civil_war.plunge"
+msgstr "Short of {0}, your empire falls into a {1} civil war!"
+
+msgid "civil_war.cause.money"
+msgstr "money"
+
+msgid "civil_war.cause.food"
+msgstr "food"
+
+msgid "civil_war.size.inconsequential"
+msgstr "brief"
+
+msgid "civil_war.size.minor"
+msgstr "minor"
+
+msgid "civil_war.size.small"
+msgstr "small"
+
+msgid "civil_war.size.large"
+msgstr "large"
+
+msgid "civil_war.size.major"
+msgstr "major"
+
+msgid "civil_war.size.disastrous"
+msgstr "ruinous"
+
+msgid "civil_war.lose"
+msgstr "Rebels take {0} planets ({1} in all) and {2} million people die."
+
+msgid "civil_war.also_lose"
+msgstr "The fighting also costs you {0}."
+
+msgid "civil_war.aid"
+msgstr "The Galactic Coordinator offers money to rebuild.  Accept"
+
+msgid "civil_war.aid_received"
+msgstr "{0} credits received."
+
+msgid "civil_war.aid_luck"
+msgstr "The Coordinator wishes you a swift recovery."
+
+msgid "unit.soldier"
+msgid_plural "unit.soldiers"
+msgstr[0] "soldier"
+msgstr[1] "soldiers"
+
+msgid "unit.fighter"
+msgid_plural "unit.fighters"
+msgstr[0] "fighter"
+msgstr[1] "fighters"
+
+msgid "unit.defense_station"
+msgid_plural "unit.defense_stations"
+msgstr[0] "defense station"
+msgstr[1] "defense stations"
+
+msgid "unit.heavy_cruiser"
+msgid_plural "unit.heavy_cruisers"
+msgstr[0] "heavy cruiser"
+msgstr[1] "heavy cruisers"
+
+msgid "unit.general"
+msgid_plural "unit.generals"
+msgstr[0] "general"
+msgstr[1] "generals"
+
+msgid "unit.carrier"
+msgid_plural "unit.carriers"
+msgstr[0] "carrier"
+msgstr[1] "carriers"
+
+msgid "unit.light_cruiser"
+msgid_plural "unit.light_cruisers"
+msgstr[0] "light cruiser"
+msgstr[1] "light cruisers"
+
+# --- army (unpaid military)
+msgid "army.troops"
+msgstr "{0} unpaid soldiers walk away."
+
+msgid "army.generals"
+msgstr "{0} generals resign."
+
+msgid "army.fighters"
+msgstr "{0} fighters are grounded for lack of upkeep."
+
+msgid "army.heavy_cruisers"
+msgstr "{0} heavy cruisers fall apart for lack of upkeep."
+
+msgid "army.light_cruisers"
+msgstr "{0} light cruisers break down for lack of upkeep."
+
+msgid "army.defense_stations"
+msgstr "{0} defense stations are abandoned."
+
+msgid "army.carriers"
+msgstr "{0} carriers stop working."
+
+# --- scores
+msgid "scores.title"
+msgstr "Rankings"
+
+msgid "scores.header"
+msgstr "ID  Empire                               Planets     Score  Net Worth"
+
+msgid "scores.row"
+msgstr "{0}     {1}     {2}"

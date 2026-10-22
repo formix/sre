@@ -61,7 +61,7 @@ if n[U] != 0:
 
 # Petroleum (result +0x00, +0x14)
 if n[P] != 0:
-    oil = max(n[P] * oil_price(), 0)              # oil_price = 48cb:1196
+    oil = max(n[P] * oil_price(), 0)              # oil_price = 48cb:1196, below
     money += oil;  taxable += oil / 1000
     if oil_price() > 10000: taxable += oil / 3000  # called a second time
     pollution (+0x188) += max(n[P], 0)
@@ -98,6 +98,26 @@ entry at Empire `+0x0EC + 4*i`, `kind` its low 5 bits of byte 1.
 The `rand()` call order matters for reproducing a turn exactly: ore
 (per planet, only below 100 ore planets), then tourism (two), then trade
 treaties (one per treaty partner).
+
+## Petroleum price (`48cb:1196` → `5221:03b4`), verified
+
+`oil_price()` recomputes and returns Galaxy int32 `+0x3B6` (1900 when
+the flag `DS:3ee6` is 0, which never happened in the samples):
+
+```
+price = clamp(300 * planets / (petroleum + 10), 700, 100000)
+```
+
+summed over **all 25 empire slots**. An unused slot keeps the starting
+values of `48cb:0254` (27 planets, no petroleum), so in a young galaxy the
+unused slots weigh heavily. Verified on the re-check samples: one empire
+with 61 planets (15 petroleum) gives 300 × (61 + 24 × 27) / 25 = 8508; two
+empires with 315 planets (45 petroleum) give 5105 per planet, paid exactly
+(102,100 for 20 planets); 389 planets (65 petroleum) give 4040 (161,600 for
+40 planets).
+
+**Port difference** (decided 2026-10-21): the remake counts only the
+existing empires, so prices no longer depend on unused slots.
 
 ## Report strings (4629:0b58)
 

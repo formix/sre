@@ -20,6 +20,14 @@ Empire make_empire(i32 population, i32 soldiers, i32 food, i32 money)
     return empire;
 }
 
+Galaxy make_market(i32 food_market, i32 treasury)
+{
+    Galaxy galaxy;
+    galaxy.food_market = food_market;
+    galaxy.coordinator_treasury = treasury;
+    return galaxy;
+}
+
 } // namespace
 
 TEST_CASE("food needs (issue #3)", "[food]")
@@ -40,7 +48,7 @@ TEST_CASE("food price limits", "[food]")
 
 TEST_CASE("buying food (issue #3)", "[food]")
 {
-    Galaxy galaxy{70'000, 9'978};
+    Galaxy galaxy = make_market(70'000, 9'978);
     Empire empire = make_empire(304, 46, 2'495, 124'763);
 
     const FoodPrices prices = food_prices(galaxy, empire);
@@ -57,7 +65,7 @@ TEST_CASE("buying food (issue #3)", "[food]")
 
 TEST_CASE("buying food, second empire (issue #9, first run)", "[food]")
 {
-    Galaxy galaxy{69'950, 0};
+    Galaxy galaxy = make_market(69'950, 0);
     Empire empire = make_empire(40, 0, 53, 72'521);
 
     const FoodPrices prices = food_prices(galaxy, empire);
@@ -73,7 +81,7 @@ TEST_CASE("buying food, second empire (issue #9, first run)", "[food]")
 
 TEST_CASE("selling food (issue #9, second run)", "[food]")
 {
-    Galaxy galaxy{69'930, 9'948};
+    Galaxy galaxy = make_market(69'930, 9'948);
     Empire empire = make_empire(120, 39, 2'326, 68'732);
 
     const FoodPrices prices = food_prices(galaxy, empire);
@@ -89,7 +97,7 @@ TEST_CASE("selling food (issue #9, second run)", "[food]")
 
 TEST_CASE("refused trades", "[food]")
 {
-    Galaxy galaxy{100, 0};
+    Galaxy galaxy = make_market(100, 0);
     Empire empire = make_empire(10, 0, 30, 1'000);
     const FoodPrices prices = food_prices(galaxy, empire);
 

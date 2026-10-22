@@ -60,6 +60,8 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Planet bill with inflation (`expenses.md`) | `issue1`, `issue3`, `issue7`, `issue11` | exact: planets × (turn + 1000), e.g. 61 × 982 = 59,902, 132 × 983 = 129,756, 168 × 985 = 165,480 (this galaxy has inflation on) |
 | Breaking a treaty and attacking (`diplomacy.md`, `attacks.md`) | `issue6`..`6-3` | as documented: break stored as status 4 in the partner's entry, treaty kept until the partner plays; attack refused meanwhile; partner sees "second has dishonorably broken a treaty with you!", both entries zeroed (kind, 13 days left, 10/10 %), attack then allowed. No "Do you wish to continue" with No Relations (doc corrected) |
 | Allies' help and loss sharing (`attacks.md`) | `issue8` | exact: no help while the ally's entry still had status 3; then 100 soldiers and 0 heavy cruisers (56 / 100 × 10); 55 drafted, 5 M people lost; 204 soldiers lost shared 33 (ally) / 152 (defender), drafted share uncharged; ally effectiveness −1 after the repelled attack; treaty field order bits 25..31 = soldiers |
+| Petroleum price (`production.md`) | `issue1`, `issue2`, `issue11` (and the stored Galaxy `+0x3B6`) | exact: 300 × all 25 slots' planets (unused slots count 27) / (petroleum + 10): 8508, 5105, 4040, matching the petroleum income paid; the port counts only existing empires (decision) |
+| Thousands separators (screens) | all screenshots | only from 10,000 up: "2760 credits in taxes", "10,488 credits in taxes" |
 | Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:

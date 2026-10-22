@@ -23,7 +23,7 @@ disassembly, `.II` decoding).
 
 ## Status
 
-Analysis done; the C++ remake has started (skeleton, see Building).
+Analysis done; the C++ remake is under way (see Building).
 
 - **Data files:** the `.II` save format is decoded and verified on real
   files (signatures, encryption, record chain), with field layouts for
@@ -34,9 +34,12 @@ Analysis done; the C++ remake has started (skeleton, see Building).
   diplomacy and trading, random events and the daily maintenance. Many
   rules are verified against the original (`docs/game/verification.md`,
   re-check issues; [TESTING.md](TESTING.md)).
-- **C++ remake:** build, tests and tooling in place; the first rules (food
-  market and feeding) are implemented and tested with numbers recorded
-  from the original game. Next: the terminal, the galaxy lock and the turn.
+- **C++ remake:** playable economy turn: `sre reset` (original reset
+  questions), empire creation, the galaxy lock, production, expenses, the
+  food market and feeding, population, score, civil war and army
+  effectiveness, the Coordinator's allowance and the daily maintenance.
+  Rules are tested with numbers recorded from the original game. Next:
+  buying and selling, then diplomacy, trade and attacks.
 
 Recovered values that are guesses are marked as such; in the C++ code they
 carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
@@ -53,7 +56,14 @@ cmake --preset dev && cmake --build --preset dev   # build (warnings are errors)
 ctest --preset dev                                  # unit tests + integer-type check
 cmake --build --preset dev --target format          # reformat (format-check: verify)
 cmake --preset tidy && cmake --build --preset tidy  # build with clang-tidy
-build/dev/src/sre
+```
+
+To play from the build tree, keep the galaxies in a folder of your own:
+
+```
+export SRE_DATA_DIR=~/sre-data           # default /var/games/sre
+build/dev/src/sre reset                  # create a galaxy (Enter keeps each default)
+build/dev/src/sre                        # play: create an empire, Galaxy Menu, [4] to play
 ```
 
 All C++ follows [cpp20-coding-rules.md](cpp20-coding-rules.md); GitHub
@@ -62,7 +72,7 @@ every push.
 
 ## Layout
 
-- `src/`: the C++ remake: `core/` (game rules, no input/output), `store/`
+- `src/`: the C++ remake: `core/` (game rules, no input/output), `ui/` (terminal, texts), `store/`
   (SQLite), `app/` (the `sre` program); `tests/` holds its unit tests.
 - `docs/DESIGN.md`: decisions for the Linux remake.
 - `docs/formats/`: data file formats (`II.md`) and record layouts.

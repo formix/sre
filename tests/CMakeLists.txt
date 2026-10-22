@@ -10,17 +10,28 @@ FetchContent_MakeAvailable(Catch2)
 
 add_executable(sre_tests
     core/test_food.cpp
+    core/test_turn_rules.cpp
     core/test_result.cpp
     core/test_rng.cpp
     core/test_types.cpp
+    ui/test_format.cpp
     store/test_galaxy_store.cpp)
-target_link_libraries(sre_tests PRIVATE sre_core sre_store sre_warnings Catch2::Catch2WithMain)
+target_link_libraries(sre_tests PRIVATE sre_core sre_store sre_ui sre_generated sre_warnings
+    Catch2::Catch2WithMain)
 
 include(Catch)
 catch_discover_tests(sre_tests)
 
 # No plain int/short/long/unsigned in the game sources (docs/DESIGN.md).
-find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME integer_types
     COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/check_integer_types.py
             ${PROJECT_SOURCE_DIR}/src)
+
+# The code and every text catalog use the same keys.
+add_test(NAME text_keys
+    COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/check_text_keys.py
+            ${PROJECT_SOURCE_DIR}/src ${PROJECT_SOURCE_DIR}/data/locale)
+
+# The program end to end: reset, a new empire, two turns, the lock.
+add_test(NAME play
+    COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/check_play.py $<TARGET_FILE:sre>)

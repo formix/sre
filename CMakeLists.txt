@@ -30,6 +30,7 @@ target_compile_options(sre_warnings INTERFACE
     -Werror)
 
 find_package(SQLite3 REQUIRED)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 add_subdirectory(src)
 

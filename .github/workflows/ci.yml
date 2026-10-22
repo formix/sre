@@ -15,7 +15,7 @@ jobs:
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             ca-certificates git cmake ninja-build g++ libsqlite3-dev python3 \
-            clang-format clang-tidy
+            clang-format clang-tidy gettext
 
       - uses: actions/checkout@v4
 

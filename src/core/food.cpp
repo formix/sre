@@ -118,16 +118,22 @@ FeedingResult feed(Empire& empire, const FoodNeeds& needs, i32 to_people, i32 to
     empire.food -= fed_army;
 
     FeedingResult result;
+    TurnState& state = empire.turn_state;
     if (fed_people < needs.people)
     {
         result.people_underfed = true;
         result.insurgent_strength =
             std::max(empire.population * (needs.people - fed_people) / needs.people, 0);
+        state.insurgents = true;
+        state.insurgent_strength = result.insurgent_strength;
     }
     if (fed_army < needs.army)
     {
         result.army_underfed = true;
         result.effectiveness_change = static_cast<i8>(-(39 * (needs.army - fed_army) / needs.army));
+        state.effectiveness_change =
+            std::min(state.effectiveness_change, result.effectiveness_change);
+        state.army_shortfall = true;
     }
     return result;
 }

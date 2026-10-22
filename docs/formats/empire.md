@@ -198,8 +198,8 @@ and exits.
   return max(nw, 0)
   ```
 
-- Petroleum price, probably (`5221:03b4`): over all 25 slots,
+- Petroleum price (`5221:03b4`, verified, `production.md`): over all 25 slots
+  (unused ones count their starting 27 planets),
   `300 * Σ planets / (Σ petroleum planets + 10)`, clamped to 700..100000
-  and stored as a long at `+0x3B6` of the object passed in.
-  `RE-CHECK(field)`: that object is not obviously the Galaxy (its long at
-  `0x3B6` is 2502 in the turn-5 sample, while the formula gives 863).
+  and stored as a long at Galaxy `+0x3B6`. The turn-5 sample holds 2502,
+  the price from before its last petroleum planets were bought.

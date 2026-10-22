@@ -47,7 +47,8 @@ std::error_code buy_food(Galaxy& galaxy, Empire& empire, const FoodPrices& price
 std::error_code sell_food(Galaxy& galaxy, Empire& empire, const FoodPrices& prices, i32 amount);
 
 // Gives food to the people, then to the army, each capped by its need and
-// by the stock, and reports the shortfalls.
+// by the stock, reports the shortfalls and records them in the turn state
+// for the civil war and army steps.
 FeedingResult feed(Empire& empire, const FoodNeeds& needs, i32 to_people, i32 to_army);
 
 } // namespace sre::core

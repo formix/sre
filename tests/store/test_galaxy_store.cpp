@@ -1,3 +1,4 @@
+#include "core/galaxy.hpp"
 #include "store/galaxy_store.hpp"
 #include "store/store_error.hpp"
 
@@ -16,6 +17,30 @@ store::Database open_migrated()
     REQUIRE(database);
     REQUIRE_FALSE(store::migrate(database.value()));
     return std::move(database).value();
+}
+
+core::Galaxy sample_galaxy()
+{
+    core::GalaxySettings settings;
+    settings.turns_per_interval = 7;
+    settings.inflation = false;
+    return core::make_galaxy("Andromedae", settings, 70'000, 100, 1'792'625'068);
+}
+
+core::Empire sample_empire()
+{
+    core::Empire empire = core::make_empire(core::GalaxySettings{}, 1'792'625'068);
+    empire.name = "Gargantua";
+    empire.owner = "player";
+    empire.soldiers = 78;
+    empire.money = 1'660'615;
+    empire.army_effectiveness = 81;
+    empire.turn_state.insurgents = true;
+    empire.turn_state.effectiveness_change = -19;
+    empire.turn_state.civil_war_plan.at(2) = 4;
+    empire.turn_step = core::TurnStep::market;
+    empire.planets[core::PlanetType::petroleum].count = 40;
+    return empire;
 }
 
 // A database file removed when the test ends.
@@ -58,11 +83,15 @@ TEST_CASE("galaxy round trip", "[store]")
     auto database = open_migrated();
     REQUIRE(store::load_galaxy(database).error() == store::StoreError::not_found);
 
-    REQUIRE_FALSE(store::save_galaxy(database, {69'950, 9'980}));
+    REQUIRE_FALSE(store::save_galaxy(database, sample_galaxy()));
     const auto galaxy = store::load_galaxy(database);
     REQUIRE(galaxy);
-    REQUIRE(galaxy.value().food_market == 69'950);
-    REQUIRE(galaxy.value().coordinator_treasury == 9'980);
+    REQUIRE(galaxy.value().name == "Andromedae");
+    REQUIRE(galaxy.value().settings.turns_per_interval == 7);
+    REQUIRE_FALSE(galaxy.value().settings.inflation);
+    REQUIRE(galaxy.value().food_market == 70'000);
+    REQUIRE(galaxy.value().coordinator_treasury == 10'000);
+    REQUIRE(galaxy.value().last_daily == 1'792'625'068);
 }
 
 TEST_CASE("empire round trip", "[store]")
@@ -70,21 +99,67 @@ TEST_CASE("empire round trip", "[store]")
     auto database = open_migrated();
     REQUIRE(store::load_empire(database, 1).error() == store::StoreError::not_found);
 
-    const core::Empire saved{"Gargantua", 78, 1'660'615, 1'114, 3'476};
-    REQUIRE_FALSE(store::save_empire(database, 1, saved));
+    REQUIRE_FALSE(store::save_empire(database, 1, sample_empire()));
     const auto empire = store::load_empire(database, 1);
     REQUIRE(empire);
-    REQUIRE(empire.value().name == "Gargantua");
-    REQUIRE(empire.value().soldiers == 78);
-    REQUIRE(empire.value().money == 1'660'615);
-    REQUIRE(empire.value().population == 1'114);
-    REQUIRE(empire.value().food == 3'476);
+    const core::Empire& e = empire.value();
+    REQUIRE(e.name == "Gargantua");
+    REQUIRE(e.owner == "player");
+    REQUIRE(e.soldiers == 78);
+    REQUIRE(e.money == 1'660'615);
+    REQUIRE(e.army_effectiveness == 81);
+    REQUIRE(e.turn == -20);
+    REQUIRE(e.turn_state.insurgents);
+    REQUIRE(e.turn_state.effectiveness_change == -19);
+    REQUIRE(e.turn_state.civil_war_plan.at(2) == 4);
+    REQUIRE(e.turn_step == core::TurnStep::market);
+    REQUIRE(e.planets.count(core::PlanetType::petroleum) == 40);
+    REQUIRE(e.planets[core::PlanetType::tourism].current_production == 3'100);
+    REQUIRE(e.planets.total() == 67);
+}
+
+TEST_CASE("empires are listed by slot and deleted with their planets", "[store]")
+{
+    auto database = open_migrated();
+    core::Empire second = sample_empire();
+    second.name = "Second";
+    second.owner = "other";
+    REQUIRE_FALSE(store::save_empire(database, 3, second));
+    REQUIRE_FALSE(store::save_empire(database, 0, sample_empire()));
+
+    const auto empires = store::load_empires(database);
+    REQUIRE(empires);
+    REQUIRE(empires.value().size() == 2);
+    REQUIRE(empires.value().at(0).slot == 0);
+    REQUIRE(empires.value().at(1).empire.name == "Second");
+
+    REQUIRE_FALSE(store::delete_empire(database, 3));
+    REQUIRE(store::load_empires(database).value().size() == 1);
+    auto orphans = database.prepare("SELECT COUNT(*) FROM empire_planets WHERE slot = 3");
+    REQUIRE(orphans);
+    REQUIRE(orphans.value().step().value());
+    REQUIRE(orphans.value().column_i64(0) == 0);
+    // Planets need an empire (foreign keys are on).
+    REQUIRE(database.execute("INSERT INTO empire_planets VALUES (5, 0, 0, 0, 0, 0)"));
+}
+
+TEST_CASE("empire names are unique, ignoring case", "[store]")
+{
+    auto database = open_migrated();
+    REQUIRE_FALSE(store::save_empire(database, 0, sample_empire()));
+    core::Empire copy = sample_empire();
+    copy.name = "GARGANTUA";
+    copy.owner = "someone else";
+    REQUIRE(store::save_empire(database, 1, copy));
+    REQUIRE(store::load_empires(database).value().size() == 1);
+    REQUIRE(store::load_empire(database, 0).value().name == "Gargantua");
 }
 
 TEST_CASE("an out-of-range stored value is reported", "[store]")
 {
     auto database = open_migrated();
-    REQUIRE_FALSE(database.execute("INSERT INTO empire VALUES (2, 'x', 0, 3000000000, 0, 0)"));
+    REQUIRE_FALSE(store::save_empire(database, 2, sample_empire()));
+    REQUIRE_FALSE(database.execute("UPDATE empire SET money = 3000000000 WHERE slot = 2"));
     REQUIRE(store::load_empire(database, 2).error() == store::StoreError::value_out_of_range);
 }
 
@@ -108,7 +183,7 @@ TEST_CASE("a galaxy file keeps its data after closing", "[store]")
         auto database = store::Database::open(file.path);
         REQUIRE(database);
         REQUIRE_FALSE(store::migrate(database.value()));
-        REQUIRE_FALSE(store::save_galaxy(database.value(), {70'000, 10'000}));
+        REQUIRE_FALSE(store::save_galaxy(database.value(), sample_galaxy()));
     }
     auto database = store::Database::open(file.path);
     REQUIRE(database);
@@ -123,7 +198,7 @@ TEST_CASE("a transaction rolls back unless committed", "[store]")
     {
         auto transaction = store::Transaction::begin(database);
         REQUIRE(transaction);
-        REQUIRE_FALSE(store::save_galaxy(database, {1, 2}));
+        REQUIRE_FALSE(store::save_galaxy(database, sample_galaxy()));
     }
     REQUIRE(store::load_galaxy(database).error() == store::StoreError::not_found);
 }
