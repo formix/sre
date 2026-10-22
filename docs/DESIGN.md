@@ -28,7 +28,7 @@ player name, and stays multiplayer through shared game data.
 | Storage | SQLite. Original binary layouts are recovered for field semantics only; a DOS→SQLite importer may exist as a test tool. |
 | Terminal UI | Direct ANSI output + termios raw input; CP437→UTF-8 conversion so original `.ANS`/`.TXT` screens display unchanged. |
 | Maintenance | Lazy catch-up of missed intervals on launch (inside the lock), plus `sre maint` for cron. |
-| Dates (Y2K fix) | All times are 64-bit (`std::chrono`, `int64_t` seconds). The original rejected any galaxy reset after 1999-12-12 (`6c37:02c9`, `docs/original-bugs.md`); the remake has no date window and must work past 2038. A unit test resets a galaxy with a clock set after 2038 and plays a turn. |
+| Dates (Y2K fix) | All times are 64-bit (`std::chrono`, `i64` seconds). The original rejected any galaxy reset after 1999-12-12 (`6c37:02c9`, `docs/original-bugs.md`); the remake has no date window and must work past 2038. A unit test resets a galaxy with a clock set after 2038 and plays a turn. |
 | Randomness | Modern, seedable, deterministic PRNG (no true-random sources such as `std::random_device`). One RNG object is passed explicitly to game logic, never global. Range mapping is implemented in-house rather than with `std::*_distribution`, so a given seed gives identical results across compilers and standard libraries. Unit tests always seed explicitly and assert exact outcomes. In play, the RNG state is persisted in the galaxy's SQLite database: it is seeded once, at galaxy creation (`sre reset`, from the clock or from `--seed`), is never re-seeded afterwards, and every session resumes from the saved state and writes it back. A copy of the database plus the same keystrokes therefore replays a session exactly. Not a replica of Borland `rand()`, so no replay against the original. |
 | Registration | Everything unlocked; no nag screens or key code. |
 | Text | Two string catalogs with stable IDs: `original` (Amit Patel's text, including strings hard-coded in `SRE.EXE`) and `rewritten` (new text). Chosen at compile time (CMake option). The original files are committed (decision of 2026-10-17); the `original` catalog may be committed too, and stays separable from `rewritten`. Context: the author's documentation page says "If I had the source code, I'd give it out for free, but I don't have it anymore" (SRE-Documentation.html). |
@@ -63,35 +63,42 @@ If several players of one galaxy should play at the same time later:
 
 ## Integer types
 
-All integers use `<cstdint>` fixed-width names with the same width as in the
-original Borland C++ 3.0 16-bit build:
+All C++ code follows the project's coding standard,
+[`cpp20-coding-rules.md`](../cpp20-coding-rules.md); this section adds what
+porting the original requires. Integers use the standard's aliases of the
+`<cstdint>` fixed-width types (`i8`..`i64`, `u8`..`u64`), with the same width
+as in the original Borland C++ 3.0 16-bit build:
 
 | Borland C++ 3.0 | Port |
 |---|---|
-| `char` (signed by default) used as a number | `int8_t` |
-| `unsigned char` | `uint8_t` |
-| `int`, `short` | `int16_t` |
-| `unsigned int`, `unsigned short` | `uint16_t` |
-| `long` | `int32_t` |
-| `unsigned long` | `uint32_t` |
+| `char` (signed by default) used as a number | `i8` |
+| `unsigned char` | `u8` |
+| `int`, `short` | `i16` |
+| `unsigned int`, `unsigned short` | `u16` |
+| `long` | `i32` |
+| `unsigned long` | `u32` |
 
 Rules:
 
-- Plain `int`, `short`, `long`, `unsigned` are not used in game code. A check
-  script run by CTest rejects them in `src/` (outside library-interop shims).
+- Plain `int`, `short`, `long`, `long long`, `unsigned` are not used in game
+  code. A check script run by CTest rejects them in `src/` (outside
+  library-interop shims).
 - Widths come from the decompiled code (Ghidra reports exact operand sizes), not
   from guesses about the value range.
 - C++ promotes 16-bit operands to 32-bit `int`, while the original computed in 16
   bits. Where that changes a result (an intermediate that overflows before being
-  widened, compared or divided, or `int16_t`/`uint16_t` mixed so that Borland's
+  widened, compared or divided, or `i16`/`u16` mixed so that Borland's
   usual arithmetic conversions picked unsigned), the code reproduces the
   original explicitly with helpers such as `wrap16()` / `as_u16()`, with a
   comment naming the original function address.
-- Built with `-Wall -Wextra -Wconversion -Wsign-conversion -Wsign-compare` so
-  implicit narrowing and sign mixing are visible.
-- Exceptions, kept at the boundary: `char` for text, `bool`, `size_t` for
-  container sizes and indices, and whatever types SQLite and POSIX APIs require.
-- Floating point: Borland used x87 80-bit intermediates; any `double` formula
+- Built with `-Wall -Wextra -Wconversion -Wsign-conversion -Wsign-compare`
+  and `-Werror` (warnings are errors), so implicit narrowing and sign mixing
+  cannot slip through.
+- Exceptions, kept at the boundary: `char` for text only (binary data is
+  `u8` or `std::byte`), `bool`, `size_t` for container sizes and indices, and
+  whatever types SQLite and POSIX APIs require.
+- Floating point (`f32`, `f64`): Borland used x87 80-bit intermediates; any
+  `f64` formula
   whose result is rounded or truncated gets a unit test at its boundary values.
 
 ## Marking reverse-engineering guesses
