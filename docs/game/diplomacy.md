@@ -54,7 +54,7 @@ hold the pending action:
 | 1 | Proposed | A proposes to B (`70d1:0a10`): written into **B's** entry for A, with the proposed kind, days and percentages | B's next turn (`70d1:1ddf`): "A proposes a ..." |
 | 2 | Rejected | B rejects (`70d1:25b5`) | A's next turn: "B rejects the ... proposal", then cleared |
 | 3 | Accepted | B accepts (`70d1:2463`); both entries get the new treaty, status 3 in **A's** entry for B, 0 in B's | A's next turn: "B accepts the <treaty> (S%/C%).", then cleared |
-| 4 | Treaty Broken | A breaks (`70d1:1139`, "You send word ...") | B's next turn (`70d1:1e65`): "A has (dishonorably) broken a treaty with you!"; the kind is reset to 0 and the defense percentages to that kind's values |
+| 4 | Treaty Broken | A breaks (`70d1:1139`, "You send word ...") | B's next turn (`70d1:1e65`): "A has (dishonorably) broken a treaty with you!"; **both** entries are reset: kind 0, days 0, percentages 0, status 0 (verified, issue #6). Until then the treaty still blocks attacks |
 
 Consequences:
 

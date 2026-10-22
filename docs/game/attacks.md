@@ -210,7 +210,9 @@ t = target.treaty[attacker]                    # Empire +0x0EC + 4 * attacker
 if t.kind == 1:  refuse  "Your Neutrality Treaty prevents you from attacking."
 elif t.days > 0: refuse  "You cannot attack your allies unless you first
                           break the treaty from the Diplomacy Menu."
-else:            ask     "Do you wish to continue"   # no treaty, or one run out
+else:            ask     "Do you wish to continue"   # a treaty that ran out
+# Observed (issue #6): with No Relations (kind 0) nothing is asked; the
+# unit questions follow at once. All units 0 = "ABORTED" (no attack).
 # then the attack limit check (508f:0000) and, if the attack goes ahead:
 reset(target.treaty[attacker]); reset(attacker.treaty[target])
 reset(e) = kind 0 (No Relations), days 0, defense percentages 0
@@ -231,7 +233,10 @@ a treaty runs out or an empire disappears.
 
 So a treaty never survives an attack, and an ally must first break the
 treaty (which takes effect at the partner's next turn, `diplomacy.md`)
-and wait for it to be applied before attacking.
+and wait for it to be applied before attacking. Verified (issue #6):
+refused twice while the break was pending ("You have a Custom Treaty with
+X. You cannot attack your allies ..."), allowed right after the partner's
+turn, the days left having been cleared with the kind.
 
 ## Nuclear offensive (`5c5b:060b`)
 
