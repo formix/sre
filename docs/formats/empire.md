@@ -60,6 +60,7 @@ Sources:
 | 0x1B0 | int32 | Galactic Coordinator favor | code | | `civil-war.md`; per turn `48cb:2731` |
 | 0x1B4 | int32 | efficiency = (taxable × 1000 − bill) / planets | code | 0 → 1090 | `1cf7`; set in `5e47:09d4` |
 | 0x1B8 | uint16 | option flags (Galaxy `+0x386` is OR-ed in at load) | code | | `6c37:07f2` |
+| 0x1BA | int16 | turn step reached; > 1 at session start = resume an interrupted turn (`turn.md`) | code + sample | | `1e7b:0197`, `48cb:2454`; RE-CHECK(field) |
 | 0x1BC | int32 | taxable income of the last turn (sum of income / 1000) | code | 0 → 625 | set by production `4629:0b4e`; taxed by Galaxy `+0x3B0` in `5e47:0384` |
 | 0x1C4 | uint8 | event flags: bit 0 planned civil war (unpaid planets), bit 1 insurgent riots (starving people, `512e:0c47`), bit 2 ?, bit 3 army shortfall (unpaid or underfed military; verified for underfed, issue #2) | code | | `44e1:07cc`, `5e47:03f6`, `44e1:0000` |
 | 0x1C5 | int8 | army effectiveness change this turn (≤ 0): military payment shortfall, or −39 × unfed / need for a hungry army | code + sample | 0 → −19 (issue #2) | `5e47:0453` |
