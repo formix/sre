@@ -6,8 +6,8 @@ Continue), then the feeding screen ("Your people require N megatons",
 "Your Army needs N", "Failure to feed your people/army will lead to civil
 war and/or loss ...", "Do you wish to reconsider your actions").
 Transcribed from the disassembly, **not yet checked against a sample**
-(except buying and selling food, the food needs and the people's starvation:
-verified in issues #1, #3 and #9, `verification.md`):
+(except buying and selling food, the food needs and starvation:
+verified in issues #1, #2, #3 and #9, `verification.md`):
 `RE-CHECK(formula)` in the port. Notation as in `production.md`.
 
 ## Helpers
@@ -88,7 +88,8 @@ if fed_army < need_army:
 - **Army** (turn step 26, `expenses.md`): army effectiveness drops by up
   to 39 points. Desertions also need the military **payment** shortfall
   (`+0x1C6 < 0`), so an army that is paid but hungry loses effectiveness
-  only.
+  only. Verified exactly (issue #2): half fed (1 of 2), 100 → 81, no
+  desertions.
 - Before confirming, "Failure to feed your people/army will lead to
   civil war and/or loss of forces." / "Do you wish to reconsider your
   actions" loops back to the screen.

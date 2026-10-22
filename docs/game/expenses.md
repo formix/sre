@@ -122,7 +122,7 @@ bill of about 236,000 credits, consistent in size with the formulas.
 ## Military consequences (turn step 26, `44e1:0000`)
 
 ```
-if int8 +0x1C6 >= 0:
+if int8 +0x1C6 >= 0:                            # verified (issue #2)
     army_effectiveness = clamp(army_effectiveness + int8 +0x1C5, 0, 100)
 else:
     army_effectiveness = 0
@@ -150,6 +150,7 @@ are paid; see `docs/original-bugs.md`.
 - `+0x19C` int32: bank balance; negative = loan.
 - `+0x1A4` int32: loan payment due per year.
 - `+0x1B4` int32: efficiency (income per planet after expenses).
-- `+0x1C4` flags: bit 0 planned civil war, bit 3 unpaid military.
+- `+0x1C4` flags: bit 0 planned civil war, bit 3 army shortfall (unpaid
+  or underfed military).
 - `+0x1C5`, `+0x1C6` int8: military payment shortfall and resulting
   effectiveness.

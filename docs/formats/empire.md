@@ -61,8 +61,8 @@ Sources:
 | 0x1B4 | int32 | efficiency = (taxable × 1000 − bill) / planets | code | 0 → 1090 | `1cf7`; set in `5e47:09d4` |
 | 0x1B8 | uint16 | option flags (Galaxy `+0x386` is OR-ed in at load) | code | | `6c37:07f2` |
 | 0x1BC | int32 | taxable income of the last turn (sum of income / 1000) | code | 0 → 625 | set by production `4629:0b4e`; taxed by Galaxy `+0x3B0` in `5e47:0384` |
-| 0x1C4 | uint8 | event flags: bit 0 planned civil war (unpaid planets), bit 1 insurgent riots (starving people, `512e:0c47`), bit 2 ?, bit 3 unpaid military | code | | `44e1:07cc`, `5e47:03f6`, `44e1:0000` |
-| 0x1C5 | int8 | military payment shortfall, % (≤ 0) | code | | `5e47:0453` |
+| 0x1C4 | uint8 | event flags: bit 0 planned civil war (unpaid planets), bit 1 insurgent riots (starving people, `512e:0c47`), bit 2 ?, bit 3 army shortfall (unpaid or underfed military; verified for underfed, issue #2) | code | | `44e1:07cc`, `5e47:03f6`, `44e1:0000` |
+| 0x1C5 | int8 | army effectiveness change this turn (≤ 0): military payment shortfall, or −39 × unfed / need for a hungry army | code + sample | 0 → −19 (issue #2) | `5e47:0453` |
 | 0x1C6 | int8 | army effectiveness after the shortfall; < 0 = desertions | code | | `5e47:046e`, `44e1:0009` |
 | 0x1C7 | int32[10] | planets per type to lose in the planned civil war | code | | `44e1:089f` |
 | 0x223 | int32 | insurgent strength = people left hungry this turn (riot size = this × 100 / population %, max 30) | code | | `44e1:0ac9`, `512e:0c77` |
