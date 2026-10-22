@@ -135,8 +135,9 @@ Kinds (names from `DS:1ca9`): 0 No Relations, 1 Neutrality/Peace Treaty,
 Alliance Pact (20 % / 20 %), 4 Armed Defense Pact (60 % soldiers), 5
 Cruiser Protection Plan (60 % cruisers), 6 Total Defense Pact (40 % /
 40 %), 7 Custom Treaty. The percentages are what the attack code writes
-(`3b7a:0884`); `RE-CHECK(field)`: which 7-bit field is soldiers and which
-cruisers follows from the Armed Defense / Cruiser Protection names.
+(`3b7a:0884`). Verified (issue #8): a Custom Treaty proposed with 50 %
+soldiers and 10 % cruisers stores 50 in bits 25..31 and 10 in bits
+18..24.
 
 ## `Planets` (12 bytes)
 

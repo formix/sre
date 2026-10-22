@@ -21,6 +21,7 @@ file records which ones were checked against data saved by the real game
 | `issue5` | issue #5: both empires out of protection (`tools/end_protection.py`); the second empire proposes a Custom Treaty (14 days, 10 % soldiers, 10 % cruisers) to the first, which accepts on its turn; the second plays its next turn |
 | `issue7` | issue #7: the second empire sends 2000 food and 400 soldiers for 20,000 credits (quit); the first accepts on its turn (quit); the second plays its next turn |
 | `issue6`, `issue6-2`, `issue6-3` | issue #6: second breaks its Custom Treaty with test (14 days) and tries to attack test before test plays (two days), then test plays a turn and second tries again |
+| `issue8` | issue #8: a third empire (200 soldiers, 56 heavy cruisers) has a Custom Treaty 50 % / 10 % with test; second invades test twice (300 soldiers, 300 fighters, 50 light and 40 heavy cruisers), the first time before the ally had seen the acceptance |
 | `issue1` | issue #1: one turn feeding 54 of 60 megatons to the people (159 M), answering No to reconsider; 129 planets bought; protection still on |
 
 Snapshots live in `re/samples/` (not committed: they are produced by the
@@ -58,6 +59,7 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Trade deal (`diplomacy.md`) | `issue7` | exact: carriers ceil(400 / 500) + ceil(2000 / 10000) = 2; sender soldiers 698 → 298 at once, `+0x16C` = value 400; receiver soldiers 96 + 400 + 50 produced = 546; sender's next bill 168 × (3 + 1000) + 7191 military + 357 × 15 donation = 181,050 balances only with the 20,000 credits received. Difference: the sender's `+0x16C` fell to 0 at the acceptance (doc expected the receiver's to change) |
 | Planet bill with inflation (`expenses.md`) | `issue1`, `issue3`, `issue7`, `issue11` | exact: planets × (turn + 1000), e.g. 61 × 982 = 59,902, 132 × 983 = 129,756, 168 × 985 = 165,480 (this galaxy has inflation on) |
 | Breaking a treaty and attacking (`diplomacy.md`, `attacks.md`) | `issue6`..`6-3` | as documented: break stored as status 4 in the partner's entry, treaty kept until the partner plays; attack refused meanwhile; partner sees "second has dishonorably broken a treaty with you!", both entries zeroed (kind, 13 days left, 10/10 %), attack then allowed. No "Do you wish to continue" with No Relations (doc corrected) |
+| Allies' help and loss sharing (`attacks.md`) | `issue8` | exact: no help while the ally's entry still had status 3; then 100 soldiers and 0 heavy cruisers (56 / 100 × 10); 55 drafted, 5 M people lost; 204 soldiers lost shared 33 (ally) / 152 (defender), drafted share uncharged; ally effectiveness −1 after the repelled attack; treaty field order bits 25..31 = soldiers |
 | Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:

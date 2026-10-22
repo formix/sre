@@ -48,10 +48,15 @@ N soldiers and N heavy cruisers", `3b7a:0bc4`):
 ```
 for each live empire e (all 25 slots):
     t = e.treaty[defender]                  # the ally's own entry
-    if t.status == 0:                       # no proposal/break pending
+    if t.status == 0:                       # no proposal/break pending (verified, issue #8:
+                                            # an ally whose "Accepted" was not yet seen sends nothing)
         ally_soldiers[e] = e.soldiers / 100 * t.soldier_pct        # bits 25..31
         ally_cruisers[e] = e.heavy_cruisers / 100 * t.cruiser_pct  # bits 18..24
 ```
+
+Verified (issue #8): 200 / 100 × 50 = 100 soldiers and 56 / 100 × 10 = 0
+heavy cruisers (the division comes first); drafted = 1103 / 100 × 5 = 55,
+and the defender lost 5 million people.
 
 The treaty kind is not tested: the percentages are only non-zero for
 defense treaties (Minor Alliance 20/20, Armed Defense 60/0, Cruiser
@@ -186,13 +191,19 @@ lost  = (pool0 - remaining0) / 3
 for each ally e: e.soldiers -= muldiv(lost, ally_soldiers[e], pool0)
 defender.soldiers -= muldiv(lost, defender.soldiers, pool0)
 # same for heavy cruisers with pool2 and ally_cruisers;
-# RE-CHECK(logic): whether the drafted soldiers were added to
-# defender.soldiers first (else their share of the losses is not charged)
+# the drafted soldiers are NOT added to defender.soldiers: they fight,
+# then vanish, and their share of the losses is charged to nobody
 if score < 0: each helping ally's army effectiveness -= 1 (min 0)
 ```
 
-`RE-CHECK(logic)`: the effectiveness line (the sign test on the battle
-score) is read, not tested.
+Verified exactly (issue #8): pool 459 + 55 drafted + 100 allied = 614,
+204 lost; ally muldiv(204, 100, 614) = 33 (200 → 167), defender
+muldiv(204, 459, 614) = 152 (459 → 307), the other 19 uncharged; heavy
+cruisers 114 → 98 with no allied ones; the repelled attack (score < 0)
+cost the ally 1 point of effectiveness (100 → 99). Reports seen: "attempted
+an invasion but was unable to penetrate your defenses" and "attacked but
+was repelled by your forces" (two attacks), news "second unsuccessfully
+attacked test."; the ally's treaty with the defender is kept.
 
 ## Permission check (`5c5b:0000`)
 
