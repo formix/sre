@@ -138,10 +138,10 @@ Flag bits 0..3 of `+0x1C4`, `+0x1C5` and `+0x1C6` are cleared by
 `1e7b:0f61` and when an empire is created (`48cb:0254`). `1e7b:0f61` is
 called (conditionally, `1e7b:0532`) by the play-session function
 `1e7b:0197` **before** its turn loop (`1e7b:0669` calls the turn driver),
-so once per session, not per turn. `RE-CHECK(logic)`: if that holds, an
-unpaid military in one turn keeps `+0x1C6` negative for the rest of the
-session (effectiveness stays 0, desertions repeat) even when later bills
-are paid; see `docs/original-bugs.md`.
+so once per session. They are **also cleared during every turn**
+(observed in issue #10: a hungry turn's −21 was not applied again in the
+next turn of the same session); the clearing step is not located yet
+(`RE-CHECK(field)`), so the port clears them at the start of each turn.
 
 ## Empire fields found here
 

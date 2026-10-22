@@ -17,6 +17,7 @@ file records which ones were checked against data saved by the real game
 | `issue2` | issue #2: the second empire's next turn, people fed in full, army given 1 of 2 megatons, all bills paid automatically |
 | `issue11` (1st run) | issue #11: the second empire at 81 % effectiveness; the half payment was undone by "reconsider: Yes" and an automatic payment; the next turn was broken off with Ctrl+C |
 | `issue11` (2nd run) | issue #11, after `next_day.py`: the interrupted turn resumed with the army given 3 of 7 megatons; quit; next session's turn paying 150 of the 300-credit effectiveness line |
+| `issue10` | issue #10: the second empire, two turns in one session: army given 5 of 11 megatons, then everything paid and fed |
 | `issue1` | issue #1: one turn feeding 54 of 60 megatons to the people (159 M), answering No to reconsider; 129 planets bought; protection still on |
 
 Snapshots live in `re/samples/` (not committed: they are produced by the
@@ -49,6 +50,7 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Hungry army, second point (`food.md`) | `issue11` (2nd run) | exact: need 236 × 3 / 100 = 7, gave 3; −(39 × 4 / 7) = −22; 100 → 78 |
 | Buying back army effectiveness (`expenses.md`) | `issue11` (2nd run) | exact: upkeep (226×30 + 313×15 + 18×75 + 22×50 + 44×30) / 10 + 17 = 1541; gap min(22, 20) = 20; bill 1541 / 100 × 20 = 300; paid 150 at 300 / 20 = 15 per point → +10, 78 → 88 |
 | Shortfall cleared between sessions | `issue11` (2nd run) | `+0x1C5` = −22 saved after the hungry turn, 0 in the next session: no second drop (88 kept). Within one session: #10 |
+| Shortfall within a session (suspected bug, `expenses.md`) | `issue10` | ruled out: turn 1 88 → 100 (paid, gap 12) → 79 (−39 × 6 / 11 = −21); turn 2 79 → 99 (paid, gap capped at 20), no second −21; `+0x1C5` = 0 at the end |
 | Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:

@@ -35,17 +35,6 @@ found and what is still unknown.
 Fletcher-style sum `s` (see `formats/II.md`). Harmless; needed only to read
 or write original `.II` files.
 
-## Military shortfall sticks for the whole session (suspected)
-
-- **Code:** the bill payment (`5e47:03f6`) sets `+0x1C5`/`+0x1C6` and flag
-  bit 3 only when the military is underpaid; they are cleared by
-  `1e7b:0f61`, which runs once per play session before the turn loop.
-- **Effect (from reading, not tested):** after one underpaid turn, later
-  turns of the same session still see `+0x1C6 < 0`, so army effectiveness
-  stays 0 and units keep deserting even when paid in full.
-- **Port:** decide when testing against the original; if confirmed, clear
-  the shortfall at the start of each turn and tag it `RE-CHECK(bug)`.
-
 ## Conventional attack: wrong pool in one loss list (suspected)
 
 - **Code:** in the battle loop of `3b7a:0325`, the fifth duel (defender's
