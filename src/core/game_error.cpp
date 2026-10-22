@@ -28,6 +28,8 @@ public:
             return "not enough food";
         case GameError::not_enough_in_market:
             return "not enough in the market";
+        case GameError::not_enough_units:
+            return "not that many to sell";
         }
         return "unknown game error";
     }

@@ -22,6 +22,9 @@ struct TurnState
     i8 effectiveness_after_pay = 0;                      // +0x1C6, < 0 = desertions
     std::array<i32, planet_type_count> civil_war_plan{}; // +0x1C7
     i32 insurgent_strength = 0;                          // +0x223
+    // RE-CHECK(field): Empire +0x192, read as the planets bought this turn
+    // (the per-turn limit, Galaxy +0x38E) [orig 61a6:091b]
+    i32 planets_bought = 0;
 };
 
 // The steps of a turn that have been completed (docs/game/turn.md).
@@ -31,7 +34,8 @@ enum class TurnStep : u8
     production, // production done, the bill comes next
     expenses,   // bill paid, the food market comes next
     market,     // market left, feeding comes next
-    feeding,    // people and army fed, the end of the turn comes next
+    feeding,    // people and army fed, spending comes next
+    spending,   // Government Spending left, the end of the turn comes next
 };
 
 // Supply-planet production shares, % (Empire +0x297..+0x29C).

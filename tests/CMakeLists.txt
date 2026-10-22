@@ -13,6 +13,7 @@ add_executable(sre_tests
     core/test_turn_rules.cpp
     core/test_result.cpp
     core/test_rng.cpp
+    core/test_spending.cpp
     core/test_types.cpp
     ui/test_format.cpp
     store/test_galaxy_store.cpp)

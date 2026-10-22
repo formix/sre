@@ -62,6 +62,7 @@ add_library(sre_core STATIC
     core/maintenance.cpp
     core/population.cpp
     core/production.cpp
+    core/spending.cpp
     core/rng.cpp
     core/turn.cpp)
 target_include_directories(sre_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

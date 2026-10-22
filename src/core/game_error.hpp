@@ -15,6 +15,7 @@ enum class GameError : u8
     not_enough_money,
     not_enough_food,
     not_enough_in_market,
+    not_enough_units,
 };
 
 const std::error_category& game_category();
