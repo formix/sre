@@ -98,8 +98,8 @@ Rules:
   `u8` or `std::byte`), `bool`, `size_t` for container sizes and indices, and
   whatever types SQLite and POSIX APIs require.
 - Floating point (`f32`, `f64`): Borland used x87 80-bit intermediates; any
-  `f64` formula
-  whose result is rounded or truncated gets a unit test at its boundary values.
+  `f64` formula whose result is rounded or truncated gets a unit test at its
+  boundary values.
 
 ## Marking reverse-engineering guesses
 
