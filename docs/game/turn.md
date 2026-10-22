@@ -55,7 +55,9 @@ session the game keeps the galaxy in memory. Across a whole turn, and the
 start of the next one, `EMPIRE.II`, `GALAXY.II`, `PIRATE.II` and
 `SYSTEM.II` stayed byte for byte the same on disk; only `PLAYER.II` and the
 message, trading, event and news files were rewritten. The four were
-written together when the player left the game. A snapshot of a given
+written together when the player left the game. `TRADING.II` is the
+exception seen so far: a deal is written to it as soon as it is sent
+(issue #7), so the partner can receive it while the sender still plays. A snapshot of a given
 turn therefore needs the player to quit right after it.
 
 ## Next

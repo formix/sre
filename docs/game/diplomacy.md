@@ -142,11 +142,18 @@ still count for their owner.
      `money += offer - demand`, the part above 2,000,000,000 into the
      bank; `receiver[+0x16C] += value(demand) - value(offer)` while the
      demanded goods travel; status 2, record sent back.
+     **Observed instead** (issue #7, value(demand) = 0): the receiver's
+     `+0x16C` stayed 0 and the **sender's** fell from 400 to 0 at the
+     acceptance, not on the sender's next turn. `RE-CHECK(logic)`: the port
+     moves the sender's value at acceptance; which formula applies when
+     both sides have a value is not tested.
    - **Reject**: status 4, record sent back.
    - **Ignore for now / Keep for later**: stays pending (status 1).
 3. **Back at the sender** (`6e3e:1b9a`): the goods in the record are
    added (accepted: the demanded goods; rejected or expired: the offer
    comes back), credits to money then bank, and `+0x16C -= value`.
 
-`RE-CHECK(logic)`: which block step 3 adds in each case and the expiry
-handling are read from the code, not tested.
+Verified for an accepted deal (issue #7, `verification.md`): the carrier
+count, the offer leaving at once, the receiver's stocks and the credits
+reaching the sender on its next turn. `RE-CHECK(logic)`: rejected and
+expired deals are read from the code, not tested.
