@@ -102,7 +102,8 @@ credits `+0x90`, food `+0x94`, soldiers `+0x98`, heavy cruisers `+0xA4`,
 generals `+0xAC`, agents `+0xB0`, planets by type `+0xB4..+0xC6`).
 Triggers are transcribed (note `<=`: e.g. `rnd(1000) <= 30` is a 31/1000
 chance). All effect sizes are exact (read from the code; not yet checked against
-a game). `turn > 0` = out of protection.
+a game). They will not be tested in the original: inexact random
+events are accepted in the port (decision on issue #4). `turn > 0` = out of protection.
 
 | # | Event | Trigger | Effect (sketch) |
 |---|---|---|---|
