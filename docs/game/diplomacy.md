@@ -41,6 +41,8 @@ you!" (`70d1:1e6e`). Breaking is needed before attacking an ally
 
 ## Where proposals and breaks are stored
 
+Verified for a proposal and its acceptance (issue #5, `verification.md`).
+
 Nowhere else than the treaty entries themselves: there is no file for
 them. Each pair of empires has two entries, `A.treaty[B]` and
 `B.treaty[A]` (Empire `+0xEC + 4 × other`, `empire.md`), and bits 13..17
@@ -51,7 +53,7 @@ hold the pending action:
 | 0 | — | | |
 | 1 | Proposed | A proposes to B (`70d1:0a10`): written into **B's** entry for A, with the proposed kind, days and percentages | B's next turn (`70d1:1ddf`): "A proposes a ..." |
 | 2 | Rejected | B rejects (`70d1:25b5`) | A's next turn: "B rejects the ... proposal", then cleared |
-| 3 | Accepted | B accepts (`70d1:2463`); both entries get the new treaty | A's next turn: "B accepts the ...", then cleared |
+| 3 | Accepted | B accepts (`70d1:2463`); both entries get the new treaty, status 3 in **A's** entry for B, 0 in B's | A's next turn: "B accepts the <treaty> (S%/C%).", then cleared |
 | 4 | Treaty Broken | A breaks (`70d1:1139`, "You send word ...") | B's next turn (`70d1:1e65`): "A has (dishonorably) broken a treaty with you!"; the kind is reset to 0 and the defense percentages to that kind's values |
 
 Consequences:
