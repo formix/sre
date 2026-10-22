@@ -23,7 +23,7 @@ disassembly, `.II` decoding).
 
 ## Status
 
-Analysis stage; the C++ remake has not started yet.
+Analysis done; the C++ remake has started (skeleton, see Building).
 
 - **Data files:** the `.II` save format is decoded and verified on real
   files (signatures, encryption, record chain), with field layouts for
@@ -31,17 +31,39 @@ Analysis stage; the C++ remake has not started yet.
 - **Game logic:** fully transcribed in `docs/game/`: the turn order,
   production, expenses, population, food and starvation, civil war, the
   bank and bonds, buying and selling, attacks, covert operations,
-  diplomacy and trading, random events and the daily maintenance. The
-  net worth, score and production formulas are verified against the
-  original.
-- **Next:** checking the remaining formulas in the original game (see
-  [TESTING.md](TESTING.md)), then the C++ remake.
+  diplomacy and trading, random events and the daily maintenance. Many
+  rules are verified against the original (`docs/game/verification.md`,
+  re-check issues; [TESTING.md](TESTING.md)).
+- **C++ remake:** build, tests and tooling in place; the first rules (food
+  market and feeding) are implemented and tested with numbers recorded
+  from the original game. Next: the terminal, the galaxy lock and the turn.
 
-Recovered values that are guesses are marked as such; in the future C++
-code they will carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
+Recovered values that are guesses are marked as such; in the C++ code they
+carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
+
+## Building
+
+Needs CMake 3.28+, Ninja, a C++20 compiler (GCC 15 is used), the SQLite 3
+development files, Python 3, and for the checks clang-format and clang-tidy
+(Ubuntu: `sudo apt install cmake ninja-build g++ libsqlite3-dev python3
+clang-format clang-tidy`). Catch2 is downloaded by CMake.
+
+```
+cmake --preset dev && cmake --build --preset dev   # build (warnings are errors)
+ctest --preset dev                                  # unit tests + integer-type check
+cmake --build --preset dev --target format          # reformat (format-check: verify)
+cmake --preset tidy && cmake --build --preset tidy  # build with clang-tidy
+build/dev/src/sre
+```
+
+All C++ follows [cpp20-coding-rules.md](cpp20-coding-rules.md); GitHub
+Actions checks the formatting, builds with clang-tidy and runs the tests on
+every push.
 
 ## Layout
 
+- `src/`: the C++ remake: `core/` (game rules, no input/output), `store/`
+  (SQLite), `app/` (the `sre` program); `tests/` holds its unit tests.
 - `docs/DESIGN.md`: decisions for the Linux remake.
 - `docs/formats/`: data file formats (`II.md`) and record layouts.
 - `docs/game/`: game rules recovered from the code, starting at `turn.md`.

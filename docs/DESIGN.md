@@ -19,7 +19,12 @@ player name, and stays multiplayer through shared game data.
 
 | Topic | Decision |
 |---|---|
-| Language / build | C++20, CMake, system SQLite3 |
+| Language / build | C++20, CMake (presets `dev`, `tidy`, `release`; Ninja), system SQLite3. Code follows [`cpp20-coding-rules.md`](../cpp20-coding-rules.md). |
+| Tests | Catch2 v3, fetched by CMake at a pinned version (v3.8.1, checksum). Game-rule tests replay numbers recorded from the original game (`docs/game/verification.md`). `ctest` also runs the integer-type check. |
+| Tooling | `.clang-format` (the rules' layout: Allman braces, 4 spaces, 100 columns) with `format` / `format-check` targets; `.clang-tidy` enforcing what it can of the rules, warnings as errors (preset `tidy`). |
+| CI | GitHub Actions in an `ubuntu:26.04` container (same GCC 15 / clang 21 as development): format check, clang-tidy build, tests, on every push. |
+| Naming | Types `PascalCase`; functions, variables, members, namespaces and enumerators `snake_case`; files `.hpp` / `.cpp`; namespaces `sre::core`, `sre::store`, `sre::app`. |
+| Errors | `std::optional` when the reason does not matter, else `std::error_code` or `core::Result<T>` (value or `std::error_code`; `std::expected` needs C++23), with one error category per module. |
 | Player identity | Current Linux login name |
 | Shared data | `/var/games/sre`, group `games`, mode 2775; binary installed setgid `games`. Path overridable by config/env for development. |
 | Galaxies | Multi-galaxy: `sre [galaxy]`. One SQLite file per galaxy, `/var/games/sre/galaxies/<slug>.db` (slug = lowercased name, non-alphanumerics → `-`; display name kept as typed). Each galaxy has its own lock, RNG state, maintenance clock and settings. A user may own one empire per galaxy. Without a name, `sre` enters the default galaxy set in the system config. |
@@ -29,7 +34,7 @@ player name, and stays multiplayer through shared game data.
 | Terminal UI | Direct ANSI output + termios raw input; CP437→UTF-8 conversion so original `.ANS`/`.TXT` screens display unchanged. |
 | Maintenance | Lazy catch-up of missed intervals on launch (inside the lock), plus `sre maint` for cron. |
 | Dates (Y2K fix) | All times are 64-bit (`std::chrono`, `i64` seconds). The original rejected any galaxy reset after 1999-12-12 (`6c37:02c9`, `docs/original-bugs.md`); the remake has no date window and must work past 2038. A unit test resets a galaxy with a clock set after 2038 and plays a turn. |
-| Randomness | Modern, seedable, deterministic PRNG (no true-random sources such as `std::random_device`). One RNG object is passed explicitly to game logic, never global. Range mapping is implemented in-house rather than with `std::*_distribution`, so a given seed gives identical results across compilers and standard libraries. Unit tests always seed explicitly and assert exact outcomes. In play, the RNG state is persisted in the galaxy's SQLite database: it is seeded once, at galaxy creation (`sre reset`, from the clock or from `--seed`), is never re-seeded afterwards, and every session resumes from the saved state and writes it back. A copy of the database plus the same keystrokes therefore replays a session exactly. Not a replica of Borland `rand()`, so no replay against the original. |
+| Randomness | PCG32 (`core::Rng`; state = two `u64`, stored bit for bit in SQLite): a modern, seedable, deterministic PRNG (no true-random sources such as `std::random_device`). One RNG object is passed explicitly to game logic, never global. Range mapping is implemented in-house rather than with `std::*_distribution`, so a given seed gives identical results across compilers and standard libraries. Unit tests always seed explicitly and assert exact outcomes. In play, the RNG state is persisted in the galaxy's SQLite database: it is seeded once, at galaxy creation (`sre reset`, from the clock or from `--seed`), is never re-seeded afterwards, and every session resumes from the saved state and writes it back. A copy of the database plus the same keystrokes therefore replays a session exactly. Not a replica of Borland `rand()`, so no replay against the original. |
 | Registration | Everything unlocked; no nag screens or key code. |
 | Text | Two string catalogs with stable IDs: `original` (Amit Patel's text, including strings hard-coded in `SRE.EXE`) and `rewritten` (new text). Chosen at compile time (CMake option). The original files are committed (decision of 2026-10-17); the `original` catalog may be committed too, and stays separable from `rewritten`. Context: the author's documentation page says "If I had the source code, I'd give it out for free, but I don't have it anymore" (SRE-Documentation.html). |
 | Flavors and settings | Original `RESOURCE.DAT` / `TRANSLAT.DAT` formats and alternate screens supported. Global defaults in the system config; per-galaxy overrides (flavor, game options) chosen at creation and stored in the galaxy DB. |
@@ -123,7 +128,13 @@ decompiled C.
 
 ## Repository layout
 
-- `src/` — the C++ port
+- `src/` — the C++ port: `core/` (game rules only: no input/output, no
+  SQLite, no terminal, so every rule is unit-tested with a seeded `Rng`),
+  `store/` (SQLite: RAII `Database` / `Statement` / `Transaction`, schema
+  migrations, load/save of the core types), `ui/` (terminal, to come),
+  `app/` (`sre`: login, galaxy lock, subcommands). Dependencies go one way:
+  `app` → `ui`, `store` → `core`.
+- `tests/` — Catch2 unit tests per module and `check_integer_types.py`
 - `tools/` — reverse-engineering scripts (`deoverlay.py`, Ghidra scripts)
 - `docs/` — recovered specifications and design notes
 - `data/` — original-free game data (e.g. `galaxy-names.txt`)
