@@ -78,7 +78,7 @@ per_point = bill.effectiveness
 if army_effectiveness < 100:
     per_point = per_point / min(100 - army_effectiveness, 20)
 paid.effectiveness = min(paid.effectiveness, bill.effectiveness * 3 / 2)
-while paid.effectiveness >= per_point and per_point > 0:
+while paid.effectiveness >= per_point and per_point > 0:   # verified (issue #11): 150 at 15/point = +10
     army_effectiveness = clamp(army_effectiveness + 1, 0, 100)
     paid.effectiveness -= per_point
 

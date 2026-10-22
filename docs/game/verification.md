@@ -15,7 +15,8 @@ file records which ones were checked against data saved by the real game
 | `issue9` (1st run) | issue #9 (meant for selling, but 20 megatons were bought): a new second empire's first turn, all bills paid, people fed |
 | `issue9` (2nd run) | issue #9: the second empire's next turn, 20 megatons sold, all bills paid, people fed |
 | `issue2` | issue #2: the second empire's next turn, people fed in full, army given 1 of 2 megatons, all bills paid automatically |
-| `issue11` (1st run) | issue #11: the second empire at 81 % effectiveness; the half payment was undone by "reconsider: Yes" and an automatic payment |
+| `issue11` (1st run) | issue #11: the second empire at 81 % effectiveness; the half payment was undone by "reconsider: Yes" and an automatic payment; the next turn was broken off with Ctrl+C |
+| `issue11` (2nd run) | issue #11, after `next_day.py`: the interrupted turn resumed with the army given 3 of 7 megatons; quit; next session's turn paying 150 of the 300-credit effectiveness line |
 | `issue1` | issue #1: one turn feeding 54 of 60 megatons to the people (159 M), answering No to reconsider; 129 planets bought; protection still on |
 
 Snapshots live in `re/samples/` (not committed: they are produced by the
@@ -45,6 +46,9 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Birthday food event (`events.md` #9) | `issue9` (2nd run) | 1696 megatons of cheese, inside `rnd(5000)` |
 | Hungry army (`food.md`, `expenses.md` step 26) | `issue2` | exact: need 78 × 3 / 100 = 2, gave 1; `+0x1C5` = −(39 × 1 / 2) = −19, flag bit 3 set, `+0x1C6` = 0; effectiveness 100 → 81; no unit lost (all rose with production) |
 | Army effectiveness bill line (`expenses.md`) | `issue11` (1st run) | exact: upkeep (108×30 + 148×15 + 8×75 + 10×50 + 14×30) / 10 + 17 = 715; 715 / 100 × 19 = 133 (division first); full payment 81 → 100 |
+| Hungry army, second point (`food.md`) | `issue11` (2nd run) | exact: need 236 × 3 / 100 = 7, gave 3; −(39 × 4 / 7) = −22; 100 → 78 |
+| Buying back army effectiveness (`expenses.md`) | `issue11` (2nd run) | exact: upkeep (226×30 + 313×15 + 18×75 + 22×50 + 44×30) / 10 + 17 = 1541; gap min(22, 20) = 20; bill 1541 / 100 × 20 = 300; paid 150 at 300 / 20 = 15 per point → +10, 78 → 88 |
+| Shortfall cleared between sessions | `issue11` (2nd run) | `+0x1C5` = −22 saved after the hungry turn, 0 in the next session: no second drop (88 kept). Within one session: #10 |
 | Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:

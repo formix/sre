@@ -43,6 +43,13 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 Steps between `09c5` and `0d22` print the end-of-turn summary table
 (`43df:0b60` asks y/n questions there).
 
+**Interrupted turns** (observed in issue #11): a turn broken off in the
+middle (Ctrl+C in DOSBox, after the status screen) was saved with its
+production already applied, and the next session printed "Continuing
+previously interrupted turn..." (`1e7b:0197`, test `+0x1BA > 1`) and went
+on from the expenses, without producing again. Empire int16 `+0x1BA`
+appears to hold the turn step reached (`RE-CHECK(field)`).
+
 **When the files are written** (observed in DOSBox, 2026-10-21): during a
 session the game keeps the galaxy in memory. Across a whole turn, and the
 start of the next one, `EMPIRE.II`, `GALAXY.II`, `PIRATE.II` and
