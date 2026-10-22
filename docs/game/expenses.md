@@ -50,7 +50,7 @@ violence = (planets + population*2) * ((state + 1) / 2)
 upkeep = (fighters*30 + soldiers*15 + generals*75 + cruisers*50
           + light_cruisers*30) / 10 + 17
 gap = min(100 - army_effectiveness, 20)         # Empire int8 +0x170, 0..100
-effectiveness = upkeep / 100 * gap
+effectiveness = upkeep / 100 * gap               # verified (issue #11): 715 / 100 * 19 = 133
 
 # +0x14  "The Galactic Coordinator asks that you donate"
 donation = taxable (Empire +0x1BC) * galactic_tax_rate (Galaxy +0x3B0)

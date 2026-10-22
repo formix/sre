@@ -15,6 +15,7 @@ file records which ones were checked against data saved by the real game
 | `issue9` (1st run) | issue #9 (meant for selling, but 20 megatons were bought): a new second empire's first turn, all bills paid, people fed |
 | `issue9` (2nd run) | issue #9: the second empire's next turn, 20 megatons sold, all bills paid, people fed |
 | `issue2` | issue #2: the second empire's next turn, people fed in full, army given 1 of 2 megatons, all bills paid automatically |
+| `issue11` (1st run) | issue #11: the second empire at 81 % effectiveness; the half payment was undone by "reconsider: Yes" and an automatic payment |
 | `issue1` | issue #1: one turn feeding 54 of 60 megatons to the people (159 M), answering No to reconsider; 129 planets bought; protection still on |
 
 Snapshots live in `re/samples/` (not committed: they are produced by the
@@ -43,6 +44,7 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Food sell price and sale (`food.md`) | `issue9` (2nd run) | exact: needs 120 × 38 / 100 = 45 and 39 × 3 / 100 = 1; surplus 2326 − 46 = 2280; buy 85 − (69930 + 2280) / 2000 = 49, sell 49 / 2 = 24; MAX = stock 2326; market 69930 → 69950; food 58 + 572 + 1696 − 20 − 46 = 2260. No allowance (turn -19 < `+0x19A` -15) |
 | Birthday food event (`events.md` #9) | `issue9` (2nd run) | 1696 megatons of cheese, inside `rnd(5000)` |
 | Hungry army (`food.md`, `expenses.md` step 26) | `issue2` | exact: need 78 × 3 / 100 = 2, gave 1; `+0x1C5` = −(39 × 1 / 2) = −19, flag bit 3 set, `+0x1C6` = 0; effectiveness 100 → 81; no unit lost (all rose with production) |
+| Army effectiveness bill line (`expenses.md`) | `issue11` (1st run) | exact: upkeep (108×30 + 148×15 + 8×75 + 10×50 + 14×30) / 10 + 17 = 715; 715 / 100 × 19 = 133 (division first); full payment 81 → 100 |
 | Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:
