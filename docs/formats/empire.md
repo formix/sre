@@ -79,6 +79,7 @@ Sources:
 | 0x2CB | int32 | bond payout | code | | `1719:0c07` |
 | 0x2CF | int16 | bond maturity, hours | code | | `1719:0c1b` |
 | 0x2D1 | int16 | bond maturity, turns | code | | `1719:0c11` |
+| 0x2EC | uint32 | time_t, ? (set in one empire of the 2026-10-21 tests, 0 in the other) | sample | 0 → 2026-10-21 | |
 | 0x2F0 | int32 | light cruisers (built by research planets) | code | 0 → 41 | `1c59:0613`; "light cruisers were produced by your research planets" `4629:0b58` |
 
 Everything not listed is unknown so far (mostly zero in both samples).

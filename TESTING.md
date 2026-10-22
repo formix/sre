@@ -35,13 +35,20 @@ result so that it can be compared with the documented formulas.
      game, type `PLAY` and enter a different name.
    - New empires are **protected** for their first turns: they cannot trade,
      attack or be attacked until protection ends.
-4. **Starting over with a fresh galaxy:** delete `re/dosbox/game/DATA`,
+4. **More turns today:** the game gives each empire a day's turns once a
+   real day has passed. To start a new game day at once, close DOSBox and
+   run `tools/next_day.py` (or `tools/next_day.py 3` for three days): it
+   moves the galaxy's clocks back, which for the game is the same as the
+   days passing (new turns, protection used up a day faster). Do not use
+   `faketime` for this: the game would keep the fake date and give no
+   turns until the real date catches up.
+5. **Starting over with a fresh galaxy:** delete `re/dosbox/game/DATA`,
    `NEWS` and `BACKUP`; the template is installed again at the next start.
    (A real `SRE RESET` is not needed. If you ever run one, the original's
    Y2K bug requires a date before 12 December 1999:
    `faketime '1999-01-14' re/dosbox/run.sh`, then `SRE RESET`;
    `docs/original-bugs.md`.)
-5. **Unregistered limits:** the bank (loans, bonds) and the lottery are
+6. **Unregistered limits:** the bank (loans, bonds) and the lottery are
    disabled in this copy. Tests that need them say so.
 
 ## 2. Running a test
