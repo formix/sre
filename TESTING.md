@@ -34,7 +34,8 @@ result so that it can be compared with the documented formulas.
    - **A second empire** (for treaty, trade and attack tests): quit the
      game, type `PLAY` and enter a different name.
    - New empires are **protected** for their first turns: they cannot trade,
-     attack or be attacked until protection ends.
+     attack or be attacked until protection ends. To end it at once
+     (tests #5–#8), close DOSBox and run `tools/end_protection.py`.
 4. **More turns today:** the game gives each empire a day's turns once a
    real day has passed. To start a new game day at once, close DOSBox and
    run `tools/next_day.py` (or `tools/next_day.py 3` for three days): it
