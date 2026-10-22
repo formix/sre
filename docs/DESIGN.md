@@ -35,6 +35,32 @@ player name, and stays multiplayer through shared game data.
 | Flavors and settings | Original `RESOURCE.DAT` / `TRANSLAT.DAT` formats and alternate screens supported. Global defaults in the system config; per-galaxy overrides (flavor, game options) chosen at creation and stored in the galaxy DB. |
 | Admin | `sre reset [galaxy]` (create or wipe), `sre sysop <galaxy>`, `sre maint [galaxy]` (all galaxies if omitted), restricted to root or an admin group from the config. Sysop editor keeps the original menu UI. |
 
+## Future idea: simultaneous play (not planned yet)
+
+Noted on 2026-10-21; the current decision stays the exclusive lock above.
+If several players of one galaxy should play at the same time later:
+
+- **SQLite allows it** on one machine: many readers, one writer at a time,
+  WAL mode (`PRAGMA journal_mode=WAL`, `busy_timeout`). Not over a network
+  filesystem (NFS/SMB). Players need write access to the database file and
+  its directory (`-wal`, `-shm` files).
+- **Save changes, not states.** Saving a whole in-memory state, per session
+  (as the original does) or per turn, erases what other players changed
+  meanwhile (e.g. losses from an attack). Each game action is one short
+  transaction applying a change (`soldiers = soldiers - n`); a rule that
+  reads before writing does both inside one `BEGIN IMMEDIATE ... COMMIT`;
+  the player's own empire is reloaded before each turn step; no transaction
+  stays open while waiting for input.
+- **Delivery model from the original:** actions between empires (trades,
+  messages, reports) are queued and seen at the partner's next turn; the
+  original even writes `TRADING.II` as soon as a deal is sent (issue #7).
+  That model fits simultaneous play.
+- **Open game-design questions:** an attack on an empire whose player is
+  mid-turn (losses apply at once, shown at the next screen?), the shared
+  food market, who runs the daily maintenance (first process to see it
+  due, in one transaction). The deterministic RNG replay (Randomness above)
+  would no longer hold across interleaved sessions.
+
 ## Integer types
 
 All integers use `<cstdint>` fixed-width names with the same width as in the
