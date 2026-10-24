@@ -6,6 +6,7 @@
 
 use sre_core::bonds::{self, Bond};
 use sre_core::civil_war;
+use sre_core::covert::Mission;
 use sre_core::empire::{Empire, TurnStep};
 use sre_core::expenses::{self, Bill};
 use sre_core::food;
@@ -40,6 +41,7 @@ pub struct Session<'a, T: Term> {
     pub(crate) bonds: Vec<Bond>,
     pub(crate) notices: Vec<Notice>,
     pub(crate) deals: Vec<Deal>,
+    pub(crate) missions: Vec<Mission>,
     login: String,
     pub(crate) now: i64,
     allowance_checked: bool,
@@ -60,6 +62,7 @@ impl<'a, T: Term> Session<'a, T> {
             bonds: state.bonds,
             notices: state.notices,
             deals: state.deals,
+            missions: state.missions,
             login,
             now,
             allowance_checked: false,
@@ -84,6 +87,7 @@ impl<'a, T: Term> Session<'a, T> {
                 bonds: &self.bonds,
                 notices: &self.notices,
                 deals: &self.deals,
+                missions: &self.missions,
             }),
             self.rng.state(),
         )?;
@@ -100,6 +104,7 @@ impl<'a, T: Term> Session<'a, T> {
                 bonds: &self.bonds,
                 notices: &self.notices,
                 deals: &self.deals,
+                missions: &self.missions,
             }),
             self.rng.state(),
         )?;
@@ -148,6 +153,8 @@ impl<'a, T: Term> Session<'a, T> {
             });
             bonds::forget_empire(empire.number, &mut self.bonds, &mut self.empires);
             trade::forget_empire(empire.number, &mut self.deals);
+            self.missions
+                .retain(|m| m.sender != empire.number && m.target != empire.number);
             self.notices.retain(|n| n.recipient != empire.number);
             self.db.delete_empire(empire.number)?;
         }
@@ -428,6 +435,7 @@ impl<'a, T: Term> Session<'a, T> {
                 self.now,
             );
             self.show_matured(&matured);
+            self.missions_arrive()?;
             let news = notice::take_for(&mut self.notices, empire.number);
             self.show_notices(&news);
 
@@ -454,7 +462,9 @@ impl<'a, T: Term> Session<'a, T> {
             self.save()?;
         }
         if self.empire().turn_step == TurnStep::Fed {
-            // Step 15: the Solar Bank, then step 16: Government Spending.
+            // Step 14: covert operations, step 15: the Solar Bank, then
+            // step 16: Government Spending.
+            self.covert_menu()?;
             self.bank()?;
             self.government_spending()?;
             // Step 18: trading, out of protection; step 20: attacks.

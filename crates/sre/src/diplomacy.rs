@@ -127,6 +127,12 @@ impl<T: Term> Session<'_, T> {
     /// "Relations with other empires" (`70d1:17b1`).
     fn view_relations(&mut self) {
         let index = self.index();
+        self.show_relations(index);
+    }
+
+    /// The relations of the empire at `index` (also what an infiltrated spy
+    /// reports, "Diplomatic Status").
+    pub(crate) fn show_relations(&mut self, index: usize) {
         let me = self.empires[index].number;
         self.console.newline();
         self.console.title(&t!("relations-title"));

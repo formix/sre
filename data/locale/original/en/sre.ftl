@@ -654,3 +654,86 @@ gassed-sabotaged = { $empire } attempted to use chemical weapons on you; your co
 psionic-sure = Are you sure you wish to attack with the psionic weapon
 psionic-done = You brought { $empire } down to UNDER COUP.
 psionic-by = A psionic weapon from { $empire } devastated your population.
+
+## covert operations
+
+covert-title = Covert Operations
+covert-spy = Send spy
+covert-insurgent-aid = Insurgent aid
+covert-set-up = Set up
+covert-dissension = Support dissension
+covert-demoralize = Demoralize troops
+covert-bombing = Bombing operations
+covert-infiltration = Infiltration
+covert-hostages = Take hostages
+covert-bribe = Bribe spy
+# (new)
+covert-quit = Quit
+covert-you-have =
+    You have { $money } credits and { $agents ->
+        [one] { $agents } covert agent
+       *[other] { $agents } covert agents
+    }.
+    What would you like to do?
+# (new)
+covert-which = Which one?
+# (new)
+covert-whom = Which empire?
+covert-set-up-attacker = Choose an 'attacker' empire:
+covert-set-up-defender = Choose a 'defender' empire:
+covert-no-sense = That makes no sense.
+# (new) Until the messages and the double agents are in the remake.
+covert-not-yet = This operation is not in this version of the game yet.
+covert-cannot-afford = You cannot afford that.
+# (new)
+covert-no-agents = You have no covert agents.
+covert-already = But you have already performed covert ops with that empire!  Limit one empire per turn.
+covert-chance = Chance of success:  { $chance }.
+covert-continue = Do you want to continue
+chance-nonexistent = NONEXISTENT
+chance-very-slim = VERY SLIM
+chance-slim = SLIM
+chance-unfavorable = UNFAVORABLE
+chance-fair = FAIR
+chance-favorable = FAVORABLE
+chance-good = GOOD
+chance-fairly-good = FAIRLY GOOD
+chance-almost-certain = ALMOST CERTAIN
+covert-executed = Your covert agent was caught and was publicly executed!
+covert-spy-success =
+    Your spy was successful.
+    Spy results are...
+covert-already-top = That empire already is { $state }.
+covert-insurgency-raised = Your spy was successful in raising { $empire }'s insurgency to { $state }.
+covert-bombed-all = You successfully destroyed all of the enemy's food supplies.
+covert-bombed-some = You destroyed some of the enemy's food supplies.
+covert-blew-up = Your covert agent accidentally blew themself up.
+covert-electrocuted = Your covert agent was unsuccessful, and was electrocuted.
+infiltration-title = Infiltration Ops
+infiltration-intercept = Intercept Messages
+infiltration-status = Diplomatic Status
+covert-sent-set-up = You have sent an agent to set up { $framed } and { $empire }.
+covert-sent-dissension = You have sent a covert agent to { $empire } to support dissension.
+covert-sent-demoralize = You have sent a covert agent to { $empire } to demoralize troops.
+covert-sent-hostages = You have sent a covert agent to { $empire } to take hostages.
+caught-spying = A covert agent from { $empire } was caught spying on your empire and was terminated!
+caught-insurgents = A covert agent from { $empire } was caught trying to aid insurgents and was executed!
+caught-bombing = A covert agent from { $empire } was caught trying to destroy your food supplies and was executed!
+caught-relations = A covert agent from { $empire } was caught trying to discover relations of your empire and was killed!
+caught-dissension = A covert agent from { $empire } was caught trying to support dissension and was executed!
+caught-demoralize = A covert agent from { $empire } was caught trying to demoralize troops and was executed!
+caught-hostages = A covert agent from { $empire } was caught trying to take hostages and was executed!
+caught-set-up = A covert agent from { $empire } was caught trying to make you think { $framed } attacked you.
+bombed-food = A bomb blew up food supplies!
+mission-dissension = { $soldiers } soldiers dissented from your army due to propaganda.
+mission-demoralized = Mysterious shipments of alcohol demoralized your troops.
+mission-ransom = Terrorists took hostages and you had to pay { $credits } credits as ransom.
+mission-set-up = { $empire } attacked you.
+result-dissension = You successfully supported dissension of { $soldiers } soldiers of the army of { $empire }.
+result-dissension-failed = You failed to cause dissension in { $empire }.
+result-demoralize = You succeeded in demoralizing troops of { $empire }.
+result-demoralize-failed = You failed to demoralize troops in { $empire }.
+result-hostages = Your covert agent succeeded in taking { $credits } credits from { $empire } as ransom for hostages.
+result-hostages-failed = You failed to take hostages in { $empire }.
+result-set-up = Your covert agent was successful in setting up { $framed } and { $empire }.
+result-set-up-failed = Your covert agent was caught setting up { $empire }, and was executed.

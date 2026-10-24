@@ -1,0 +1,377 @@
+//! Covert operations, turn step 14 (`409b:0a6d`; `docs/game/attacks.md`),
+//! and the missions that arrive at the target's turn (`4c47:32f1`).
+
+use sre_core::covert::{self, Bombing, Chance, InsurgentAid, Mission, Operation, Outcome, Refusal};
+use sre_core::notice::{Notice, NoticeKind};
+use sre_core::pair_mut;
+use sre_ui::format::color;
+use sre_ui::i18n::name;
+use sre_ui::{Term, t};
+
+use crate::error::Result;
+use crate::screens;
+use crate::session::Session;
+
+fn menu_entry(key: char, label: &str) -> String {
+    format!(
+        "{}[{key}] {}{label}{}",
+        color::MENU_KEY,
+        color::MENU_ITEM,
+        color::NORMAL
+    )
+}
+
+fn operation_name(op: Operation) -> String {
+    match op {
+        Operation::Spy => t!("covert-spy"),
+        Operation::InsurgentAid => t!("covert-insurgent-aid"),
+        Operation::SetUp => t!("covert-set-up"),
+        Operation::Dissension => t!("covert-dissension"),
+        Operation::Demoralize => t!("covert-demoralize"),
+        Operation::Bombing => t!("covert-bombing"),
+        Operation::Infiltration => t!("covert-infiltration"),
+        Operation::Hostages => t!("covert-hostages"),
+        Operation::Bribe => t!("covert-bribe"),
+    }
+}
+
+fn chance_word(chance: Chance) -> String {
+    match chance {
+        Chance::Nonexistent => t!("chance-nonexistent"),
+        Chance::VerySlim => t!("chance-very-slim"),
+        Chance::Slim => t!("chance-slim"),
+        Chance::Unfavorable => t!("chance-unfavorable"),
+        Chance::Fair => t!("chance-fair"),
+        Chance::Favorable => t!("chance-favorable"),
+        Chance::Good => t!("chance-good"),
+        Chance::FairlyGood => t!("chance-fairly-good"),
+        Chance::AlmostCertain => t!("chance-almost-certain"),
+    }
+}
+
+/// The insurgency words of the status screen.
+fn violence_word(level: i16) -> String {
+    match level {
+        0 => t!("violence-0"),
+        1 => t!("violence-1"),
+        2 => t!("violence-2"),
+        3 => t!("violence-3"),
+        4 => t!("violence-4"),
+        5 => t!("violence-5"),
+        6 => t!("violence-6"),
+        _ => t!("violence-7"),
+    }
+}
+
+impl<T: Term> Session<'_, T> {
+    fn notify(&mut self, recipient: usize, kind: NoticeKind) {
+        self.notices.push(Notice {
+            recipient,
+            time: self.now,
+            kind,
+        });
+    }
+
+    /// Turn step 14: "Covert Operations", until the player quits.
+    pub(crate) fn covert_menu(&mut self) -> Result<()> {
+        loop {
+            let me = self.index();
+            let (money, agents) = (self.empires[me].money, self.empires[me].agents);
+            self.console.newline();
+            self.console.title(&t!("covert-title"));
+            for (i, op) in Operation::ALL.into_iter().enumerate() {
+                let key = char::from(b'1' + i as u8);
+                self.console.line(&menu_entry(key, &operation_name(op)));
+            }
+            self.console.line(&menu_entry('Q', &t!("covert-quit")));
+            let prompt = t!("covert-you-have", money = money, agents = agents);
+            let key = self.console.ask_choice(&prompt, "123456789Q", b'Q')?;
+            if key == b'Q' {
+                return Ok(());
+            }
+            let op = Operation::ALL[usize::from(key - b'1')];
+            if op == Operation::Bribe {
+                self.console.line(&t!("covert-not-yet"));
+                continue;
+            }
+            if op == Operation::Infiltration {
+                self.console.title(&t!("infiltration-title"));
+                self.console
+                    .line(&menu_entry('I', &t!("infiltration-intercept")));
+                self.console
+                    .line(&menu_entry('D', &t!("infiltration-status")));
+                let which = self.console.ask_choice(&t!("covert-which"), "IDQ", b'Q')?;
+                if which == b'I' {
+                    self.console.line(&t!("covert-not-yet"));
+                }
+                if which != b'D' {
+                    continue;
+                }
+            }
+            // A set-up names the "attacker" first, then the "defender" who
+            // will believe it was attacked (the target).
+            let framed = if op == Operation::SetUp {
+                let Some(framed) = self.choose_empire(&t!("covert-set-up-attacker"))? else {
+                    continue;
+                };
+                Some(framed)
+            } else {
+                None
+            };
+            let prompt = if op == Operation::SetUp {
+                t!("covert-set-up-defender")
+            } else {
+                t!("covert-whom")
+            };
+            let Some(target_slot) = self.choose_empire(&prompt)? else {
+                continue;
+            };
+            if framed == Some(target_slot) {
+                self.console.line(&t!("covert-no-sense"));
+                continue;
+            }
+            self.operation(op, target_slot, framed)?;
+        }
+    }
+
+    fn operation(
+        &mut self,
+        op: Operation,
+        target_slot: usize,
+        framed: Option<usize>,
+    ) -> Result<()> {
+        let me = self.index();
+        let target = self
+            .empires
+            .iter()
+            .position(|e| e.number == target_slot)
+            .expect("a target of the galaxy");
+        match covert::check(&self.empires[me], target_slot, op) {
+            Err(Refusal::CannotAfford) => {
+                self.console.line(&t!("covert-cannot-afford"));
+                return Ok(());
+            }
+            Err(Refusal::NoAgents) => {
+                self.console.line(&t!("covert-no-agents"));
+                return Ok(());
+            }
+            Err(Refusal::AlreadyThisTurn) => {
+                self.console.line(&t!("covert-already"));
+                return Ok(());
+            }
+            Ok(()) => {}
+        }
+        let chance = covert::chance(&self.empires[me], &self.empires[target]);
+        self.console
+            .line(&t!("covert-chance", chance = name(&chance_word(chance))));
+        if !self.console.ask_yes_no(&t!("covert-continue"), true)? {
+            return Ok(());
+        }
+        let my_slot = self.empires[me].number;
+        let target_name = name(&self.empires[target].name);
+        let caught = |op, framed| NoticeKind::CovertCaught {
+            by: my_slot,
+            operation: op,
+            framed,
+        };
+        {
+            let (mine, theirs) = pair_mut(&mut self.empires, me, target);
+            covert::pay(mine, theirs, op);
+        }
+        match op {
+            Operation::Spy => {
+                let (mine, theirs) = pair_mut(&mut self.empires, me, target);
+                if covert::spy(mine, theirs, &mut self.rng) {
+                    self.console.line(&t!("covert-spy-success"));
+                    let view = self.empires[target].clone();
+                    let turns = sre_core::turn::turns_left(&view);
+                    screens::status(&mut self.console, &view, turns);
+                } else {
+                    self.console.line(&t!("covert-executed"));
+                    self.notify(target_slot, caught(op, None));
+                }
+            }
+            Operation::InsurgentAid => {
+                let (mine, theirs) = pair_mut(&mut self.empires, me, target);
+                match covert::insurgent_aid(mine, theirs, &mut self.rng) {
+                    InsurgentAid::AlreadyTop => {
+                        let state = name(&violence_word(7));
+                        self.console.line(&t!("covert-already-top", state = state));
+                    }
+                    InsurgentAid::Raised(level) => {
+                        let state = name(&violence_word(level));
+                        self.console.line(&t!(
+                            "covert-insurgency-raised",
+                            empire = target_name,
+                            state = state
+                        ));
+                    }
+                    InsurgentAid::Caught => {
+                        self.console.line(&t!("covert-executed"));
+                        self.notify(target_slot, caught(op, None));
+                    }
+                }
+            }
+            Operation::Bombing => {
+                let (mine, theirs) = pair_mut(&mut self.empires, me, target);
+                match covert::bombing(mine, theirs, &mut self.rng) {
+                    Bombing::AllFood(megatons) => {
+                        self.console.line(&t!("covert-bombed-all"));
+                        self.notify(target_slot, NoticeKind::FoodBombed { megatons });
+                    }
+                    Bombing::HalfFood(megatons) => {
+                        self.console.line(&t!("covert-bombed-some"));
+                        self.notify(target_slot, NoticeKind::FoodBombed { megatons });
+                    }
+                    Bombing::Caught { blew_up } => {
+                        self.console.line(&if blew_up {
+                            t!("covert-blew-up")
+                        } else {
+                            t!("covert-electrocuted")
+                        });
+                        self.notify(target_slot, caught(op, None));
+                    }
+                }
+            }
+            Operation::Infiltration => {
+                let (mine, theirs) = pair_mut(&mut self.empires, me, target);
+                if covert::diplomatic_status(mine, theirs, &mut self.rng) {
+                    self.console.line(&t!("covert-spy-success"));
+                    self.show_relations(target);
+                } else {
+                    self.console.line(&t!("covert-executed"));
+                    self.notify(target_slot, caught(op, None));
+                }
+            }
+            Operation::SetUp
+            | Operation::Dissension
+            | Operation::Demoralize
+            | Operation::Hostages => {
+                let mission =
+                    covert::send(&mut self.empires, me, target, op, framed, &mut self.rng);
+                self.missions.push(mission);
+                self.console.line(&match op {
+                    Operation::SetUp => {
+                        let framed_name = self.empire_name(framed.unwrap_or(target_slot));
+                        t!(
+                            "covert-sent-set-up",
+                            empire = target_name,
+                            framed = framed_name
+                        )
+                    }
+                    Operation::Dissension => t!("covert-sent-dissension", empire = target_name),
+                    Operation::Demoralize => t!("covert-sent-demoralize", empire = target_name),
+                    _ => t!("covert-sent-hostages", empire = target_name),
+                });
+            }
+            Operation::Bribe => {}
+        }
+        self.save_all()
+    }
+
+    /// The missions sent against this empire act at the start of its turn
+    /// (step 5); their senders are told on their next turn.
+    pub(crate) fn missions_arrive(&mut self) -> Result<()> {
+        let me = self.index();
+        let my_slot = self.empires[me].number;
+        let (mine, others): (Vec<Mission>, Vec<Mission>) =
+            self.missions.drain(..).partition(|m| m.target == my_slot);
+        self.missions = others;
+        for mission in mine {
+            let outcome = covert::resolve(&mut self.empires, &mission, &mut self.rng);
+            let amount = match outcome {
+                Outcome::Dissension(soldiers) => {
+                    self.console
+                        .line(&t!("mission-dissension", soldiers = soldiers));
+                    soldiers
+                }
+                Outcome::Demoralized(points) => {
+                    self.console.line(&t!("mission-demoralized"));
+                    points.into()
+                }
+                Outcome::Ransom(credits) => {
+                    self.console.line(&t!("mission-ransom", credits = credits));
+                    credits
+                }
+                Outcome::SetUp => {
+                    let framed = self.empire_name(mission.framed.unwrap_or(mission.sender));
+                    self.console.line(&t!("mission-set-up", empire = framed));
+                    0
+                }
+                Outcome::Failed => {
+                    self.show_caught(mission.sender, mission.operation, mission.framed);
+                    0
+                }
+            };
+            self.notify(
+                mission.sender,
+                NoticeKind::MissionResult {
+                    target: my_slot,
+                    operation: mission.operation,
+                    framed: mission.framed,
+                    success: outcome != Outcome::Failed,
+                    amount,
+                },
+            );
+        }
+        Ok(())
+    }
+
+    /// "A covert agent from X was caught ..." for each operation.
+    fn show_caught(&mut self, by: usize, op: Operation, framed: Option<usize>) {
+        let who = self.empire_name(by);
+        self.console.line(&match op {
+            Operation::Spy => t!("caught-spying", empire = who),
+            Operation::InsurgentAid => t!("caught-insurgents", empire = who),
+            Operation::Bombing => t!("caught-bombing", empire = who),
+            Operation::Infiltration => t!("caught-relations", empire = who),
+            Operation::Dissension => t!("caught-dissension", empire = who),
+            Operation::Demoralize => t!("caught-demoralize", empire = who),
+            Operation::Hostages => t!("caught-hostages", empire = who),
+            Operation::SetUp => {
+                let framed = self.empire_name(framed.unwrap_or(by));
+                t!("caught-set-up", empire = who, framed = framed)
+            }
+            Operation::Bribe => t!("caught-spying", empire = who),
+        });
+    }
+
+    /// The covert notices of an empire's next turn.
+    pub(crate) fn show_covert_notice(&mut self, kind: &NoticeKind) {
+        match *kind {
+            NoticeKind::CovertCaught {
+                by,
+                operation,
+                framed,
+            } => self.show_caught(by, operation, framed),
+            NoticeKind::FoodBombed { .. } => self.console.line(&t!("bombed-food")),
+            NoticeKind::MissionResult {
+                target,
+                operation,
+                framed,
+                success,
+                amount,
+            } => {
+                let who = self.empire_name(target);
+                self.console.line(&match (operation, success) {
+                    (Operation::Dissension, true) => {
+                        t!("result-dissension", soldiers = amount, empire = who)
+                    }
+                    (Operation::Dissension, false) => t!("result-dissension-failed", empire = who),
+                    (Operation::Demoralize, true) => t!("result-demoralize", empire = who),
+                    (Operation::Demoralize, false) => t!("result-demoralize-failed", empire = who),
+                    (Operation::Hostages, true) => {
+                        t!("result-hostages", credits = amount, empire = who)
+                    }
+                    (Operation::Hostages, false) => t!("result-hostages-failed", empire = who),
+                    (_, true) => {
+                        let framed = self.empire_name(framed.unwrap_or(target));
+                        t!("result-set-up", empire = who, framed = framed)
+                    }
+                    (_, false) => t!("result-set-up-failed", empire = who),
+                });
+            }
+            _ => {}
+        }
+    }
+}

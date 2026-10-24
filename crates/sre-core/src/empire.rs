@@ -51,6 +51,9 @@ pub struct TurnState {
     // RE-CHECK(field): Empire +0x192, read as the planets bought this turn
     // (checked against Galaxy +0x38E) [orig 61a6:091b]
     pub planets_bought: i32,
+    /// The empires targeted by covert operations this turn, one bit per
+    /// slot ("Limit one empire per turn", `409b:033d`).
+    pub covert_targets: u32,
 }
 
 /// The last turn step completed (the original's `+0x1BA`). The game is

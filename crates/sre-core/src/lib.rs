@@ -14,6 +14,7 @@ pub mod bank;
 pub mod bonds;
 pub mod civil_war;
 pub mod coordinator;
+pub mod covert;
 pub mod diplomacy;
 pub mod empire;
 pub mod error;

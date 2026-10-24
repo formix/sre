@@ -516,3 +516,32 @@ the code is unclear (each tagged `RE-CHECK` in the source):
   weapons!". The attack limit (`Attacks.Maximum`) has its default, none;
   the attacks are counted and reset each day.
 
+### Covert operations in the remake
+
+`crates/sre-core/src/covert.rs`; the menu in `crates/sre/src/covert.rs`
+(turn step 14, every turn). Read from the code (`409b:0a6d..2849`
+disassembled with `tools/disasm.py`; Ghidra did not follow the menu's
+jump table) or chosen where it is unclear (`RE-CHECK` in the source):
+
+- **"Chance of success"** (`409b:0000`): the success test's two strengths
+  halved together until one is below 2; equal = FAIR; otherwise the
+  other's size picks UNFAVORABLE / SLIM / VERY SLIM / NONEXISTENT (below
+  4, 8, 16, above) or FAVORABLE / GOOD / FAIRLY GOOD / ALMOST CERTAIN.
+  An empire without agents still has a fifth of the other's strength.
+- **One operation per target empire per turn** ("Limit one empire per
+  turn"); every operation needs a covert agent and its cost.
+- **Insurgent aid** repeats the success test once per level the target's
+  insurgency already has (the loop at `409b:1061`), then raises it.
+- **Bombing:** 2 times in 3 all the target's food, otherwise half; the
+  target learns only "A bomb blew up food supplies!".
+- **Set-up** names an "attacker" and a "defender" (the target): it ends
+  their treaty and makes the defender believe it was attacked.
+- **Delayed operations** (set-up, dissension, demoralize, hostages): the
+  agent leaves at once and the success test is drawn then; the mission
+  acts at the start of the target's next turn (step 5), the agent comes
+  back on success (hostages included, assumed), and the sender is told on
+  its own next turn.
+- **Not yet:** Infiltration's "Intercept Messages" and "Bribe spy", which
+  need the messages and the double agents (turn step 17, "ALERT! Double
+  Agents"); the menu says they are not available yet.
+

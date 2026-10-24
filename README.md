@@ -45,10 +45,13 @@ Analysis done; the Rust remake is playable for the economy turn and the bank (`c
   and the bonds players offer. Empires sign, answer and break treaties,
   and trade soldiers, ships, agents, food and credits. They invade each
   other (allies send troops under defense pacts), ambush with guerillas,
-  and use nuclear, chemical and psionic weapons.
-  Not yet: covert operations, messages, random events, pirates (and so
-  the pirate raids and the weapons' supply) and the news. An
-  earlier, stopped C++ attempt is kept on the branch `wip/relations`.
+  and use nuclear, chemical and psionic weapons, and send covert agents
+  to spy, stir up insurgents, bomb food, frame, spread dissension,
+  demoralize or take hostages.
+  Not yet: messages (and the covert operations that need them), random
+  events, pirates (and so the pirate raids and the weapons' supply) and
+  the news. An earlier, stopped C++ attempt is kept on the branch
+  `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code
 they carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.

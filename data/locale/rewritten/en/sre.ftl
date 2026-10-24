@@ -628,3 +628,79 @@ gassed-sabotaged = Your agents sabotaged { $empire }'s chemical weapon before it
 psionic-sure = Use the psionic bomb
 psionic-done = { $empire } falls into a coup.
 psionic-by = { $empire }'s psionic bomb threw your empire into a coup.
+
+## covert operations
+
+covert-title = Covert Operations
+covert-spy = Spy
+covert-insurgent-aid = Arm the insurgents
+covert-set-up = Frame an empire
+covert-dissension = Spread dissension
+covert-demoralize = Demoralize the troops
+covert-bombing = Bomb the food stores
+covert-infiltration = Infiltrate
+covert-hostages = Take hostages
+covert-bribe = Bribe a spy
+covert-quit = Back
+covert-you-have =
+    Treasury: { $money } credits; { $agents ->
+        [one] { $agents } covert agent
+       *[other] { $agents } covert agents
+    }.
+    Your choice?
+covert-which = Your choice?
+covert-whom = Which empire?
+covert-set-up-attacker = Who should seem to attack?
+covert-set-up-defender = And whom should they seem to attack?
+covert-no-sense = An empire cannot attack itself.
+covert-not-yet = This operation is not in this version of the game yet.
+covert-cannot-afford = You cannot pay for that.
+covert-no-agents = You have no covert agents.
+covert-already = You have already sent agents to that empire this turn.
+covert-chance = Odds: { $chance }.
+covert-continue = Go ahead
+chance-nonexistent = none
+chance-very-slim = very slim
+chance-slim = slim
+chance-unfavorable = poor
+chance-fair = even
+chance-favorable = fair
+chance-good = good
+chance-fairly-good = very good
+chance-almost-certain = almost certain
+covert-executed = Your agent was caught and executed.
+covert-spy-success = Your spy reports:
+covert-already-top = That empire is already { $state }.
+covert-insurgency-raised = The insurgents of { $empire } now stand at { $state }.
+covert-bombed-all = All their food went up in flames.
+covert-bombed-some = Part of their food went up in flames.
+covert-blew-up = Your agent died in the explosion.
+covert-electrocuted = Your agent was caught on the wires and died.
+infiltration-title = Infiltration
+infiltration-intercept = Read their messages
+infiltration-status = Learn their treaties
+covert-sent-set-up = An agent is on the way to make { $empire } believe { $framed } attacked.
+covert-sent-dissension = An agent is on the way to { $empire } to spread dissension.
+covert-sent-demoralize = An agent is on the way to { $empire } to demoralize the troops.
+covert-sent-hostages = An agent is on the way to { $empire } to take hostages.
+caught-spying = A spy from { $empire } was caught and executed.
+caught-insurgents = An agent from { $empire } arming your insurgents was caught and executed.
+caught-bombing = An agent from { $empire } was caught before bombing your food stores.
+caught-relations = An agent from { $empire } was caught prying into your treaties.
+caught-dissension = An agent from { $empire } spreading dissension was caught and executed.
+caught-demoralize = An agent from { $empire } was caught tampering with your troops.
+caught-hostages = An agent from { $empire } was caught before taking hostages.
+caught-set-up = An agent from { $empire } was caught faking an attack by { $framed }.
+bombed-food = A bomb destroyed food stores!
+mission-dissension = Propaganda turned { $soldiers } soldiers against you.
+mission-demoralized = Strange shipments of alcohol have demoralized your troops.
+mission-ransom = Terrorists took hostages: you paid { $credits } credits of ransom.
+mission-set-up = { $empire } attacked you!
+result-dissension = Your agent turned { $soldiers } soldiers of { $empire } against their rulers.
+result-dissension-failed = Your agent could not spread dissension in { $empire }.
+result-demoralize = Your agent demoralized the troops of { $empire }.
+result-demoralize-failed = Your agent could not demoralize the troops of { $empire }.
+result-hostages = Your agent took { $credits } credits of ransom from { $empire }.
+result-hostages-failed = Your agent could not take hostages in { $empire }.
+result-set-up = Your agent made { $empire } believe { $framed } attacked.
+result-set-up-failed = Your agent was caught framing { $empire } and executed.

@@ -45,6 +45,26 @@ pub enum NoticeKind {
     },
     /// "A psionic weapon from X devastated your population."
     Psionic { by: usize },
+    /// A covert agent of `by` was caught in this empire ("A covert agent
+    /// from X was caught spying on your empire and was terminated!"); for a
+    /// set-up, `framed` is the empire it tried to blame.
+    CovertCaught {
+        by: usize,
+        operation: crate::covert::Operation,
+        framed: Option<usize>,
+    },
+    /// "A bomb blew up food supplies!" (anonymous)
+    FoodBombed { megatons: i32 },
+    /// The outcome of a mission this empire sent, resolved at the target's
+    /// turn.
+    MissionResult {
+        target: usize,
+        operation: crate::covert::Operation,
+        framed: Option<usize>,
+        success: bool,
+        /// Soldiers dissented, effectiveness lost or ransom taken.
+        amount: i32,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

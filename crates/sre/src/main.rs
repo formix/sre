@@ -3,6 +3,7 @@
 mod attacks;
 mod bank;
 mod cli;
+mod covert;
 mod diplomacy;
 mod error;
 mod lock;

@@ -9,6 +9,7 @@ use std::path::Path;
 use rusqlite::{Connection, OpenFlags, Row, Transaction, params};
 use sre_core::MAX_EMPIRES;
 use sre_core::bonds::{Bond, Issuer};
+use sre_core::covert::{Mission, Operation};
 use sre_core::empire::{BondOffer, Empire, SupplyAllocation, TurnState, TurnStep};
 use sre_core::galaxy::{Galaxy, GalaxySettings};
 use sre_core::notice::{Notice, NoticeKind};
@@ -20,10 +21,10 @@ use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use crate::error::{Result, StoreError};
 
 /// The schema version this program writes (`PRAGMA user_version`).
-pub const SCHEMA_VERSION: i64 = 5;
+pub const SCHEMA_VERSION: i64 = 6;
 
 /// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
-const MIGRATIONS: [&str; 5] = [
+const MIGRATIONS: [&str; 6] = [
     r#"
 CREATE TABLE galaxy (
     id                   INTEGER PRIMARY KEY CHECK (id = 1),
@@ -213,6 +214,19 @@ ALTER TABLE notice_v5 RENAME TO notice;
 ALTER TABLE empire ADD COLUMN weapons INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE empire ADD COLUMN attacks INTEGER NOT NULL DEFAULT 0;
 "#,
+    // Version 6: covert operations. Missions wait for the target's turn
+    // (operation: sre_core::covert::Operation::code).
+    r#"
+CREATE TABLE mission (
+    id        INTEGER PRIMARY KEY,
+    sender    INTEGER NOT NULL CHECK (sender BETWEEN 0 AND 24),
+    target    INTEGER NOT NULL CHECK (target BETWEEN 0 AND 24),
+    operation INTEGER NOT NULL,
+    framed    INTEGER CHECK (framed BETWEEN 0 AND 24),
+    success   INTEGER NOT NULL
+);
+ALTER TABLE empire ADD COLUMN covert_targets INTEGER NOT NULL DEFAULT 0;
+"#,
 ];
 
 /// What belongs to the galaxy rather than one empire, saved as a whole.
@@ -221,6 +235,7 @@ pub struct Shared<'a> {
     pub bonds: &'a [Bond],
     pub notices: &'a [Notice],
     pub deals: &'a [Deal],
+    pub missions: &'a [Mission],
 }
 
 /// Everything a galaxy database holds.
@@ -232,6 +247,7 @@ pub struct GalaxyState {
     pub bonds: Vec<Bond>,
     pub notices: Vec<Notice>,
     pub deals: Vec<Deal>,
+    pub missions: Vec<Mission>,
     pub rng: RngState,
 }
 
@@ -323,12 +339,14 @@ impl GalaxyDb {
         let bonds = self.load_bonds()?;
         let notices = self.load_notices()?;
         let deals = self.load_deals()?;
+        let missions = self.load_missions()?;
         Ok(GalaxyState {
             galaxy,
             empires,
             bonds,
             notices,
             deals,
+            missions,
             rng,
         })
     }
@@ -363,6 +381,7 @@ impl GalaxyDb {
             save_bonds(&tx, shared.bonds)?;
             save_notices(&tx, shared.notices)?;
             save_deals(&tx, shared.deals)?;
+            save_missions(&tx, shared.missions)?;
         }
         tx.commit()?;
         Ok(())
@@ -428,6 +447,30 @@ impl GalaxyDb {
         Ok(bonds)
     }
 
+    fn load_missions(&self) -> Result<Vec<Mission>> {
+        let mut statement = self.conn.prepare(
+            "SELECT sender, target, operation, framed, success FROM mission ORDER BY id",
+        )?;
+        let mut rows = statement.query([])?;
+        let mut missions = Vec::new();
+        while let Some(row) = rows.next()? {
+            let code = narrow::<u8>(row, 2, "mission", "operation")?;
+            let framed: Option<i64> = row.get(3)?;
+            missions.push(Mission {
+                sender: narrow::<u8>(row, 0, "mission", "sender")? as usize,
+                target: narrow::<u8>(row, 1, "mission", "target")? as usize,
+                operation: Operation::from_code(code).ok_or(bad(
+                    "mission",
+                    "operation",
+                    code.into(),
+                ))?,
+                framed: framed.map(|f| f as usize),
+                success: row.get::<_, i64>(4)? != 0,
+            });
+        }
+        Ok(missions)
+    }
+
     fn load_deals(&self) -> Result<Vec<Deal>> {
         let mut statement = self.conn.prepare("SELECT * FROM deal ORDER BY id")?;
         let mut rows = statement.query([])?;
@@ -484,6 +527,14 @@ impl GalaxyDb {
                 .transpose()?;
             let v = |i: usize| -> Result<i32> { narrow(row, 4 + i, "notice", "value") };
             let from = || sender.ok_or(bad("notice", "sender", -1));
+            let operation = |code: i32| {
+                u8::try_from(code)
+                    .ok()
+                    .and_then(Operation::from_code)
+                    .ok_or(bad("notice", "operation", code.into()))
+            };
+            // -1 = none.
+            let slot = |value: i32| usize::try_from(value).ok();
             let kind = match kind {
                 0 => NoticeKind::BondPayoff {
                     credits: v(0)?,
@@ -519,6 +570,19 @@ impl GalaxyDb {
                     sabotaged: v(1)? != 0,
                 },
                 6 => NoticeKind::Psionic { by: from()? },
+                7 => NoticeKind::CovertCaught {
+                    by: from()?,
+                    operation: operation(v(0)?)?,
+                    framed: slot(v(1)?),
+                },
+                8 => NoticeKind::FoodBombed { megatons: v(0)? },
+                9 => NoticeKind::MissionResult {
+                    target: from()?,
+                    operation: operation(v(0)?)?,
+                    amount: v(1)?,
+                    success: v(2)? != 0,
+                    framed: slot(v(3)?),
+                },
                 _ => return Err(bad("notice", "kind", kind.into())),
             };
             notices.push(Notice {
@@ -632,6 +696,24 @@ fn save_bonds(tx: &Transaction, bonds: &[Bond]) -> Result<()> {
     Ok(())
 }
 
+fn save_missions(tx: &Transaction, missions: &[Mission]) -> Result<()> {
+    tx.execute("DELETE FROM mission", [])?;
+    for m in missions {
+        tx.execute(
+            "INSERT INTO mission (sender, target, operation, framed, success)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
+            params![
+                m.sender as i64,
+                m.target as i64,
+                m.operation.code(),
+                m.framed.map(|f| f as i64),
+                m.success
+            ],
+        )?;
+    }
+    Ok(())
+}
+
 fn save_deals(tx: &Transaction, deals: &[Deal]) -> Result<()> {
     tx.execute("DELETE FROM deal", [])?;
     for deal in deals {
@@ -679,6 +761,8 @@ fn save_deals(tx: &Transaction, deals: &[Deal]) -> Result<()> {
 
 fn save_notices(tx: &Transaction, notices: &[Notice]) -> Result<()> {
     tx.execute("DELETE FROM notice", [])?;
+    // -1 = none.
+    let slot = |s: Option<usize>| s.map_or(-1, |s| s as i32);
     for notice in notices {
         // kind, sender, values
         let (kind, sender, v): (i64, Option<usize>, [i32; 7]) = match notice.kind {
@@ -726,6 +810,35 @@ fn save_notices(tx: &Transaction, notices: &[Notice]) -> Result<()> {
                 sabotaged,
             } => (5, Some(by), [killed, sabotaged.into(), 0, 0, 0, 0, 0]),
             NoticeKind::Psionic { by } => (6, Some(by), [0; 7]),
+            NoticeKind::CovertCaught {
+                by,
+                operation,
+                framed,
+            } => (
+                7,
+                Some(by),
+                [operation.code().into(), slot(framed), 0, 0, 0, 0, 0],
+            ),
+            NoticeKind::FoodBombed { megatons } => (8, None, [megatons, 0, 0, 0, 0, 0, 0]),
+            NoticeKind::MissionResult {
+                target,
+                operation,
+                framed,
+                success,
+                amount,
+            } => (
+                9,
+                Some(target),
+                [
+                    operation.code().into(),
+                    amount,
+                    success.into(),
+                    slot(framed),
+                    0,
+                    0,
+                    0,
+                ],
+            ),
         };
         tx.execute(
             "INSERT INTO notice (recipient, time, kind, sender, v0, v1, v2, v3, v4, v5, v6)
@@ -883,7 +996,7 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
 }
 
 /// The empire columns after `slot`, in table order.
-const EMPIRE_COLUMNS: [&str; 59] = [
+const EMPIRE_COLUMNS: [&str; 60] = [
     "name",
     "owner",
     "created",
@@ -943,11 +1056,12 @@ const EMPIRE_COLUMNS: [&str; 59] = [
     "lottery_tickets",
     "weapons",
     "attacks",
+    "covert_targets",
 ];
 
 fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
     let t = &e.turn_state;
-    let values: [&dyn rusqlite::ToSql; 59] = [
+    let values: [&dyn rusqlite::ToSql; 60] = [
         &e.name,
         &e.owner,
         &e.created,
@@ -1007,6 +1121,7 @@ fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
         &e.lottery_tickets,
         &e.weapons,
         &e.attacks,
+        &t.covert_targets,
     ];
     let slot = e.number as i64;
     let mut sql = String::from("INSERT INTO empire (slot");
@@ -1134,6 +1249,7 @@ fn read_empire(row: &Row) -> Result<Empire> {
         civil_war_plan: [0; PlanetType::COUNT],
         insurgent_strength: n("insurgent_strength")?,
         planets_bought: n("planets_bought")?,
+        covert_targets: narrow_by_name(row, "empire", "covert_targets")?,
     };
     empire.tournament_points = n("tournament_points")?;
     empire.lottery_tickets = n("lottery_tickets")?;
@@ -1227,6 +1343,7 @@ mod tests {
             civil_war_plan: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
             insurgent_strength: 15,
             planets_bought: 57,
+            covert_targets: 0b1010,
         };
         e.planets[PlanetType::Ore].count = 29;
         e.planets[PlanetType::Ore].current_production = 2455;
@@ -1325,6 +1442,24 @@ mod tests {
                 sabotaged: true,
             }),
             notice(NoticeKind::Psionic { by: 2 }),
+            notice(NoticeKind::CovertCaught {
+                by: 2,
+                operation: Operation::SetUp,
+                framed: Some(4),
+            }),
+            notice(NoticeKind::CovertCaught {
+                by: 2,
+                operation: Operation::Spy,
+                framed: None,
+            }),
+            notice(NoticeKind::FoodBombed { megatons: 300 }),
+            notice(NoticeKind::MissionResult {
+                target: 3,
+                operation: Operation::Hostages,
+                framed: None,
+                success: true,
+                amount: 120_000,
+            }),
         ];
         let deals = vec![Deal {
             sender: 2,
@@ -1342,6 +1477,13 @@ mod tests {
             },
             days_left: 2,
         }];
+        let missions = vec![Mission {
+            operation: Operation::SetUp,
+            sender: 2,
+            target: 7,
+            framed: Some(3),
+            success: true,
+        }];
         let (a, b) = (busy_empire(2), busy_empire(7));
         db.save_with(
             &galaxy(),
@@ -1350,6 +1492,7 @@ mod tests {
                 bonds: &bonds,
                 notices: &notices,
                 deals: &deals,
+                missions: &missions,
             }),
             RngState::default(),
         )
@@ -1360,6 +1503,7 @@ mod tests {
         assert_eq!(state.bonds, bonds);
         assert_eq!(state.notices, notices);
         assert_eq!(state.deals, deals);
+        assert_eq!(state.missions, missions);
         // Saving a shorter list replaces them; an erased empire loses its
         // notices.
         db.save_with(
@@ -1369,6 +1513,7 @@ mod tests {
                 bonds: &bonds[..1],
                 notices: &notices,
                 deals: &[],
+                missions: &[],
             }),
             RngState::default(),
         )
@@ -1511,7 +1656,7 @@ mod tests {
             .unwrap();
         assert!(matches!(
             GalaxyDb::open(&path),
-            Err(StoreError::SchemaTooNew { found: 6, .. })
+            Err(StoreError::SchemaTooNew { found: 7, .. })
         ));
     }
 

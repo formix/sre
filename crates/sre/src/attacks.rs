@@ -525,7 +525,10 @@ impl<T: Term> Session<'_, T> {
                 }
             }
             NoticeKind::Psionic { by } => t!("psionic-by", empire = self.empire_name(by)),
-            NoticeKind::BondPayoff { .. } => return,
+            _ => {
+                self.show_covert_notice(kind);
+                return;
+            }
         };
         self.console.line(&line);
     }
