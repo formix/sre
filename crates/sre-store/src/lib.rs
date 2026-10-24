@@ -7,7 +7,7 @@ pub mod error;
 pub mod lock;
 pub mod paths;
 
-pub use db::{GalaxyDb, GalaxyState};
+pub use db::{GalaxyDb, GalaxyState, Shared};
 pub use error::StoreError;
 pub use lock::{GalaxyLock, Holder};
 pub use paths::DataDir;

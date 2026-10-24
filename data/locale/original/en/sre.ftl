@@ -454,3 +454,121 @@ lottery-have = You currently have { $tickets } tickets.
 lottery-jackpot = The jackpot is currently { $credits } credits.
 lottery-how-many = At { $price } credits each, how many tickets would you like to buy?  [MAX={ $max }]
 lottery-bought = You have bought { $tickets } tickets for tomorrow's lottery.
+
+## treaties
+
+treaty-none = No Relations
+treaty-neutrality = Neutrality/Peace Treaty
+treaty-free-trade = Free Trade Agreement
+treaty-minor-alliance = Minor Alliance Pact
+treaty-armed-defense = Armed Defense Pact
+treaty-cruiser-protection = Cruiser Protection Plan
+treaty-total-defense = Total Defense Pact
+treaty-custom = Custom Treaty
+treaty-with-percent = { $treaty } ({ $soldiers }%/{ $cruisers }%)
+
+## diplomacy
+
+menu-diplomacy = [9] Diplomacy
+diplomacy-title = Diplomacy
+diplomacy-view = View Relations
+diplomacy-propose = Propose Other Treaty
+diplomacy-break = Break Treaty
+# (new)
+diplomacy-quit = Quit
+diplomacy-which = What would you like to do?
+# (new) Choosing an empire.
+diplomacy-to-whom = Which empire?
+# (new)
+choose-empire-none = There is no other empire in this galaxy.
+# (new)
+diplomacy-which-treaty = Which treaty?
+diplomacy-you-weapons-master = You cannot get a defense treaty while you are the Weapons Master!
+diplomacy-partner-weapons-master = { $empire } is the Weapons Master; you cannot get a defense treaty with today's Weapons Master.
+diplomacy-already-proposed = You have already proposed a { $treaty } for { $days } turns to { $empire }!
+diplomacy-break-sent = You have sent word that you would like to break a treaty!
+diplomacy-already-have = You already have a { $treaty } for { $days } turns with { $empire }!
+diplomacy-replace = Replace previous actions
+diplomacy-days = How many days?  [MAX={ $max }]
+diplomacy-custom-help =
+    In a Custom Treaty, you may set the percentage of soldiers and
+    heavy cruisers that are sent in the event of your treaty partner
+    being attacked.  The total percentage of cruisers and soldiers can be up to 60%.
+diplomacy-custom-soldiers = Percentage of soldiers to send:
+diplomacy-custom-cruisers = Percentage of cruisers to send:
+diplomacy-provides = This treaty will provide { $soldiers }% soldier defense and { $cruisers }% cruiser defense.
+diplomacy-proposed = { $treaty }: proposed for { $days } days.
+diplomacy-cancel-proposal = You have proposed a { $treaty } to { $empire }.  Do you wish to cancel the proposal
+diplomacy-no-relations = You have no relations with { $empire }!
+diplomacy-already-broken = You have already sent word that you wish to break the treaty!
+diplomacy-break-word = You send word that you wish to break the treaty.
+relations-title = Relations with other empires
+relations-entry = { $empire }: { $treaty } for { $days } days.
+relations-proposed-to-you = Proposed
+relations-rejected = Rejected
+relations-accepted = Accepted
+relations-broken = Treaty Broken
+# (new) A proposal you sent, not answered yet.
+relations-proposed = (your proposal waits)
+# (new)
+relations-none = You have no relations with other empires.
+treaty-accepted-by = { $empire } accepts the { $treaty }.
+# The original names the treaty proposed; the remake no longer knows it.
+treaty-rejected-by = { $empire } rejects the treaty proposal.
+treaty-broken-by = { $empire } has dishonorably broken a treaty with you!
+treaty-proposal = { $empire } proposes a { $treaty } for { $days } days.
+treaty-involves = It involves { $soldiers }% soldier defense and { $cruisers }% cruiser defense.
+treaty-accept = Do you accept
+treaty-accepted = Treaty Accepted
+treaty-rejected = Treaty Rejected
+treaty-made-neutrality = Because you are the Weapons Master, the treaty has been changed to Neutrality.
+
+## trading
+
+unit-credit =
+    { $count ->
+        [one] credit
+       *[other] credits
+    }
+unit-food =
+    { $count ->
+        [one] megaton of food
+       *[other] megatons of food
+    }
+trade-item-soldiers = Soldiers
+trade-item-fighters = Fighters
+trade-item-generals = Generals
+trade-item-money = Money
+trade-item-food = Food
+trade-item-agents = Agents
+trade-item-cruisers = Cruisers
+trade-item-carriers = Carriers
+# (new)
+trade-nothing = nothing
+# (new) Asked at turn step 18.
+trade-ask = Would you like to send a trade deal
+# (new)
+trade-to-whom = To which empire?
+trade-your-offer = Your Offer
+trade-your-demands = Your Demands
+trade-offer-header = { "    " }Item                    Sending         Owned
+trade-demand-header = { "    " }Item                     Demand
+# (new) Enter ends the table.
+trade-which-item = Which item?  [Enter=done]
+trade-new-send = New amount of { $item } to send?  [MAX={ $max }]
+trade-new-demand = New amount of { $item } to demand?  [MAX={ $max }]
+trade-fleet-requires = Current fleet requires { $carriers } carriers.
+trade-more-carriers = This is { $carriers } more carriers than you have.
+trade-not-enough-carriers = You don't have enough carriers to send the fleet.
+trade-send = Send this trade deal
+trade-sent = Trading fleet sent.
+trade-received = { $empire } has sent a trading deal:
+trade-terms = In return for { $offer }, you must send back { $demand }.
+trade-in-protection = However, since you are in protection, you cannot trade with other empires.
+trade-cannot-pay = However, you can not meet the demands right now.
+trade-keep-or-reject = Do you wish to [K]eep for later or [R]eject?
+trade-no-relations = However, you no longer have any relations with that empire.
+trade-accept = Accept this deal?  [Y]es, [N]o, or [I]gnore for now:
+trade-accepted-by = { $empire } accepted your trade agreement.
+trade-rejected-by = { $empire } rejected your trade agreement.
+trade-returned = A trading fleet was not able to continue, and has returned.

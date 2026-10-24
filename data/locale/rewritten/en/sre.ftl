@@ -446,3 +446,109 @@ lottery-have = You hold { $tickets } tickets.
 lottery-jackpot = The jackpot stands at { $credits } credits.
 lottery-how-many = Tickets cost { $price } credits.  How many?  [MAX={ $max }]
 lottery-bought = { $tickets } tickets for tomorrow's draw.
+
+## treaties
+
+treaty-none = No Relations
+treaty-neutrality = Neutrality/Peace Treaty
+treaty-free-trade = Free Trade Agreement
+treaty-minor-alliance = Minor Alliance Pact
+treaty-armed-defense = Armed Defense Pact
+treaty-cruiser-protection = Cruiser Protection Plan
+treaty-total-defense = Total Defense Pact
+treaty-custom = Custom Treaty
+treaty-with-percent = { $treaty } ({ $soldiers }%/{ $cruisers }%)
+
+## diplomacy
+
+menu-diplomacy = [9] Diplomacy
+diplomacy-title = Diplomacy
+diplomacy-view = Your relations
+diplomacy-propose = Propose a treaty
+diplomacy-break = Break a treaty
+diplomacy-quit = Back
+diplomacy-which = Your choice?
+diplomacy-to-whom = Which empire?
+choose-empire-none = You are alone in this galaxy.
+diplomacy-which-treaty = Which treaty?
+diplomacy-you-weapons-master = As Weapons Master, you cannot sign defense treaties.
+diplomacy-partner-weapons-master = { $empire } is the Weapons Master and cannot sign defense treaties.
+diplomacy-already-proposed = A { $treaty } for { $days } days already waits for { $empire }'s answer.
+diplomacy-break-sent = Your word that the treaty is over is already on its way.
+diplomacy-already-have = You already have a { $treaty } for { $days } days with { $empire }.
+diplomacy-replace = Replace it
+diplomacy-days = For how many days?  [MAX={ $max }]
+diplomacy-custom-help =
+    A Custom Treaty sets the share of soldiers and heavy cruisers each side sends
+    when the other is attacked: 60% in all, at most.
+diplomacy-custom-soldiers = Share of soldiers, %:
+diplomacy-custom-cruisers = Share of cruisers, %:
+diplomacy-provides = Defense: { $soldiers }% of the soldiers, { $cruisers }% of the cruisers.
+diplomacy-proposed = { $treaty } proposed for { $days } days.
+diplomacy-cancel-proposal = Your { $treaty } still waits for { $empire }'s answer.  Withdraw it
+diplomacy-no-relations = You have no treaty with { $empire }.
+diplomacy-already-broken = Your word that the treaty is over is already on its way.
+diplomacy-break-word = Word that the treaty is over is on its way.
+relations-title = Your relations
+relations-entry = { $empire }: { $treaty }, { $days } days left.
+relations-proposed-to-you = (waits for your answer)
+relations-rejected = (refused)
+relations-accepted = (accepted)
+relations-broken = (broken)
+relations-proposed = (waits for their answer)
+relations-none = You have no relations with other empires.
+treaty-accepted-by = { $empire } signed the { $treaty }.
+treaty-rejected-by = { $empire } turned down your treaty.
+treaty-broken-by = { $empire } broke its treaty with you!
+treaty-proposal = { $empire } offers a { $treaty } for { $days } days.
+treaty-involves = Defense: { $soldiers }% of the soldiers, { $cruisers }% of the cruisers.
+treaty-accept = Sign it
+treaty-accepted = Signed.
+treaty-rejected = Refused.
+treaty-made-neutrality = As Weapons Master you can only sign it as a Neutrality treaty.
+
+## trading
+
+unit-credit =
+    { $count ->
+        [one] credit
+       *[other] credits
+    }
+unit-food =
+    { $count ->
+        [one] megaton of food
+       *[other] megatons of food
+    }
+trade-item-soldiers = Soldiers
+trade-item-fighters = Fighters
+trade-item-generals = Generals
+trade-item-money = Credits
+trade-item-food = Food
+trade-item-agents = Agents
+trade-item-cruisers = Heavy cruisers
+trade-item-carriers = Carriers
+trade-nothing = nothing
+trade-ask = Send a trade deal
+trade-to-whom = To which empire?
+trade-your-offer = What you send
+trade-your-demands = What you ask
+trade-offer-header = { "    " }Item                    Sending         Owned
+trade-demand-header = { "    " }Item                      Asked
+trade-which-item = Which item?  [Enter=done]
+trade-new-send = How many { $item } to send?  [MAX={ $max }]
+trade-new-demand = How many { $item } to ask?  [MAX={ $max }]
+trade-fleet-requires = The fleet needs { $carriers } carriers.
+trade-more-carriers = You are { $carriers } carriers short.
+trade-not-enough-carriers = Not enough carriers for this fleet.
+trade-send = Send the deal
+trade-sent = The trading fleet is on its way.
+trade-received = { $empire } offers a deal:
+trade-terms = They send { $offer } and ask { $demand }.
+trade-in-protection = You cannot trade while under protection; the deal goes back.
+trade-cannot-pay = You cannot pay what they ask yet.
+trade-keep-or-reject = [K]eep it for later or [R]efuse it?
+trade-no-relations = You no longer have a treaty with them; the deal goes back.
+trade-accept = [Y]es, [N]o or [I]gnore for now?
+trade-accepted-by = { $empire } took your deal.
+trade-rejected-by = { $empire } turned down your deal.
+trade-returned = A trading fleet came back undelivered.

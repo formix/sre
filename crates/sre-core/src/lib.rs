@@ -13,6 +13,7 @@ pub mod bank;
 pub mod bonds;
 pub mod civil_war;
 pub mod coordinator;
+pub mod diplomacy;
 pub mod empire;
 pub mod error;
 pub mod expenses;
@@ -28,6 +29,7 @@ pub mod population;
 pub mod production;
 pub mod rng;
 pub mod spending;
+pub mod trade;
 pub mod treaty;
 pub mod turn;
 
@@ -36,3 +38,15 @@ mod samples;
 
 /// Empire slots in a galaxy (the original's `EMPIRE.II` holds 25 records).
 pub const MAX_EMPIRES: usize = 25;
+
+/// Two distinct elements of a slice, mutably (two empires of a rule).
+pub fn pair_mut<T>(items: &mut [T], a: usize, b: usize) -> (&mut T, &mut T) {
+    assert_ne!(a, b, "two different elements");
+    if a < b {
+        let (left, right) = items.split_at_mut(b);
+        (&mut left[a], &mut right[0])
+    } else {
+        let (left, right) = items.split_at_mut(a);
+        (&mut right[0], &mut left[b])
+    }
+}

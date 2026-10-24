@@ -2,6 +2,7 @@
 
 mod bank;
 mod cli;
+mod diplomacy;
 mod error;
 mod lock;
 mod reset;
@@ -11,6 +12,7 @@ mod spending;
 mod system;
 #[cfg(test)]
 mod tests;
+mod trading;
 
 use std::process::ExitCode;
 

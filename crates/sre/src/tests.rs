@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 use sre_core::empire::TurnStep;
+use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use sre_store::{DataDir, GalaxyDb, GalaxyLock, GalaxyState};
 use sre_ui::Console;
 use sre_ui::terminal::ScriptedTerm;
@@ -247,7 +248,11 @@ fn edit(g: &Galaxy, change: impl FnOnce(&mut GalaxyState)) {
     db.save_with(
         &state.galaxy,
         &empires,
-        Some((&state.bonds, &state.notices)),
+        Some(sre_store::Shared {
+            bonds: &state.bonds,
+            notices: &state.notices,
+            deals: &state.deals,
+        }),
         state.rng,
     )
     .unwrap();
@@ -437,6 +442,136 @@ fn sre_maint_skips_a_galaxy_in_play() {
     let mut term = ScriptedTerm::new("");
     let result = crate::maint(&mut Console::new(&mut term), &g.dir, Some("Nowhere".into()));
     assert!(matches!(result, Err(AppError::Stopped)));
+}
+
+/// Two empires, Gregorious (alice, slot 0) and Second (bob, slot 1).
+fn two_players(seed: u64) -> Galaxy {
+    let g = galaxy(seed);
+    session(&g, "alice", START + 10, &format!("{CREATE}Q"))
+        .0
+        .unwrap();
+    session(&g, "bob", START + 20, "Second\n\nQ").0.unwrap();
+    g
+}
+
+#[test]
+fn a_custom_treaty_proposed_accepted_and_broken() {
+    let g = two_players(31);
+    // Bob proposes a Custom Treaty to Gregorious: 14 days, 10 % / 10 %.
+    let (result, out) = session(&g, "bob", START + 30, "9PA7\n10\n10\nQQ");
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("This treaty will provide 10% soldier defense and 10% cruiser defense."));
+    assert!(
+        out.contains("Custom Treaty: proposed for 14 days."),
+        "{out}"
+    );
+    let s = state(&g);
+    assert_eq!(s.empires[0].treaties[1].pending, PendingAction::Proposed);
+    assert_eq!(s.empires[1].treaties[0].kind, TreatyKind::NoRelations);
+
+    // Gregorious accepts.
+    let (result, out) = session(&g, "alice", START + 40, "9\nQQ");
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("Second proposes a Custom Treaty for 14 days."),
+        "{out}"
+    );
+    assert!(out.contains("It involves 10% soldier defense and 10% cruiser defense."));
+    assert!(out.contains("Treaty Accepted"), "{out}");
+
+    // Bob hears of it (issue #5's message), then breaks the treaty.
+    let (result, out) = session(&g, "bob", START + 50, "9BAQQ");
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("Gregorious accepts the Custom Treaty (10%/10%)."),
+        "{out}"
+    );
+    assert!(
+        out.contains("You send word that you wish to break the treaty."),
+        "{out}"
+    );
+    let s = state(&g);
+    assert_eq!(s.empires[1].treaties[0].kind, TreatyKind::Custom);
+    assert_eq!(s.empires[0].treaties[1].pending, PendingAction::Broken);
+
+    // Gregorious learns it; both entries are cleared (issue #6).
+    let (result, out) = session(&g, "alice", START + 60, "9VQQ");
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("Second has dishonorably broken a treaty with you!"),
+        "{out}"
+    );
+    assert!(
+        out.contains("You have no relations with other empires."),
+        "{out}"
+    );
+    let s = state(&g);
+    assert_eq!(s.empires[0].treaties[1], Treaty::default());
+    assert_eq!(s.empires[1].treaties[0], Treaty::default());
+}
+
+#[test]
+fn a_trade_deal_sent_accepted_and_paid() {
+    let g = two_players(32);
+    // Out of protection, with a treaty, and Second with soldiers to sell.
+    edit(&g, |s| {
+        let trade = Treaty {
+            days_left: 10,
+            kind: TreatyKind::FreeTrade,
+            ..Treaty::default()
+        };
+        s.empires[0].treaties[1] = trade;
+        s.empires[1].treaties[0] = trade;
+        for e in &mut s.empires {
+            e.turn = 1;
+            e.next_allowance = 99;
+        }
+        s.empires[1].soldiers = 500;
+        s.empires[1].carriers = 2;
+    });
+    // Second: a turn, then at step 18 sends 100 soldiers for 5000 credits.
+    // (Second has an army to feed: one more Enter.)
+    let keys = "4\n\nB\nC\n\nQQ".to_string() + "yA1100\n\n45000\n\n\nn" + "nQ";
+    let (result, out) = session(&g, "bob", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Current fleet requires 1 carriers."), "{out}");
+    assert!(out.contains("Trading fleet sent."), "{out}");
+    let s = state(&g);
+    assert_eq!(s.deals.len(), 1);
+    let bob = s.empire_of("bob").unwrap();
+    assert_eq!(bob.goods_in_transit, 100);
+    let bob_soldiers = bob.soldiers;
+
+    // Gregorious accepts at the start of a turn.
+    let alice_before = s.empire_of("alice").unwrap().clone();
+    // Lottery, the deal, then a turn feeding the soldiers just received.
+    let keys = "4\nY\nB\nC\n\nQQ".to_string() + "n" + "nQ";
+    let (result, out) = session(&g, "alice", START + 40, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Second has sent a trading deal:"), "{out}");
+    assert!(
+        out.contains("In return for 100 soldiers, you must send back 5000 credits."),
+        "{out}"
+    );
+    let s = state(&g);
+    let alice = s.empire_of("alice").unwrap();
+    assert!(alice.soldiers >= alice_before.soldiers + 100);
+    assert_eq!(s.empire_of("bob").unwrap().goods_in_transit, 0);
+
+    // Second is paid on its next turn.
+    let money = s.empire_of("bob").unwrap().money;
+    let (result, out) = session(&g, "bob", START + 50, "4\nQ");
+    assert!(matches!(result, Err(AppError::Quit)), "{result:?}");
+    assert!(
+        out.contains("Gregorious accepted your trade agreement."),
+        "{out}"
+    );
+    let s = state(&g);
+    assert!(s.deals.is_empty());
+    let bob = s.empire_of("bob").unwrap();
+    assert!(bob.money >= money + 5_000, "{} {}", bob.money, money);
+    // Only the demanded credits came back; the soldiers stayed sold.
+    assert_eq!(bob.soldiers, bob_soldiers);
 }
 
 /// Message ids used as `t!("id"` in the program's sources.

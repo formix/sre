@@ -8,6 +8,7 @@ use crate::error::RuleError;
 use crate::galaxy::Galaxy;
 use crate::money::LIMIT;
 use crate::notice::{Notice, NoticeKind};
+use crate::pair_mut;
 use crate::planets::PlanetType;
 use crate::spending::{self, Item};
 
@@ -333,18 +334,6 @@ fn credit(holder: &mut Empire, amount: i32) -> (i32, i32) {
     let to_money = (amount - to_bank).min((LIMIT - holder.money).max(0));
     holder.money += to_money;
     (to_bank + to_money, amount - to_bank - to_money)
-}
-
-/// Two distinct elements of a slice, mutably.
-fn pair_mut<T>(items: &mut [T], a: usize, b: usize) -> (&mut T, &mut T) {
-    assert_ne!(a, b);
-    if a < b {
-        let (left, right) = items.split_at_mut(b);
-        (&mut left[a], &mut right[0])
-    } else {
-        let (left, right) = items.split_at_mut(a);
-        (&mut right[0], &mut left[b])
-    }
 }
 
 /// Turn step 5 (`4c47:32f1`): the holder's due bonds are paid. `holder` is

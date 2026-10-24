@@ -42,8 +42,9 @@ Analysis done; the Rust remake is playable for the economy turn and the bank (`c
   the Super Daily Lottery, chooses the day's Masters, moves the interest
   rate and backs the galaxy up (`sre maint` runs it from cron). The Solar
   Bank takes deposits and gives loans, and sells Galactic Treasury Bonds
-  and the bonds players offer.
-  Not yet: covert operations, trading and diplomacy, messages,
+  and the bonds players offer. Empires sign, answer and break treaties,
+  and trade soldiers, ships, agents, food and credits.
+  Not yet: covert operations, messages,
   attacks, random events, pirates and the news. An
   earlier, stopped C++ attempt is kept on the branch `wip/relations`.
 

@@ -157,3 +157,33 @@ Verified for an accepted deal (issue #7, `verification.md`): the carrier
 count, the offer leaving at once, the receiver's stocks and the credits
 reaching the sender on its next turn. `RE-CHECK(logic)`: rejected and
 expired deals are read from the code, not tested.
+
+# In the remake
+
+`crates/sre-core/src/diplomacy.rs` and `trade.rs`; screens in
+`crates/sre/src/diplomacy.rs` and `trading.rs`. Choices made where the
+code is unclear (each tagged `RE-CHECK` in the source):
+
+- **Where:** Diplomacy is key 9 of the Galaxy Menu, as in the original
+  (`62b0:0000`; also under protection). The treaty news (answers, breaks,
+  proposals to answer) comes there and at turn step 4; the trade deals at
+  turn step 4; sending a deal at turn step 18, out of protection, after
+  "Would you like to send a trade deal". Nothing of step 4 is saved
+  before production: a turn broken off there asks the same questions
+  again.
+- **Treaty names** carry their percentages when they have some ("Custom
+  Treaty (10%/10%)"); a Custom Treaty counts as a defense treaty for the
+  Weapons Master rule whatever its percentages.
+- **A rejection** is told as "X rejects the treaty proposal": the
+  proposal's kind is gone from both entries once the receiver's is
+  restored.
+- **The deal screens** (choosing the empire, the offer and demand tables
+  edited item by item, Enter when done) are the remake's; the texts are
+  the original's. "Attach a message" waits for the messages.
+- **Goods in transit:** at the acceptance the sender's value moves by
+  `value(demand) - value(offer)` (observed with a demand of credits only,
+  issue #7); the demanded goods count for the sender until they arrive.
+- **Expiry:** a deal unanswered for 4 days (resource `Trade.Expire`)
+  comes back with the offer ("A trading fleet was not able to continue").
+  An erased empire's deals are lost; deals sent to it come back.
+

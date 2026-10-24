@@ -14,15 +14,16 @@ use sre_core::galaxy::{Galaxy, GalaxySettings};
 use sre_core::notice::{Notice, NoticeKind};
 use sre_core::planets::PlanetType;
 use sre_core::rng::RngState;
+use sre_core::trade::{Deal, Goods, Status};
 use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 
 use crate::error::{Result, StoreError};
 
 /// The schema version this program writes (`PRAGMA user_version`).
-pub const SCHEMA_VERSION: i64 = 3;
+pub const SCHEMA_VERSION: i64 = 4;
 
 /// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
-const MIGRATIONS: [&str; 3] = [
+const MIGRATIONS: [&str; 4] = [
     r#"
 CREATE TABLE galaxy (
     id                   INTEGER PRIMARY KEY CHECK (id = 1),
@@ -165,7 +166,42 @@ ALTER TABLE galaxy ADD COLUMN psionic_price    INTEGER NOT NULL DEFAULT 10000000
 ALTER TABLE empire ADD COLUMN tournament_points INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE empire ADD COLUMN lottery_tickets   INTEGER NOT NULL DEFAULT 0;
 "#,
+    // Version 4: trade deals. status: 0 pending, 1 accepted, 2 rejected,
+    // 3 returned. Goods in the order of sre_core::trade::Goods.
+    r#"
+CREATE TABLE deal (
+    id                    INTEGER PRIMARY KEY,
+    sender                INTEGER NOT NULL CHECK (sender BETWEEN 0 AND 24),
+    receiver              INTEGER NOT NULL CHECK (receiver BETWEEN 0 AND 24),
+    status                INTEGER NOT NULL CHECK (status BETWEEN 0 AND 3),
+    days_left             INTEGER NOT NULL,
+    offer_soldiers        INTEGER NOT NULL,
+    offer_fighters        INTEGER NOT NULL,
+    offer_heavy_cruisers  INTEGER NOT NULL,
+    offer_generals        INTEGER NOT NULL,
+    offer_carriers        INTEGER NOT NULL,
+    offer_credits         INTEGER NOT NULL,
+    offer_food            INTEGER NOT NULL,
+    offer_agents          INTEGER NOT NULL,
+    demand_soldiers       INTEGER NOT NULL,
+    demand_fighters       INTEGER NOT NULL,
+    demand_heavy_cruisers INTEGER NOT NULL,
+    demand_generals       INTEGER NOT NULL,
+    demand_carriers       INTEGER NOT NULL,
+    demand_credits        INTEGER NOT NULL,
+    demand_food           INTEGER NOT NULL,
+    demand_agents         INTEGER NOT NULL
+);
+"#,
 ];
+
+/// What belongs to the galaxy rather than one empire, saved as a whole.
+#[derive(Debug, Clone, Copy)]
+pub struct Shared<'a> {
+    pub bonds: &'a [Bond],
+    pub notices: &'a [Notice],
+    pub deals: &'a [Deal],
+}
 
 /// Everything a galaxy database holds.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -175,6 +211,7 @@ pub struct GalaxyState {
     pub empires: Vec<Empire>,
     pub bonds: Vec<Bond>,
     pub notices: Vec<Notice>,
+    pub deals: Vec<Deal>,
     pub rng: RngState,
 }
 
@@ -265,11 +302,13 @@ impl GalaxyDb {
         }
         let bonds = self.load_bonds()?;
         let notices = self.load_notices()?;
+        let deals = self.load_deals()?;
         Ok(GalaxyState {
             galaxy,
             empires,
             bonds,
             notices,
+            deals,
             rng,
         })
     }
@@ -281,13 +320,13 @@ impl GalaxyDb {
         self.save_with(galaxy, empires, None, rng)
     }
 
-    /// The same, and with `Some((bonds, notices))` all the galaxy's bonds
-    /// and notices, replacing those saved.
+    /// The same, and with `Some(shared)` all the galaxy's bonds, notices
+    /// and deals, replacing those saved.
     pub fn save_with(
         &mut self,
         galaxy: &Galaxy,
         empires: &[&Empire],
-        bonds_and_notices: Option<(&[Bond], &[Notice])>,
+        shared: Option<Shared>,
         rng: RngState,
     ) -> Result<()> {
         let tx = self.conn.transaction()?;
@@ -300,9 +339,10 @@ impl GalaxyDb {
         for empire in empires {
             save_empire(&tx, empire)?;
         }
-        if let Some((bonds, notices)) = bonds_and_notices {
-            save_bonds(&tx, bonds)?;
-            save_notices(&tx, notices)?;
+        if let Some(shared) = shared {
+            save_bonds(&tx, shared.bonds)?;
+            save_notices(&tx, shared.notices)?;
+            save_deals(&tx, shared.deals)?;
         }
         tx.commit()?;
         Ok(())
@@ -366,6 +406,47 @@ impl GalaxyDb {
             });
         }
         Ok(bonds)
+    }
+
+    fn load_deals(&self) -> Result<Vec<Deal>> {
+        let mut statement = self.conn.prepare("SELECT * FROM deal ORDER BY id")?;
+        let mut rows = statement.query([])?;
+        let mut deals = Vec::new();
+        while let Some(row) = rows.next()? {
+            let goods = |side: &str| -> Result<Goods> {
+                let n = |item: &str| -> Result<i32> {
+                    let column = format!("{side}_{item}");
+                    let value: i64 = row.get(column.as_str())?;
+                    i32::try_from(value).map_err(|_| bad("deal", "goods", value))
+                };
+                Ok(Goods {
+                    soldiers: n("soldiers")?,
+                    fighters: n("fighters")?,
+                    heavy_cruisers: n("heavy_cruisers")?,
+                    generals: n("generals")?,
+                    carriers: n("carriers")?,
+                    credits: n("credits")?,
+                    food: n("food")?,
+                    agents: n("agents")?,
+                })
+            };
+            let status = narrow_by_name::<u8>(row, "deal", "status")?;
+            deals.push(Deal {
+                sender: narrow_by_name::<u8>(row, "deal", "sender")? as usize,
+                receiver: narrow_by_name::<u8>(row, "deal", "receiver")? as usize,
+                status: match status {
+                    0 => Status::Pending,
+                    1 => Status::Accepted,
+                    2 => Status::Rejected,
+                    3 => Status::Returned,
+                    _ => return Err(bad("deal", "status", status.into())),
+                },
+                offer: goods("offer")?,
+                demand: goods("demand")?,
+                days_left: narrow_by_name(row, "deal", "days_left")?,
+            });
+        }
+        Ok(deals)
     }
 
     fn load_notices(&self) -> Result<Vec<Notice>> {
@@ -488,6 +569,51 @@ fn save_bonds(tx: &Transaction, bonds: &[Bond]) -> Result<()> {
                 bond.payout,
                 bond.due_time,
                 bond.due_turn
+            ],
+        )?;
+    }
+    Ok(())
+}
+
+fn save_deals(tx: &Transaction, deals: &[Deal]) -> Result<()> {
+    tx.execute("DELETE FROM deal", [])?;
+    for deal in deals {
+        let status: i64 = match deal.status {
+            Status::Pending => 0,
+            Status::Accepted => 1,
+            Status::Rejected => 2,
+            Status::Returned => 3,
+        };
+        let (o, d) = (&deal.offer, &deal.demand);
+        tx.execute(
+            "INSERT INTO deal (sender, receiver, status, days_left,
+                 offer_soldiers, offer_fighters, offer_heavy_cruisers, offer_generals,
+                 offer_carriers, offer_credits, offer_food, offer_agents,
+                 demand_soldiers, demand_fighters, demand_heavy_cruisers, demand_generals,
+                 demand_carriers, demand_credits, demand_food, demand_agents)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16,
+                 ?17, ?18, ?19, ?20)",
+            params![
+                deal.sender as i64,
+                deal.receiver as i64,
+                status,
+                deal.days_left,
+                o.soldiers,
+                o.fighters,
+                o.heavy_cruisers,
+                o.generals,
+                o.carriers,
+                o.credits,
+                o.food,
+                o.agents,
+                d.soldiers,
+                d.fighters,
+                d.heavy_cruisers,
+                d.generals,
+                d.carriers,
+                d.credits,
+                d.food,
+                d.agents
             ],
         )?;
     }
@@ -1047,11 +1173,31 @@ mod tests {
                 assets_sold: true,
             },
         }];
+        let deals = vec![Deal {
+            sender: 2,
+            receiver: 7,
+            status: Status::Accepted,
+            offer: Goods {
+                soldiers: 400,
+                food: 2_000,
+                ..Goods::default()
+            },
+            demand: Goods {
+                credits: 20_000,
+                agents: 3,
+                ..Goods::default()
+            },
+            days_left: 2,
+        }];
         let (a, b) = (busy_empire(2), busy_empire(7));
         db.save_with(
             &galaxy(),
             &[&a, &b],
-            Some((&bonds, &notices)),
+            Some(Shared {
+                bonds: &bonds,
+                notices: &notices,
+                deals: &deals,
+            }),
             RngState::default(),
         )
         .unwrap();
@@ -1060,12 +1206,17 @@ mod tests {
         let state = db.load().unwrap();
         assert_eq!(state.bonds, bonds);
         assert_eq!(state.notices, notices);
+        assert_eq!(state.deals, deals);
         // Saving a shorter list replaces them; an erased empire loses its
         // notices.
         db.save_with(
             &galaxy(),
             &[],
-            Some((&bonds[..1], &notices)),
+            Some(Shared {
+                bonds: &bonds[..1],
+                notices: &notices,
+                deals: &[],
+            }),
             RngState::default(),
         )
         .unwrap();
@@ -1207,7 +1358,7 @@ mod tests {
             .unwrap();
         assert!(matches!(
             GalaxyDb::open(&path),
-            Err(StoreError::SchemaTooNew { found: 4, .. })
+            Err(StoreError::SchemaTooNew { found: 5, .. })
         ));
     }
 

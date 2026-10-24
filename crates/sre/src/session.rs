@@ -15,8 +15,9 @@ use sre_core::maintenance::{self, Erased, MaintenanceReport, RateChange};
 use sre_core::masters::Title;
 use sre_core::notice::{self, Notice};
 use sre_core::rng::Rng;
+use sre_core::trade::{self, Deal};
 use sre_core::turn;
-use sre_store::GalaxyDb;
+use sre_store::{GalaxyDb, Shared};
 use sre_ui::i18n::name;
 use sre_ui::{Console, Term, t};
 
@@ -38,6 +39,7 @@ pub struct Session<'a, T: Term> {
     pub(crate) rng: Rng,
     pub(crate) bonds: Vec<Bond>,
     pub(crate) notices: Vec<Notice>,
+    pub(crate) deals: Vec<Deal>,
     login: String,
     pub(crate) now: i64,
     allowance_checked: bool,
@@ -57,6 +59,7 @@ impl<'a, T: Term> Session<'a, T> {
             rng: Rng::from_state(state.rng),
             bonds: state.bonds,
             notices: state.notices,
+            deals: state.deals,
             login,
             now,
             allowance_checked: false,
@@ -77,7 +80,11 @@ impl<'a, T: Term> Session<'a, T> {
         self.db.save_with(
             &self.galaxy,
             &empires,
-            Some((&self.bonds, &self.notices)),
+            Some(Shared {
+                bonds: &self.bonds,
+                notices: &self.notices,
+                deals: &self.deals,
+            }),
             self.rng.state(),
         )?;
         Ok(())
@@ -89,7 +96,11 @@ impl<'a, T: Term> Session<'a, T> {
         self.db.save_with(
             &self.galaxy,
             &empires,
-            Some((&self.bonds, &self.notices)),
+            Some(Shared {
+                bonds: &self.bonds,
+                notices: &self.notices,
+                deals: &self.deals,
+            }),
             self.rng.state(),
         )?;
         Ok(())
@@ -136,15 +147,19 @@ impl<'a, T: Term> Session<'a, T> {
                 ),
             });
             bonds::forget_empire(empire.number, &mut self.bonds, &mut self.empires);
+            trade::forget_empire(empire.number, &mut self.deals);
             self.notices.retain(|n| n.recipient != empire.number);
             self.db.delete_empire(empire.number)?;
+        }
+        if report.daily {
+            trade::expire(&mut self.deals);
         }
         self.daily_news(&report);
         self.find_player();
         self.save_all()
     }
 
-    fn empire_name(&self, slot: usize) -> String {
+    pub(crate) fn empire_name(&self, slot: usize) -> String {
         self.empires
             .iter()
             .find(|e| e.number == slot)
@@ -318,17 +333,19 @@ impl<'a, T: Term> Session<'a, T> {
                 t!("menu-play"),
                 t!("menu-status"),
                 t!("menu-scores"),
+                t!("menu-diplomacy"),
                 t!("menu-quit"),
             ] {
                 self.console.line(&line);
             }
-            match self.console.ask_choice(&t!("menu-which"), "458Q", b'4')? {
+            match self.console.ask_choice(&t!("menu-which"), "4589Q", b'4')? {
                 b'4' => self.play()?,
                 b'5' => {
                     let empire = self.empire().clone();
                     screens::status(&mut self.console, &empire, turn::turns_left(&empire));
                 }
                 b'8' => screens::scores(&mut self.console, &self.empires),
+                b'9' => self.diplomacy()?,
                 _ => return Ok(()),
             }
         }
@@ -395,6 +412,10 @@ impl<'a, T: Term> Session<'a, T> {
         let empire = self.empires[index].clone();
         screens::status(&mut self.console, &empire, turn::turns_left(&empire) - 1);
         if !resumed {
+            // Step 4: treaty news and trade deals. Nothing is saved before
+            // production: a turn broken off here asks again.
+            self.treaty_news()?;
+            self.trade_news()?;
             turn::start(&mut self.empires[index], &self.galaxy);
             // Step 5: investments (the bonds due), then step 6: what
             // happened while the player was away.
@@ -436,6 +457,8 @@ impl<'a, T: Term> Session<'a, T> {
             // Step 15: the Solar Bank, then step 16: Government Spending.
             self.bank()?;
             self.government_spending()?;
+            // Step 18: trading, out of protection.
+            self.trading()?;
             turn::finish_spending(self.empire());
             self.save()?;
         }
