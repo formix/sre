@@ -1,0 +1,18 @@
+[package]
+name = "sre-store"
+description = "Galaxy databases (SQLite), data paths and the galaxy lock of the SRE remake"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rusqlite = "0.40.2"
+sre-core = { path = "../sre-core" }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints]
+workspace = true

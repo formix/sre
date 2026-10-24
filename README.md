@@ -38,7 +38,8 @@ Analysis done; the Rust remake has started (`crates/`).
   (`cargo test`); so far the economy turn: production, bank interest,
   the bill, the food market and feeding, population, score, the
   Coordinator, civil war and riots, the army, Government Spending, and
-  the turn driver. An earlier, stopped C++ attempt is kept on the branch
+  the turn driver. `crates/sre-store` saves galaxies in SQLite and locks
+  them for one player at a time. An earlier, stopped C++ attempt is kept on the branch
   `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code
@@ -46,7 +47,8 @@ they will carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
 
 ## Layout
 
-- `crates/`: the Rust remake (`sre-core`: the game rules, no I/O).
+- `crates/`: the Rust remake (`sre-core`: the game rules, no I/O;
+  `sre-store`: the galaxy databases, data paths and lock).
 - `docs/DESIGN.md`: decisions for the Linux remake.
 - `docs/formats/`: data file formats (`II.md`) and record layouts.
 - `docs/game/`: game rules recovered from the code, starting at `turn.md`.

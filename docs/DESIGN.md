@@ -19,7 +19,7 @@ player name, and stays multiplayer through shared game data.
 
 | Topic | Decision |
 |---|---|
-| Language / build | Rust (decision of 2026-10-23; an earlier, stopped attempt is kept on the branch `wip/relations`), system SQLite3. Cargo workspace (decision of 2026-10-23): `crates/sre-core` holds the game rules with no I/O (no files, terminal or clock; the caller passes the time, the RNG and the other empires), so every rule is unit-tested; the program crates come on top. Checks: `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test` (CI: `.github/workflows/ci.yml`). Unit tests sit next to the code; values decoded from the original's samples are fixtures in `sre-core/src/samples.rs`. |
+| Language / build | Rust (decision of 2026-10-23; an earlier, stopped attempt is kept on the branch `wip/relations`), system SQLite3. Cargo workspace (decision of 2026-10-23): `crates/sre-core` holds the game rules with no I/O (no files, terminal or clock; the caller passes the time, the RNG and the other empires), so every rule is unit-tested; `crates/sre-store` holds the galaxy databases (`rusqlite` on the system SQLite; schema and migrations in `db.rs`, version in `PRAGMA user_version`), the data paths and the lock (`std::fs::File::lock`, i.e. `flock`); the program crate comes on top. Checks: `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test` (CI: `.github/workflows/ci.yml`). Unit tests sit next to the code; values decoded from the original's samples are fixtures in `sre-core/src/samples.rs`. |
 | Player identity | Current Linux login name |
 | Shared data | `/var/games/sre`, group `games`, mode 2775; binary installed setgid `games`. Path overridable by config/env for development. |
 | Galaxies | Multi-galaxy: `sre [galaxy]`. One SQLite file per galaxy, `/var/games/sre/galaxies/<slug>.db` (slug = lowercased name, other characters → `-`; display name kept as typed). Each galaxy has its own lock, RNG state, maintenance clock and settings. A user may own one empire per galaxy. Without a name, `sre` plays the only galaxy, or lists them and asks (a default galaxy in a system config can come later). An empire name is unique in its galaxy, ignoring case (the database refuses a duplicate; the original also refused "similar" names, rule not transcribed). |
@@ -110,7 +110,7 @@ intermediate decompiled C.
 
 ## Repository layout
 
-- `crates/` — the Rust remake (`sre-core`: the game rules)
+- `crates/` — the Rust remake (`sre-core`: the game rules; `sre-store`: databases, paths, lock)
 - `tools/` — reverse-engineering scripts (`deoverlay.py`, Ghidra scripts)
 - `docs/` — recovered specifications and design notes
 - `data/` — original-free game data (e.g. `galaxy-names.txt`)

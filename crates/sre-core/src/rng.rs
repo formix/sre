@@ -7,7 +7,7 @@
 
 /// Everything needed to resume a generator, saved bit for bit in the galaxy
 /// database.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct RngState {
     pub state: u64,
     pub increment: u64,

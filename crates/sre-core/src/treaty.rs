@@ -31,6 +31,47 @@ pub enum PendingAction {
     Broken,
 }
 
+impl TreatyKind {
+    pub const ALL: [TreatyKind; 8] = [
+        TreatyKind::NoRelations,
+        TreatyKind::NeutralityPeace,
+        TreatyKind::FreeTrade,
+        TreatyKind::MinorAlliance,
+        TreatyKind::ArmedDefense,
+        TreatyKind::CruiserProtection,
+        TreatyKind::TotalDefense,
+        TreatyKind::Custom,
+    ];
+
+    /// The original's number for the kind (bits 8..12).
+    pub fn code(self) -> u8 {
+        self as u8
+    }
+
+    pub fn from_code(code: u8) -> Option<TreatyKind> {
+        TreatyKind::ALL.get(usize::from(code)).copied()
+    }
+}
+
+impl PendingAction {
+    pub const ALL: [PendingAction; 5] = [
+        PendingAction::None,
+        PendingAction::Proposed,
+        PendingAction::Rejected,
+        PendingAction::Accepted,
+        PendingAction::Broken,
+    ];
+
+    /// The original's number for the action (bits 13..17).
+    pub fn code(self) -> u8 {
+        self as u8
+    }
+
+    pub fn from_code(code: u8) -> Option<PendingAction> {
+        PendingAction::ALL.get(usize::from(code)).copied()
+    }
+}
+
 /// One empire's entry for another (4 bytes at Empire `+0x0EC + 4 × other`).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Treaty {
@@ -44,4 +85,22 @@ pub struct Treaty {
     pub cruisers_percent: u8,
     /// Bits 25..31: soldiers this ally sends when you are attacked, %.
     pub soldiers_percent: u8,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn codes_round_trip() {
+        for kind in TreatyKind::ALL {
+            assert_eq!(TreatyKind::from_code(kind.code()), Some(kind));
+        }
+        for action in PendingAction::ALL {
+            assert_eq!(PendingAction::from_code(action.code()), Some(action));
+        }
+        assert_eq!(TreatyKind::Custom.code(), 7);
+        assert_eq!(TreatyKind::from_code(8), None);
+        assert_eq!(PendingAction::from_code(5), None);
+    }
 }

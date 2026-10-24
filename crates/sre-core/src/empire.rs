@@ -84,6 +84,25 @@ pub struct Military {
     pub light_cruisers: i32,
 }
 
+impl TurnStep {
+    pub const ALL: [TurnStep; 5] = [
+        TurnStep::None,
+        TurnStep::Produced,
+        TurnStep::BillPaid,
+        TurnStep::Fed,
+        TurnStep::Spent,
+    ];
+
+    /// A stable number for storage.
+    pub fn code(self) -> u8 {
+        self as u8
+    }
+
+    pub fn from_code(code: u8) -> Option<TurnStep> {
+        TurnStep::ALL.get(usize::from(code)).copied()
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Empire {
     /// `+0x000`: the slot, 0..24; other empires' treaties are indexed by it.
