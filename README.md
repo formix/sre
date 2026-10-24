@@ -36,10 +36,11 @@ Analysis done; the C++ remake is under way (see Building).
   re-check issues; [TESTING.md](TESTING.md)).
 - **C++ remake:** playable economy turn: `sre reset` (original reset
   questions), empire creation, the galaxy lock, production, expenses, the
-  food market and feeding, population, score, civil war and army
-  effectiveness, the Coordinator's allowance and the daily maintenance.
-  Rules are tested with numbers recorded from the original game. Next:
-  buying and selling, then diplomacy, trade and attacks.
+  food market and feeding, Government Spending (buying, selling,
+  colonizing and releasing planets, the command ship), population, score,
+  civil war and army effectiveness, the Coordinator's allowance and the
+  daily maintenance. Rules are tested with numbers recorded from the
+  original game. Next: diplomacy, trade and attacks.
 
 Recovered values that are guesses are marked as such; in the C++ code they
 carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.

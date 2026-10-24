@@ -2,6 +2,7 @@
 
 #include "store/store_error.hpp"
 
+#include <array>
 #include <bit>
 #include <concepts>
 #include <cstddef>
@@ -101,6 +102,15 @@ CREATE TABLE rng (
 PRAGMA user_version = 1;
 )sql";
 
+// Version 2: planets bought this turn (Government Spending).
+constexpr auto schema_v2 = R"sql(
+ALTER TABLE empire ADD COLUMN planets_bought INTEGER NOT NULL DEFAULT 0;
+PRAGMA user_version = 2;
+)sql";
+
+// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
+constexpr std::array<const char*, 2> migrations = {schema_v1, schema_v2};
+
 constexpr std::string_view empire_columns =
     "name, owner, created, last_played, soldiers, fighters, defense_stations, heavy_cruisers, "
     "carriers, generals, light_cruisers, agents, army_effectiveness, command_ship, score, money, "
@@ -109,7 +119,7 @@ constexpr std::string_view empire_columns =
     "research, supply_soldiers, supply_fighters, supply_defense_stations, "
     "supply_heavy_cruisers, supply_carriers, supply_generals, inactive_days_left, "
     "planned_civil_war, insurgents, army_shortfall, effectiveness_change, "
-    "effectiveness_after_pay, insurgent_strength, turn_step";
+    "effectiveness_after_pay, insurgent_strength, turn_step, planets_bought";
 
 constexpr std::string_view galaxy_columns =
     "name, inflation, days_per_interval, turns_per_interval, protection_turns, "
@@ -303,7 +313,7 @@ void bind_empire(Binder& binder, const core::Empire& e)
     binder.add(e.inactive_days_left);
     binder.add(i64{t.planned_civil_war}).add(i64{t.insurgents}).add(i64{t.army_shortfall});
     binder.add(t.effectiveness_change).add(t.effectiveness_after_pay).add(t.insurgent_strength);
-    binder.add(static_cast<i64>(e.turn_step));
+    binder.add(static_cast<i64>(e.turn_step)).add(t.planets_bought);
 }
 
 core::Empire read_empire(RowReader& row)
@@ -355,11 +365,12 @@ core::Empire read_empire(RowReader& row)
     t.effectiveness_after_pay = row.next<i8>();
     t.insurgent_strength = row.next<i32>();
     const auto step = row.next<u8>();
-    if (step > static_cast<u8>(core::TurnStep::feeding))
+    if (step > static_cast<u8>(core::TurnStep::spending))
     {
         row.reject();
     }
     e.turn_step = static_cast<core::TurnStep>(step);
+    t.planets_bought = row.next<i32>();
     return e;
 }
 
@@ -454,9 +465,12 @@ std::error_code migrate(Database& database)
     {
         return transaction.error();
     }
-    if (const auto error = database.execute(schema_v1))
+    for (auto next = static_cast<std::size_t>(version.value()); next < migrations.size(); ++next)
     {
-        return error;
+        if (const auto error = database.execute(migrations.at(next)))
+        {
+            return error;
+        }
     }
     return transaction.value().commit();
 }

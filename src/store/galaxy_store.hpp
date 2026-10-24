@@ -12,7 +12,7 @@
 namespace sre::store
 {
 
-inline constexpr i64 schema_version = 1;
+inline constexpr i64 schema_version = 2;
 
 // Most empires in a galaxy, as in the original.
 inline constexpr i32 max_empires = 25;

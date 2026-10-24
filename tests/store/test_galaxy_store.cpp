@@ -70,6 +70,24 @@ TEST_CASE("migrate creates the schema once", "[store]")
     REQUIRE_FALSE(store::migrate(database));
 }
 
+TEST_CASE("migrate upgrades a version 1 galaxy", "[store]")
+{
+    auto database = store::Database::open_in_memory();
+    REQUIRE(database);
+    store::Database& db = database.value();
+    // A version 1 galaxy with one empire, as written by commit 55bd287.
+    REQUIRE_FALSE(store::migrate(db));
+    REQUIRE_FALSE(store::save_empire(db, 0, sample_empire()));
+    REQUIRE_FALSE(
+        db.execute("ALTER TABLE empire DROP COLUMN planets_bought; PRAGMA user_version = 1;"));
+    REQUIRE(store::load_empire(db, 0).error()); // the old schema lacks a column
+    REQUIRE_FALSE(store::migrate(db));
+    const auto empire = store::load_empire(db, 0);
+    REQUIRE(empire);
+    REQUIRE(empire.value().name == "Gargantua");
+    REQUIRE(empire.value().turn_state.planets_bought == 0);
+}
+
 TEST_CASE("migrate refuses a newer schema", "[store]")
 {
     auto database = store::Database::open_in_memory();
