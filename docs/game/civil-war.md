@@ -52,11 +52,12 @@ if flags(+0x1C4) & 1:                         # planned civil war
         loss = min(plan[t], Planets[t].count)  # plan = int32[10] at +0x1C7
         galaxy.planets_in_market += loss
         Planets[t].count -= loss;  lost += loss
-    pct = lost * 100 / planets                 # planets after the loss
+    pct = lost * 100 / planets                 # planets after the loss: can pass 100
+                                               # (the remake caps the losses at 100 %)
     killed = pop * pct / 100;  pop -= killed
     lose_military(pct)
     size = "minor" if pct < 20 else "small" if pct < 30 else
-           "large" if pct < 50 else "major" if pct < 70 else (string 0x2076)
+           "large" if pct < 50 else "major" if pct < 70 else "disastrous"
 
 elif flags(+0x1C4) & 2:                       # insurgents (riots), verified
     pct = clamp(int32(+0x223) * 100 / pop, 0, 30)   # pop after step 22
@@ -66,7 +67,8 @@ elif flags(+0x1C4) & 2:                       # insurgents (riots), verified
         loss = Planets[t].count * pct / 100
         galaxy.planets_in_market += loss;  Planets[t].count -= loss
     lose_military(pct)
-    size by pct: < 10 "inconsequential", < 20, else (strings 0x209A, 0x20AA, 0x20B0)
+    size = "inconsequential" if pct < 10 else "minor" if pct < 20 else "major"
+                                              # DS:209a, 20aa, 20b0
 
 lose_military(pct) (44e1:04f2): each of soldiers, fighters, defense
 stations, heavy cruisers, generals, carriers and light cruisers loses

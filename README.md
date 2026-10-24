@@ -35,8 +35,9 @@ Analysis done; the Rust remake has started (`crates/`).
   rules are verified against the original (`docs/game/verification.md`,
   re-check issues; [TESTING.md](TESTING.md)).
 - **Remake:** in Rust, under way. `crates/sre-core` holds the game rules
-  (`cargo test`); so far the empire, net worth, score, production and the
-  production drift. An earlier, stopped C++ attempt is kept on the branch
+  (`cargo test`); so far the economy turn: production, bank interest,
+  the bill, the food market and feeding, population, score, the
+  Coordinator, civil war and riots, the army, and the turn driver. An earlier, stopped C++ attempt is kept on the branch
   `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code

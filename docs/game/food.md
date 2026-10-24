@@ -22,8 +22,9 @@ food_price(q):
     q = max(galaxy.food_market (+0x388) + q, 0)
     return 85 - q / 2000 if q < 160000 else 5
 
-# 512e:0072  demand word shown with the price: thresholds 10, 20, 40, 60,
-# 80 on food_price (strings DS:3be1, 3bea, 3bee, 3bf7, 3bfe, 3c03).
+# 512e:0072  demand word shown with the price: "very low" < 10, "low" < 20,
+# "moderate" < 40, "medium" < 60, "high" < 80, else "great"
+# (DS:3be1, 3bea, 3bee, 3bf7, 3bfe, 3c03; checked in SRE.EXE).
 ```
 
 ## Market

@@ -30,6 +30,60 @@ impl Default for SupplyAllocation {
     }
 }
 
+/// What earlier turn steps leave for later ones (Empire `+0x1C4..+0x226`).
+/// Cleared at the start of every turn (observed in issue #10).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct TurnState {
+    /// `+0x1C4` bit 0: planets left unpaid; the civil war step runs `civil_war_plan`.
+    pub planned_civil_war: bool,
+    /// `+0x1C4` bit 1: people left hungry; riots in the civil war step.
+    pub insurgents: bool,
+    /// `+0x1C4` bit 3: the military was underpaid or underfed.
+    pub army_shortfall: bool,
+    /// `+0x1C5`: army effectiveness change, <= 0.
+    pub effectiveness_change: i8,
+    /// `+0x1C6`: army effectiveness after the payment; < 0 = desertions.
+    pub effectiveness_after_pay: i8,
+    /// `+0x1C7`: planets of each type to lose in the planned civil war.
+    pub civil_war_plan: [i32; PlanetType::COUNT],
+    /// `+0x223`: people left hungry this turn.
+    pub insurgent_strength: i32,
+    // RE-CHECK(field): Empire +0x192, read as the planets bought this turn
+    // (checked against Galaxy +0x38E) [orig 61a6:091b]
+    pub planets_bought: i32,
+}
+
+/// The last turn step completed (the original's `+0x1BA`). The game is
+/// saved after each one, and a turn broken off resumes after it
+/// ("Continuing previously interrupted turn...", `turn.md`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
+pub enum TurnStep {
+    /// No turn under way.
+    #[default]
+    None,
+    /// Steps 1..10: the start of the turn and production are done; the
+    /// bill comes next.
+    Produced,
+    /// Step 11: the bill is paid; the food market and feeding come next.
+    BillPaid,
+    /// Step 12: people and army are fed; Government Spending comes next.
+    Fed,
+    /// Step 16: spending is done; the end of the turn comes next.
+    Spent,
+}
+
+/// Military units counted together, e.g. the losses of a civil war.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Military {
+    pub soldiers: i32,
+    pub fighters: i32,
+    pub defense_stations: i32,
+    pub heavy_cruisers: i32,
+    pub generals: i32,
+    pub carriers: i32,
+    pub light_cruisers: i32,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Empire {
     /// `+0x000`: the slot, 0..24; other empires' treaties are indexed by it.
@@ -111,6 +165,10 @@ pub struct Empire {
     pub supply: SupplyAllocation,
     /// `+0x2A1`
     pub inactive_days_left: i16,
+
+    /// `+0x1BA`
+    pub turn_step: TurnStep,
+    pub turn_state: TurnState,
 }
 
 impl Empire {
@@ -175,7 +233,34 @@ impl Empire {
             research: 0,
             supply: SupplyAllocation::default(),
             inactive_days_left: 4,
+            turn_step: TurnStep::None,
+            turn_state: TurnState::default(),
         }
+    }
+
+    /// Soldiers, fighters, defense stations, heavy cruisers, generals,
+    /// carriers and light cruisers each lose `percent` % of their number,
+    /// rounded down (`44e1:04f2`, verified: 106 heavy cruisers at 4 % lose 4).
+    pub fn lose_military(&mut self, percent: i32) -> Military {
+        let lose = |units: &mut i32| {
+            let lost = *units * percent / 100;
+            *units -= lost;
+            lost
+        };
+        Military {
+            soldiers: lose(&mut self.soldiers),
+            fighters: lose(&mut self.fighters),
+            defense_stations: lose(&mut self.defense_stations),
+            heavy_cruisers: lose(&mut self.heavy_cruisers),
+            generals: lose(&mut self.generals),
+            carriers: lose(&mut self.carriers),
+            light_cruisers: lose(&mut self.light_cruisers),
+        }
+    }
+
+    /// Violence level + 1, at most 7 (`1c59:0009`).
+    pub fn violence_up(&mut self) {
+        self.violence = (self.violence + 1).min(7);
     }
 
     /// Net worth (`1c59:028b`, verified: 3900 on the turn-5 sample). All
@@ -301,6 +386,33 @@ mod tests {
         empire.population = 1268;
         empire.update_score();
         assert_eq!(empire.score, 1304);
+    }
+
+    #[test]
+    fn losing_military_rounds_down() {
+        let mut empire = samples::turn5();
+        empire.heavy_cruisers = 106;
+        let lost = empire.lose_military(4);
+        assert_eq!(lost.heavy_cruisers, 4);
+        assert_eq!(empire.heavy_cruisers, 102);
+        // 118, 89, 67, 7, 4, 41 at 4 %
+        assert_eq!(
+            (lost.soldiers, lost.fighters, lost.defense_stations),
+            (4, 3, 2)
+        );
+        assert_eq!(
+            (lost.generals, lost.carriers, lost.light_cruisers),
+            (0, 0, 1)
+        );
+    }
+
+    #[test]
+    fn violence_stops_at_7() {
+        let mut empire = samples::turn5();
+        empire.violence = 6;
+        empire.violence_up();
+        empire.violence_up();
+        assert_eq!(empire.violence, 7);
     }
 
     #[test]

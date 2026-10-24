@@ -39,7 +39,7 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Pollution (+ petroleum planets − anti-pollution) | `turn5` → `turn6` | exact (+114) |
 | Research points | `turn5` → `turn6` | exact (+135) |
 | Food grown − people's and army's needs (`production.md`, `food.md`) | `turn5` → `turn6` | exact (2427 − 387 − 4 = 2036); the army's need uses soldiers after production |
-| Population (`population.md`) | `turn5` → `turn6` | +249, inside the formula's range for this turn (+246..+284; births and deaths are random) |
+| Population (`population.md`) | `turn5` → `turn6` | +249, inside the formula's range for this turn (+246..+285 over the 100 possible draws; births and deaths are random) |
 | Taxable income | `turn5` → `turn6` | 668, consistent with a tourism roll inside its random range |
 | Production drift (`production.md`, step 27) | `turn5` → `turn6` | exact for all types (Ore 2447, Tourism 3019, Education 33, Food 47, Urban 204) |
 | Starvation riot (`food.md`, `civil-war.md` insurgents branch) | `issue1` | exact: `+0x223` = 159 × 6 / 60 = 15, flag bit 1 set; riot 15 × 100 / 316 = 4 % (population after growth); 12 M people killed (304 left), planets Tourism 1, Food 2, Research 1, Urban 1 (5), 4 of 106 heavy cruisers (rounded down), violence 0 → 1, "inconsequential" |

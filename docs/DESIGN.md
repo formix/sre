@@ -81,6 +81,10 @@ Integers keep the widths of the original Borland 16-bit build:
   16-bit values mixed so that Borland's conversions picked unsigned), the
   remake reproduces it explicitly, with a comment naming the original
   function address.
+- Plain `+ - * /` is used where the original computed plainly: debug builds
+  (and the tests) stop on an overflow, release builds wrap like the
+  original's 32-bit arithmetic. Sums the original guards go through its
+  money class (`docs/game/money.md`).
 - Floating point: Borland used x87 80-bit intermediates; any formula whose
   result is rounded or truncated gets a unit test at its boundary values.
 
