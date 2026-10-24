@@ -59,6 +59,25 @@ pub struct Galaxy {
     pub coordinator_treasury: i32,
     /// `+0x3BE`, %
     pub interest_rate: i16,
+
+    /// `+0x396`: today's Solar Master (highest score), by slot.
+    pub solar_master: Option<usize>,
+    /// `+0x398`: today's Planet Master (most planets).
+    pub planet_master: Option<usize>,
+    /// `+0x39A`: today's Weapons Master (highest net worth).
+    pub weapons_master: Option<usize>,
+    /// `+0x3A4`: Super Daily Lottery tickets sold today.
+    pub lottery_tickets: i32,
+    /// `+0x3A6`: the last draw's winner, by slot.
+    pub lottery_winner: Option<usize>,
+    /// `+0x3A8`: the last draw's prize.
+    pub lottery_prize: i32,
+    /// `+0x3B2`: planets one nuclear bomb destroys.
+    pub nuclear_power: i16,
+    /// `+0x3B4`: a divisor of the nuclear weapons, 3..30.
+    pub nuclear_divisor: i16,
+    /// `+0x3C2`: the psionic bomb's price.
+    pub psionic_price: i32,
 }
 
 impl Galaxy {
@@ -82,6 +101,15 @@ impl Galaxy {
             planets_market,
             coordinator_treasury: 10_000,
             interest_rate: 3,
+            solar_master: None,
+            planet_master: None,
+            weapons_master: None,
+            lottery_tickets: 0,
+            lottery_winner: None,
+            lottery_prize: 0,
+            nuclear_power: 300,
+            nuclear_divisor: 20,
+            psionic_price: 10_000_000,
         }
     }
 }

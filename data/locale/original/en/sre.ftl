@@ -423,3 +423,34 @@ bonds-crashed = Your { $bonds } have crashed!
 bonds-reinvested = { $credits } credits have been re-invested because your bank was full.
 notice-bond-payoff = { $credits } credits were taken from you to pay for for bond payoffs.
 notice-assets-sold = { "  " }Some of your assets had to be sold to get cash for this expense.
+
+## daily maintenance
+
+maintenance-backups = Making backups...
+maintenance-lottery-won = { $empire } has won the Super Daily Lottery today!  ({ $credits } credits)
+masters-solar = { $empire } has been chosen today's Solar Master, and has received a { $credits } credit bonus!
+masters-solar-again = { $empire } has been once again chosen today's Solar Master, and has received a { $credits } credit bonus!
+masters-planet = { $empire } has been chosen today's Planet Master!
+masters-planet-again = { $empire } is still the Planet Master!
+masters-weapons = { $empire } has been chosen the new Weapons Master!
+masters-weapons-pacts = { $empire } has been chosen the new Weapons Master, and lost some defense pacts!
+interest-boom = Interest rates go up to { $rate }% as the galaxy's economy booms!
+interest-raids = Interest rates fall sharply to { $rate }% as pirate raids increase!
+interest-weakening = The galaxy's interest rates fall to { $rate }% in response to a weakening economy.
+interest-slightly = Bank interest rates fall slightly to { $rate }%.
+interest-rise = Bank interest rates rise to { $rate }%.
+today-solar-master = Today's Solar Master is { $empire }!
+today-planet-master = Today's Planet Master is { $empire }!
+today-weapons-master = Today's Weapons Master is { $empire }!
+# (new) `sre maint` skips a galaxy in play.
+maint-later = Its player's session runs the maintenance; try again later.
+
+## Super Daily Lottery
+
+lottery-you-won = You've won the Super Daily Lottery!!!
+lottery-prize-banked = { $credits } credits has been placed in your bank account.
+lottery-buy-ask = Would you like to buy Super Daily Lottery Tickets
+lottery-have = You currently have { $tickets } tickets.
+lottery-jackpot = The jackpot is currently { $credits } credits.
+lottery-how-many = At { $price } credits each, how many tickets would you like to buy?  [MAX={ $max }]
+lottery-bought = You have bought { $tickets } tickets for tomorrow's lottery.

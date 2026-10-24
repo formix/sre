@@ -10,7 +10,9 @@ use sre_core::empire::{Empire, TurnStep};
 use sre_core::expenses::{self, Bill};
 use sre_core::food;
 use sre_core::galaxy::Galaxy;
-use sre_core::maintenance::{self, Erased};
+use sre_core::lottery;
+use sre_core::maintenance::{self, Erased, MaintenanceReport, RateChange};
+use sre_core::masters::Title;
 use sre_core::notice::{self, Notice};
 use sre_core::rng::Rng;
 use sre_core::turn;
@@ -39,6 +41,8 @@ pub struct Session<'a, T: Term> {
     login: String,
     pub(crate) now: i64,
     allowance_checked: bool,
+    /// Where the daily maintenance copies the galaxy; none in tests.
+    pub(crate) backup: Option<std::path::PathBuf>,
 }
 
 impl<'a, T: Term> Session<'a, T> {
@@ -56,6 +60,7 @@ impl<'a, T: Term> Session<'a, T> {
             login,
             now,
             allowance_checked: false,
+            backup: None,
         };
         session.find_player();
         Ok(session)
@@ -105,18 +110,22 @@ impl<'a, T: Term> Session<'a, T> {
     }
 
     /// Inside the lock, before anything else (`5680:0c52`).
-    fn maintenance(&mut self) -> Result<()> {
-        let report = maintenance::run(&mut self.galaxy, &mut self.empires, self.now);
+    pub(crate) fn maintenance(&mut self) -> Result<()> {
+        if maintenance::daily_due(&self.galaxy, self.now)
+            && let Some(path) = self.backup.clone()
+        {
+            // The galaxy as it was, before the day's changes.
+            self.console.line(&t!("maintenance-backups"));
+            self.db.backup_to(&path)?;
+        }
+        let report = maintenance::run(&mut self.galaxy, &mut self.empires, self.now, &mut self.rng);
         if report.hours > 0 {
             self.console.line(&t!("maintenance-hourly"));
         }
         if report.daily {
             self.console.line(&t!("maintenance-daily"));
         }
-        for (slot, reason) in &report.erased {
-            let Some(empire) = self.empires.iter().find(|e| e.number == *slot) else {
-                continue;
-            };
+        for (empire, reason) in &report.erased {
             let empire_name = name(&empire.name);
             self.console.line(&match reason {
                 Erased::Collapsed => t!("maintenance-collapsed", empire = empire_name),
@@ -126,14 +135,125 @@ impl<'a, T: Term> Session<'a, T> {
                     days = maintenance::INACTIVE_TIMEOUT_DAYS
                 ),
             });
-            bonds::forget_empire(*slot, &mut self.bonds, &mut self.empires);
-            self.notices.retain(|n| n.recipient != *slot);
-            self.db.delete_empire(*slot)?;
+            bonds::forget_empire(empire.number, &mut self.bonds, &mut self.empires);
+            self.notices.retain(|n| n.recipient != empire.number);
+            self.db.delete_empire(empire.number)?;
         }
-        self.empires
-            .retain(|e| !report.erased.iter().any(|(slot, _)| *slot == e.number));
+        self.daily_news(&report);
         self.find_player();
         self.save_all()
+    }
+
+    fn empire_name(&self, slot: usize) -> String {
+        self.empires
+            .iter()
+            .find(|e| e.number == slot)
+            .map_or_else(|| "?".to_string(), |e| name(&e.name))
+    }
+
+    /// What the original wrote in the day's news (`5680:0c52`); the remake
+    /// has no newspaper yet, so the maintenance prints it.
+    fn daily_news(&mut self, report: &MaintenanceReport) {
+        if let Some((slot, prize)) = report.lottery {
+            let winner = self.empire_name(slot);
+            self.console.line(&t!(
+                "maintenance-lottery-won",
+                empire = winner,
+                credits = prize
+            ));
+        }
+        if let Some(masters) = &report.masters {
+            let bonus = masters.solar_bonus;
+            match masters.solar {
+                Title::New(slot) => {
+                    let who = self.empire_name(slot);
+                    self.console
+                        .line(&t!("masters-solar", empire = who, credits = bonus));
+                }
+                Title::Again(slot) => {
+                    let who = self.empire_name(slot);
+                    self.console
+                        .line(&t!("masters-solar-again", empire = who, credits = bonus));
+                }
+                Title::None => {}
+            }
+            match masters.planet {
+                Title::New(slot) => {
+                    let who = self.empire_name(slot);
+                    self.console.line(&t!("masters-planet", empire = who));
+                }
+                Title::Again(slot) => {
+                    let who = self.empire_name(slot);
+                    self.console.line(&t!("masters-planet-again", empire = who));
+                }
+                Title::None => {}
+            }
+            // RE-CHECK(string): the original's news for a Weapons Master
+            // keeping the title is not found; the remake says nothing
+            // [orig 5680:191c]
+            if let Title::New(slot) = masters.weapons {
+                let who = self.empire_name(slot);
+                self.console.line(&if masters.pacts_lost {
+                    t!("masters-weapons-pacts", empire = who)
+                } else {
+                    t!("masters-weapons", empire = who)
+                });
+            }
+        }
+        if let Some(change) = report.interest {
+            let rate = self.galaxy.interest_rate;
+            self.console.line(&match change {
+                RateChange::Boom => t!("interest-boom", rate = rate),
+                RateChange::Raids => t!("interest-raids", rate = rate),
+                RateChange::Weakening => t!("interest-weakening", rate = rate),
+                RateChange::Slightly => t!("interest-slightly", rate = rate),
+                RateChange::Rise => t!("interest-rise", rate = rate),
+            });
+        }
+    }
+
+    /// The Super Daily Lottery at the session start (`55e6:001d`): the last
+    /// draw's winner, then tickets for the next one (`55e6:0713`).
+    fn lottery(&mut self) -> Result<()> {
+        let slot = self.empire().number;
+        if let Some(winner) = self.galaxy.lottery_winner {
+            let prize = self.galaxy.lottery_prize;
+            self.console.newline();
+            if winner == slot {
+                self.console.line(&t!("lottery-you-won"));
+                self.console
+                    .line(&t!("lottery-prize-banked", credits = prize));
+            } else {
+                let who = self.empire_name(winner);
+                self.console.line(&t!(
+                    "maintenance-lottery-won",
+                    empire = who,
+                    credits = prize
+                ));
+            }
+        }
+        if !self.console.ask_yes_no(&t!("lottery-buy-ask"), false)? {
+            return Ok(());
+        }
+        let index = self.index();
+        let max = lottery::max_tickets(&self.empires[index], &self.galaxy);
+        self.console.line(&t!(
+            "lottery-have",
+            tickets = self.empires[index].lottery_tickets
+        ));
+        self.console.line(&t!(
+            "lottery-jackpot",
+            credits = lottery::jackpot(self.galaxy.lottery_tickets)
+        ));
+        let prompt = t!("lottery-how-many", price = lottery::TICKET_PRICE, max = max);
+        let count = self.console.ask_amount(&prompt, 0, max.into())? as i32;
+        if count > 0
+            && lottery::buy_tickets(&mut self.empires[index], &mut self.galaxy, count).is_ok()
+        {
+            self.console.line(&t!("lottery-bought", tickets = count));
+            self.save()?;
+        }
+        Ok(())
     }
 
     fn create_empire(&mut self) -> Result<()> {
@@ -237,6 +357,8 @@ impl<'a, T: Term> Session<'a, T> {
                 self.console
                     .line(&t!("session-allowance", credits = credits));
             }
+            self.save()?;
+            self.lottery()?;
         }
         self.save()?;
         loop {
@@ -528,6 +650,21 @@ impl<'a, T: Term> Session<'a, T> {
             }
         }
         screens::desertions(&mut self.console, &end.deserted);
+        // Step 28: the day's Masters.
+        for (master, key) in [
+            (self.galaxy.planet_master, "planet"),
+            (self.galaxy.solar_master, "solar"),
+            (self.galaxy.weapons_master, "weapons"),
+        ] {
+            if let Some(slot) = master {
+                let who = self.empire_name(slot);
+                self.console.line(&match key {
+                    "planet" => t!("today-planet-master", empire = who),
+                    "solar" => t!("today-solar-master", empire = who),
+                    _ => t!("today-weapons-master", empire = who),
+                });
+            }
+        }
         self.console.newline();
         Ok(())
     }

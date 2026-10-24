@@ -166,6 +166,10 @@ pub struct Empire {
     pub command_ship: i8,
     /// `+0x174`
     pub score: i32,
+    /// `+0x178`: tournament points, earned by the day's Masters.
+    pub tournament_points: i32,
+    /// `+0x172`: Super Daily Lottery tickets bought today.
+    pub lottery_tickets: i32,
     /// `+0x17C`
     pub money: i32,
     /// `+0x184`, millions
@@ -254,6 +258,8 @@ impl Empire {
             army_effectiveness: 100,
             command_ship: 0,
             score: 0,
+            tournament_points: 0,
+            lottery_tickets: 0,
             money: 10_000,
             population: 40,
             pollution: 0,

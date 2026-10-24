@@ -66,7 +66,50 @@ fn play<T: Term>(console: &mut Console<T>, dir: &DataDir, named: Option<String>)
     let db = GalaxyDb::open(&dir.database(&id))?;
     // The clock is read once the galaxy is ours (the wait may be long).
     let mut session = Session::new(Console::new(console.term()), db, login, system::now())?;
+    session.backup = Some(dir.backup(&id));
     session.run()
+}
+
+/// `sre maint [GALAXY]`: the maintenance of each galaxy (or the one
+/// named), without playing. A galaxy in play is skipped: its player's
+/// session runs the maintenance, and the next `sre maint` catches up.
+fn maint<T: Term>(console: &mut Console<T>, dir: &DataDir, named: Option<String>) -> Result<()> {
+    let slugs = match named {
+        Some(named) => {
+            let id = slug(&named);
+            if id.is_empty() || !dir.database(&id).exists() {
+                console.line(&t!("choose-unknown", galaxy = name(&named)));
+                return Err(AppError::Stopped);
+            }
+            vec![id]
+        }
+        None => dir.list()?,
+    };
+    let login = system::login()?;
+    for id in slugs {
+        let now = system::now();
+        let _lock = match sre_store::GalaxyLock::try_acquire(&dir.lock_file(&id), &login, now)? {
+            Ok(lock) => lock,
+            Err(holder) => {
+                let (player, since) = holder.map_or(("?".into(), "?".into()), |h| {
+                    (h.login, system::clock_time(h.since))
+                });
+                console.line(&t!(
+                    "lock-busy",
+                    player = name(&player),
+                    galaxy = name(&id),
+                    since = since
+                ));
+                console.line(&t!("maint-later"));
+                continue;
+            }
+        };
+        let db = GalaxyDb::open(&dir.database(&id))?;
+        let mut session = Session::new(Console::new(console.term()), db, String::new(), now)?;
+        session.backup = Some(dir.backup(&id));
+        session.maintenance()?;
+    }
+    Ok(())
 }
 
 fn run(command: Command) -> Result<()> {
@@ -84,6 +127,7 @@ fn run(command: Command) -> Result<()> {
             }
         }
         Command::Play { galaxy } => play(&mut console, &dir, galaxy),
+        Command::Maint { galaxy } => maint(&mut console, &dir, galaxy),
         Command::Help | Command::Version => Ok(()),
     };
     console.write(color::RESET);

@@ -38,11 +38,13 @@ Analysis done; the Rust remake is playable for the economy turn and the bank (`c
   galaxy, `sre` plays it. A turn has the status screen, production, the
   bill, the food market and feeding, Government Spending, population,
   score, the Coordinator, civil war and riots, and the army; the daily
-  maintenance refills the turns and erases dead or inactive empires. The
-  Solar Bank takes deposits and gives loans, and sells Galactic Treasury
-  Bonds and the bonds players offer.
+  maintenance refills the turns, erases dead or inactive empires, draws
+  the Super Daily Lottery, chooses the day's Masters, moves the interest
+  rate and backs the galaxy up (`sre maint` runs it from cron). The Solar
+  Bank takes deposits and gives loans, and sells Galactic Treasury Bonds
+  and the bonds players offer.
   Not yet: covert operations, trading and diplomacy, messages,
-  attacks, random events, pirates, the Masters and the lottery. An
+  attacks, random events, pirates and the news. An
   earlier, stopped C++ attempt is kept on the branch `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code
@@ -60,6 +62,10 @@ export SRE_DATA_DIR=~/sre-data
 target/release/sre reset          # answers the reset questions; Enter = default
 target/release/sre                # plays as your Linux login
 ```
+
+Each session runs the maintenance that is due (new turns, the lottery,
+the day's Masters, backups in `$SRE_DATA_DIR/backup/`); `sre maint` runs
+it without playing, e.g. from cron: `0 * * * * SRE_DATA_DIR=... sre maint`.
 
 Without `SRE_DATA_DIR` the game uses the shared directory `/var/games/sre`,
 where only root may reset galaxies (an installation for several players;

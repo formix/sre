@@ -20,10 +20,13 @@ const DAY: i64 = 86_400;
 const DEFAULT_RESET: &str = "\n\n\n\n\n\n\n\n\n\n";
 /// Name the empire and confirm.
 const CREATE: &str = "Gregorious\n\n";
-/// Play, pay automatically, buy the food short (the market suggests the
-/// shortfall), leave the market, feed the people (no army yet), leave the
-/// bank, leave Government Spending. Then "Continue?" is asked.
-const ONE_TURN: &str = "4\nB\nC\nQQ";
+/// Play, decline lottery tickets (asked once a session), pay
+/// automatically, buy the food short (the market suggests the shortfall),
+/// leave the market, feed the people (no army yet), leave the bank, leave
+/// Government Spending. Then "Continue?" is asked.
+const ONE_TURN: &str = "4\n\nB\nC\nQQ";
+/// A further turn of the same session, after "Continue? Yes".
+const NEXT_TURN: &str = "\nB\nC\nQQ";
 
 struct Galaxy {
     _tmp: tempfile::TempDir,
@@ -51,8 +54,11 @@ fn galaxy(seed: u64) -> Galaxy {
 fn session(g: &Galaxy, login: &str, now: i64, keys: &str) -> (Result<(), AppError>, String) {
     let mut term = ScriptedTerm::new(keys);
     let db = GalaxyDb::open(&g.dir.database("andromeda")).unwrap();
-    let result = Session::new(Console::new(&mut term), db, login.into(), now)
-        .and_then(|mut session| session.run());
+    let result =
+        Session::new(Console::new(&mut term), db, login.into(), now).and_then(|mut session| {
+            session.backup = Some(g.dir.backup("andromeda"));
+            session.run()
+        });
     (result, term.plain_output())
 }
 
@@ -93,8 +99,9 @@ fn a_new_player_creates_an_empire_and_plays_a_turn() {
 #[test]
 fn a_broken_off_turn_resumes_where_it_stopped() {
     let g = galaxy(7);
-    // The input ends at the bill: as a Ctrl+C after production.
-    let (result, _) = session(&g, "alice", START + 10, &format!("{CREATE}4"));
+    // The input ends at the bill (after declining lottery tickets): as a
+    // Ctrl+C after production.
+    let (result, _) = session(&g, "alice", START + 10, &format!("{CREATE}4\n"));
     assert!(matches!(result, Err(AppError::Quit)), "{result:?}");
     let before = state(&g).empire_of("alice").unwrap().clone();
     assert_eq!(before.turn_step, TurnStep::Produced);
@@ -121,7 +128,7 @@ fn a_broken_off_turn_resumes_where_it_stopped() {
 fn the_same_seed_and_keys_replay_the_same_game() {
     let play = |seed| {
         let g = galaxy(seed);
-        let keys = format!("{CREATE}{ONE_TURN}\n{}nQ", &ONE_TURN[1..]);
+        let keys = format!("{CREATE}{ONE_TURN}\n{}nQ", NEXT_TURN);
         let (result, _) = session(&g, "alice", START + 10, &keys);
         assert!(result.is_ok());
         let state = state(&g);
@@ -135,15 +142,12 @@ fn the_same_seed_and_keys_replay_the_same_game() {
 #[test]
 fn a_new_day_brings_new_turns() {
     let g = galaxy(5);
-    let five_turns = format!(
-        "{CREATE}{ONE_TURN}{}",
-        format!("\n{}", &ONE_TURN[1..]).repeat(4)
-    );
+    let five_turns = format!("{CREATE}{ONE_TURN}{}", format!("\n{}", NEXT_TURN).repeat(4));
     let (result, out) = session(&g, "alice", START + 10, &format!("{five_turns}Q"));
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert_eq!(state(&g).empires[0].turns_used, 5);
 
-    let (_, out) = session(&g, "alice", START + 20, "4Q");
+    let (_, out) = session(&g, "alice", START + 20, "4\nQ");
     assert!(
         out.contains("You have used all of your turns for today."),
         "{out}"
@@ -230,7 +234,7 @@ fn reset_keeps_an_existing_galaxy_unless_confirmed() {
 }
 
 /// The keys of a turn up to the bank (play, pay, buy food, feed).
-const TO_BANK: &str = "4\nB\nC\n";
+const TO_BANK: &str = "4\n\nB\nC\n";
 /// After the bank: leave Government Spending, don't continue, quit.
 const AFTER_BANK: &str = "QnQ";
 
@@ -366,6 +370,73 @@ fn player_bonds_pay_their_holder_and_tell_their_issuer() {
         "{out}"
     );
     assert!(state(&g).notices.is_empty());
+}
+
+#[test]
+fn the_daily_maintenance_draws_the_lottery_and_backs_up() {
+    let g = galaxy(21);
+    // One ticket (10,000 credits; the empire has 10,033).
+    let keys = format!("{CREATE}4y1\n{NEXT_TURN}nQ");
+    let (result, out) = session(&g, "alice", START + 10, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("The jackpot is currently 3,000,000 credits."),
+        "{out}"
+    );
+    assert!(
+        out.contains("You have bought 1 tickets for tomorrow's lottery."),
+        "{out}"
+    );
+    assert_eq!(state(&g).galaxy.lottery_tickets, 1);
+    assert!(!g.dir.backup("andromeda").exists());
+
+    let (result, out) = session(&g, "alice", START + DAY, "Q");
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Making backups..."), "{out}");
+    assert!(
+        out.contains("Gregorious has won the Super Daily Lottery today!  (3,011,000 credits)"),
+        "{out}"
+    );
+    let s = state(&g);
+    assert_eq!(
+        (s.galaxy.lottery_tickets, s.galaxy.lottery_winner),
+        (0, Some(0))
+    );
+    assert_eq!(s.empires[0].bank, 3_011_000);
+    // The winner hears of it when playing.
+    let (_, out) = session(&g, "alice", START + DAY + 10, "4\n");
+    assert!(
+        out.contains("You've won the Super Daily Lottery!!!"),
+        "{out}"
+    );
+    assert!(out.contains("3,011,000 credits has been placed in your bank account."));
+    // The backup holds the galaxy as it was before the day's changes.
+    let backup = GalaxyDb::open(&g.dir.backup("andromeda"))
+        .unwrap()
+        .load()
+        .unwrap();
+    assert_eq!(backup.galaxy.lottery_tickets, 1);
+}
+
+#[test]
+fn sre_maint_skips_a_galaxy_in_play() {
+    let g = galaxy(22);
+    let held = GalaxyLock::try_acquire(&g.dir.lock_file("andromeda"), "alice", START)
+        .unwrap()
+        .unwrap();
+    let mut term = ScriptedTerm::new("");
+    crate::maint(&mut Console::new(&mut term), &g.dir, None).unwrap();
+    let out = term.plain_output();
+    assert!(out.contains("alice is playing andromeda since"), "{out}");
+    assert!(out.contains("try again later"), "{out}");
+    drop(held);
+
+    let mut term = ScriptedTerm::new("");
+    crate::maint(&mut Console::new(&mut term), &g.dir, None).unwrap();
+    assert!(!term.plain_output().contains("is playing"));
+    let mut term = ScriptedTerm::new("");
+    let result = crate::maint(&mut Console::new(&mut term), &g.dir, Some("Nowhere".into()));
+    assert!(matches!(result, Err(AppError::Stopped)));
 }
 
 /// Message ids used as `t!("id"` in the program's sources.

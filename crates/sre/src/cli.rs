@@ -11,6 +11,11 @@ pub enum Command {
         galaxy: Option<String>,
         seed: Option<u64>,
     },
+    /// `sre maint [GALAXY]`: run the maintenance due (all galaxies by
+    /// default), e.g. from cron.
+    Maint {
+        galaxy: Option<String>,
+    },
     Help,
     Version,
 }
@@ -18,6 +23,7 @@ pub enum Command {
 pub const USAGE: &str = "\
 Usage: sre [GALAXY]                   play (the only galaxy, or choose one)
        sre reset [GALAXY] [--seed N]   create or wipe a galaxy (administrators)
+       sre maint [GALAXY]              run the maintenance due (all galaxies), e.g. from cron
        sre --version | --help
 Galaxies live in $SRE_DATA_DIR (default /var/games/sre).
 ";
@@ -26,7 +32,8 @@ Galaxies live in $SRE_DATA_DIR (default /var/games/sre).
 pub fn parse(args: &[String]) -> Result<Command, String> {
     let mut args = args.iter().map(String::as_str).peekable();
     let reset = args.peek() == Some(&"reset");
-    if reset {
+    let maint = args.peek() == Some(&"maint");
+    if reset || maint {
         args.next();
     }
     let mut galaxy = None;
@@ -50,6 +57,8 @@ pub fn parse(args: &[String]) -> Result<Command, String> {
     }
     Ok(if reset {
         Command::Reset { galaxy, seed }
+    } else if maint {
+        Command::Maint { galaxy }
     } else {
         Command::Play { galaxy }
     })
@@ -80,6 +89,17 @@ mod tests {
             })
         );
         assert_eq!(parse(&args(&["reset", "-h"])), Ok(Command::Help));
+        assert_eq!(
+            parse(&args(&["maint"])),
+            Ok(Command::Maint { galaxy: None })
+        );
+        assert_eq!(
+            parse(&args(&["maint", "Sombrero"])),
+            Ok(Command::Maint {
+                galaxy: Some("Sombrero".into())
+            })
+        );
+        assert!(parse(&args(&["maint", "--seed", "1"])).is_err());
         assert_eq!(parse(&args(&["--version"])), Ok(Command::Version));
     }
 

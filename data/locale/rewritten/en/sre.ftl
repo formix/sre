@@ -416,3 +416,33 @@ bonds-crashed = Your { $bonds } are worthless!
 bonds-reinvested = { $credits } credits wait at the bank: your savings are full.
 notice-bond-payoff = Your bonds came due: { $credits } credits were paid to their holders.
 notice-assets-sold = { "  " }Assets were sold to raise the money.
+
+## daily maintenance
+
+maintenance-backups = Saving a copy of the galaxy...
+maintenance-lottery-won = { $empire } won the Super Daily Lottery: { $credits } credits!
+masters-solar = { $empire } is today's Solar Master and gets a { $credits } credit bonus!
+masters-solar-again = { $empire } stays Solar Master and gets another { $credits } credit bonus!
+masters-planet = { $empire } is today's Planet Master!
+masters-planet-again = { $empire } stays Planet Master!
+masters-weapons = { $empire } is the new Weapons Master!
+masters-weapons-pacts = { $empire } is the new Weapons Master, and its defense pacts are over!
+interest-boom = The economy booms: interest rates climb to { $rate }%.
+interest-raids = Pirate raids hit the banks: interest rates drop to { $rate }%.
+interest-weakening = The economy weakens: interest rates fall to { $rate }%.
+interest-slightly = Interest rates ease to { $rate }%.
+interest-rise = Interest rates rise to { $rate }%.
+today-solar-master = Solar Master today: { $empire }.
+today-planet-master = Planet Master today: { $empire }.
+today-weapons-master = Weapons Master today: { $empire }.
+maint-later = It will be maintained when its player's session starts or ends.
+
+## Super Daily Lottery
+
+lottery-you-won = You won the Super Daily Lottery!
+lottery-prize-banked = { $credits } credits went to your savings.
+lottery-buy-ask = Buy tickets for the Super Daily Lottery
+lottery-have = You hold { $tickets } tickets.
+lottery-jackpot = The jackpot stands at { $credits } credits.
+lottery-how-many = Tickets cost { $price } credits.  How many?  [MAX={ $max }]
+lottery-bought = { $tickets } tickets for tomorrow's draw.

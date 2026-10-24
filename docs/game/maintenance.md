@@ -160,3 +160,34 @@ erase = 6923:057d (remove from the galaxy) + 48cb:0254 (re-initialize slot)
 `inactive_days_left` is refilled from the resource `InactiveTimeOut`
 (default 10) every time the player plays (`1e7b:0569`), and starts at 4
 for a new slot.
+
+## In the remake
+
+`crates/sre-core/src/maintenance.rs`, `lottery.rs` and `masters.rs`; the
+program runs it at the start of every session, inside the galaxy lock, and
+`sre maint [GALAXY]` runs it alone (all galaxies by default, e.g. from
+cron; a galaxy in play is skipped and caught up later). Choices made where
+the code is unclear, or where the remake differs:
+
+- **Backups:** the galaxy database is copied to `backup/<slug>.db` (SQLite
+  `VACUUM INTO`) before the day's changes.
+- **News:** the remake has no newspaper yet. What the original wrote to
+  the day's news (the lottery winner, the Masters, the interest rate) is
+  printed by the maintenance; the Masters are also announced at the end
+  of each turn (turn step 28: "Today's Solar Master is ...!").
+- **Erased empires** are taken out before the lottery draw and the
+  Masters, so they neither win nor hold a title.
+- **Lottery:** the tickets sold and the last winner are reset by each draw
+  (`RE-CHECK`). Tickets are bought at the session start ("Would you like
+  to buy Super Daily Lottery Tickets", `55e6:0713`): 10,000 credits each,
+  at most 2,000 per empire (100 under protection) and 32,000 in the
+  galaxy. The instant "Pick-5 Lottery" of the same screen is not in the
+  remake yet.
+- **Weapons Master:** a holder keeping the title makes no news (no such
+  string found). A new one with more than 500 planets has its defense
+  pacts turned into Neutrality/Peace Treaties, their contributions
+  cleared.
+- **Not yet:** pirate growth (hourly), the news files, the search for
+  nuclear bomb traders, and the per-empire counters of covert operations
+  and attacks; they come with their features.
+

@@ -19,10 +19,10 @@ use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use crate::error::{Result, StoreError};
 
 /// The schema version this program writes (`PRAGMA user_version`).
-pub const SCHEMA_VERSION: i64 = 2;
+pub const SCHEMA_VERSION: i64 = 3;
 
 /// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
-const MIGRATIONS: [&str; 2] = [
+const MIGRATIONS: [&str; 3] = [
     r#"
 CREATE TABLE galaxy (
     id                   INTEGER PRIMARY KEY CHECK (id = 1),
@@ -150,6 +150,20 @@ CREATE TABLE notice (
     amount    INTEGER NOT NULL,
     flag      INTEGER NOT NULL
 );
+"#,
+    // Version 3: the daily maintenance (Masters, lottery, weapon supplies).
+    r#"
+ALTER TABLE galaxy ADD COLUMN solar_master     INTEGER;
+ALTER TABLE galaxy ADD COLUMN planet_master    INTEGER;
+ALTER TABLE galaxy ADD COLUMN weapons_master   INTEGER;
+ALTER TABLE galaxy ADD COLUMN lottery_tickets  INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE galaxy ADD COLUMN lottery_winner   INTEGER;
+ALTER TABLE galaxy ADD COLUMN lottery_prize    INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE galaxy ADD COLUMN nuclear_power    INTEGER NOT NULL DEFAULT 300;
+ALTER TABLE galaxy ADD COLUMN nuclear_divisor  INTEGER NOT NULL DEFAULT 20;
+ALTER TABLE galaxy ADD COLUMN psionic_price    INTEGER NOT NULL DEFAULT 10000000;
+ALTER TABLE empire ADD COLUMN tournament_points INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE empire ADD COLUMN lottery_tickets   INTEGER NOT NULL DEFAULT 0;
 "#,
 ];
 
@@ -291,6 +305,24 @@ impl GalaxyDb {
             save_notices(&tx, notices)?;
         }
         tx.commit()?;
+        Ok(())
+    }
+
+    /// Writes a copy of the database to `path` (the daily backup), replacing
+    /// an older copy.
+    pub fn backup_to(&self, path: &Path) -> Result<()> {
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir)?;
+        }
+        if path.exists() {
+            std::fs::remove_file(path)?;
+        }
+        let target = path
+            .to_str()
+            .ok_or_else(|| std::io::Error::other("the backup path is not UTF-8"))?;
+        self.conn.execute("VACUUM INTO ?1", [target])?;
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o664))?;
         Ok(())
     }
 
@@ -529,9 +561,26 @@ fn read_galaxy(row: &Row) -> rusqlite::Result<Result<Galaxy>> {
             planets_market: narrow_by_name(row, "galaxy", "planets_market")?,
             coordinator_treasury: narrow_by_name(row, "galaxy", "coordinator_treasury")?,
             interest_rate: narrow_by_name(row, "galaxy", "interest_rate")?,
+            solar_master: slot_or_none(row, "solar_master")?,
+            planet_master: slot_or_none(row, "planet_master")?,
+            weapons_master: slot_or_none(row, "weapons_master")?,
+            lottery_tickets: narrow_by_name(row, "galaxy", "lottery_tickets")?,
+            lottery_winner: slot_or_none(row, "lottery_winner")?,
+            lottery_prize: narrow_by_name(row, "galaxy", "lottery_prize")?,
+            nuclear_power: narrow_by_name(row, "galaxy", "nuclear_power")?,
+            nuclear_divisor: narrow_by_name(row, "galaxy", "nuclear_divisor")?,
+            psionic_price: narrow_by_name(row, "galaxy", "psionic_price")?,
         })
     };
     Ok(read())
+}
+
+/// An empire slot that may be absent (NULL).
+fn slot_or_none(row: &Row, column: &'static str) -> Result<Option<usize>> {
+    let value: Option<i64> = row.get(column)?;
+    value
+        .map(|v| usize::try_from(v).map_err(|_| bad("galaxy", column, v)))
+        .transpose()
 }
 
 fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
@@ -540,8 +589,11 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
         "INSERT INTO galaxy (id, name, inflation, days_per_interval, turns_per_interval,
              protection_turns, galactic_tax_rate, planets_per_turn, regeneration_seconds,
              started, last_daily, last_hourly, last_regeneration, food_market,
-             planets_market, coordinator_treasury, interest_rate)
-         VALUES (1, ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)
+             planets_market, coordinator_treasury, interest_rate, solar_master,
+             planet_master, weapons_master, lottery_tickets, lottery_winner, lottery_prize,
+             nuclear_power, nuclear_divisor, psionic_price)
+         VALUES (1, ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16,
+             ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25)
          ON CONFLICT (id) DO UPDATE SET
              name = excluded.name, inflation = excluded.inflation,
              days_per_interval = excluded.days_per_interval,
@@ -554,7 +606,14 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
              last_hourly = excluded.last_hourly, last_regeneration = excluded.last_regeneration,
              food_market = excluded.food_market, planets_market = excluded.planets_market,
              coordinator_treasury = excluded.coordinator_treasury,
-             interest_rate = excluded.interest_rate",
+             interest_rate = excluded.interest_rate,
+             solar_master = excluded.solar_master, planet_master = excluded.planet_master,
+             weapons_master = excluded.weapons_master,
+             lottery_tickets = excluded.lottery_tickets,
+             lottery_winner = excluded.lottery_winner, lottery_prize = excluded.lottery_prize,
+             nuclear_power = excluded.nuclear_power,
+             nuclear_divisor = excluded.nuclear_divisor,
+             psionic_price = excluded.psionic_price",
         params![
             g.name,
             s.inflation,
@@ -572,13 +631,22 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
             g.planets_market,
             g.coordinator_treasury,
             g.interest_rate,
+            g.solar_master.map(|s| s as i64),
+            g.planet_master.map(|s| s as i64),
+            g.weapons_master.map(|s| s as i64),
+            g.lottery_tickets,
+            g.lottery_winner.map(|s| s as i64),
+            g.lottery_prize,
+            g.nuclear_power,
+            g.nuclear_divisor,
+            g.psionic_price,
         ],
     )?;
     Ok(())
 }
 
 /// The empire columns after `slot`, in table order.
-const EMPIRE_COLUMNS: [&str; 55] = [
+const EMPIRE_COLUMNS: [&str; 57] = [
     "name",
     "owner",
     "created",
@@ -634,11 +702,13 @@ const EMPIRE_COLUMNS: [&str; 55] = [
     "bond_payout",
     "bond_hours",
     "bond_turns",
+    "tournament_points",
+    "lottery_tickets",
 ];
 
 fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
     let t = &e.turn_state;
-    let values: [&dyn rusqlite::ToSql; 55] = [
+    let values: [&dyn rusqlite::ToSql; 57] = [
         &e.name,
         &e.owner,
         &e.created,
@@ -694,6 +764,8 @@ fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
         &e.bonds.payout,
         &e.bonds.hours,
         &e.bonds.turns,
+        &e.tournament_points,
+        &e.lottery_tickets,
     ];
     let slot = e.number as i64;
     let mut sql = String::from("INSERT INTO empire (slot");
@@ -822,6 +894,8 @@ fn read_empire(row: &Row) -> Result<Empire> {
         insurgent_strength: n("insurgent_strength")?,
         planets_bought: n("planets_bought")?,
     };
+    empire.tournament_points = n("tournament_points")?;
+    empire.lottery_tickets = n("lottery_tickets")?;
     empire.bonds = BondOffer {
         name: row.get("bond_name")?,
         outstanding: n16("bond_outstanding")?,
@@ -896,6 +970,8 @@ mod tests {
             turns: 12,
         };
         e.inactive_days_left = 9;
+        e.tournament_points = 17;
+        e.lottery_tickets = 40;
         e.turn_step = TurnStep::BillPaid;
         e.turn_state = TurnState {
             planned_civil_war: true,
@@ -926,9 +1002,18 @@ mod tests {
         let mut db = GalaxyDb::in_memory(&galaxy(), rng.state()).unwrap();
         let a = busy_empire(0);
         let b = busy_empire(7);
-        db.save(&galaxy(), &[&a, &b], rng.state()).unwrap();
+        let mut g = galaxy();
+        g.solar_master = Some(7);
+        g.weapons_master = Some(0);
+        g.lottery_tickets = 12;
+        g.lottery_winner = Some(7);
+        g.lottery_prize = 3_132_000;
+        g.nuclear_power = 404;
+        g.nuclear_divisor = 3;
+        g.psionic_price = 5_000_000;
+        db.save(&g, &[&a, &b], rng.state()).unwrap();
         let state = db.load().unwrap();
-        assert_eq!(state.galaxy, galaxy());
+        assert_eq!(state.galaxy, g);
         assert_eq!(state.rng, rng.state());
         assert_eq!(state.empires, [a, b]);
         assert_eq!(state.free_slot(), Some(1));
@@ -998,17 +1083,19 @@ mod tests {
             let conn = Connection::open(&path).unwrap();
             conn.execute_batch(MIGRATIONS[0]).unwrap();
             conn.pragma_update(None, "user_version", 1).unwrap();
-            let tx_galaxy = galaxy();
-            let mut db = GalaxyDb { conn };
-            // Save through the version-1 columns only: the galaxy row.
-            let tx = db.conn.transaction().unwrap();
-            save_galaxy(&tx, &tx_galaxy).unwrap();
-            tx.execute(
+            // A galaxy row with the version-1 columns only.
+            let g = galaxy();
+            conn.execute(
+                "INSERT INTO galaxy VALUES (1, ?1, 1, 1, 5, 20, 15, -1, 3, ?2, ?2, ?2, ?2,
+                     70000, 100, 10000, 3)",
+                params![g.name, g.started],
+            )
+            .unwrap();
+            conn.execute(
                 "INSERT INTO rng (id, state, increment) VALUES (1, 5, 7)",
                 [],
             )
             .unwrap();
-            tx.commit().unwrap();
         }
         let db = GalaxyDb::open(&path).unwrap();
         let version: i64 = db
@@ -1096,6 +1183,20 @@ mod tests {
     }
 
     #[test]
+    fn a_backup_is_a_full_copy() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("g.db");
+        let mut db = GalaxyDb::create(&path, &galaxy(), RngState::default()).unwrap();
+        db.save(&galaxy(), &[&busy_empire(4)], RngState::default())
+            .unwrap();
+        let copy = tmp.path().join("backup").join("g.db");
+        db.backup_to(&copy).unwrap();
+        db.backup_to(&copy).unwrap();
+        let state = GalaxyDb::open(&copy).unwrap().load().unwrap();
+        assert_eq!(state.empires, [busy_empire(4)]);
+    }
+
+    #[test]
     fn a_newer_schema_is_refused() {
         let tmp = tempfile::tempdir().unwrap();
         let path = tmp.path().join("g.db");
@@ -1106,7 +1207,7 @@ mod tests {
             .unwrap();
         assert!(matches!(
             GalaxyDb::open(&path),
-            Err(StoreError::SchemaTooNew { found: 3, .. })
+            Err(StoreError::SchemaTooNew { found: 4, .. })
         ));
     }
 

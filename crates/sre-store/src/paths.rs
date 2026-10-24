@@ -46,6 +46,11 @@ impl DataDir {
         self.galaxies().join(format!("{slug}.db"))
     }
 
+    /// The copy made by the daily maintenance.
+    pub fn backup(&self, slug: &str) -> PathBuf {
+        self.root.join("backup").join(format!("{slug}.db"))
+    }
+
     pub fn lock_file(&self, slug: &str) -> PathBuf {
         self.galaxies().join(format!("{slug}.lock"))
     }
