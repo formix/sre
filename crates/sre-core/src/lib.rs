@@ -22,6 +22,7 @@ pub mod planets;
 pub mod population;
 pub mod production;
 pub mod rng;
+pub mod spending;
 pub mod treaty;
 pub mod turn;
 

@@ -37,7 +37,8 @@ Analysis done; the Rust remake has started (`crates/`).
 - **Remake:** in Rust, under way. `crates/sre-core` holds the game rules
   (`cargo test`); so far the economy turn: production, bank interest,
   the bill, the food market and feeding, population, score, the
-  Coordinator, civil war and riots, the army, and the turn driver. An earlier, stopped C++ attempt is kept on the branch
+  Coordinator, civil war and riots, the army, Government Spending, and
+  the turn driver. An earlier, stopped C++ attempt is kept on the branch
   `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code
