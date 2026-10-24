@@ -27,6 +27,7 @@ pub mod maintenance;
 pub mod masters;
 pub mod message;
 pub mod money;
+pub mod news;
 pub mod notice;
 pub mod pirate;
 pub mod planets;

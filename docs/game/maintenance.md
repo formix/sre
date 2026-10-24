@@ -173,10 +173,11 @@ the code is unclear, or where the remake differs:
 
 - **Backups:** the galaxy database is copied to `backup/<slug>.db` (SQLite
   `VACUUM INTO`) before the day's changes.
-- **News:** the remake has no newspaper yet. What the original wrote to
-  the day's news (the lottery winner, the Masters, the interest rate) is
-  printed by the maintenance; the Masters are also announced at the end
-  of each turn (turn step 28: "Today's Solar Master is ...!").
+- **News** (`news.md`): a new day moves the news one day back and prints
+  the day's newspaper; the erased empires, the Masters and the interest
+  rate go to the news, as in the original. The lottery's winner is told at
+  the session start; the Masters are also announced at the end of each
+  turn (turn step 28: "Today's Solar Master is ...!").
 - **Erased empires** are taken out before the lottery draw and the
   Masters, so they neither win nor hold a title.
 - **Lottery:** the tickets sold and the last winner are reset by each draw
@@ -189,7 +190,5 @@ the code is unclear, or where the remake differs:
   string found). A new one with more than 500 planets has its defense
   pacts turned into Neutrality/Peace Treaties, their contributions
   cleared.
-- **Not yet:** pirate growth (hourly), the news files, the search for
-  nuclear bomb traders, and the per-empire counters of covert operations
-  and attacks; they come with their features.
+- **Not yet:** the BBS bulletin files of the news (`News<n>.File.*`).
 

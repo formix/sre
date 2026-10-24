@@ -12,9 +12,10 @@ use sre_core::expenses::{self, Bill};
 use sre_core::food;
 use sre_core::galaxy::Galaxy;
 use sre_core::lottery;
-use sre_core::maintenance::{self, Erased, MaintenanceReport, RateChange};
+use sre_core::maintenance::{self, Erased, MaintenanceReport};
 use sre_core::masters::Title;
 use sre_core::message::{self, Message};
+use sre_core::news::{self, News, NewsKind};
 use sre_core::notice::{self, Notice};
 use sre_core::pirate::{self, Pirate};
 use sre_core::rng::Rng;
@@ -46,6 +47,7 @@ pub struct Session<'a, T: Term> {
     pub(crate) missions: Vec<Mission>,
     pub(crate) pirates: Vec<Pirate>,
     pub(crate) messages: Vec<Message>,
+    pub(crate) news: Vec<News>,
     login: String,
     pub(crate) now: i64,
     allowance_checked: bool,
@@ -73,6 +75,7 @@ impl<'a, T: Term> Session<'a, T> {
             missions: state.missions,
             pirates: state.pirates,
             messages: state.messages,
+            news: state.news,
             login,
             now,
             allowance_checked: false,
@@ -102,6 +105,7 @@ impl<'a, T: Term> Session<'a, T> {
                 missions: &self.missions,
                 pirates: &self.pirates,
                 messages: &self.messages,
+                news: &self.news,
             }),
             self.rng.state(),
         )?;
@@ -121,6 +125,7 @@ impl<'a, T: Term> Session<'a, T> {
                 missions: &self.missions,
                 pirates: &self.pirates,
                 messages: &self.messages,
+                news: &self.news,
             }),
             self.rng.state(),
         )?;
@@ -155,6 +160,7 @@ impl<'a, T: Term> Session<'a, T> {
             &mut self.galaxy,
             &mut self.empires,
             &mut self.pirates,
+            &mut self.news,
             self.now,
             &mut self.rng,
         );
@@ -165,15 +171,15 @@ impl<'a, T: Term> Session<'a, T> {
             self.console.line(&t!("maintenance-daily"));
         }
         for (empire, reason) in &report.erased {
-            let empire_name = name(&empire.name);
-            self.console.line(&match reason {
-                Erased::Collapsed => t!("maintenance-collapsed", empire = empire_name),
-                Erased::Inactive => t!(
-                    "maintenance-erased",
-                    empire = empire_name,
-                    days = maintenance::INACTIVE_TIMEOUT_DAYS
-                ),
-            });
+            // The news of the day (`5680:1f8f`).
+            let kind = match reason {
+                Erased::Collapsed => NewsKind::Collapsed(empire.name.clone()),
+                Erased::Inactive => NewsKind::Erased {
+                    empire: empire.name.clone(),
+                    days: maintenance::INACTIVE_TIMEOUT_DAYS,
+                },
+            };
+            news::report(&mut self.news, &self.galaxy, self.now, kind);
             bonds::forget_empire(empire.number, &mut self.bonds, &mut self.empires);
             trade::forget_empire(empire.number, &mut self.deals);
             self.missions
@@ -200,65 +206,58 @@ impl<'a, T: Term> Session<'a, T> {
             .map_or_else(|| "?".to_string(), |e| name(&e.name))
     }
 
-    /// What the original wrote in the day's news (`5680:0c52`); the remake
-    /// has no newspaper yet, so the maintenance prints it.
+    /// The day's news of the Masters and the interest rate (`5680:0c52`).
     fn daily_news(&mut self, report: &MaintenanceReport) {
-        if let Some((slot, prize)) = report.lottery {
-            let winner = self.empire_name(slot);
-            self.console.line(&t!(
-                "maintenance-lottery-won",
-                empire = winner,
-                credits = prize
-            ));
-        }
+        let mut items = Vec::new();
         if let Some(masters) = &report.masters {
             let bonus = masters.solar_bonus;
             match masters.solar {
-                Title::New(slot) => {
-                    let who = self.empire_name(slot);
-                    self.console
-                        .line(&t!("masters-solar", empire = who, credits = bonus));
-                }
-                Title::Again(slot) => {
-                    let who = self.empire_name(slot);
-                    self.console
-                        .line(&t!("masters-solar-again", empire = who, credits = bonus));
-                }
+                Title::New(slot) | Title::Again(slot) => items.push(NewsKind::SolarMaster {
+                    empire: self.plain_name(slot),
+                    again: matches!(masters.solar, Title::Again(_)),
+                    bonus,
+                }),
                 Title::None => {}
             }
             match masters.planet {
-                Title::New(slot) => {
-                    let who = self.empire_name(slot);
-                    self.console.line(&t!("masters-planet", empire = who));
-                }
-                Title::Again(slot) => {
-                    let who = self.empire_name(slot);
-                    self.console.line(&t!("masters-planet-again", empire = who));
-                }
+                Title::New(slot) | Title::Again(slot) => items.push(NewsKind::PlanetMaster {
+                    empire: self.plain_name(slot),
+                    again: matches!(masters.planet, Title::Again(_)),
+                }),
                 Title::None => {}
             }
             // RE-CHECK(string): the original's news for a Weapons Master
             // keeping the title is not found; the remake says nothing
             // [orig 5680:191c]
             if let Title::New(slot) = masters.weapons {
-                let who = self.empire_name(slot);
-                self.console.line(&if masters.pacts_lost {
-                    t!("masters-weapons-pacts", empire = who)
-                } else {
-                    t!("masters-weapons", empire = who)
+                items.push(NewsKind::WeaponsMaster {
+                    empire: self.plain_name(slot),
+                    pacts_lost: masters.pacts_lost,
                 });
             }
         }
         if let Some(change) = report.interest {
-            let rate = self.galaxy.interest_rate;
-            self.console.line(&match change {
-                RateChange::Boom => t!("interest-boom", rate = rate),
-                RateChange::Raids => t!("interest-raids", rate = rate),
-                RateChange::Weakening => t!("interest-weakening", rate = rate),
-                RateChange::Slightly => t!("interest-slightly", rate = rate),
-                RateChange::Rise => t!("interest-rise", rate = rate),
+            items.push(NewsKind::Interest {
+                change,
+                rate: self.galaxy.interest_rate,
             });
         }
+        for item in items {
+            news::report(&mut self.news, &self.galaxy, self.now, item);
+        }
+    }
+
+    /// Adds an item to today's news.
+    pub(crate) fn news(&mut self, kind: NewsKind) {
+        news::report(&mut self.news, &self.galaxy, self.now, kind);
+    }
+
+    /// An empire's name as the news keeps it (no highlight).
+    pub(crate) fn plain_name(&self, slot: usize) -> String {
+        self.empires
+            .iter()
+            .find(|e| e.number == slot)
+            .map_or_else(|| "?".to_string(), |e| e.name.clone())
     }
 
     /// The Super Daily Lottery at the session start (`55e6:001d`): the last
@@ -364,6 +363,8 @@ impl<'a, T: Term> Session<'a, T> {
             self.console.newline();
             self.console.title(&t!("menu-galaxy"));
             for line in [
+                t!("menu-new-news"),
+                t!("menu-daily-news"),
                 t!("menu-play"),
                 t!("menu-status"),
                 t!("menu-read-messages"),
@@ -376,8 +377,10 @@ impl<'a, T: Term> Session<'a, T> {
             }
             match self
                 .console
-                .ask_choice(&t!("menu-which"), "456789Q", b'4')?
+                .ask_choice(&t!("menu-which"), "23456789Q", b'4')?
             {
+                b'2' => self.new_news()?,
+                b'3' => self.daily_news_menu()?,
                 b'4' => self.play()?,
                 b'5' => {
                     let empire = self.empire().clone();
@@ -781,6 +784,14 @@ impl<'a, T: Term> Session<'a, T> {
         if let Some(war) = &end.civil_war {
             let planets_left = self.empires[index].planets.total();
             screens::civil_war(&mut self.console, war, planets_left);
+            // `44e1:0f52`: with News.CivilWar, above 30 % of the planets.
+            if news::CIVIL_WAR
+                && matches!(war.uprising, civil_war::Uprising::CivilWar(_))
+                && war.percent > 30
+            {
+                let empire = self.empires[index].name.clone();
+                self.news(NewsKind::CivilWar(empire));
+            }
             if war.aid_offered && self.console.ask_yes_no(&t!("civil-war-aid"), true)? {
                 let credits = civil_war::accept_aid(&mut self.empires[index]);
                 self.console

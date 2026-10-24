@@ -125,9 +125,27 @@ pub fn reset<T: Term>(
     if fresh.exists() {
         std::fs::remove_file(&fresh)?;
     }
-    let created = GalaxyDb::create(&fresh, &galaxy, rng.state());
+    let created = GalaxyDb::create(&fresh, &galaxy, rng.state()).and_then(|mut db| {
+        // "The game was reset." opens the news (`6923:03ee`).
+        let mut news = Vec::new();
+        sre_core::news::report(&mut news, &galaxy, now, sre_core::news::NewsKind::GameReset);
+        db.save_with(
+            &galaxy,
+            &[],
+            Some(sre_store::Shared {
+                bonds: &[],
+                notices: &[],
+                deals: &[],
+                missions: &[],
+                pirates: &[],
+                messages: &[],
+                news: &news,
+            }),
+            rng.state(),
+        )
+    });
     match created {
-        Ok(db) => drop(db),
+        Ok(()) => {}
         Err(e) => {
             let _ = std::fs::remove_file(&fresh);
             return Err(e.into());

@@ -182,6 +182,8 @@ pub struct Empire {
     /// slot: the empires a limited operation was done to
     /// (`covert::Operation::limit`).
     pub covert_done: [u32; 9],
+    /// `+0x2EC`: when the empire last read the New News.
+    pub last_news: i64,
 
     /// `+0x170`, %, 0..100
     pub army_effectiveness: i8,
@@ -283,6 +285,7 @@ impl Empire {
             intercepts: [0; MAX_EMPIRES],
             bribed: 0,
             covert_done: [0; 9],
+            last_news: 0,
             army_effectiveness: 100,
             command_ship: 0,
             score: 0,

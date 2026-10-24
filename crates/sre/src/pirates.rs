@@ -1,6 +1,7 @@
 //! The pirate teams in the attack menu: Pirate Raid (`5fdf:0297`) and Spy
 //! on Pirates (`5fdf:19d9`; `docs/game/attacks.md`).
 
+use sre_core::news::{self, NewsKind, PirateName};
 use sre_core::pirate::{self, Pirate, RaidFleet};
 use sre_ui::format::color;
 use sre_ui::{Console, Term, t};
@@ -11,6 +12,15 @@ use crate::session::Session;
 
 /// A team's name, in its color (`4b5f:0c38`, `4b5f:0ced`).
 pub(crate) fn pirate_name(pirate: &Pirate) -> String {
+    team_name(PirateName {
+        first_word: pirate.first_word,
+        second_word: pirate.second_word,
+        color: pirate.color,
+    })
+}
+
+/// The same from the words and color (as the news keeps them).
+pub(crate) fn team_name(pirate: PirateName) -> String {
     let first = match pirate.first_word {
         0 => t!("pirate-first-0"),
         1 => t!("pirate-first-1"),
@@ -182,6 +192,20 @@ impl<T: Term> Session<'_, T> {
             None => self
                 .console
                 .line(&t!("raid-failed", units = lost, pirate = team_name)),
+        }
+        if news::PIRATE_RAIDS {
+            let p = &self.pirates[team];
+            let pirate = PirateName {
+                first_word: p.first_word,
+                second_word: p.second_word,
+                color: p.color,
+            };
+            let empire = self.empires[me].name.clone();
+            self.news(NewsKind::Raid {
+                empire,
+                pirate,
+                won: report.plunder.is_some(),
+            });
         }
         self.save_all()?;
         Ok(true)

@@ -3,6 +3,7 @@
 
 use sre_core::attack::{self, Forces, Refusal};
 use sre_core::empire::weapon;
+use sre_core::news::{InvasionVerb, NewsKind};
 use sre_core::notice::{Notice, NoticeKind};
 use sre_core::pair_mut;
 use sre_ui::format::{color, number};
@@ -325,6 +326,15 @@ impl<T: Term> Session<'_, T> {
             units = losses(&defenses(&report.defender_lost))
         ));
 
+        // The news (`3f61:0209`).
+        let victim = &self.empires[target];
+        let destroyed = victim.planets.total() == 0 || victim.population == 0;
+        let (attacker, victim) = (self.empires[me].name.clone(), victim.name.clone());
+        self.news(NewsKind::Invasion {
+            attacker,
+            victim,
+            verb: InvasionVerb::from_score(report.score, destroyed),
+        });
         let d = report.defender_lost;
         self.tell(
             target_slot,
@@ -387,6 +397,9 @@ impl<T: Term> Session<'_, T> {
         } else {
             self.console
                 .line(&t!("guerilla-discovered", empire = defender));
+            let attacker = self.empires[me].name.clone();
+            let victim = self.empires[target].name.clone();
+            self.news(NewsKind::Ambush { attacker, victim });
         }
         self.console
             .line(&t!("guerilla-you-lost", soldiers = report.attacker_lost));
@@ -411,10 +424,16 @@ impl<T: Term> Session<'_, T> {
         let me_slot = self.empires[me].number;
         let (mine, theirs) = pair_mut(&mut self.empires, me, target);
         let report = attack::nuke(mine, theirs, &mut self.galaxy, &mut self.rng);
+        let (attacker, victim) = (
+            self.empires[me].name.clone(),
+            self.empires[target].name.clone(),
+        );
         if report.booby_trapped {
             self.console
                 .line(&t!("nuclear-booby-trapped", planets = report.planets));
+            self.news(NewsKind::OwnNuke(attacker));
         } else {
+            self.news(NewsKind::Nuked { victim, attacker });
             self.console
                 .line(&t!("nuclear-destroyed", planets = report.planets));
             self.tell(
@@ -449,6 +468,18 @@ impl<T: Term> Session<'_, T> {
         } else {
             t!("chemical-killed", millions = report.killed)
         });
+        let (attacker, victim) = (
+            self.empires[me].name.clone(),
+            self.empires[target].name.clone(),
+        );
+        self.news(if report.sabotaged {
+            NewsKind::OwnGas {
+                empire: attacker,
+                millions: report.killed,
+            }
+        } else {
+            NewsKind::Gassed { attacker, victim }
+        });
         self.tell(
             target_slot,
             NoticeKind::Gassed {
@@ -473,6 +504,11 @@ impl<T: Term> Session<'_, T> {
         attack::psionic(mine, theirs);
         let defender = name(&self.empires[target].name);
         self.console.line(&t!("psionic-done", empire = defender));
+        let (attacker, victim) = (
+            self.empires[me].name.clone(),
+            self.empires[target].name.clone(),
+        );
+        self.news(NewsKind::Psionic { victim, attacker });
         self.tell(target_slot, NoticeKind::Psionic { by: me_slot });
         self.save_all()
     }

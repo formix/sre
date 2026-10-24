@@ -9,6 +9,7 @@ mod error;
 mod events;
 mod lock;
 mod messages;
+mod news;
 mod pirates;
 mod reset;
 mod screens;

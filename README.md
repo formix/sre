@@ -56,7 +56,8 @@ Analysis done; the Rust remake is playable for the economy turn and the bank (`c
   if they wish, and planted spies intercept their mail. At the end of each
   turn they choose to attack, trade or write.
   Agents can be bribed, and become double agents an empire may hunt.
-  Not yet: the news. An earlier, stopped C++ attempt is kept on the
+  A daily newspaper reports the galaxy's events, ten days back.
+  Not yet: packaging. An earlier, stopped C++ attempt is kept on the
   branch `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code

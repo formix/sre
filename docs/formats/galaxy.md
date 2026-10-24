@@ -41,7 +41,7 @@ straight into the Galaxy; the "Your value" column is from the samples
 | 0x3B6 | int32 | petroleum price per planet, recomputed when read (`production.md`) | code + verified | 0 → 2502 | `48cb:1196`, `5221:03b4` |
 | 0x3BA | uint32 | time_t, last hourly maintenance | code | | `5680:0e1a` |
 | 0x3BE | int16 | bank interest rate, % (deposits "daily", loans "annual") | code | 3 | bank `3e40:07e3`, `3e40:0eee`; `48cb:2598` |
-| 0x3C0 | int16 | newspaper state (1 = The Galactic Star, 2 = Star near bankruptcy, 3 = Centurion Rahad's Galactic Times) | code | 0 | daily news `5680:0160` |
+| 0x3C0 | int16 | newspaper state (0 after a reset or 1 = The Galactic Star, 2 = Farmer Bob's Guide to the Galaxy, 3 = Centurion Rahad's Galactic Times; `news.md`) | code | 0 | daily news `5680:0160` |
 | 0x3C2 | int32 | psionic bomb price (×3 + 1,000,000 after a sale; ×0.75 per day, min 5,000,000) | code | 10,000,000 | `6571:301a`, `6571:3261`, `5680:1134` |
 
 Unlisted offsets in `0x384..0x3C6` are unknown (zero or -1 in the samples).

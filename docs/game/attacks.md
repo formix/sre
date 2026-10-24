@@ -529,16 +529,17 @@ the code is unclear (each tagged `RE-CHECK` in the source):
 - **Reports:** the attacker sees the battle at once; the defender, and
   each ally that sent troops ("You defended X against Y and lost ..."),
   read theirs at the start of their next turn (notices). The defender's
-  report adds what was taken and its own losses (new lines). The daily
-  news of attacks waits for the newspaper.
+  report adds what was taken and its own losses (new lines). The news
+  reports the attacks (`news.md`).
 - **Pirates** (`crates/sre-core/src/pirate.rs`, `crates/sre/src/pirates.rs`):
   the nine teams are created when a galaxy has none (also for galaxies
   saved before the pirates were in the remake) and grow at the hourly
   maintenance. The raid and the spy report follow the original; the
   "RaidWar" screen is left out (its draw is kept). An erased empire's
   slot loses the teams' grudges (`RE-CHECK`: not traced in the original).
-- **Not yet:** the news of raids, and the attack limit (`Attacks.Maximum`)
-  has its default, none; the attacks are counted and reset each day.
+- **Not yet:** the attack limit (`Attacks.Maximum`) has its default,
+  none; the attacks are counted and reset each day. The news of raids
+  follows `News.PirateRaids`, off by default.
 - **Open question** (`RE-CHECK(flow)` in `crates/sre/src/attacks.rs`):
   after an invasion, ambush or weapon attack the remake goes back to the
   menu. The original leaves the menu when a local (`[bp-0x14]`) is

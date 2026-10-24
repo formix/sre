@@ -37,6 +37,17 @@ pub fn clock_time(seconds: i64) -> String {
     }
 }
 
+/// "2026-10-24 21:40", the local date and time of a time stamp.
+pub fn clock_date(seconds: i64) -> String {
+    use chrono::TimeZone;
+    match chrono::Local.timestamp_opt(seconds, 0) {
+        chrono::LocalResult::Single(time) | chrono::LocalResult::Ambiguous(time, _) => {
+            time.format("%Y-%m-%d %H:%M").to_string()
+        }
+        chrono::LocalResult::None => "?".to_string(),
+    }
+}
+
 /// Files the program creates stay writable by the group: in the shared
 /// directory, every player writes the galaxies (group `games`).
 pub fn share_new_files() {

@@ -12,7 +12,9 @@ use sre_core::bonds::{Bond, Issuer};
 use sre_core::covert::{Mission, Operation};
 use sre_core::empire::{BondOffer, Empire, SupplyAllocation, TurnState, TurnStep};
 use sre_core::galaxy::{Galaxy, GalaxySettings};
+use sre_core::maintenance::RateChange;
 use sre_core::message::{Message, Recipient};
+use sre_core::news::{InvasionVerb, News, NewsKind, Paper, PirateName};
 use sre_core::notice::{Notice, NoticeKind};
 use sre_core::pirate::Pirate;
 use sre_core::planets::PlanetType;
@@ -23,10 +25,10 @@ use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use crate::error::{Result, StoreError};
 
 /// The schema version this program writes (`PRAGMA user_version`).
-pub const SCHEMA_VERSION: i64 = 9;
+pub const SCHEMA_VERSION: i64 = 10;
 
 /// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
-const MIGRATIONS: [&str; 9] = [
+const MIGRATIONS: [&str; 10] = [
     r#"
 CREATE TABLE galaxy (
     id                   INTEGER PRIMARY KEY CHECK (id = 1),
@@ -296,6 +298,21 @@ ALTER TABLE empire ADD COLUMN intercepts BLOB NOT NULL DEFAULT x'';
 ALTER TABLE empire ADD COLUMN bribed INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE empire ADD COLUMN covert_done BLOB NOT NULL DEFAULT x'';
 "#,
+    // Version 10: the news (`NEWS0..9.MSG`), kept as data: a kind
+    // (sre_store encoding), three texts and three numbers.
+    r#"
+CREATE TABLE news (
+    id   INTEGER PRIMARY KEY,
+    day  INTEGER NOT NULL,
+    time INTEGER NOT NULL,
+    kind INTEGER NOT NULL,
+    a TEXT NOT NULL, b TEXT NOT NULL, c TEXT NOT NULL,
+    v0 INTEGER NOT NULL, v1 INTEGER NOT NULL, v2 INTEGER NOT NULL
+);
+ALTER TABLE galaxy ADD COLUMN newspaper INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE galaxy ADD COLUMN news_day  INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE empire ADD COLUMN last_news INTEGER NOT NULL DEFAULT 0;
+"#,
 ];
 
 /// What belongs to the galaxy rather than one empire, saved as a whole.
@@ -307,6 +324,7 @@ pub struct Shared<'a> {
     pub missions: &'a [Mission],
     pub pirates: &'a [Pirate],
     pub messages: &'a [Message],
+    pub news: &'a [News],
 }
 
 /// Everything a galaxy database holds.
@@ -321,6 +339,7 @@ pub struct GalaxyState {
     pub missions: Vec<Mission>,
     pub pirates: Vec<Pirate>,
     pub messages: Vec<Message>,
+    pub news: Vec<News>,
     pub rng: RngState,
 }
 
@@ -415,6 +434,7 @@ impl GalaxyDb {
         let missions = self.load_missions()?;
         let pirates = self.load_pirates()?;
         let messages = self.load_messages()?;
+        let news = self.load_news()?;
         Ok(GalaxyState {
             galaxy,
             empires,
@@ -424,6 +444,7 @@ impl GalaxyDb {
             missions,
             pirates,
             messages,
+            news,
             rng,
         })
     }
@@ -461,6 +482,7 @@ impl GalaxyDb {
             save_missions(&tx, shared.missions)?;
             save_pirates(&tx, shared.pirates)?;
             save_messages(&tx, shared.messages)?;
+            save_news(&tx, shared.news)?;
         }
         tx.commit()?;
         Ok(())
@@ -524,6 +546,126 @@ impl GalaxyDb {
             });
         }
         Ok(bonds)
+    }
+
+    fn load_news(&self) -> Result<Vec<News>> {
+        let mut statement = self
+            .conn
+            .prepare("SELECT day, time, kind, a, b, c, v0, v1, v2 FROM news ORDER BY id")?;
+        let mut rows = statement.query([])?;
+        let mut news = Vec::new();
+        while let Some(row) = rows.next()? {
+            let code: i64 = row.get(2)?;
+            let text = |i| row.get::<_, String>(i);
+            let (a, b, c) = (text(3)?, text(4)?, text(5)?);
+            let v = |i: usize| row.get::<_, i64>(6 + i);
+            let (v0, v1, v2) = (v(0)?, v(1)?, v(2)?);
+            let n = |x: i64| i32::try_from(x).map_err(|_| bad("news", "v", x));
+            let small = |x: i64| u8::try_from(x).map_err(|_| bad("news", "v", x));
+            let kind = match code {
+                0 => NewsKind::Masthead(Paper::from_code(small(v0)?)),
+                1 => NewsKind::Crops(small(v0)?),
+                2 => NewsKind::Farm(small(v0)?),
+                3 => NewsKind::Tollway(n(v0)?),
+                4 => NewsKind::RahadReturns,
+                5 => NewsKind::Military(small(v0)?),
+                6 => NewsKind::ScienceStation {
+                    number: n(v0)?,
+                    letter: char::from(small(v1)?),
+                },
+                7 => NewsKind::MilitaryTarget(a),
+                8 => NewsKind::StrongOpponent(a),
+                9 => NewsKind::UnitedOffense(a),
+                10 => NewsKind::AllQuiet,
+                11 => NewsKind::RahadRetiring,
+                12 => NewsKind::Reko(small(v0)?),
+                13 => NewsKind::Perot,
+                14 => NewsKind::Galaxy(small(v0)?),
+                15 => NewsKind::StarBankrupt,
+                16 => NewsKind::SolarMaster {
+                    empire: a,
+                    again: v0 != 0,
+                    bonus: n(v1)?,
+                },
+                17 => NewsKind::PlanetMaster {
+                    empire: a,
+                    again: v0 != 0,
+                },
+                18 => NewsKind::WeaponsMaster {
+                    empire: a,
+                    pacts_lost: v0 != 0,
+                },
+                19 => NewsKind::Interest {
+                    change: match v0 {
+                        0 => RateChange::Boom,
+                        1 => RateChange::Raids,
+                        2 => RateChange::Weakening,
+                        3 => RateChange::Slightly,
+                        4 => RateChange::Rise,
+                        x => return Err(bad("news", "v0", x)),
+                    },
+                    rate: i16::try_from(v1).map_err(|_| bad("news", "v1", v1))?,
+                },
+                20 => NewsKind::Collapsed(a),
+                21 => NewsKind::Erased {
+                    empire: a,
+                    days: i16::try_from(v0).map_err(|_| bad("news", "v0", v0))?,
+                },
+                22 => NewsKind::Invasion {
+                    attacker: a,
+                    victim: b,
+                    verb: InvasionVerb::from_code(small(v0)?).ok_or(bad("news", "v0", v0))?,
+                },
+                23 => NewsKind::Ambush {
+                    attacker: a,
+                    victim: b,
+                },
+                24 => NewsKind::OwnNuke(a),
+                25 => NewsKind::Nuked {
+                    victim: a,
+                    attacker: b,
+                },
+                26 => NewsKind::OwnGas {
+                    empire: a,
+                    millions: n(v0)?,
+                },
+                27 => NewsKind::Gassed {
+                    attacker: a,
+                    victim: b,
+                },
+                28 => NewsKind::Psionic {
+                    victim: a,
+                    attacker: b,
+                },
+                29 => NewsKind::Raid {
+                    empire: a,
+                    pirate: PirateName {
+                        first_word: small(v0)?,
+                        second_word: small(v1)?,
+                        color: small(v2 & 0xff)?,
+                    },
+                    won: v2 & 0x100 != 0,
+                },
+                30 => NewsKind::CaughtInsurgents { by: a, target: b },
+                31 => NewsKind::CaughtDissension { by: a, target: b },
+                32 => NewsKind::CaughtDemoralize { by: a, target: b },
+                33 => NewsKind::CaughtHostages { by: a, target: b },
+                34 => NewsKind::CaughtSetUp {
+                    by: a,
+                    framed: b,
+                    target: c,
+                },
+                35 => NewsKind::CivilWar(a),
+                36 => NewsKind::GameReset,
+                x => return Err(bad("news", "kind", x)),
+            };
+            news.push(News {
+                day: row.get(0)?,
+                time: row.get(1)?,
+                kind,
+            });
+        }
+        Ok(news)
     }
 
     fn load_messages(&self) -> Result<Vec<Message>> {
@@ -897,6 +1039,141 @@ fn save_bonds(tx: &Transaction, bonds: &[Bond]) -> Result<()> {
     Ok(())
 }
 
+fn save_news(tx: &Transaction, news: &[News]) -> Result<()> {
+    tx.execute("DELETE FROM news", [])?;
+    for item in news {
+        let none = String::new;
+        let (code, a, b, c, v): (i64, String, String, String, [i64; 3]) = match &item.kind {
+            NewsKind::Masthead(p) => (0, none(), none(), none(), [p.code().into(), 0, 0]),
+            NewsKind::Crops(n) => (1, none(), none(), none(), [(*n).into(), 0, 0]),
+            NewsKind::Farm(n) => (2, none(), none(), none(), [(*n).into(), 0, 0]),
+            NewsKind::Tollway(n) => (3, none(), none(), none(), [(*n).into(), 0, 0]),
+            NewsKind::RahadReturns => (4, none(), none(), none(), [0; 3]),
+            NewsKind::Military(n) => (5, none(), none(), none(), [(*n).into(), 0, 0]),
+            NewsKind::ScienceStation { number, letter } => (
+                6,
+                none(),
+                none(),
+                none(),
+                [(*number).into(), *letter as i64, 0],
+            ),
+            NewsKind::MilitaryTarget(e) => (7, e.clone(), none(), none(), [0; 3]),
+            NewsKind::StrongOpponent(e) => (8, e.clone(), none(), none(), [0; 3]),
+            NewsKind::UnitedOffense(e) => (9, e.clone(), none(), none(), [0; 3]),
+            NewsKind::AllQuiet => (10, none(), none(), none(), [0; 3]),
+            NewsKind::RahadRetiring => (11, none(), none(), none(), [0; 3]),
+            NewsKind::Reko(n) => (12, none(), none(), none(), [(*n).into(), 0, 0]),
+            NewsKind::Perot => (13, none(), none(), none(), [0; 3]),
+            NewsKind::Galaxy(n) => (14, none(), none(), none(), [(*n).into(), 0, 0]),
+            NewsKind::StarBankrupt => (15, none(), none(), none(), [0; 3]),
+            NewsKind::SolarMaster {
+                empire,
+                again,
+                bonus,
+            } => (
+                16,
+                empire.clone(),
+                none(),
+                none(),
+                [(*again).into(), (*bonus).into(), 0],
+            ),
+            NewsKind::PlanetMaster { empire, again } => {
+                (17, empire.clone(), none(), none(), [(*again).into(), 0, 0])
+            }
+            NewsKind::WeaponsMaster { empire, pacts_lost } => (
+                18,
+                empire.clone(),
+                none(),
+                none(),
+                [(*pacts_lost).into(), 0, 0],
+            ),
+            NewsKind::Interest { change, rate } => {
+                let change = match change {
+                    RateChange::Boom => 0,
+                    RateChange::Raids => 1,
+                    RateChange::Weakening => 2,
+                    RateChange::Slightly => 3,
+                    RateChange::Rise => 4,
+                };
+                (19, none(), none(), none(), [change, (*rate).into(), 0])
+            }
+            NewsKind::Collapsed(e) => (20, e.clone(), none(), none(), [0; 3]),
+            NewsKind::Erased { empire, days } => {
+                (21, empire.clone(), none(), none(), [(*days).into(), 0, 0])
+            }
+            NewsKind::Invasion {
+                attacker,
+                victim,
+                verb,
+            } => (
+                22,
+                attacker.clone(),
+                victim.clone(),
+                none(),
+                [verb.code().into(), 0, 0],
+            ),
+            NewsKind::Ambush { attacker, victim } => {
+                (23, attacker.clone(), victim.clone(), none(), [0; 3])
+            }
+            NewsKind::OwnNuke(e) => (24, e.clone(), none(), none(), [0; 3]),
+            NewsKind::Nuked { victim, attacker } => {
+                (25, victim.clone(), attacker.clone(), none(), [0; 3])
+            }
+            NewsKind::OwnGas { empire, millions } => (
+                26,
+                empire.clone(),
+                none(),
+                none(),
+                [(*millions).into(), 0, 0],
+            ),
+            NewsKind::Gassed { attacker, victim } => {
+                (27, attacker.clone(), victim.clone(), none(), [0; 3])
+            }
+            NewsKind::Psionic { victim, attacker } => {
+                (28, victim.clone(), attacker.clone(), none(), [0; 3])
+            }
+            NewsKind::Raid {
+                empire,
+                pirate,
+                won,
+            } => (
+                29,
+                empire.clone(),
+                none(),
+                none(),
+                [
+                    pirate.first_word.into(),
+                    pirate.second_word.into(),
+                    i64::from(pirate.color) | i64::from(*won) << 8,
+                ],
+            ),
+            NewsKind::CaughtInsurgents { by, target } => {
+                (30, by.clone(), target.clone(), none(), [0; 3])
+            }
+            NewsKind::CaughtDissension { by, target } => {
+                (31, by.clone(), target.clone(), none(), [0; 3])
+            }
+            NewsKind::CaughtDemoralize { by, target } => {
+                (32, by.clone(), target.clone(), none(), [0; 3])
+            }
+            NewsKind::CaughtHostages { by, target } => {
+                (33, by.clone(), target.clone(), none(), [0; 3])
+            }
+            NewsKind::CaughtSetUp { by, framed, target } => {
+                (34, by.clone(), framed.clone(), target.clone(), [0; 3])
+            }
+            NewsKind::CivilWar(e) => (35, e.clone(), none(), none(), [0; 3]),
+            NewsKind::GameReset => (36, none(), none(), none(), [0; 3]),
+        };
+        tx.execute(
+            "INSERT INTO news (day, time, kind, a, b, c, v0, v1, v2)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            params![item.day, item.time, code, a, b, c, v[0], v[1], v[2]],
+        )?;
+    }
+    Ok(())
+}
+
 fn save_messages(tx: &Transaction, messages: &[Message]) -> Result<()> {
     // The readers go with their message.
     tx.execute("DELETE FROM message", [])?;
@@ -1200,6 +1477,8 @@ fn read_galaxy(row: &Row) -> rusqlite::Result<Result<Galaxy>> {
             nuclear_power: narrow_by_name(row, "galaxy", "nuclear_power")?,
             nuclear_divisor: narrow_by_name(row, "galaxy", "nuclear_divisor")?,
             psionic_price: narrow_by_name(row, "galaxy", "psionic_price")?,
+            newspaper: Paper::from_code(narrow_by_name(row, "galaxy", "newspaper")?),
+            news_day: get("news_day")?,
         })
     };
     Ok(read())
@@ -1221,9 +1500,9 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
              started, last_daily, last_hourly, last_regeneration, food_market,
              planets_market, coordinator_treasury, interest_rate, solar_master,
              planet_master, weapons_master, lottery_tickets, lottery_winner, lottery_prize,
-             nuclear_power, nuclear_divisor, psionic_price)
+             nuclear_power, nuclear_divisor, psionic_price, newspaper, news_day)
          VALUES (1, ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16,
-             ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25)
+             ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27)
          ON CONFLICT (id) DO UPDATE SET
              name = excluded.name, inflation = excluded.inflation,
              days_per_interval = excluded.days_per_interval,
@@ -1243,7 +1522,8 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
              lottery_winner = excluded.lottery_winner, lottery_prize = excluded.lottery_prize,
              nuclear_power = excluded.nuclear_power,
              nuclear_divisor = excluded.nuclear_divisor,
-             psionic_price = excluded.psionic_price",
+             psionic_price = excluded.psionic_price,
+             newspaper = excluded.newspaper, news_day = excluded.news_day",
         params![
             g.name,
             s.inflation,
@@ -1270,13 +1550,15 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
             g.nuclear_power,
             g.nuclear_divisor,
             g.psionic_price,
+            g.newspaper.code(),
+            g.news_day,
         ],
     )?;
     Ok(())
 }
 
 /// The empire columns after `slot`, in table order.
-const EMPIRE_COLUMNS: [&str; 62] = [
+const EMPIRE_COLUMNS: [&str; 63] = [
     "name",
     "owner",
     "created",
@@ -1337,6 +1619,7 @@ const EMPIRE_COLUMNS: [&str; 62] = [
     "weapons",
     "attacks",
     "covert_done",
+    "last_news",
     "intercepts",
     "bribed",
 ];
@@ -1345,7 +1628,7 @@ fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
     let t = &e.turn_state;
     let intercepts = e.intercepts.to_vec();
     let covert_done: Vec<u8> = e.covert_done.iter().flat_map(|s| s.to_le_bytes()).collect();
-    let values: [&dyn rusqlite::ToSql; 62] = [
+    let values: [&dyn rusqlite::ToSql; 63] = [
         &e.name,
         &e.owner,
         &e.created,
@@ -1406,6 +1689,7 @@ fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
         &e.weapons,
         &e.attacks,
         &covert_done,
+        &e.last_news,
         &intercepts,
         &e.bribed,
     ];
@@ -1541,6 +1825,7 @@ fn read_empire(row: &Row) -> Result<Empire> {
     empire.weapons = narrow_by_name(row, "empire", "weapons")?;
     empire.attacks = n16("attacks")?;
     empire.bribed = narrow_by_name(row, "empire", "bribed")?;
+    empire.last_news = row.get("last_news")?;
     let covert_done: Vec<u8> = row.get("covert_done")?;
     // Saved before the sets: none recorded.
     if !covert_done.is_empty() {
@@ -1825,7 +2110,52 @@ mod tests {
                 dismissed: vec![3],
             },
         ];
+        let news: Vec<News> = [
+            NewsKind::Masthead(Paper::Rahad),
+            NewsKind::ScienceStation {
+                number: 4521,
+                letter: 'K',
+            },
+            NewsKind::SolarMaster {
+                empire: "Gregorious".into(),
+                again: true,
+                bonus: 2_000,
+            },
+            NewsKind::Interest {
+                change: RateChange::Weakening,
+                rate: 5,
+            },
+            NewsKind::Invasion {
+                attacker: "Second".into(),
+                victim: "Gregorious".into(),
+                verb: InvasionVerb::Demolished,
+            },
+            NewsKind::Raid {
+                empire: "Second".into(),
+                pirate: PirateName {
+                    first_word: 11,
+                    second_word: 13,
+                    color: 10,
+                },
+                won: true,
+            },
+            NewsKind::CaughtSetUp {
+                by: "A".into(),
+                framed: "B".into(),
+                target: "C".into(),
+            },
+            NewsKind::GameReset,
+        ]
+        .into_iter()
+        .enumerate()
+        .map(|(i, kind)| News {
+            day: 3,
+            time: 100 + i as i64,
+            kind,
+        })
+        .collect();
         let (mut a, b) = (busy_empire(2), busy_empire(7));
+        a.last_news = 77;
         a.intercepts[4] = 3;
         a.bribed = 1 << 7 | 1 << 24;
         a.covert_done[3] = 1 << 5;
@@ -1840,6 +2170,7 @@ mod tests {
                 missions: &missions,
                 pirates: &pirates,
                 messages: &messages,
+                news: &news,
             }),
             RngState::default(),
         )
@@ -1853,6 +2184,8 @@ mod tests {
         assert_eq!(state.missions, missions);
         assert_eq!(state.pirates, pirates);
         assert_eq!(state.messages, messages);
+        assert_eq!(state.news, news);
+        assert_eq!(state.empires[0].last_news, 77);
         assert_eq!(state.empires[0].intercepts[4], 3);
         assert_eq!(state.empires[0].bribed, 1 << 7 | 1 << 24);
         assert_eq!(state.empires[0].covert_done, a.covert_done);
@@ -1868,6 +2201,7 @@ mod tests {
                 missions: &[],
                 pirates: &pirates[..2],
                 messages: &messages[1..],
+                news: &[],
             }),
             RngState::default(),
         )
@@ -1878,6 +2212,7 @@ mod tests {
         assert!(state.notices.is_empty());
         assert_eq!(state.pirates, pirates[..2]);
         assert_eq!(state.messages, messages[1..]);
+        assert!(state.news.is_empty());
     }
 
     #[test]
@@ -2012,7 +2347,7 @@ mod tests {
             .unwrap();
         assert!(matches!(
             GalaxyDb::open(&path),
-            Err(StoreError::SchemaTooNew { found: 10, .. })
+            Err(StoreError::SchemaTooNew { found: 11, .. })
         ));
     }
 

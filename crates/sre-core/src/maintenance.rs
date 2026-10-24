@@ -2,15 +2,15 @@
 //! the galaxy lock before anything else (`5680:0c52`).
 //!
 //! Hourly: planet regeneration, the clock and the pirates' growth. Daily:
-//! the nuclear and psionic supplies, the per-empire update, the lottery
-//! draw, the day's Masters and the interest rate. The backups are made by
-//! the program; the news and its search for nuclear bomb traders come with
-//! the newspaper.
+//! a new news day and its newspaper, the nuclear and psionic supplies, the
+//! per-empire update, the lottery draw, the day's Masters and the interest
+//! rate. The backups are made by the program.
 
 use crate::empire::Empire;
 use crate::galaxy::Galaxy;
 use crate::lottery;
 use crate::masters::{self, MastersReport};
+use crate::news::{self, News};
 use crate::pirate::{self, Pirate};
 use crate::rng::Rng;
 
@@ -182,6 +182,7 @@ pub fn run(
     galaxy: &mut Galaxy,
     empires: &mut Vec<Empire>,
     pirates: &mut [Pirate],
+    news: &mut Vec<News>,
     now: i64,
     rng: &mut Rng,
 ) -> MaintenanceReport {
@@ -201,6 +202,11 @@ pub fn run(
         return report;
     }
     report.daily = true;
+    // "Updating news files...", then the day's newspaper (`5680:0160`).
+    news::new_day(galaxy, news);
+    for item in news::daily_paper(galaxy, empires, rng) {
+        news::report(news, galaxy, now, item);
+    }
     restock_weapons(galaxy);
 
     // "Checking top scores and lottery..."
@@ -282,6 +288,7 @@ mod tests {
             &mut g,
             &mut empires,
             &mut pirates,
+            &mut Vec::new(),
             1_000 + SECONDS_PER_DAY - 1,
             &mut Rng::new(1, 1),
         );
@@ -295,6 +302,7 @@ mod tests {
             &mut g,
             &mut empires,
             &mut [],
+            &mut Vec::new(),
             1_000 + SECONDS_PER_DAY,
             &mut Rng::new(1, 1),
         );
@@ -304,6 +312,31 @@ mod tests {
         assert_eq!(empires[0].inactive_days_left, 3);
         assert_eq!(empires[0].treaties[2].days_left, 2);
         assert_eq!(g.last_daily, 1_000 + SECONDS_PER_DAY);
+    }
+
+    #[test]
+    fn a_new_day_brings_the_newspaper() {
+        let mut g = galaxy();
+        let mut news = vec![News {
+            day: 0,
+            time: 1_000,
+            kind: crate::news::NewsKind::GameReset,
+        }];
+        run(
+            &mut g,
+            &mut Vec::new(),
+            &mut [],
+            &mut news,
+            1_000 + SECONDS_PER_DAY,
+            &mut Rng::new(1, 1),
+        );
+        assert_eq!(g.news_day, 1);
+        assert_eq!(news[0].day, 0, "yesterday's news is kept");
+        assert_eq!(
+            news[1].kind,
+            crate::news::NewsKind::Masthead(crate::news::Paper::GalacticStar)
+        );
+        assert_eq!(news[1].day, 1);
     }
 
     #[test]
@@ -346,6 +379,7 @@ mod tests {
             &mut g,
             &mut empires,
             &mut [],
+            &mut Vec::new(),
             1_000 + SECONDS_PER_DAY,
             &mut Rng::new(3, 3),
         );

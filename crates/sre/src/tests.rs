@@ -258,6 +258,7 @@ fn edit(g: &Galaxy, change: impl FnOnce(&mut GalaxyState)) {
             missions: &state.missions,
             pirates: &state.pirates,
             messages: &state.messages,
+            news: &state.news,
         }),
         state.rng,
     )
@@ -401,11 +402,14 @@ fn the_daily_maintenance_draws_the_lottery_and_backs_up() {
     assert_eq!(state(&g).galaxy.lottery_tickets, 1);
     assert!(!g.dir.backup("andromeda").exists());
 
-    let (result, out) = session(&g, "alice", START + DAY, "Q");
+    // The day's newspaper (Daily News, today; yesterday held the reset).
+    let (result, out) = session(&g, "alice", START + DAY, "3012QQ");
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("Making backups..."), "{out}");
+    assert!(out.contains("   The Galactic Star"), "{out}");
+    assert!(out.contains("The game was reset."), "{out}");
     assert!(
-        out.contains("Gregorious has won the Super Daily Lottery today!  (3,011,000 credits)"),
+        out.contains("The news file from 2 days ago is missing."),
         "{out}"
     );
     let s = state(&g);
@@ -1078,4 +1082,37 @@ fn treaty_partners_can_only_be_spied_on() {
         "{out}"
     );
     assert!(out.contains("Chance of success:  "), "{out}");
+}
+
+#[test]
+fn an_invasion_makes_the_news() {
+    let g = armed_galaxy(48);
+    let keys = format!("{TO_ATTACK}1B>\n>\n>\n>\nQNnQ");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    // Second reads the New News (2) from the Galaxy Menu.
+    let (result, out) = session(&g, "bob", START + 40, "2Q");
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("New news since "), "{out}");
+    assert!(
+        [
+            "pulverized",
+            "devastated",
+            "demolished",
+            "invaded",
+            "defeated",
+            "completely destroyed",
+            "unsuccessfully attacked"
+        ]
+        .iter()
+        .any(
+            |verb| out.contains(&format!("Gregorious{} {verb} ", "\u{2069}"))
+                || out.contains(&format!(" {verb} "))
+        ),
+        "{out}"
+    );
+    let s = state(&g);
+    assert_eq!(s.empires[1].last_news, START + 40);
+    let (_, out) = session(&g, "bob", START + 50, "2Q");
+    assert!(!out.contains(" invaded "), "read once: {out}");
 }

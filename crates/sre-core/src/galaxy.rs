@@ -78,6 +78,11 @@ pub struct Galaxy {
     pub nuclear_divisor: i16,
     /// `+0x3C2`: the psionic bomb's price.
     pub psionic_price: i32,
+    /// `+0x3C0`: the newspaper of the day.
+    pub newspaper: crate::news::Paper,
+    /// The news days so far, one per daily maintenance (the original
+    /// shifts its files `NEWS0..9.MSG` instead).
+    pub news_day: i64,
 }
 
 impl Galaxy {
@@ -110,6 +115,8 @@ impl Galaxy {
             nuclear_power: 300,
             nuclear_divisor: 20,
             psionic_price: 10_000_000,
+            newspaper: crate::news::Paper::GalacticStar,
+            news_day: 0,
         }
     }
 }

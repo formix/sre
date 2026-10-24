@@ -4,6 +4,7 @@
 use sre_core::covert::{
     self, Bombing, Bribe, Chance, InsurgentAid, Limit, Mission, Operation, Outcome, Refusal,
 };
+use sre_core::news::{self, NewsKind};
 use sre_core::notice::{Notice, NoticeKind};
 use sre_core::pair_mut;
 use sre_ui::format::color;
@@ -220,6 +221,11 @@ impl<T: Term> Session<'_, T> {
                     InsurgentAid::Caught => {
                         self.console.line(&t!("covert-executed"));
                         self.notify(target_slot, caught(op, None));
+                        if news::FAILED_COVERT_OPS {
+                            let by = self.empires[me].name.clone();
+                            let target = self.empires[target].name.clone();
+                            self.news(NewsKind::CaughtInsurgents { by, target });
+                        }
                     }
                 }
             }
@@ -330,6 +336,21 @@ impl<T: Term> Session<'_, T> {
                 }
                 Outcome::Failed => {
                     self.show_caught(mission.sender, mission.operation, mission.framed);
+                    if news::FAILED_COVERT_OPS {
+                        // `4c47:0995`, `1034`, `1907`, `2587`.
+                        let by = self.plain_name(mission.sender);
+                        let target = self.plain_name(my_slot);
+                        self.news(match mission.operation {
+                            Operation::Dissension => NewsKind::CaughtDissension { by, target },
+                            Operation::Demoralize => NewsKind::CaughtDemoralize { by, target },
+                            Operation::Hostages => NewsKind::CaughtHostages { by, target },
+                            _ => NewsKind::CaughtSetUp {
+                                by,
+                                framed: self.plain_name(mission.framed.unwrap_or(my_slot)),
+                                target,
+                            },
+                        });
+                    }
                     0
                 }
             };

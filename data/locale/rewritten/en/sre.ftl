@@ -945,3 +945,71 @@ turn-end-message = write a [M]essage
 turn-end-only-attack = Attack before the turn ends
 turn-end-only-trade = Trade before the turn ends
 turn-end-only-message = Write a message before the turn ends
+
+## news (Galaxy Menu 2 and 3)
+
+menu-new-news = [2] Latest news
+menu-daily-news = [3] News by day
+news-new-since = News since { $date }:
+news-which-day = Which day's news? (0 = today, up to 9 days back, Enter to stop)
+news-days =
+    { $days ->
+        [0] Today
+        [one] Yesterday
+       *[other] { $days } days ago
+    }
+news-missing = No news is kept from { $days } days ago.
+news-bullet = { " " }*{ " " }
+news-star-title = { "   " }The Galactic Star  —  { $date }
+news-star-rule = ___________________________________________________________________________
+news-bob-title = { "   " }Farmer Bob's Guide to the Galaxy  —  yearly edition
+news-bob-rule = ───────────────────────────────────────────────────────────────────────────
+news-rahad-title = { "   " }Centurion Rahad's Galactic Times  —  { $date }
+news-rahad-rule = ═══════════════════════════════════════════════════════════════════════════
+news-crops-0 = Crops look good this year.
+news-crops-1 = A space storm in this part of the galaxy could ruin the harvests!
+news-crops-2 = Remember to eat your broccoli!
+news-farm-0 = A fine year ahead for the sheep farmers of Arcadia.
+news-farm-2 = Too many Regalian redfoxes: fur prices may drop.
+news-farm-3 = No news is good gnus.
+news-tollway = Work on galactic tollway { $number } may trouble the onyx grazing planets of Unkulia.
+news-rahad-returns = Centurion Rahad is out of retirement and runs this paper now.
+news-military-0 = The Yip keep improving their weapons, to the Galactic Coordinator's dismay.
+news-military-2 = Fighting in the inner Antarean sector may push up arms prices.
+news-science-station = Science Station { $station } is becoming a military outpost.
+news-military-target = { $empire } looks like an easy military target.
+news-strong-opponent = { $empire } would be a tough opponent.
+news-united-offense = The models say a joint attack could bring down { $empire }.
+news-all-quiet = Nothing is happening, sadly.
+news-rahad-retiring = Centurion Rahad is thinking of retiring!
+news-reko-0 = The Galactic Coordinator has stolen Reko's car!
+news-reko-1 = Covert agents have kidnapped Reko's daughter!
+news-reko-2 = Word is that Emperor Reko has made Abraham Lincoln his heir!
+news-perot = Ross Perot speaks out against free trade agreements.
+news-galaxy-0 = Pirates spread terror across the galaxy; more at 11.
+news-galaxy-1 = Bankers complain that far fewer loans are being taken.
+news-galaxy-2 = Lottery officials caught rigging the draw!
+news-galaxy-3 = Investments are said to be a good buy.
+news-star-bankrupt = The Galactic Star is close to going bankrupt.  Will another paper take over?
+news-pulverized = { $attacker } crushed { $victim }.
+news-devastated = { $attacker } devastated { $victim }.
+news-demolished = { $attacker } smashed { $victim }.
+news-invaded = { $attacker } invaded { $victim }.
+news-defeated = { $attacker } beat { $victim }.
+news-completely-destroyed = { $attacker } wiped out { $victim }.
+news-unsuccessfully-attacked = { $attacker } attacked { $victim } and failed.
+news-ambush = { $attacker } tried a guerilla raid on { $victim }.
+news-own-nuke = { $empire } was hit by its own nuclear bomb!
+news-nuked = { $victim } was hit by a nuclear bomb; { $attacker } sent it.
+news-own-gas = The ruler of { $empire } gassed { $millions } million of its own people!
+news-gassed = { $attacker } gassed civilians in { $victim }.
+news-psionic = { $attacker } hit { $victim } with a psionic bomb.
+news-raided = { $empire } raided the { $pirate }.
+news-raid-failed = { $empire } raided the { $pirate } and failed.
+news-caught-insurgents = { $by } was caught stirring up insurgents in { $target }!
+news-caught-dissension = { $by } was caught spreading dissension in { $target }.
+news-caught-demoralize = { $by } was caught demoralizing the troops of { $target }.
+news-caught-hostages = { $by } was caught trying to take hostages in { $target }.
+news-caught-set-up = { $by } was caught trying to set { $framed } and { $target } against each other.
+news-civil-war = { $empire } has been torn by a great civil war!
+news-game-reset = The game has started over.
