@@ -13,6 +13,16 @@ pub mod color {
     pub const WARNING: &str = "\x1b[1;31m";
 }
 
+/// A number highlighted as in texts, for lines built outside a message.
+pub fn number(amount: i64) -> String {
+    format!(
+        "{}{}{}",
+        color::NUMBER,
+        group_thousands(amount),
+        color::NORMAL
+    )
+}
+
 /// "96404" → "96,404"; numbers below 10,000 stay plain ("2760"), as the
 /// original prints them (verified on all screenshots, `verification.md`).
 pub fn group_thousands(amount: i64) -> String {

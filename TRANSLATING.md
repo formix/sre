@@ -97,13 +97,12 @@ does not exist in English, or a variable the game does not provide:
 cargo test -p sre-ui
 ```
 
-To see the game in your language (once the `sre` program is in place;
-the remake is being written), build it and run it with your locale, for
+To see the game in your language, build it and run it with your locale
+(the README's "Playing" section tells how to create a galaxy), for
 example `LANGUAGE=fr cargo run`, or `LANG=fr_FR.UTF-8`. The game reads
 `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` and `LANG`, in that order, and falls
 back from a regional variant to the language (`fr_CA` → `fr`), then to
-English. A build with the `rewritten` set: `cargo run --features
-sre-ui/rewritten-text`.
+English. A build with the `rewritten` set: `cargo run --features rewritten-text`.
 
 ## Sending it
 

@@ -14,7 +14,7 @@ use i18n_embed::fluent::{FluentLanguageLoader, fluent_language_loader};
 use i18n_embed::{DesktopLanguageRequester, LanguageLoader};
 use rust_embed::RustEmbed;
 
-use crate::format::{color, group_thousands};
+use crate::format::color;
 
 /// The catalogs of the text set chosen at build time: Amit Patel's wording,
 /// or ours with the `rewritten-text` feature.
@@ -79,12 +79,9 @@ fn format_value(
     _: &intl_memoizer::concurrent::IntlLangMemoizer,
 ) -> Option<String> {
     match value {
-        fluent_bundle::FluentValue::Number(number) => Some(format!(
-            "{}{}{}",
-            color::NUMBER,
-            group_thousands(number.value as i64),
-            color::NORMAL
-        )),
+        fluent_bundle::FluentValue::Number(number) => {
+            Some(crate::format::number(number.value as i64))
+        }
         _ => None,
     }
 }

@@ -25,6 +25,10 @@ pub trait Term {
     fn write(&mut self, text: &str);
     /// The next key; Enter is `\n`.
     fn read_key(&mut self) -> Result<u8, Quit>;
+    /// Leaves raw mode for a while (e.g. while waiting for the galaxy lock,
+    /// so that Ctrl+C interrupts as usual).
+    fn suspend_raw_mode(&mut self) {}
+    fn resume_raw_mode(&mut self) {}
 }
 
 const CTRL_C: u8 = 0x03;
@@ -48,20 +52,18 @@ impl Terminal {
             None
         };
         let mut terminal = Terminal { saved, raw: false };
-        terminal.resume_raw_mode();
+        terminal.enter_raw_mode();
         terminal
     }
 
-    /// Leaves raw mode for a while (e.g. while waiting for the galaxy lock,
-    /// so that Ctrl+C interrupts as usual).
-    pub fn suspend_raw_mode(&mut self) {
+    fn leave_raw_mode(&mut self) {
         if let (true, Some(saved)) = (self.raw, &self.saved) {
             let _ = termios::tcsetattr(io::stdin().as_fd(), OptionalActions::Flush, saved);
             self.raw = false;
         }
     }
 
-    pub fn resume_raw_mode(&mut self) {
+    fn enter_raw_mode(&mut self) {
         let Some(saved) = &self.saved else {
             return;
         };
@@ -82,11 +84,19 @@ impl Default for Terminal {
 
 impl Drop for Terminal {
     fn drop(&mut self) {
-        self.suspend_raw_mode();
+        self.leave_raw_mode();
     }
 }
 
 impl Term for Terminal {
+    fn suspend_raw_mode(&mut self) {
+        self.leave_raw_mode();
+    }
+
+    fn resume_raw_mode(&mut self) {
+        self.enter_raw_mode();
+    }
+
     fn write(&mut self, text: &str) {
         let mut out = io::stdout().lock();
         // Nowhere left to report a failed write.

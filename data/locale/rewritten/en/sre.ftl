@@ -93,7 +93,7 @@ status-money = Money:
 status-bank-savings = Bank Savings={ $credits }
 status-bank-loan = Bank Loan={ $credits }
 status-population = People:
-status-population-value = { $millions } million   (taxes { $tax-rate }%)
+status-population-value = { $millions } million   (taxes { $tax_rate }%)
 status-food = Food:
 status-food-value = { $megatons } megatons
 status-covert = Spies:
@@ -138,7 +138,7 @@ status-carrier =
        *[other] Carriers
     }
 status-effectiveness = Effectiveness
-status-net-worth = worth { $net-worth }
+status-net-worth = worth { $net_worth }
 status-planets = Planets:
 status-total = { $planets } in all
 status-protection-left =
@@ -173,8 +173,8 @@ planet-anti-pollution = Cleaner
 
 production-food = Your farms grew { $megatons } megatons of food.
 production-food-polluted = Pollution held the harvest down to { $megatons } megatons of food.
-production-light-cruisers = Research planets built { $light-cruisers } light cruisers.
-production-supply = Supply planets built { $soldiers } soldiers, { $fighters } fighters, { $defense-stations } defense stations, { $heavy-cruisers } heavy cruisers, { $generals } generals and { $carriers } carriers, and earned { $credits } credits.
+production-light-cruisers = Research planets built { $light_cruisers } light cruisers.
+production-supply = Supply planets built { $soldiers } soldiers, { $fighters } fighters, { $defense_stations } defense stations, { $heavy_cruisers } heavy cruisers, { $generals } generals and { $carriers } carriers, and earned { $credits } credits.
 production-ore = Mining earned { $credits } credits.
 production-tourism = Tourists spent { $credits } credits.
 production-urban = Urban planets paid { $credits } credits of trade taxes.
@@ -221,7 +221,7 @@ feed-reconsider = Change the rations
 
 population-born = { $millions } million births.
 population-died = { $millions } million deaths.
-population-died-pollution = { $millions } million deaths, { $pollution-millions } million of them from pollution.
+population-died-pollution = { $millions } million deaths, { $pollution_millions } million of them from pollution.
 population-immigrated = { $millions } million people moved in.
 population-emigrated = { $millions } million people left.
 population-net = Population change: { $millions } million.
@@ -238,7 +238,7 @@ civil-war-size-small = small
 civil-war-size-large = large
 civil-war-size-major = major
 civil-war-size-disastrous = ruinous
-civil-war-lose = Rebels take { $planets } planets ({ $planets-left } in all) and { $millions } million people die.
+civil-war-lose = Rebels take { $planets } planets ({ $planets_left } in all) and { $millions } million people die.
 civil-war-also-lose = The fighting also costs you { $units }.
 civil-war-aid = The Galactic Coordinator offers money to rebuild.  Accept
 civil-war-aid-received = { $credits } credits received.
@@ -284,16 +284,16 @@ unit-light-cruiser =
 army-troops = { $soldiers } unpaid soldiers walk away.
 army-generals = { $generals } generals resign.
 army-fighters = { $fighters } fighters are grounded for lack of upkeep.
-army-heavy-cruisers = { $heavy-cruisers } heavy cruisers fall apart for lack of upkeep.
-army-light-cruisers = { $light-cruisers } light cruisers break down for lack of upkeep.
-army-defense-stations = { $defense-stations } defense stations are abandoned.
+army-heavy-cruisers = { $heavy_cruisers } heavy cruisers fall apart for lack of upkeep.
+army-light-cruisers = { $light_cruisers } light cruisers break down for lack of upkeep.
+army-defense-stations = { $defense_stations } defense stations are abandoned.
 army-carriers = { $carriers } carriers stop working.
 
 ## scores
 
 scores-title = Rankings
 scores-header = ID  Empire                               Planets     Score  Net Worth
-scores-row = { $rank }     { $empire }     { $score }
+scores-row = { $planets }     { $score }     { $net_worth }
 
 ## Government Spending
 

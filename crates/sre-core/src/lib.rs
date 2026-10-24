@@ -17,6 +17,7 @@ pub mod error;
 pub mod expenses;
 pub mod food;
 pub mod galaxy;
+pub mod maintenance;
 pub mod money;
 pub mod planets;
 pub mod population;

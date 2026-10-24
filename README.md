@@ -23,7 +23,7 @@ disassembly, `.II` decoding).
 
 ## Status
 
-Analysis done; the Rust remake has started (`crates/`).
+Analysis done; the Rust remake is playable for the economy turn (`crates/`).
 
 - **Data files:** the `.II` save format is decoded and verified on real
   files (signatures, encryption, record chain), with field layouts for
@@ -34,20 +34,41 @@ Analysis done; the Rust remake has started (`crates/`).
   diplomacy and trading, random events and the daily maintenance. Many
   rules are verified against the original (`docs/game/verification.md`,
   re-check issues; [TESTING.md](TESTING.md)).
-- **Remake:** in Rust, under way. `crates/sre-core` holds the game rules
-  (`cargo test`); so far the economy turn: production, bank interest,
-  the bill, the food market and feeding, population, score, the
-  Coordinator, civil war and riots, the army, Government Spending, and
-  the turn driver. `crates/sre-store` saves galaxies in SQLite and locks
-  them for one player at a time. An earlier, stopped C++ attempt is kept on the branch
-  `wip/relations`.
+- **Remake:** in Rust, under way, and playable: `sre reset` creates a
+  galaxy, `sre` plays it. A turn has the status screen, production, the
+  bill, the food market and feeding, Government Spending, population,
+  score, the Coordinator, civil war and riots, and the army; the daily
+  maintenance refills the turns and erases dead or inactive empires.
+  Not yet: the bank, covert operations, trading and diplomacy, messages,
+  attacks, random events, pirates, the Masters and the lottery. An
+  earlier, stopped C++ attempt is kept on the branch `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code
-they will carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
+they carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
+
+## Playing
+
+Build with Rust 1.89 or newer and the SQLite development files
+(`sudo apt install libsqlite3-dev` on Debian/Ubuntu), then create a galaxy
+in a directory of your own and play it:
+
+```
+cargo build --release
+export SRE_DATA_DIR=~/sre-data
+target/release/sre reset          # answers the reset questions; Enter = default
+target/release/sre                # plays as your Linux login
+```
+
+Without `SRE_DATA_DIR` the game uses the shared directory `/var/games/sre`,
+where only root may reset galaxies (an installation for several players;
+not packaged yet). `sre --help` lists the commands; a build with our own
+wording instead of the original's: `cargo build --release --features
+rewritten-text`.
 
 ## Layout
 
-- `crates/`: the Rust remake (`sre-core`: the game rules, no I/O;
+- `crates/`: the Rust remake (`sre`: the program; `sre-core`: the game
+  rules, no I/O;
   `sre-store`: the galaxy databases, data paths and lock; `sre-ui`: the
   text catalogs, the terminal and the console prompts).
 - `docs/DESIGN.md`: decisions for the Linux remake.

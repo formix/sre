@@ -72,20 +72,25 @@ impl DataDir {
     }
 }
 
-/// The file name of a galaxy: its name lowercased, every character other
-/// than an ASCII letter or digit turned into `-`. The display name is kept
-/// as typed in the database.
+/// The file name of a galaxy: its name lowercased, each run of characters
+/// other than ASCII letters and digits turned into one `-`, none at the
+/// ends. Empty for a name of symbols only. The display name is kept as
+/// typed in the database.
 pub fn slug(name: &str) -> String {
-    name.trim()
-        .chars()
-        .map(|c| {
-            if c.is_ascii_alphanumeric() {
-                c.to_ascii_lowercase()
-            } else {
-                '-'
+    let mut out = String::new();
+    let mut dash = false;
+    for c in name.chars() {
+        if c.is_ascii_alphanumeric() {
+            if dash && !out.is_empty() {
+                out.push('-');
             }
-        })
-        .collect()
+            dash = false;
+            out.push(c.to_ascii_lowercase());
+        } else {
+            dash = true;
+        }
+    }
+    out
 }
 
 #[cfg(test)]
@@ -98,7 +103,9 @@ mod tests {
         assert_eq!(slug("Large Magellanic Cloud"), "large-magellanic-cloud");
         assert_eq!(slug("Bode's Galaxy"), "bode-s-galaxy");
         assert_eq!(slug(" Sombrero "), "sombrero");
-        assert_eq!(slug("Étoile"), "-toile");
+        assert_eq!(slug("NGC  1300 (barred)"), "ngc-1300-barred");
+        assert_eq!(slug("Étoile"), "toile");
+        assert_eq!(slug("***"), "");
     }
 
     #[test]

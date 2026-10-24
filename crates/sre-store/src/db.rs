@@ -156,6 +156,10 @@ impl GalaxyDb {
             path,
             OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_CREATE,
         )?;
+        // SQLite creates its files 0644 whatever the umask; every player of
+        // the shared directory writes the galaxy (group games).
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o664))?;
         let mut db = GalaxyDb::setup(conn)?;
         db.save(galaxy, &[], rng)?;
         Ok(db)
@@ -803,6 +807,9 @@ mod tests {
             GalaxyDb::create(&path, &galaxy(), rng),
             Err(StoreError::AlreadyExists)
         ));
+        use std::os::unix::fs::PermissionsExt;
+        let mode = std::fs::metadata(&path).unwrap().permissions().mode();
+        assert_eq!(mode & 0o777, 0o664);
         let state = GalaxyDb::open(&path).unwrap().load().unwrap();
         assert_eq!(state.galaxy.name, "Large Magellanic Cloud");
         assert_eq!(state.rng, rng);

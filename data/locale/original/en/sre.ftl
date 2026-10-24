@@ -94,7 +94,7 @@ status-money = Money:
 status-bank-savings = Bank Savings={ $credits }
 status-bank-loan = Bank Loan={ $credits }
 status-population = Pop:
-status-population-value = { $millions } Million   (Tax Rate={ $tax-rate }%)
+status-population-value = { $millions } Million   (Tax Rate={ $tax_rate }%)
 status-food = Food:
 status-food-value = { $megatons } Megatons
 status-covert = Covert:
@@ -139,7 +139,7 @@ status-carrier =
        *[other] Carriers
     }
 status-effectiveness = Effectiveness
-status-net-worth = Net Worth={ $net-worth }
+status-net-worth = Net Worth={ $net_worth }
 status-planets = Planets:
 status-total = Total={ $planets }
 status-protection-left =
@@ -174,8 +174,8 @@ planet-anti-pollution = Antipollution
 
 production-food = { $megatons } megatons of food grown.
 production-food-polluted = { $megatons } megatons of food were grown, due to excessive pollution.
-production-light-cruisers = { $light-cruisers } light cruisers were produced by your research planets.
-production-supply = Your supply planets produce { $soldiers } soldiers, { $fighters } fighters, { $defense-stations } defense stations, { $heavy-cruisers } heavy cruisers, { $generals } generals, { $carriers } carriers, and { $credits } credits.
+production-light-cruisers = { $light_cruisers } light cruisers were produced by your research planets.
+production-supply = Your supply planets produce { $soldiers } soldiers, { $fighters } fighters, { $defense_stations } defense stations, { $heavy_cruisers } heavy cruisers, { $generals } generals, { $carriers } carriers, and { $credits } credits.
 production-ore = { $credits } credits worth of ore has been mined.
 production-tourism = { $credits } credits have been earned from tourist attractions.
 production-urban = { $credits } credits were collected as trade taxes on urban planets.
@@ -222,7 +222,7 @@ feed-reconsider = Do you wish to reconsider your actions
 
 population-born = { $millions } million people were born in your empire.
 population-died = { $millions } million citizens die.
-population-died-pollution = { $millions } million citizens die, including { $pollution-millions } million from galactic pollution.
+population-died-pollution = { $millions } million citizens die, including { $pollution_millions } million from galactic pollution.
 population-immigrated = { $millions } million people immigrate to your empire.
 population-emigrated = { $millions } million citizens emigrate from your empire.
 population-net = A net population change of { $millions } million people.
@@ -239,7 +239,7 @@ civil-war-size-small = small
 civil-war-size-large = large
 civil-war-size-major = major
 civil-war-size-disastrous = disastrous
-civil-war-lose = You lose { $planets } planets (total { $planets-left }) and { $millions } million people.
+civil-war-lose = You lose { $planets } planets (total { $planets_left }) and { $millions } million people.
 civil-war-also-lose = You also lose { $units }.
 civil-war-aid = The Galactic Coordinator offers to give you some funds to recover from the civil war.  Do you accept
 civil-war-aid-received = You receive { $credits } credits.
@@ -285,16 +285,16 @@ unit-light-cruiser =
 army-troops = { $soldiers } troops desert you.
 army-generals = { $generals } generals leave your army.
 army-fighters = { $fighters } fighters decay due to lack of maintainance funds.
-army-heavy-cruisers = { $heavy-cruisers } heavy cruisers decompose due to lack of funds.
-army-light-cruisers = { $light-cruisers } light cruisers fail to work due to lack of proper maintenance.
-army-defense-stations = { $defense-stations } defense stations fall into ruins.
+army-heavy-cruisers = { $heavy_cruisers } heavy cruisers decompose due to lack of funds.
+army-light-cruisers = { $light_cruisers } light cruisers fail to work due to lack of proper maintenance.
+army-defense-stations = { $defense_stations } defense stations fall into ruins.
 army-carriers = { $carriers } carriers are no longer functional.
 
 ## scores
 
 scores-title = List of Players/Scores:
 scores-header = ID  Empire                               Planets     Score  Net Worth
-scores-row = { $rank }     { $empire }     { $score }
+scores-row = { $planets }     { $score }     { $net_worth }
 
 ## Government Spending
 

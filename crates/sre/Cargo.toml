@@ -1,0 +1,25 @@
+[package]
+name = "sre"
+description = "Solar Realms Elite for Linux: a remake of the 1995 BBS door game"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# Build with our own wording instead of the original's (docs/DESIGN.md, "Text").
+rewritten-text = ["sre-ui/rewritten-text"]
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+nix = { version = "0.31.3", features = ["user", "fs"] }
+sre-core = { path = "../sre-core" }
+sre-store = { path = "../sre-store" }
+sre-ui = { path = "../sre-ui" }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[lints]
+workspace = true

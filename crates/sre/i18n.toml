@@ -1,0 +1,8 @@
+# Fluent catalogs for i18n-embed and the fl! macro (docs/DESIGN.md, "Text").
+# fl! checks message ids and arguments against the "original" set's English
+# catalog; a test checks that the "rewritten" set has the same messages.
+fallback_language = "en"
+
+[fluent]
+assets_dir = "../../data/locale/original"
+domain = "sre"

@@ -20,6 +20,11 @@ impl<'a, T: Term> Console<'a, T> {
         Console { term }
     }
 
+    /// The terminal itself (to leave raw mode for a while).
+    pub fn term(&mut self) -> &mut T {
+        self.term
+    }
+
     pub fn write(&mut self, text: &str) {
         self.term.write(text);
     }

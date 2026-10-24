@@ -1,0 +1,94 @@
+//! The command line (`docs/DESIGN.md`, "Galaxies", "Admin").
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Command {
+    /// `sre [GALAXY]`: play the galaxy named, the only one, or a chosen one.
+    Play {
+        galaxy: Option<String>,
+    },
+    /// `sre reset [GALAXY] [--seed N]`: create or wipe a galaxy.
+    Reset {
+        galaxy: Option<String>,
+        seed: Option<u64>,
+    },
+    Help,
+    Version,
+}
+
+pub const USAGE: &str = "\
+Usage: sre [GALAXY]                   play (the only galaxy, or choose one)
+       sre reset [GALAXY] [--seed N]   create or wipe a galaxy (administrators)
+       sre --version | --help
+Galaxies live in $SRE_DATA_DIR (default /var/games/sre).
+";
+
+/// Parses the arguments after the program name.
+pub fn parse(args: &[String]) -> Result<Command, String> {
+    let mut args = args.iter().map(String::as_str).peekable();
+    let reset = args.peek() == Some(&"reset");
+    if reset {
+        args.next();
+    }
+    let mut galaxy = None;
+    let mut seed = None;
+    while let Some(arg) = args.next() {
+        match arg {
+            "-h" | "--help" => return Ok(Command::Help),
+            "-V" | "--version" => return Ok(Command::Version),
+            "--seed" if reset => {
+                let value = args.next().ok_or("--seed needs a number")?;
+                seed = Some(
+                    value
+                        .parse()
+                        .map_err(|_| format!("--seed: not a number: {value}"))?,
+                );
+            }
+            _ if arg.starts_with('-') => return Err(format!("unknown option {arg}")),
+            _ if galaxy.is_none() => galaxy = Some(arg.to_string()),
+            _ => return Err(format!("unexpected argument {arg}")),
+        }
+    }
+    Ok(if reset {
+        Command::Reset { galaxy, seed }
+    } else {
+        Command::Play { galaxy }
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn args(list: &[&str]) -> Vec<String> {
+        list.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn play_and_reset() {
+        assert_eq!(parse(&args(&[])), Ok(Command::Play { galaxy: None }));
+        assert_eq!(
+            parse(&args(&["Andromeda"])),
+            Ok(Command::Play {
+                galaxy: Some("Andromeda".into())
+            })
+        );
+        assert_eq!(
+            parse(&args(&["reset", "--seed", "42", "Sombrero"])),
+            Ok(Command::Reset {
+                galaxy: Some("Sombrero".into()),
+                seed: Some(42)
+            })
+        );
+        assert_eq!(parse(&args(&["reset", "-h"])), Ok(Command::Help));
+        assert_eq!(parse(&args(&["--version"])), Ok(Command::Version));
+    }
+
+    #[test]
+    fn mistakes_are_reported() {
+        assert!(parse(&args(&["--seed", "1"])).is_err());
+        assert!(parse(&args(&["reset", "--seed"])).is_err());
+        assert!(parse(&args(&["reset", "--seed", "x"])).is_err());
+        assert!(parse(&args(&["a", "b"])).is_err());
+        assert!(parse(&args(&["--frobnicate"])).is_err());
+    }
+}
