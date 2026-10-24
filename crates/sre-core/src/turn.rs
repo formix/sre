@@ -4,7 +4,9 @@
 //! resumes where it stopped.
 //!
 //! ```text
-//! start            steps 2, 3, 8       -> TurnStep::Produced
+//! start            steps 2, 3
+//! (step 5: bonds::mature)
+//! produce          step 8              -> TurnStep::Produced
 //! pay_bill         step 11             -> TurnStep::BillPaid
 //! (food market: food::buy / food::sell, any number of times)
 //! feed             step 12             -> TurnStep::Fed
@@ -14,7 +16,7 @@
 //! ```
 //!
 //! The steps not transcribed into the remake yet (events, covert
-//! operations, bank, trading, messages, attacks) will slot in between.
+//! operations, trading, messages, attacks) will slot in between.
 
 use crate::bank;
 use crate::civil_war::{self, CivilWarReport};
@@ -47,25 +49,25 @@ fn advance(empire: &mut Empire, from: TurnStep, to: TurnStep) {
     empire.turn_step = to;
 }
 
-/// Steps 2, 3 and 8: the command ship, bank interest and production.
-///
-/// `others` are the galaxy's other existing empires; they set the
-/// petroleum price, and those with a Free Trade Agreement pay trade taxes.
-pub fn start(
-    empire: &mut Empire,
-    galaxy: &Galaxy,
-    others: &[&Empire],
-    rng: &mut Rng,
-) -> ProductionReport {
-    advance(empire, TurnStep::None, TurnStep::Produced);
+/// Steps 2 and 3: the command ship and bank interest. Nothing is recorded
+/// before production: a turn broken off here starts over.
+pub fn start(empire: &mut Empire, galaxy: &Galaxy) {
+    assert_eq!(empire.turn_step, TurnStep::None, "a turn is already under way");
     // The shortfalls of the previous turn do not carry over (issue #10).
     // RE-CHECK(flow): where the original clears them is not located; the
     // remake clears them at the start of each turn [orig 1e7b:0731]
     empire.turn_state = TurnState::default();
-
     empire.build_command_ship();
     bank::add_interest(empire, galaxy);
+}
 
+/// Step 8: production, after the investments of step 5
+/// ([`crate::bonds::mature`]).
+///
+/// `others` are the galaxy's other existing empires; they set the
+/// petroleum price, and those with a Free Trade Agreement pay trade taxes.
+pub fn produce(empire: &mut Empire, others: &[&Empire], rng: &mut Rng) -> ProductionReport {
+    advance(empire, TurnStep::None, TurnStep::Produced);
     let mut partners: Vec<&Empire> = others
         .iter()
         .copied()
@@ -136,12 +138,22 @@ mod tests {
     use crate::planets::PlanetType;
     use crate::samples;
 
+    fn start_and_produce(
+        empire: &mut Empire,
+        galaxy: &Galaxy,
+        others: &[&Empire],
+        rng: &mut Rng,
+    ) -> ProductionReport {
+        start(empire, galaxy);
+        produce(empire, others, rng)
+    }
+
     fn galaxy() -> Galaxy {
         Galaxy::new("Test".into(), GalaxySettings::default(), 70_000, 100, 0)
     }
 
     fn play_turn(empire: &mut Empire, galaxy: &mut Galaxy, rng: &mut Rng) -> TurnEnd {
-        start(empire, galaxy, &[], rng);
+        start_and_produce(empire, galaxy, &[], rng);
         let bill = expenses::bill(empire, galaxy);
         let paid = expenses::automatic_payment(&bill, empire.money);
         pay_bill(empire, galaxy, &bill, &paid, rng);
@@ -194,7 +206,7 @@ mod tests {
         empire.army_effectiveness = 50;
         let mut g = galaxy();
         let mut rng = Rng::new(1, 2);
-        start(&mut empire, &g, &[], &mut rng);
+        start_and_produce(&mut empire, &g, &[], &mut rng);
         let bill = expenses::bill(&empire, &g);
         pay_bill(&mut empire, &mut g, &bill, &Bill::default(), &mut rng);
         // Nothing paid: about -95 %, so 50 % effectiveness goes below 0.
@@ -213,7 +225,7 @@ mod tests {
         let mut empire = samples::turn5();
         empire.turn_state.army_shortfall = true;
         empire.turn_state.effectiveness_change = -21;
-        start(&mut empire, &galaxy(), &[], &mut Rng::new(0, 0));
+        start_and_produce(&mut empire, &galaxy(), &[], &mut Rng::new(0, 0));
         assert_eq!(empire.turn_state, TurnState::default());
     }
 
@@ -228,13 +240,13 @@ mod tests {
         let others = [&partner, &stranger];
 
         let mut alone = samples::turn5();
-        let base = start(&mut alone, &galaxy(), &others, &mut Rng::new(4, 4))
+        let base = start_and_produce(&mut alone, &galaxy(), &others, &mut Rng::new(4, 4))
             .taxes
             .unwrap();
 
         let mut trader = samples::turn5();
         trader.treaties[4].kind = TreatyKind::FreeTrade;
-        let taxes = start(&mut trader, &galaxy(), &others, &mut Rng::new(4, 4))
+        let taxes = start_and_produce(&mut trader, &galaxy(), &others, &mut Rng::new(4, 4))
             .taxes
             .unwrap();
         // The same draws, plus rnd(16) × 1000 for the one partner.

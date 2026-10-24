@@ -10,6 +10,7 @@
 //! (`docs/DESIGN.md`, "Integer types"): `int` is `i16`, `long` is `i32`.
 
 pub mod bank;
+pub mod bonds;
 pub mod civil_war;
 pub mod coordinator;
 pub mod empire;
@@ -19,6 +20,7 @@ pub mod food;
 pub mod galaxy;
 pub mod maintenance;
 pub mod money;
+pub mod notice;
 pub mod planets;
 pub mod population;
 pub mod production;

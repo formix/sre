@@ -72,6 +72,26 @@ pub enum TurnStep {
     Spent,
 }
 
+/// The bonds an empire offers to the others (`+0x2A3..+0x2D1`,
+/// `docs/game/bank.md`). A price of 0 = not offering.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct BondOffer {
+    /// `+0x2A3`: the bonds' name, plural ("Gregorious Victory Bonds").
+    pub name: String,
+    /// `+0x2C3`: bonds sold and not yet paid back.
+    pub outstanding: i16,
+    /// `+0x2C5`: at most this many outstanding, 1..1000.
+    pub max_outstanding: i16,
+    /// `+0x2C7`
+    pub price: i32,
+    /// `+0x2CB`: paid at maturity.
+    pub payout: i32,
+    /// `+0x2CF`: real hours before maturity.
+    pub hours: i16,
+    /// `+0x2D1`: the buyer's turns before maturity.
+    pub turns: i16,
+}
+
 /// Military units counted together, e.g. the losses of a civil war.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Military {
@@ -184,6 +204,7 @@ pub struct Empire {
     pub supply: SupplyAllocation,
     /// `+0x2A1`
     pub inactive_days_left: i16,
+    pub bonds: BondOffer,
 
     /// `+0x1BA`
     pub turn_step: TurnStep,
@@ -252,6 +273,7 @@ impl Empire {
             research: 0,
             supply: SupplyAllocation::default(),
             inactive_days_left: 4,
+            bonds: BondOffer::default(),
             turn_step: TurnStep::None,
             turn_state: TurnState::default(),
         }
