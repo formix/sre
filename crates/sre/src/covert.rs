@@ -1,7 +1,9 @@
 //! Covert operations, turn step 14 (`409b:0a6d`; `docs/game/attacks.md`),
 //! and the missions that arrive at the target's turn (`4c47:32f1`).
 
-use sre_core::covert::{self, Bombing, Chance, InsurgentAid, Mission, Operation, Outcome, Refusal};
+use sre_core::covert::{
+    self, Bombing, Bribe, Chance, InsurgentAid, Limit, Mission, Operation, Outcome, Refusal,
+};
 use sre_core::notice::{Notice, NoticeKind};
 use sre_core::pair_mut;
 use sre_ui::format::color;
@@ -91,10 +93,6 @@ impl<T: Term> Session<'_, T> {
             }
             let op = Operation::ALL[usize::from(key - b'1')];
             let mut intercept = false;
-            if op == Operation::Bribe {
-                self.console.line(&t!("covert-not-yet"));
-                continue;
-            }
             if op == Operation::Infiltration {
                 self.console.title(&t!("infiltration-title"));
                 self.console
@@ -122,7 +120,14 @@ impl<T: Term> Session<'_, T> {
             } else {
                 t!("covert-whom")
             };
-            let Some(target_slot) = self.choose_empire(&prompt)? else {
+            // Only spying and infiltration may target an empire with a
+            // treaty (`409b:033d`).
+            let me = self.index();
+            let mine = self.empires[me].clone();
+            let Some(target_slot) = self.choose_empire_where(&prompt, |e| {
+                !op.spares_treaties() || !covert::treaty_shields(&mine, e.number)
+            })?
+            else {
                 continue;
             };
             if framed == Some(target_slot) {
@@ -157,7 +162,11 @@ impl<T: Term> Session<'_, T> {
                 self.console.line(&t!("covert-no-agents"));
                 return Ok(());
             }
-            Err(Refusal::AlreadyThisTurn) => {
+            Err(Refusal::AlreadyDone(Limit::Once)) => {
+                self.console.line(&t!("covert-already-once"));
+                return Ok(());
+            }
+            Err(Refusal::AlreadyDone(_)) => {
                 self.console.line(&t!("covert-already"));
                 return Ok(());
             }
@@ -254,6 +263,17 @@ impl<T: Term> Session<'_, T> {
                     self.notify(target_slot, caught(op, None));
                 }
             }
+            Operation::Bribe => match covert::bribe(&mut self.empires, me, target, &mut self.rng) {
+                Bribe::AlreadyThere => self.console.line(&t!("covert-bribe-already")),
+                Bribe::NoAgents => self.console.line(&t!("covert-bribe-no-agents")),
+                Bribe::Bribed => self
+                    .console
+                    .line(&t!("covert-bribed", empire = target_name)),
+                Bribe::Caught => {
+                    self.console.line(&t!("covert-agent-executed"));
+                    self.notify(target_slot, NoticeKind::BribeCaught { by: my_slot });
+                }
+            },
             Operation::SetUp
             | Operation::Dissension
             | Operation::Demoralize
@@ -275,7 +295,6 @@ impl<T: Term> Session<'_, T> {
                     _ => t!("covert-sent-hostages", empire = target_name),
                 });
             }
-            Operation::Bribe => {}
         }
         self.save_all()
     }
@@ -347,6 +366,75 @@ impl<T: Term> Session<'_, T> {
         });
     }
 
+    /// Turn step 17 (`432e:006f`): the empire's double agents, and the
+    /// "ALERT!  Double Agents" menu 1 time in 3 when it has some. Every
+    /// choice but a refused one ends it.
+    pub(crate) fn double_agents(&mut self) -> Result<()> {
+        let me = self.index();
+        let holders = covert::double_agents(&mut self.empires, me, &mut self.rng);
+        if holders.is_empty() || !covert::double_agent_alert(&mut self.rng) {
+            return Ok(());
+        }
+        loop {
+            let prices = covert::double_agent_prices(&self.empires[me]);
+            let money = self.empires[me].money;
+            self.console.newline();
+            self.console.title(&t!("double-title"));
+            self.console.line(&t!("double-alert"));
+            self.console.line(&t!("double-money", credits = money));
+            for (i, label) in [
+                t!("double-find"),
+                t!("double-eliminate"),
+                t!("double-bribe"),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                let key = char::from(b'1' + i as u8);
+                let label = t!("double-entry", label = label, credits = prices[i]);
+                self.console.line(&menu_entry(key, &label));
+            }
+            self.console.line(&menu_entry('Q', &t!("double-ignore")));
+            let key = self.console.ask_choice(&t!("covert-which"), "123Q", b'Q')?;
+            if key == b'Q' {
+                return Ok(());
+            }
+            let price = prices[usize::from(key - b'1')];
+            if price > money {
+                self.console.line(&t!("double-cannot-afford"));
+                continue;
+            }
+            if key == b'2' && !self.console.ask_yes_no(&t!("double-sure"), false)? {
+                continue;
+            }
+            self.empires[me].money = sre_core::money::debit(money, price);
+            match key {
+                b'1' => {
+                    let found = covert::find_double_agents(&mut self.empires, me, &mut self.rng);
+                    for &slot in &found {
+                        let who = self.empire_name(slot);
+                        self.console.line(&t!("double-found", empire = who));
+                    }
+                    self.console
+                        .line(&t!("double-found-total", count = found.len()));
+                }
+                b'2' => {
+                    let killed = covert::eliminate_all_spies(&mut self.empires, me);
+                    self.console.line(&t!("double-killed", count = killed));
+                }
+                _ => {
+                    if let Some(slot) =
+                        covert::bribe_double_agent(&mut self.empires, me, &mut self.rng)
+                    {
+                        let who = self.empire_name(slot);
+                        self.console.line(&t!("double-hired", empire = who));
+                    }
+                }
+            }
+            return self.save_all();
+        }
+    }
+
     /// The covert notices of an empire's next turn.
     pub(crate) fn show_covert_notice(&mut self, kind: &NoticeKind) {
         match *kind {
@@ -356,6 +444,10 @@ impl<T: Term> Session<'_, T> {
                 framed,
             } => self.show_caught(by, operation, framed),
             NoticeKind::FoodBombed { .. } => self.console.line(&t!("bombed-food")),
+            NoticeKind::BribeCaught { by } => {
+                let who = self.empire_name(by);
+                self.console.line(&t!("caught-bribe", empire = who));
+            }
             NoticeKind::InterceptCaught { by } => {
                 let who = self.empire_name(by);
                 self.console.line(&t!("caught-intercept", empire = who));

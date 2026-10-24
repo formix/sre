@@ -70,7 +70,7 @@ Sources:
 | 0x227 | uint8 | weapon flags: bit 0 nuclear bomb, bit 1 chemicals, bit 2 psionic bomb, bit 3 mothership | code | | `5c5b`, `6571:274e` |
 | 0x229 | int16 | attacks made this maintenance interval (limit `Attacks.Maximum`) | code | | `508f:04d2`; incremented by each attack |
 | 0x22B | int32 | covert agents | code | 0 | `1cf7:09c8` |
-| 0x22F | object | covert operations history (14f6 class) | code | | `409b:096c` |
+| 0x22F | uint32[7] | covert operations history: a set of empires (bit per slot) per operation, picked by `14f6:05dc`: Insurgent aid `+0x22F`, Dissension `+0x233`, Demoralize `+0x237`, Bombing `+0x23B`, Hostages `+0x23F`, Bribe `+0x243` (the empires where this one holds a bribed agent), Set-up `+0x247`. `+0x23B`, `+0x23F`, `+0x247` are cleared every turn (step 13) and day; the others only for a new or erased empire | code | | `409b:096c`, `14f6:05dc` |
 | 0x293 | int32 | research points (max 100000) | code | | production `4629:098c` |
 | 0x297 | int8[6] | supply-planet allocation %: soldiers, fighters, defense stations, heavy cruisers, carriers, generals | code | 20,20,20,20,10,10 after reset | production `4629:0285`..`0366` |
 | 0x2A3 | char[32] | name of the bonds this empire offers (plural) | code | | `1719:0be7` |

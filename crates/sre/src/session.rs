@@ -181,6 +181,7 @@ impl<'a, T: Term> Session<'a, T> {
             self.notices.retain(|n| n.recipient != empire.number);
             pirate::forget_empire(&mut self.pirates, empire.number);
             message::forget_empire(&mut self.messages, &mut self.empires, empire.number);
+            sre_core::covert::forget_empire(&mut self.empires, empire.number);
             self.db.delete_empire(empire.number)?;
         }
         if report.daily {
@@ -510,6 +511,8 @@ impl<'a, T: Term> Session<'a, T> {
             self.covert_menu()?;
             self.bank()?;
             self.government_spending()?;
+            // Step 17: the double agents.
+            self.double_agents()?;
             // Steps 18..20: attack, trade or write, until None.
             self.end_of_turn_menu()?;
             turn::finish_spending(self.empire());

@@ -470,6 +470,7 @@ diplomacy-quit = Back
 diplomacy-which = Your choice?
 diplomacy-to-whom = Which empire?
 choose-empire-none = You are alone in this galaxy.
+choose-empire-none-allowed = No empire can be chosen for that.
 diplomacy-which-treaty = Which treaty?
 diplomacy-you-weapons-master = As Weapons Master, you cannot sign defense treaties.
 diplomacy-partner-weapons-master = { $empire } is the Weapons Master and cannot sign defense treaties.
@@ -709,10 +710,10 @@ covert-whom = Which empire?
 covert-set-up-attacker = Who should seem to attack?
 covert-set-up-defender = And whom should they seem to attack?
 covert-no-sense = An empire cannot attack itself.
-covert-not-yet = This operation is not in this version of the game yet.
 covert-cannot-afford = You cannot pay for that.
 covert-no-agents = You have no covert agents.
-covert-already = You have already sent agents to that empire this turn.
+covert-already = You have already done that to that empire this turn.
+covert-already-once = You have already done that to that empire, and it can be done only once.
 covert-chance = Odds: { $chance }.
 covert-continue = Go ahead
 chance-nonexistent = none
@@ -745,6 +746,33 @@ caught-insurgents = An agent from { $empire } arming your insurgents was caught 
 caught-bombing = An agent from { $empire } was caught before bombing your food stores.
 caught-relations = An agent from { $empire } was caught prying into your treaties.
 caught-intercept = A covert agent of { $empire } was caught spying on your messages and killed!
+covert-bribe-already = One of their agents already works for you.
+covert-bribe-no-agents = They have no agent left to bribe.
+covert-bribed = An agent of { $empire } now works for you.
+covert-agent-executed = Your agent was caught and executed!
+caught-bribe = An agent of { $empire } was caught trying to bribe one of yours, and was shot!
+double-title = Alert: double agents
+double-alert = Your intelligence service believes at least one of your covert agents secretly works for another empire.
+double-money = You have { $credits } credits.
+double-find = Hunt for double agents
+double-eliminate = Get rid of all your agents
+double-bribe = Turn a double agent
+double-ignore = Do nothing
+double-entry = { $label }  ({ $credits } credits)
+double-cannot-afford = You cannot afford that!
+double-sure = Really
+double-found = You caught an agent working for { $empire }.
+double-found-total =
+    { $count ->
+        [one] { $count } double agent caught in all.
+       *[other] { $count } double agents caught in all.
+    }
+double-killed =
+    { $count ->
+        [one] { $count } double agent died with the others.
+       *[other] { $count } double agents died with the others.
+    }
+double-hired = A double agent now works for you in { $empire }'s empire.
 caught-dissension = An agent from { $empire } spreading dissension was caught and executed.
 caught-demoralize = An agent from { $empire } was caught tampering with your troops.
 caught-hostages = An agent from { $empire } was caught before taking hostages.

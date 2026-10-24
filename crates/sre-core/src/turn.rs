@@ -61,6 +61,8 @@ pub fn start(empire: &mut Empire, galaxy: &Galaxy) {
     // RE-CHECK(flow): where the original clears them is not located; the
     // remake clears them at the start of each turn [orig 1e7b:0731]
     empire.turn_state = TurnState::default();
+    // Step 13's clearing of the per-turn operation sets.
+    crate::covert::clear_turn_limits(empire);
     empire.build_command_ship();
     bank::add_interest(empire, galaxy);
 }

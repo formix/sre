@@ -55,8 +55,9 @@ Analysis done; the Rust remake is playable for the economy turn and the bank (`c
   Empires write to each other, privately or in public posts, anonymously
   if they wish, and planted spies intercept their mail. At the end of each
   turn they choose to attack, trade or write.
-  Not yet: the news, and bribing spies (with the double agents). An
-  earlier, stopped C++ attempt is kept on the branch `wip/relations`.
+  Agents can be bribed, and become double agents an empire may hunt.
+  Not yet: the news. An earlier, stopped C++ attempt is kept on the
+  branch `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code
 they carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.

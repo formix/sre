@@ -79,6 +79,7 @@ pub fn daily_update(empire: &mut Empire, galaxy: &Galaxy) -> Option<Erased> {
     empire.turns_per_interval = galaxy.settings.turns_per_interval;
     empire.turns_used = 0;
     empire.attacks = 0;
+    crate::covert::clear_turn_limits(empire);
     empire.inactive_days_left -= 1;
     for treaty in &mut empire.treaties {
         if treaty.days_left > 0 {

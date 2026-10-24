@@ -23,10 +23,10 @@ use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use crate::error::{Result, StoreError};
 
 /// The schema version this program writes (`PRAGMA user_version`).
-pub const SCHEMA_VERSION: i64 = 8;
+pub const SCHEMA_VERSION: i64 = 9;
 
 /// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
-const MIGRATIONS: [&str; 8] = [
+const MIGRATIONS: [&str; 9] = [
     r#"
 CREATE TABLE galaxy (
     id                   INTEGER PRIMARY KEY CHECK (id = 1),
@@ -288,6 +288,13 @@ CREATE TABLE message_dismissed (
     PRIMARY KEY (message, slot)
 );
 ALTER TABLE empire ADD COLUMN intercepts BLOB NOT NULL DEFAULT x'';
+"#,
+    // Version 9: bribed agents (Empire `+0x243`, a bit per empire), and the
+    // covert operations done, a set per operation (`+0x22F..`; nine
+    // little-endian u32), replacing the column covert_targets, now unused.
+    r#"
+ALTER TABLE empire ADD COLUMN bribed INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE empire ADD COLUMN covert_done BLOB NOT NULL DEFAULT x'';
 "#,
 ];
 
@@ -769,6 +776,7 @@ impl GalaxyDb {
                 },
                 8 => NoticeKind::FoodBombed { megatons: v(0)? },
                 10 => NoticeKind::InterceptCaught { by: from()? },
+                11 => NoticeKind::BribeCaught { by: from()? },
                 9 => NoticeKind::MissionResult {
                     target: from()?,
                     operation: operation(v(0)?)?,
@@ -1091,6 +1099,7 @@ fn save_notices(tx: &Transaction, notices: &[Notice]) -> Result<()> {
             ),
             NoticeKind::FoodBombed { megatons } => (8, None, [megatons, 0, 0, 0, 0, 0, 0]),
             NoticeKind::InterceptCaught { by } => (10, Some(by), [0; 7]),
+            NoticeKind::BribeCaught { by } => (11, Some(by), [0; 7]),
             NoticeKind::MissionResult {
                 target,
                 operation,
@@ -1267,7 +1276,7 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
 }
 
 /// The empire columns after `slot`, in table order.
-const EMPIRE_COLUMNS: [&str; 61] = [
+const EMPIRE_COLUMNS: [&str; 62] = [
     "name",
     "owner",
     "created",
@@ -1327,14 +1336,16 @@ const EMPIRE_COLUMNS: [&str; 61] = [
     "lottery_tickets",
     "weapons",
     "attacks",
-    "covert_targets",
+    "covert_done",
     "intercepts",
+    "bribed",
 ];
 
 fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
     let t = &e.turn_state;
     let intercepts = e.intercepts.to_vec();
-    let values: [&dyn rusqlite::ToSql; 61] = [
+    let covert_done: Vec<u8> = e.covert_done.iter().flat_map(|s| s.to_le_bytes()).collect();
+    let values: [&dyn rusqlite::ToSql; 62] = [
         &e.name,
         &e.owner,
         &e.created,
@@ -1394,8 +1405,9 @@ fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
         &e.lottery_tickets,
         &e.weapons,
         &e.attacks,
-        &t.covert_targets,
+        &covert_done,
         &intercepts,
+        &e.bribed,
     ];
     let slot = e.number as i64;
     let mut sql = String::from("INSERT INTO empire (slot");
@@ -1523,12 +1535,22 @@ fn read_empire(row: &Row) -> Result<Empire> {
         civil_war_plan: [0; PlanetType::COUNT],
         insurgent_strength: n("insurgent_strength")?,
         planets_bought: n("planets_bought")?,
-        covert_targets: narrow_by_name(row, "empire", "covert_targets")?,
     };
     empire.tournament_points = n("tournament_points")?;
     empire.lottery_tickets = n("lottery_tickets")?;
     empire.weapons = narrow_by_name(row, "empire", "weapons")?;
     empire.attacks = n16("attacks")?;
+    empire.bribed = narrow_by_name(row, "empire", "bribed")?;
+    let covert_done: Vec<u8> = row.get("covert_done")?;
+    // Saved before the sets: none recorded.
+    if !covert_done.is_empty() {
+        if covert_done.len() != 4 * empire.covert_done.len() {
+            return Err(bad("empire", "covert_done", covert_done.len() as i64));
+        }
+        for (set, bytes) in empire.covert_done.iter_mut().zip(covert_done.chunks(4)) {
+            *set = u32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]);
+        }
+    }
     let intercepts: Vec<u8> = row.get("intercepts")?;
     // Saved before the messages: no spy planted.
     if !intercepts.is_empty() {
@@ -1624,7 +1646,6 @@ mod tests {
             civil_war_plan: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
             insurgent_strength: 15,
             planets_bought: 57,
-            covert_targets: 0b1010,
         };
         e.planets[PlanetType::Ore].count = 29;
         e.planets[PlanetType::Ore].current_production = 2455;
@@ -1735,6 +1756,7 @@ mod tests {
             }),
             notice(NoticeKind::FoodBombed { megatons: 300 }),
             notice(NoticeKind::InterceptCaught { by: 2 }),
+            notice(NoticeKind::BribeCaught { by: 4 }),
             notice(NoticeKind::MissionResult {
                 target: 3,
                 operation: Operation::Hostages,
@@ -1805,6 +1827,9 @@ mod tests {
         ];
         let (mut a, b) = (busy_empire(2), busy_empire(7));
         a.intercepts[4] = 3;
+        a.bribed = 1 << 7 | 1 << 24;
+        a.covert_done[3] = 1 << 5;
+        a.covert_done[7] = u32::MAX >> 7;
         db.save_with(
             &galaxy(),
             &[&a, &b],
@@ -1829,6 +1854,8 @@ mod tests {
         assert_eq!(state.pirates, pirates);
         assert_eq!(state.messages, messages);
         assert_eq!(state.empires[0].intercepts[4], 3);
+        assert_eq!(state.empires[0].bribed, 1 << 7 | 1 << 24);
+        assert_eq!(state.empires[0].covert_done, a.covert_done);
         // Saving a shorter list replaces them; an erased empire loses its
         // notices.
         db.save_with(
@@ -1985,7 +2012,7 @@ mod tests {
             .unwrap();
         assert!(matches!(
             GalaxyDb::open(&path),
-            Err(StoreError::SchemaTooNew { found: 9, .. })
+            Err(StoreError::SchemaTooNew { found: 10, .. })
         ));
     }
 

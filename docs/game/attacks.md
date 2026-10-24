@@ -481,7 +481,7 @@ transcribed yet (`RE-CHECK(logic)`):
 | Bombing operations | 30,000 | on success: 2 in 3 the target loses **all** its food, otherwise half (`409b:1ceb`; "CovBomb" screen 1 in 8); on failure the agent may also blow himself up or be electrocuted |
 | Infiltration | 30,000 | "Intercept Messages" (plants a spy that reports the target's messages) or "Diplomatic Status" (shows its treaties) |
 | Take hostages | 50,000 | delayed (below) |
-| Bribe spy | 50,000 | turns one of the target's agents ("You have successfully bribed an agent from ..."); needs the target to have agents and no spy of yours already there |
+| Bribe spy | 50,000 | turns one of the target's agents ("You have successfully bribed an agent from ..."); needs the target to have agents not bribed yet and no spy of yours already there (both refunded); two success tests; see below |
 
 Costs are set at `409b:0a87`. Every operation runs the success test;
 a failed operation costs the attacker one covert agent (`+0x22B` − 1) and
@@ -557,8 +557,20 @@ jump table) or chosen where it is unclear (`RE-CHECK` in the source):
   other's size picks UNFAVORABLE / SLIM / VERY SLIM / NONEXISTENT (below
   4, 8, 16, above) or FAVORABLE / GOOD / FAIRLY GOOD / ALMOST CERTAIN.
   An empire without agents still has a fifth of the other's strength.
-- **One operation per target empire per turn** ("Limit one empire per
-  turn"); every operation needs a covert agent and its cost.
+- **Limits, by operation** (`409b:033d`, `14f6:05dc`): each limited
+  operation keeps its own set of the empires it was done to (Empire
+  `+0x22F..`). Set-up, bombing and hostages: once per target per turn
+  (their sets are cleared every turn and day). Insurgent aid, dissension
+  and demoralize: once per target, ever (their sets are never cleared,
+  but for a new or erased empire). Spying, infiltration and bribing: not
+  limited. The original's refusal says "per day" for the first group and
+  "per turn" for the second, against its own clearing: the remake says
+  "Limit one empire per turn." and "Only once per empire." (marked
+  adapted in the catalog).
+- **Treaty partners** (a treaty still running, or a Neutrality/Peace
+  Treaty) are left out of the list for every operation but spying and
+  infiltration (`409b:03f7`). Every operation needs a covert agent and its
+  cost.
 - **Insurgent aid** repeats the success test once per level the target's
   insurgency already has (the loop at `409b:1061`), then raises it.
 - **Bombing:** 2 times in 3 all the target's food, otherwise half; the
@@ -576,6 +588,24 @@ jump table) or chosen where it is unclear (`RE-CHECK` in the source):
   and prints "Your spy was has been planted." (sic); failure is reported to
   the target ("... was caught trying to intercept your messages and was
   killed!"). At 255 waiting, the original fails the operation.
-- **Not yet:** "Bribe spy", which needs the double agents (turn step 17,
-  "ALERT! Double Agents"); the menu says it is not available yet.
+- **Bribe spy** (`409b:23f8..27a7`): the target must have more agents
+  than are bribed already (by anyone), and the briber none there yet
+  (both refused with a refund); two success tests, then the target joins
+  the briber's Bribe set (Empire `+0x243`); a failure costs the agent and
+  is reported ("... was caught trying to bribe your covert agent and was
+  shot!"). Not limited per turn. Empires with a running treaty, or a
+  Neutrality/Peace Treaty, are left out of the list (`409b:033d`). A
+  bribed agent makes Send spy succeed when its test fails (`409b:0e6f`).
+- **Double agents** (turn step 17, `432e:006f`): an empire's agents
+  bribed by others. When there are more of them than agents, random
+  bribers lose theirs until they fit. With double agents, 1 time in 3:
+  "ALERT!  Double Agents" with Find a double-spy (agents × 430 credits:
+  each found 2 times in 3, and its briber loses it), Eliminate all spies
+  (agents + 100, "Are you sure": every double agent goes, and all the
+  empire's agents too), Bribe a double spy (agents × 1037: those found 2
+  times in 3, one of them at random now works for this empire in its
+  briber's), Ignore this threat. A price above the money: "You can not
+  afford to do that!" and the menu again. The briber is not told.
+  The original also offers the Solar Bank there in registered games
+  (an unlabeled entry); the remake does not.
 

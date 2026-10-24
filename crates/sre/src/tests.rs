@@ -804,9 +804,10 @@ fn covert_galaxy(seed: u64) -> Galaxy {
 }
 
 #[test]
-fn a_spy_reports_and_one_operation_per_empire_per_turn() {
+fn a_spy_reports_and_one_bombing_per_empire_per_turn() {
     let g = covert_galaxy(51);
-    let keys = format!("{TO_COVERT}1B\n1BQ{AFTER_COVERT}");
+    // A spy, a bombing, and a second bombing of Second, refused.
+    let keys = format!("{TO_COVERT}1B\n6B\n6BQ{AFTER_COVERT}");
     let (result, out) = session(&g, "alice", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("Chance of success:  "), "{out}");
@@ -818,9 +819,12 @@ fn a_spy_reports_and_one_operation_per_empire_per_turn() {
         assert!(out.contains("-*Second*-"), "{out}");
     }
     assert!(
-        out.contains("But you have already performed covert ops with that empire!"),
+        out.contains("But you have already performed that covert op on that empire!  Limit one empire per turn."),
         "{out}"
     );
+    let s = state(&g);
+    assert_eq!(s.empires[0].covert_done[5], 1 << 1, "the bombing");
+    assert_eq!(s.empires[0].covert_done[0], 0, "spying is not limited");
 }
 
 #[test]
@@ -992,4 +996,86 @@ fn a_planted_spy_reports_the_next_message() {
     let (_, out) = session(&g, "alice", START + 50, "6\nQ");
     assert!(out.contains("(reported by a spy)"), "{out}");
     assert!(out.contains("Our plans"), "{out}");
+}
+
+#[test]
+fn a_bribed_agent_and_its_double_agent_alert() {
+    let g = covert_galaxy(64);
+    edit(&g, |s| s.empires[1].agents = 50);
+    // Bribe spy (9) on Second (B).
+    let keys = format!("{TO_COVERT}9B\nQ{AFTER_COVERT}");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    let s = state(&g);
+    if out.contains("Your covert agent was executed!") {
+        assert_eq!(s.empires[0].agents, 999);
+        assert_eq!(s.notices.len(), 1);
+        return;
+    }
+    assert!(
+        out.contains("You have successfully bribed an agent from Second."),
+        "{out}"
+    );
+    assert_eq!(s.empires[0].bribed, 1 << 1);
+    // Bribing is not limited: nothing is recorded against Second.
+    assert_eq!(s.empires[0].covert_done, [0; 9]);
+}
+
+#[test]
+fn the_double_agents_alert_and_the_hunt() {
+    // Second's turn after Gregorious bribed one of its agents. The alert
+    // comes 1 time in 3: the first galaxy where it comes is checked.
+    for seed in 70..100 {
+        let g = two_players(seed);
+        edit(&g, |s| {
+            s.empires[0].bribed = 1 << 1;
+            s.empires[1].agents = 10;
+            s.empires[1].money = 100_000;
+        });
+        // Play, pay, feed; Government Spending; at the alert, Find (1).
+        let keys = "4\n\nB\nC\nQQQ1QnQ";
+        let (_, out) = session(&g, "bob", START + 30, keys);
+        if !out.contains("ALERT!  Double Agents") {
+            assert_eq!(state(&g).empires[0].bribed, 1 << 1);
+            continue;
+        }
+        assert!(out.contains("is actually a double-spy"), "{out}");
+        assert!(!out.contains("You can not afford to do that!"), "{out}");
+        let s = state(&g);
+        if out.contains("You found an agent from Gregorious.") {
+            assert!(out.contains("You found a total of 1 double-spy."), "{out}");
+            assert_eq!(s.empires[0].bribed, 0);
+        } else {
+            assert!(
+                out.contains("You found a total of 0 double-spies."),
+                "{out}"
+            );
+            assert_eq!(s.empires[0].bribed, 1 << 1);
+        }
+        return;
+    }
+    panic!("no alert in 30 galaxies");
+}
+
+#[test]
+fn treaty_partners_can_only_be_spied_on() {
+    let g = covert_galaxy(65);
+    edit(&g, |s| {
+        let pact = Treaty {
+            days_left: 10,
+            kind: TreatyKind::MinorAlliance,
+            ..Treaty::default()
+        };
+        s.empires[0].treaties[1] = pact;
+        s.empires[1].treaties[0] = pact;
+    });
+    // Bombing (6): no empire to choose; then a spy (1) on Second.
+    let keys = format!("{TO_COVERT}61B\nQ{AFTER_COVERT}");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("No other empire can be chosen for that."),
+        "{out}"
+    );
+    assert!(out.contains("Chance of success:  "), "{out}");
 }

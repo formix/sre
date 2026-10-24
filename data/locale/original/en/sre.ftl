@@ -481,6 +481,9 @@ diplomacy-which = What would you like to do?
 diplomacy-to-whom = Which empire?
 # (new)
 choose-empire-none = There is no other empire in this galaxy.
+# (new) Other empires exist, but none can be chosen (e.g. treaty partners
+# for a covert operation).
+choose-empire-none-allowed = No other empire can be chosen for that.
 # (new)
 diplomacy-which-treaty = Which treaty?
 diplomacy-you-weapons-master = You cannot get a defense treaty while you are the Weapons Master!
@@ -737,12 +740,15 @@ covert-whom = Which empire?
 covert-set-up-attacker = Choose an 'attacker' empire:
 covert-set-up-defender = Choose a 'defender' empire:
 covert-no-sense = That makes no sense.
-# (new) Until the messages and the double agents are in the remake.
-covert-not-yet = This operation is not in this version of the game yet.
 covert-cannot-afford = You cannot afford that.
 # (new)
 covert-no-agents = You have no covert agents.
-covert-already = But you have already performed covert ops with that empire!  Limit one empire per turn.
+# (adapted) The original says "per day" for set-ups, bombings and
+# hostages, whose record is cleared every turn.
+covert-already = But you have already performed that covert op on that empire!  Limit one empire per turn.
+# (adapted) The original says "Limit one empire per turn." for these
+# operations too, but never clears their record: once per empire, ever.
+covert-already-once = But you have already performed that covert op on that empire!  Only once per empire.
 covert-chance = Chance of success:  { $chance }.
 covert-continue = Do you want to continue
 chance-nonexistent = NONEXISTENT
@@ -778,6 +784,33 @@ caught-insurgents = A covert agent from { $empire } was caught trying to aid ins
 caught-bombing = A covert agent from { $empire } was caught trying to destroy your food supplies and was executed!
 caught-relations = A covert agent from { $empire } was caught trying to discover relations of your empire and was killed!
 caught-intercept = A covert agent from { $empire } was caught trying to intercept your messages and was killed!
+covert-bribe-already = You already have a spy working for you in that empire!
+covert-bribe-no-agents = That empire has no agents to bribe!
+covert-bribed = You have successfully bribed an agent from { $empire }.
+covert-agent-executed = Your covert agent was executed!
+caught-bribe = A covert agent from { $empire } was caught trying to bribe your covert agent and was shot!
+double-title = ALERT!  Double Agents
+double-alert = Your Intelligence Agency has determined that at least one covert agent is actually a double-spy, spying for another empire.
+double-money = You have { $credits } credits.
+double-find = Find a double-spy
+double-eliminate = Eliminate all spies
+double-bribe = Bribe a double spy
+double-ignore = Ignore this threat
+double-entry = { $label }  { $credits }
+double-cannot-afford = You can not afford to do that!
+double-sure = Are you sure
+double-found = You found an agent from { $empire }.
+double-found-total =
+    { $count ->
+        [one] You found a total of { $count } double-spy.
+       *[other] You found a total of { $count } double-spies.
+    }
+double-killed =
+    { $count ->
+        [one] You killed { $count } double-spy.
+       *[other] You killed { $count } double-spies.
+    }
+double-hired = You hired an agent from { $empire }.
 caught-dissension = A covert agent from { $empire } was caught trying to support dissension and was executed!
 caught-demoralize = A covert agent from { $empire } was caught trying to demoralize troops and was executed!
 caught-hostages = A covert agent from { $empire } was caught trying to take hostages and was executed!

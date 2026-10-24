@@ -27,7 +27,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 14 | `0940` | covert operations menu (`attacks.md`) | `409b:0a6d` | "Covert Operations", "Send spy", "Insurgent aid" |
 | 15 | `0971` | Solar Bank (`bank.md`) | `3e40:0000` | "Welcome to <bank>" |
 | 16 | `099b` | buy/sell (`buysell.md`) | `1af6:07dd` | "Soldiers", "Fighters", "Generals" |
-| 17 | `09b2` | double agents | `432e:006f` | "ALERT! Double Agents" |
+| 17 | `09b2` | double agents (`attacks.md`): bribers lose the hold that exceeds the agents; with double agents, 1 time in 3 the "ALERT!  Double Agents" menu | `432e:006f` | "ALERT! Double Agents" |
 | 18..20 | `09c1`..`0dc7` | **end-of-turn menu**: "Do you wish to [A]ttack, [T]rade, send a [M]essage, or [N]one?" until None: Trade (`6e3e:2429`, out of protection, resource `DS:aa0a`), send a Message (`58b5:1ce9`, `messages.md`), Attack (`508f:0121`; keys 1..9 go straight to an attack type). After an attack (the menu returns 1) Attack is no longer offered; with one choice left, "Do you wish to send an attack / trade / send a message". 0.993b: "the game asks the user whether they want to do attacks, trading, or messages at the end of each turn." | `1e7b:09c1` | |
 | 21 | `0ddf` | end of turn: last-turn notice, income | `5f37:07ae` | "This is your last turn today."; reads money, `+0x1BC` |
 | 22 | `0dfc` | **population** (`population.md`) | `5f37:0000` | "A net population change of"; uses population, state, urban planets |

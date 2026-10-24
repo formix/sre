@@ -67,15 +67,30 @@ impl<T: Term> Session<'_, T> {
     /// Another empire, chosen by its letter (as on the scores); `None` for
     /// none.
     pub(crate) fn choose_empire(&mut self, prompt: &str) -> Result<Option<usize>> {
+        self.choose_empire_where(prompt, |_| true)
+    }
+
+    /// The same among the empires `keep` accepts.
+    pub(crate) fn choose_empire_where(
+        &mut self,
+        prompt: &str,
+        keep: impl Fn(&sre_core::empire::Empire) -> bool,
+    ) -> Result<Option<usize>> {
         let me = self.empire().number;
         let others: Vec<(char, usize, String)> = self
             .empires
             .iter()
-            .filter(|e| e.number != me)
+            .filter(|e| e.number != me && keep(e))
             .map(|e| (char::from(b'A' + e.number as u8), e.number, e.name.clone()))
             .collect();
         if others.is_empty() {
-            self.console.line(&t!("choose-empire-none"));
+            // Other empires there are, but none can be chosen.
+            let anyone = self.empires.iter().any(|e| e.number != me);
+            self.console.line(&if anyone {
+                t!("choose-empire-none-allowed")
+            } else {
+                t!("choose-empire-none")
+            });
             return Ok(None);
         }
         for (letter, _, empire) in &others {

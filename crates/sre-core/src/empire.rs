@@ -51,9 +51,6 @@ pub struct TurnState {
     // RE-CHECK(field): Empire +0x192, read as the planets bought this turn
     // (checked against Galaxy +0x38E) [orig 61a6:091b]
     pub planets_bought: i32,
-    /// The empires targeted by covert operations this turn, one bit per
-    /// slot ("Limit one empire per turn", `409b:033d`).
-    pub covert_targets: u32,
 }
 
 /// The last turn step completed (the original's `+0x1BA`). The game is
@@ -178,6 +175,13 @@ pub struct Empire {
     /// `+0x2D3`, by slot: messages of this empire the other empire's
     /// planted spies will still intercept ("Intercept Messages").
     pub intercepts: [u8; MAX_EMPIRES],
+    /// `+0x243` (the Bribe set of the covert history `+0x22F`), bit per
+    /// slot: the empires where this empire holds a bribed agent.
+    pub bribed: u32,
+    /// `+0x22F..+0x24B`, by operation (`covert::Operation` order), bit per
+    /// slot: the empires a limited operation was done to
+    /// (`covert::Operation::limit`).
+    pub covert_done: [u32; 9],
 
     /// `+0x170`, %, 0..100
     pub army_effectiveness: i8,
@@ -277,6 +281,8 @@ impl Empire {
             weapons: 0,
             attacks: 0,
             intercepts: [0; MAX_EMPIRES],
+            bribed: 0,
+            covert_done: [0; 9],
             army_effectiveness: 100,
             command_ship: 0,
             score: 0,
