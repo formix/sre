@@ -1,0 +1,24 @@
+//! Game rules of Solar Realms Elite 0.994b, recovered from `SRE.EXE`.
+//!
+//! This crate holds the rules only: no files, no terminal, no clock. The
+//! caller passes the time, the random number generator and the other empires
+//! a rule needs. Each rule names the original function it was transcribed
+//! from (`seg:off` in the Ghidra project of the flattened `SRE.EXE`) and the
+//! document under `docs/game/` that describes it.
+//!
+//! Integers keep the widths of the original Borland 16-bit build
+//! (`docs/DESIGN.md`, "Integer types"): `int` is `i16`, `long` is `i32`.
+
+pub mod empire;
+pub mod galaxy;
+pub mod money;
+pub mod planets;
+pub mod production;
+pub mod rng;
+pub mod treaty;
+
+#[cfg(test)]
+mod samples;
+
+/// Empire slots in a galaxy (the original's `EMPIRE.II` holds 25 records).
+pub const MAX_EMPIRES: usize = 25;

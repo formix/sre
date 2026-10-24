@@ -23,7 +23,7 @@ disassembly, `.II` decoding).
 
 ## Status
 
-Analysis done; the remake will be written in Rust (not started).
+Analysis done; the Rust remake has started (`crates/`).
 
 - **Data files:** the `.II` save format is decoded and verified on real
   files (signatures, encryption, record chain), with field layouts for
@@ -34,14 +34,17 @@ Analysis done; the remake will be written in Rust (not started).
   diplomacy and trading, random events and the daily maintenance. Many
   rules are verified against the original (`docs/game/verification.md`,
   re-check issues; [TESTING.md](TESTING.md)).
-- **Remake:** to be written in Rust. An earlier, stopped attempt is kept on
-  the branch `wip/relations`.
+- **Remake:** in Rust, under way. `crates/sre-core` holds the game rules
+  (`cargo test`); so far the empire, net worth, score, production and the
+  production drift. An earlier, stopped C++ attempt is kept on the branch
+  `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code
 they will carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
 
 ## Layout
 
+- `crates/`: the Rust remake (`sre-core`: the game rules, no I/O).
 - `docs/DESIGN.md`: decisions for the Linux remake.
 - `docs/formats/`: data file formats (`II.md`) and record layouts.
 - `docs/game/`: game rules recovered from the code, starting at `turn.md`.

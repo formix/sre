@@ -12,7 +12,7 @@ Notation: `n[X]` = planet count of type X, `prod[X]` = the type's current
 production per planet (`Planets[X] +0x8`, see `docs/formats/empire.md`).
 All values are int32, divisions truncate toward zero (Borland `LDIV@`).
 `rand()` is Borland's (0..32767); `rnd(k)` below means `rand() * k / 32768`
-(0..k-1). "money +=" goes through the money class `28ec:00b3`.
+(0..k-1). "money +=" goes through the money class `28ec:00b3` (`money.md`).
 `taxable` accumulates a value stored into Empire `+0x1BC` at the end.
 
 ## Order of evaluation
@@ -56,7 +56,7 @@ if n[T] != 0:
 
 # Urban (result +0x04)
 if n[U] != 0:
-    urban = max(n[U] * (prod[U] - state * state), 0)    # int16 product
+    urban = max(n[U] * (prod[U] - state * state), 0)    # state * state in 16 bits, the rest 32-bit (4629:0681..06ad)
     money += urban;  taxable += urban / 1000
 
 # Petroleum (result +0x00, +0x14)

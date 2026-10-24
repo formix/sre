@@ -16,3 +16,6 @@ re/dosbox/game/SRESCORE.*
 re/samples/issue*
 # Ghidra export log (tools/export.sh): holds local absolute paths
 re/decomp/headless.log
+
+# Rust build output
+/target/
