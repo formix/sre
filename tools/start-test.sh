@@ -26,7 +26,7 @@ if [ ! -f "$root/re/dosbox/game/DOORFILE.SR" ]; then start=PLAY; fi
 if [ -n "$DISPLAY$WAYLAND_DISPLAY" ] && command -v xdg-open > /dev/null; then
     case $issue in
     *[!0-9]*) ;;    # not an issue number (e.g. a trial run)
-    *) xdg-open "https://github.com/formix/sre-re/issues/$issue" > /dev/null 2>&1 & ;;
+    *) xdg-open "https://github.com/formix/sre/issues/$issue" > /dev/null 2>&1 & ;;
     esac
     xdg-open "$root/re/samples" > /dev/null 2>&1 &
 fi
