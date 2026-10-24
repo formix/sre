@@ -4,12 +4,14 @@
 //! one transaction, so a turn broken off (Ctrl+C, a lost connection)
 //! resumes at the next session where it stopped, as in the original.
 
+use sre_core::bonds::{self, Bond};
 use sre_core::civil_war;
 use sre_core::empire::{Empire, TurnStep};
 use sre_core::expenses::{self, Bill};
 use sre_core::food;
 use sre_core::galaxy::Galaxy;
 use sre_core::maintenance::{self, Erased};
+use sre_core::notice::{self, Notice};
 use sre_core::rng::Rng;
 use sre_core::turn;
 use sre_store::GalaxyDb;
@@ -32,8 +34,10 @@ pub struct Session<'a, T: Term> {
     /// The player's empire in `empires`.
     pub(crate) player: Option<usize>,
     pub(crate) rng: Rng,
+    pub(crate) bonds: Vec<Bond>,
+    pub(crate) notices: Vec<Notice>,
     login: String,
-    now: i64,
+    pub(crate) now: i64,
     allowance_checked: bool,
 }
 
@@ -47,6 +51,8 @@ impl<'a, T: Term> Session<'a, T> {
             empires: state.empires,
             player: None,
             rng: Rng::from_state(state.rng),
+            bonds: state.bonds,
+            notices: state.notices,
             login,
             now,
             allowance_checked: false,
@@ -59,16 +65,28 @@ impl<'a, T: Term> Session<'a, T> {
         self.player = self.empires.iter().position(|e| e.owner == self.login);
     }
 
-    /// Saves the galaxy, the RNG and the player's empire in one transaction.
+    /// Saves the galaxy, the RNG, the bonds and notices, and the player's
+    /// empire in one transaction.
     pub(crate) fn save(&mut self) -> Result<()> {
         let empires: Vec<&Empire> = self.player.map(|i| &self.empires[i]).into_iter().collect();
-        self.db.save(&self.galaxy, &empires, self.rng.state())?;
+        self.db.save_with(
+            &self.galaxy,
+            &empires,
+            Some((&self.bonds, &self.notices)),
+            self.rng.state(),
+        )?;
         Ok(())
     }
 
-    fn save_all(&mut self) -> Result<()> {
+    /// The same with every empire (a rule changed others than the player's).
+    pub(crate) fn save_all(&mut self) -> Result<()> {
         let empires: Vec<&Empire> = self.empires.iter().collect();
-        self.db.save(&self.galaxy, &empires, self.rng.state())?;
+        self.db.save_with(
+            &self.galaxy,
+            &empires,
+            Some((&self.bonds, &self.notices)),
+            self.rng.state(),
+        )?;
         Ok(())
     }
 
@@ -95,7 +113,6 @@ impl<'a, T: Term> Session<'a, T> {
         if report.daily {
             self.console.line(&t!("maintenance-daily"));
         }
-        self.save_all()?;
         for (slot, reason) in &report.erased {
             let Some(empire) = self.empires.iter().find(|e| e.number == *slot) else {
                 continue;
@@ -109,12 +126,14 @@ impl<'a, T: Term> Session<'a, T> {
                     days = maintenance::INACTIVE_TIMEOUT_DAYS
                 ),
             });
+            bonds::forget_empire(*slot, &mut self.bonds, &mut self.empires);
+            self.notices.retain(|n| n.recipient != *slot);
             self.db.delete_empire(*slot)?;
         }
         self.empires
             .retain(|e| !report.erased.iter().any(|(slot, _)| *slot == e.number));
         self.find_player();
-        Ok(())
+        self.save_all()
     }
 
     fn create_empire(&mut self) -> Result<()> {
@@ -254,6 +273,21 @@ impl<'a, T: Term> Session<'a, T> {
         let empire = self.empires[index].clone();
         screens::status(&mut self.console, &empire, turn::turns_left(&empire) - 1);
         if !resumed {
+            turn::start(&mut self.empires[index], &self.galaxy);
+            // Step 5: investments (the bonds due), then step 6: what
+            // happened while the player was away.
+            let matured = bonds::mature(
+                &mut self.empires,
+                index,
+                &mut self.galaxy,
+                &mut self.bonds,
+                &mut self.notices,
+                self.now,
+            );
+            self.show_matured(&matured);
+            let news = notice::take_for(&mut self.notices, empire.number);
+            self.show_notices(&news);
+
             let others: Vec<Empire> = self
                 .empires
                 .iter()
@@ -261,14 +295,10 @@ impl<'a, T: Term> Session<'a, T> {
                 .cloned()
                 .collect();
             let others: Vec<&Empire> = others.iter().collect();
-            let report = turn::start(
-                &mut self.empires[index],
-                &self.galaxy,
-                &others,
-                &mut self.rng,
-            );
+            let report = turn::produce(&mut self.empires[index], &others, &mut self.rng);
             screens::production(&mut self.console, &report);
-            self.save()?;
+            // Issuers of the bonds paid have changed too.
+            self.save_all()?;
         }
 
         if self.empire().turn_step == TurnStep::Produced {
@@ -281,6 +311,8 @@ impl<'a, T: Term> Session<'a, T> {
             self.save()?;
         }
         if self.empire().turn_step == TurnStep::Fed {
+            // Step 15: the Solar Bank, then step 16: Government Spending.
+            self.bank()?;
             self.government_spending()?;
             turn::finish_spending(self.empire());
             self.save()?;
@@ -297,6 +329,12 @@ impl<'a, T: Term> Session<'a, T> {
             self.console.newline();
             self.console
                 .line(&t!("expenses-total", bill = bill.total(), money = money));
+            // RE-CHECK(flow): the offer is assumed to come when the money
+            // does not cover the bill [orig 5e47:0b9f]
+            if bill.total() > money && self.console.ask_yes_no(&t!("expenses-visit-bank"), false)? {
+                self.bank()?;
+                continue;
+            }
             let paid = if self.console.ask_yes_no(&t!("expenses-automatic"), true)? {
                 expenses::automatic_payment(&bill, money)
             } else {
@@ -392,7 +430,10 @@ impl<'a, T: Term> Session<'a, T> {
             ));
             self.console
                 .line(&t!("market-stock", megatons = self.empires[index].food));
-            let result = match self.console.ask_choice(&t!("market-choice"), "BSC", b'C')? {
+            let result = match self
+                .console
+                .ask_choice(&t!("market-choice"), "BSVC", b'C')?
+            {
                 b'B' => {
                     let empire = &self.empires[index];
                     let max = food::max_purchase(empire, &self.galaxy, &prices);
@@ -418,6 +459,11 @@ impl<'a, T: Term> Session<'a, T> {
                         &prices,
                         amount as i32,
                     )
+                }
+                b'V' => {
+                    // The prices stay those of the market's opening.
+                    self.bank()?;
+                    continue;
                 }
                 _ => return Ok(()),
             };

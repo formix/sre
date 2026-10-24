@@ -23,7 +23,7 @@ disassembly, `.II` decoding).
 
 ## Status
 
-Analysis done; the Rust remake is playable for the economy turn (`crates/`).
+Analysis done; the Rust remake is playable for the economy turn and the bank (`crates/`).
 
 - **Data files:** the `.II` save format is decoded and verified on real
   files (signatures, encryption, record chain), with field layouts for
@@ -38,8 +38,10 @@ Analysis done; the Rust remake is playable for the economy turn (`crates/`).
   galaxy, `sre` plays it. A turn has the status screen, production, the
   bill, the food market and feeding, Government Spending, population,
   score, the Coordinator, civil war and riots, and the army; the daily
-  maintenance refills the turns and erases dead or inactive empires.
-  Not yet: the bank, covert operations, trading and diplomacy, messages,
+  maintenance refills the turns and erases dead or inactive empires. The
+  Solar Bank takes deposits and gives loans, and sells Galactic Treasury
+  Bonds and the bonds players offer.
+  Not yet: covert operations, trading and diplomacy, messages,
   attacks, random events, pirates, the Masters and the lottery. An
   earlier, stopped C++ attempt is kept on the branch `wip/relations`.
 

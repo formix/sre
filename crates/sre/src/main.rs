@@ -1,5 +1,6 @@
 //! Solar Realms Elite for Linux (`docs/DESIGN.md`).
 
+mod bank;
 mod cli;
 mod error;
 mod lock;

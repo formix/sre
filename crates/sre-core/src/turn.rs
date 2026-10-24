@@ -52,7 +52,11 @@ fn advance(empire: &mut Empire, from: TurnStep, to: TurnStep) {
 /// Steps 2 and 3: the command ship and bank interest. Nothing is recorded
 /// before production: a turn broken off here starts over.
 pub fn start(empire: &mut Empire, galaxy: &Galaxy) {
-    assert_eq!(empire.turn_step, TurnStep::None, "a turn is already under way");
+    assert_eq!(
+        empire.turn_step,
+        TurnStep::None,
+        "a turn is already under way"
+    );
     // The shortfalls of the previous turn do not carry over (issue #10).
     // RE-CHECK(flow): where the original clears them is not located; the
     // remake clears them at the start of each turn [orig 1e7b:0731]

@@ -21,9 +21,9 @@ const DEFAULT_RESET: &str = "\n\n\n\n\n\n\n\n\n\n";
 /// Name the empire and confirm.
 const CREATE: &str = "Gregorious\n\n";
 /// Play, pay automatically, buy the food short (the market suggests the
-/// shortfall), leave the market, feed the people (no army yet), leave
-/// Government Spending. Then "Continue?" is asked.
-const ONE_TURN: &str = "4\nB\nC\nQ";
+/// shortfall), leave the market, feed the people (no army yet), leave the
+/// bank, leave Government Spending. Then "Continue?" is asked.
+const ONE_TURN: &str = "4\nB\nC\nQQ";
 
 struct Galaxy {
     _tmp: tempfile::TempDir,
@@ -227,6 +227,145 @@ fn reset_keeps_an_existing_galaxy_unless_confirmed() {
     )
     .unwrap();
     assert!(state(&g).empires.is_empty(), "wiped");
+}
+
+/// The keys of a turn up to the bank (play, pay, buy food, feed).
+const TO_BANK: &str = "4\nB\nC\n";
+/// After the bank: leave Government Spending, don't continue, quit.
+const AFTER_BANK: &str = "QnQ";
+
+/// Changes the saved galaxy directly (to move a bond's maturity).
+fn edit(g: &Galaxy, change: impl FnOnce(&mut GalaxyState)) {
+    let mut db = GalaxyDb::open(&g.dir.database("andromeda")).unwrap();
+    let mut state = db.load().unwrap();
+    change(&mut state);
+    let empires: Vec<&sre_core::empire::Empire> = state.empires.iter().collect();
+    db.save_with(
+        &state.galaxy,
+        &empires,
+        Some((&state.bonds, &state.notices)),
+        state.rng,
+    )
+    .unwrap();
+}
+
+#[test]
+fn deposits_withdrawals_and_loans() {
+    let g = galaxy(11);
+    let keys = format!("{CREATE}{TO_BANK}D5000\nW2000\nQ{AFTER_BANK}");
+    let (result, out) = session(&g, "alice", START + 10, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Welcome to First Intergalactic Bank of The Solar Realm"));
+    assert!(out.contains("% daily interest rate,\nhow much do you wish to deposit?"));
+    assert!(out.contains("and 5000 credits in the bank."), "{out}");
+    assert_eq!(state(&g).empires[0].bank, 3_000);
+
+    // Next turn: interest (3000 / 500 × 3 = 18), then everything withdrawn
+    // and 1000 borrowed.
+    let keys = format!("{TO_BANK}W3018\nL1000\nyQ{AFTER_BANK}");
+    let (result, out) = session(&g, "alice", START + 20, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("That will require a 30 finance charge."),
+        "{out}"
+    );
+    assert!(out.contains("The yearly payment is 43 credits."), "{out}");
+    let empire = state(&g).empires[0].clone();
+    assert_eq!((empire.bank, empire.loan_payment), (-1_030, 43));
+}
+
+#[test]
+fn treasury_bonds_are_paid_back() {
+    let g = galaxy(12);
+    let keys = format!("{CREATE}{TO_BANK}I12\nQ{AFTER_BANK}");
+    let (result, out) = session(&g, "alice", START + 10, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("which return 10,000 credits after 14 turns"),
+        "{out}"
+    );
+    assert!(out.contains("(Sometime after year -6.)"), "{out}");
+    let bond = state(&g).bonds[0].clone();
+    assert_eq!((bond.count, bond.payout, bond.due_turn), (2, 20_000, -6));
+
+    edit(&g, |s| s.bonds[0].due_turn = -100);
+    let (result, out) = session(
+        &g,
+        "alice",
+        START + 4_000,
+        &format!("{TO_BANK}Q{AFTER_BANK}"),
+    );
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("Your Galactic Treasury Bonds have returned your investment, giving you 20,000 credits in the bank."),
+        "{out}"
+    );
+    let state = state(&g);
+    assert!(state.bonds.is_empty());
+    assert_eq!(state.empires[0].bank, 20_000);
+}
+
+#[test]
+fn player_bonds_pay_their_holder_and_tell_their_issuer() {
+    let g = galaxy(13);
+    // Bob offers 5 bonds at the first configuration's terms.
+    let bob = format!("Second\n\n{TO_BANK}BCy\n\n\n\n\n5\nQQ{AFTER_BANK}");
+    let (result, out) = session(&g, "bob", START + 10, &bob);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("You are not currently offering any bonds."),
+        "{out}"
+    );
+    let offer = state(&g).empire_of("bob").unwrap().bonds.clone();
+    assert_eq!(
+        (
+            offer.name.as_str(),
+            offer.price,
+            offer.payout,
+            offer.max_outstanding
+        ),
+        ("Second Bonds", 8_500, 10_000, 5)
+    );
+    let bob_money = state(&g).empire_of("bob").unwrap().money;
+
+    // Alice buys 3.
+    let alice = format!("{CREATE}{TO_BANK}I23\nQ{AFTER_BANK}");
+    let (result, out) = session(&g, "alice", START + 20, &alice);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("[2] Second Bonds (Second)"), "{out}");
+    assert!(
+        out.contains("These bonds are available for 8500 credits."),
+        "{out}"
+    );
+    let s = state(&g);
+    assert_eq!(s.empire_of("bob").unwrap().money, bob_money + 25_500);
+    assert_eq!(s.empire_of("bob").unwrap().bonds.outstanding, 3);
+    assert_eq!((s.bonds[0].count, s.bonds[0].payout), (3, 30_000));
+
+    // Due: Alice is paid on her turn, Bob is told on his.
+    edit(&g, |s| s.bonds[0].due_turn = -100);
+    let (result, out) = session(
+        &g,
+        "alice",
+        START + 4_000,
+        &format!("{TO_BANK}Q{AFTER_BANK}"),
+    );
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("Your Second Bonds have returned your investment, giving you 30,000 credits in the bank."),
+        "{out}"
+    );
+    let s = state(&g);
+    assert_eq!(s.empire_of("bob").unwrap().bonds.outstanding, 0);
+    assert_eq!(s.notices.len(), 1);
+
+    let (result, out) = session(&g, "bob", START + 4_100, &format!("{TO_BANK}Q{AFTER_BANK}"));
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("30,000 credits were taken from you to pay for for bond payoffs."),
+        "{out}"
+    );
+    assert!(state(&g).notices.is_empty());
 }
 
 /// Message ids used as `t!("id"` in the program's sources.

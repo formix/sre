@@ -8,8 +8,10 @@ use std::path::Path;
 
 use rusqlite::{Connection, OpenFlags, Row, Transaction, params};
 use sre_core::MAX_EMPIRES;
-use sre_core::empire::{Empire, SupplyAllocation, TurnState, TurnStep};
+use sre_core::bonds::{Bond, Issuer};
+use sre_core::empire::{BondOffer, Empire, SupplyAllocation, TurnState, TurnStep};
 use sre_core::galaxy::{Galaxy, GalaxySettings};
+use sre_core::notice::{Notice, NoticeKind};
 use sre_core::planets::PlanetType;
 use sre_core::rng::RngState;
 use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
@@ -17,10 +19,11 @@ use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use crate::error::{Result, StoreError};
 
 /// The schema version this program writes (`PRAGMA user_version`).
-pub const SCHEMA_VERSION: i64 = 1;
+pub const SCHEMA_VERSION: i64 = 2;
 
 /// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
-const MIGRATIONS: [&str; 1] = [r#"
+const MIGRATIONS: [&str; 2] = [
+    r#"
 CREATE TABLE galaxy (
     id                   INTEGER PRIMARY KEY CHECK (id = 1),
     name                 TEXT    NOT NULL,
@@ -116,7 +119,39 @@ CREATE TABLE empire_treaty (
     soldiers_percent  INTEGER NOT NULL,
     PRIMARY KEY (slot, other)
 );
-"#];
+"#,
+    // Version 2: the Solar Bank's bonds, and notices for absent empires.
+    r#"
+ALTER TABLE empire ADD COLUMN bond_name             TEXT    NOT NULL DEFAULT '';
+ALTER TABLE empire ADD COLUMN bond_outstanding      INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE empire ADD COLUMN bond_max_outstanding  INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE empire ADD COLUMN bond_price            INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE empire ADD COLUMN bond_payout           INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE empire ADD COLUMN bond_hours            INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE empire ADD COLUMN bond_turns            INTEGER NOT NULL DEFAULT 0;
+-- issuer_kind: 0 Treasury, 1 an empire (issuer = its slot), 2 gone, 3 settled.
+CREATE TABLE bond (
+    id          INTEGER PRIMARY KEY,
+    holder      INTEGER NOT NULL CHECK (holder BETWEEN 0 AND 24),
+    issuer_kind INTEGER NOT NULL CHECK (issuer_kind BETWEEN 0 AND 3),
+    issuer      INTEGER CHECK (issuer BETWEEN 0 AND 24),
+    name        TEXT    NOT NULL,
+    count       INTEGER NOT NULL,
+    payout      INTEGER NOT NULL,
+    due_time    INTEGER NOT NULL,
+    due_turn    INTEGER NOT NULL
+);
+-- kind: 0 bond payoff (amount = credits, flag = assets sold).
+CREATE TABLE notice (
+    id        INTEGER PRIMARY KEY,
+    recipient INTEGER NOT NULL CHECK (recipient BETWEEN 0 AND 24),
+    time      INTEGER NOT NULL,
+    kind      INTEGER NOT NULL,
+    amount    INTEGER NOT NULL,
+    flag      INTEGER NOT NULL
+);
+"#,
+];
 
 /// Everything a galaxy database holds.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -124,6 +159,8 @@ pub struct GalaxyState {
     pub galaxy: Galaxy,
     /// By slot.
     pub empires: Vec<Empire>,
+    pub bonds: Vec<Bond>,
+    pub notices: Vec<Notice>,
     pub rng: RngState,
 }
 
@@ -212,16 +249,33 @@ impl GalaxyDb {
             self.load_planets(empire)?;
             self.load_treaties(empire)?;
         }
+        let bonds = self.load_bonds()?;
+        let notices = self.load_notices()?;
         Ok(GalaxyState {
             galaxy,
             empires,
+            bonds,
+            notices,
             rng,
         })
     }
 
     /// Saves the galaxy, the given empires and the RNG state in one
-    /// transaction. Empires not given are left as they are.
+    /// transaction. Empires not given are left as they are, and so are the
+    /// bonds and notices.
     pub fn save(&mut self, galaxy: &Galaxy, empires: &[&Empire], rng: RngState) -> Result<()> {
+        self.save_with(galaxy, empires, None, rng)
+    }
+
+    /// The same, and with `Some((bonds, notices))` all the galaxy's bonds
+    /// and notices, replacing those saved.
+    pub fn save_with(
+        &mut self,
+        galaxy: &Galaxy,
+        empires: &[&Empire],
+        bonds_and_notices: Option<(&[Bond], &[Notice])>,
+        rng: RngState,
+    ) -> Result<()> {
         let tx = self.conn.transaction()?;
         save_galaxy(&tx, galaxy)?;
         tx.execute(
@@ -232,15 +286,78 @@ impl GalaxyDb {
         for empire in empires {
             save_empire(&tx, empire)?;
         }
+        if let Some((bonds, notices)) = bonds_and_notices {
+            save_bonds(&tx, bonds)?;
+            save_notices(&tx, notices)?;
+        }
         tx.commit()?;
         Ok(())
     }
 
-    /// Erases an empire (its planets and treaties go with it).
+    /// Erases an empire (its planets, treaties and notices go with it; its
+    /// bonds are settled by `sre_core::bonds::forget_empire` and saved).
     pub fn delete_empire(&mut self, slot: usize) -> Result<()> {
-        self.conn
-            .execute("DELETE FROM empire WHERE slot = ?1", [slot as i64])?;
+        let tx = self.conn.transaction()?;
+        tx.execute("DELETE FROM empire WHERE slot = ?1", [slot as i64])?;
+        tx.execute("DELETE FROM notice WHERE recipient = ?1", [slot as i64])?;
+        tx.commit()?;
         Ok(())
+    }
+
+    fn load_bonds(&self) -> Result<Vec<Bond>> {
+        let mut statement = self.conn.prepare(
+            "SELECT holder, issuer_kind, issuer, name, count, payout, due_time, due_turn
+             FROM bond ORDER BY id",
+        )?;
+        let mut rows = statement.query([])?;
+        let mut bonds = Vec::new();
+        while let Some(row) = rows.next()? {
+            let kind = narrow::<u8>(row, 1, "bond", "issuer_kind")?;
+            let issuer: Option<i64> = row.get(2)?;
+            let issuer = match (kind, issuer) {
+                (0, _) => Issuer::Treasury,
+                (1, Some(slot)) => {
+                    Issuer::Empire(usize::try_from(slot).map_err(|_| bad("bond", "issuer", slot))?)
+                }
+                (2, _) => Issuer::Gone,
+                (3, _) => Issuer::Settled,
+                _ => return Err(bad("bond", "issuer_kind", kind.into())),
+            };
+            bonds.push(Bond {
+                holder: narrow::<u8>(row, 0, "bond", "holder")? as usize,
+                issuer,
+                name: row.get(3)?,
+                count: narrow(row, 4, "bond", "count")?,
+                payout: narrow(row, 5, "bond", "payout")?,
+                due_time: row.get(6)?,
+                due_turn: narrow(row, 7, "bond", "due_turn")?,
+            });
+        }
+        Ok(bonds)
+    }
+
+    fn load_notices(&self) -> Result<Vec<Notice>> {
+        let mut statement = self
+            .conn
+            .prepare("SELECT recipient, time, kind, amount, flag FROM notice ORDER BY id")?;
+        let mut rows = statement.query([])?;
+        let mut notices = Vec::new();
+        while let Some(row) = rows.next()? {
+            let kind = narrow::<u8>(row, 2, "notice", "kind")?;
+            let kind = match kind {
+                0 => NoticeKind::BondPayoff {
+                    credits: narrow(row, 3, "notice", "amount")?,
+                    assets_sold: row.get::<_, i64>(4)? != 0,
+                },
+                _ => return Err(bad("notice", "kind", kind.into())),
+            };
+            notices.push(Notice {
+                recipient: narrow::<u8>(row, 0, "notice", "recipient")? as usize,
+                time: row.get(1)?,
+                kind,
+            });
+        }
+        Ok(notices)
     }
 
     fn load_planets(&self, empire: &mut Empire) -> Result<()> {
@@ -315,6 +432,50 @@ fn migrate(conn: &mut Connection) -> Result<()> {
     }
     tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
     tx.commit()?;
+    Ok(())
+}
+
+fn save_bonds(tx: &Transaction, bonds: &[Bond]) -> Result<()> {
+    tx.execute("DELETE FROM bond", [])?;
+    for bond in bonds {
+        let (kind, issuer): (i64, Option<i64>) = match bond.issuer {
+            Issuer::Treasury => (0, None),
+            Issuer::Empire(slot) => (1, Some(slot as i64)),
+            Issuer::Gone => (2, None),
+            Issuer::Settled => (3, None),
+        };
+        tx.execute(
+            "INSERT INTO bond (holder, issuer_kind, issuer, name, count, payout, due_time, due_turn)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+            params![
+                bond.holder as i64,
+                kind,
+                issuer,
+                bond.name,
+                bond.count,
+                bond.payout,
+                bond.due_time,
+                bond.due_turn
+            ],
+        )?;
+    }
+    Ok(())
+}
+
+fn save_notices(tx: &Transaction, notices: &[Notice]) -> Result<()> {
+    tx.execute("DELETE FROM notice", [])?;
+    for notice in notices {
+        let (kind, amount, flag) = match notice.kind {
+            NoticeKind::BondPayoff {
+                credits,
+                assets_sold,
+            } => (0, credits, assets_sold),
+        };
+        tx.execute(
+            "INSERT INTO notice (recipient, time, kind, amount, flag) VALUES (?1, ?2, ?3, ?4, ?5)",
+            params![notice.recipient as i64, notice.time, kind, amount, flag],
+        )?;
+    }
     Ok(())
 }
 
@@ -417,7 +578,7 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
 }
 
 /// The empire columns after `slot`, in table order.
-const EMPIRE_COLUMNS: [&str; 48] = [
+const EMPIRE_COLUMNS: [&str; 55] = [
     "name",
     "owner",
     "created",
@@ -466,11 +627,18 @@ const EMPIRE_COLUMNS: [&str; 48] = [
     "effectiveness_after_pay",
     "insurgent_strength",
     "planets_bought",
+    "bond_name",
+    "bond_outstanding",
+    "bond_max_outstanding",
+    "bond_price",
+    "bond_payout",
+    "bond_hours",
+    "bond_turns",
 ];
 
 fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
     let t = &e.turn_state;
-    let values: [&dyn rusqlite::ToSql; 48] = [
+    let values: [&dyn rusqlite::ToSql; 55] = [
         &e.name,
         &e.owner,
         &e.created,
@@ -519,6 +687,13 @@ fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
         &t.effectiveness_after_pay,
         &t.insurgent_strength,
         &t.planets_bought,
+        &e.bonds.name,
+        &e.bonds.outstanding,
+        &e.bonds.max_outstanding,
+        &e.bonds.price,
+        &e.bonds.payout,
+        &e.bonds.hours,
+        &e.bonds.turns,
     ];
     let slot = e.number as i64;
     let mut sql = String::from("INSERT INTO empire (slot");
@@ -647,6 +822,15 @@ fn read_empire(row: &Row) -> Result<Empire> {
         insurgent_strength: n("insurgent_strength")?,
         planets_bought: n("planets_bought")?,
     };
+    empire.bonds = BondOffer {
+        name: row.get("bond_name")?,
+        outstanding: n16("bond_outstanding")?,
+        max_outstanding: n16("bond_max_outstanding")?,
+        price: n("bond_price")?,
+        payout: n("bond_payout")?,
+        hours: n16("bond_hours")?,
+        turns: n16("bond_turns")?,
+    };
     Ok(empire)
 }
 
@@ -702,6 +886,15 @@ mod tests {
         e.taxable_income = 625;
         e.research = 99_999;
         e.supply.carriers = 30;
+        e.bonds = BondOffer {
+            name: format!("Empire {slot} Bonds"),
+            outstanding: 3,
+            max_outstanding: 10,
+            price: 8_500,
+            payout: 10_000,
+            hours: 2,
+            turns: 12,
+        };
         e.inactive_days_left = 9;
         e.turn_step = TurnStep::BillPaid;
         e.turn_state = TurnState {
@@ -740,6 +933,92 @@ mod tests {
         assert_eq!(state.empires, [a, b]);
         assert_eq!(state.free_slot(), Some(1));
         assert_eq!(state.empire_of("user7").unwrap().number, 7);
+        assert!(state.bonds.is_empty() && state.notices.is_empty());
+    }
+
+    #[test]
+    fn bonds_and_notices_round_trip() {
+        let mut db = GalaxyDb::in_memory(&galaxy(), RngState::default()).unwrap();
+        let bond = |issuer| Bond {
+            holder: 2,
+            issuer,
+            name: "Empire 7 Bonds".into(),
+            count: 4,
+            payout: 40_000,
+            due_time: 4_000_000_000,
+            due_turn: -3,
+        };
+        let bonds = vec![
+            bond(Issuer::Treasury),
+            bond(Issuer::Empire(7)),
+            bond(Issuer::Gone),
+            bond(Issuer::Settled),
+        ];
+        let notices = vec![Notice {
+            recipient: 7,
+            time: 1_000,
+            kind: NoticeKind::BondPayoff {
+                credits: 40_000,
+                assets_sold: true,
+            },
+        }];
+        let (a, b) = (busy_empire(2), busy_empire(7));
+        db.save_with(
+            &galaxy(),
+            &[&a, &b],
+            Some((&bonds, &notices)),
+            RngState::default(),
+        )
+        .unwrap();
+        // A plain save leaves them.
+        db.save(&galaxy(), &[&a], RngState::default()).unwrap();
+        let state = db.load().unwrap();
+        assert_eq!(state.bonds, bonds);
+        assert_eq!(state.notices, notices);
+        // Saving a shorter list replaces them; an erased empire loses its
+        // notices.
+        db.save_with(
+            &galaxy(),
+            &[],
+            Some((&bonds[..1], &notices)),
+            RngState::default(),
+        )
+        .unwrap();
+        db.delete_empire(7).unwrap();
+        let state = db.load().unwrap();
+        assert_eq!(state.bonds, bonds[..1]);
+        assert!(state.notices.is_empty());
+    }
+
+    #[test]
+    fn a_version_1_galaxy_is_upgraded() {
+        let tmp = tempfile::tempdir().unwrap();
+        let path = tmp.path().join("old.db");
+        {
+            let conn = Connection::open(&path).unwrap();
+            conn.execute_batch(MIGRATIONS[0]).unwrap();
+            conn.pragma_update(None, "user_version", 1).unwrap();
+            let tx_galaxy = galaxy();
+            let mut db = GalaxyDb { conn };
+            // Save through the version-1 columns only: the galaxy row.
+            let tx = db.conn.transaction().unwrap();
+            save_galaxy(&tx, &tx_galaxy).unwrap();
+            tx.execute(
+                "INSERT INTO rng (id, state, increment) VALUES (1, 5, 7)",
+                [],
+            )
+            .unwrap();
+            tx.commit().unwrap();
+        }
+        let db = GalaxyDb::open(&path).unwrap();
+        let version: i64 = db
+            .conn
+            .pragma_query_value(None, "user_version", |row| row.get(0))
+            .unwrap();
+        assert_eq!(version, SCHEMA_VERSION);
+        let state = db.load().unwrap();
+        assert_eq!(state.galaxy, galaxy());
+        assert!(state.bonds.is_empty());
     }
 
     #[test]
@@ -827,7 +1106,7 @@ mod tests {
             .unwrap();
         assert!(matches!(
             GalaxyDb::open(&path),
-            Err(StoreError::SchemaTooNew { found: 2, .. })
+            Err(StoreError::SchemaTooNew { found: 3, .. })
         ));
     }
 

@@ -194,6 +194,7 @@ expenses-violence = Calming the unrest would cost { $credits } credits.
 expenses-effectiveness = Training the army back up would cost { $credits } credits.
 expenses-donation = The Galactic Coordinator expects { $credits } credits.
 expenses-pay = Amount:
+expenses-visit-bank = Visit the bank first
 expenses-reconsider = Bills left unpaid can tear your empire apart.  Change your payments
 
 ## food market and feeding
@@ -208,7 +209,7 @@ market-demand-high = high
 market-demand-great = great
 market-refused = That trade cannot be made.
 market-stock = Your stores hold { $megatons } megatons.
-market-choice = [B]uy, [S]ell or [C]ontinue?
+market-choice = [B]uy, [S]ell, [V]isit the bank or [C]ontinue?
 market-buy = Price { $price } credits a megaton.  Buy how many?  [MAX={ $max }]
 market-sell = Price { $price } credits a megaton.  Sell how many?  [MAX={ $max }]
 feed-people = Your people need { $megatons } megatons of food.
@@ -348,3 +349,70 @@ unit-planet =
         [one] planet
        *[other] planets
     }
+
+## the Solar Bank
+
+bank-name = First Intergalactic Bank of The Solar Realm
+bank-welcome = { $bank } at your service.
+bank-savings = Treasury: { $money } credits.  Savings: { $bank } credits.
+bank-loan = Treasury: { $money } credits.  Debt: { $loan } credits.
+bank-menu-savings = [W]ithdraw, [I]nvest, [B]onds, [D]eposit or [Q]uit?
+bank-menu-loan = [L]oan, [I]nvest, [B]onds, [D]eposit or [Q]uit?
+bank-deposit =
+    Savings earn { $rate }% a day.
+    Deposit how much?  [MAX={ $max }]
+bank-repay-loan = You owe { $loan } credits at { $rate }% a year.
+bank-repay = Repay how much?  [MAX={ $max }]
+bank-withdraw-capped = (A treasury cannot hold more than { $limit } credits; the rest stays saved.)
+bank-withdraw = Withdraw how much?  [MAX={ $max }]
+bank-overdrawn = The bank will not lend you more.
+bank-environmentalist = Your anti-pollution planets earn you better credit.
+bank-borrow =
+    Loans cost { $rate }% a year.
+    Borrow how much?  [MAX={ $max }]
+bank-finance-charge = The bank adds { $credits } credits of fees to the debt.
+bank-yearly-payment = Each year's bill will ask { $credits } credits back.
+bank-loan-sure = Take the loan
+bank-loan-short = The bank could only lend part of the sum.
+
+## investments
+
+investments-title = Investments
+investments-list = List your bonds
+investments-make = Buy bonds
+investments-configure = Set up your own bonds
+investments-cancel = Stop selling your bonds
+investments-quit = Back
+investments-which = Your choice?
+investments-none = You hold no bonds.
+investments-header = ###  Bonds                                  Credits   Turn  Hours
+invest-title = Buy Bonds
+invest-entry = { $bonds } ({ $empire })
+bonds-treasury = Galactic Treasury Bonds
+treasury-offer = Galactic Treasury Bonds cost 8,500 credits and pay back 10,000 after { $turns } turns and at least one real hour.
+invest-how-many = How many?  [MAX={ $max }]
+invest-notified = You will hear from your bonds after turn { $year }.
+player-offer = Each bond costs { $price } credits and pays { $payout } after { $turns } turns and at least { $hours } real hours.
+invest-short = Your brokers could only get { $count } bonds.
+bonds-not-offering = Your empire sells no bonds.
+bonds-offer-ask = Start selling bonds
+bonds-offering = Your { $bonds } sell for { $price } credits and pay { $payout } at maturity.
+bonds-maturity = They mature after { $turns } turns and { $hours } real hours.
+bonds-change-name = Rename your bonds
+bonds-name-prompt = The bonds' name (plural):
+bonds-default-name = { $empire } Bonds
+bonds-price = Price of one bond?
+bonds-payout = Paid back at maturity?
+bonds-maturity-help = Maturity can count turns, real hours or both; 0 leaves one out.
+bonds-turns = Turns before maturity?
+bonds-hours = Real hours before maturity, at least?
+bonds-no-maturity = A bond needs some turns or some hours before it matures.
+bonds-too-profitable = The Galactic Coordinator refuses bonds that pay so much.  Lower the payback.
+bonds-max = Most bonds sold at a time?
+bonds-stop = Stop selling your bonds
+bonds-returned = Your { $bonds } paid off: { $credits } credits went to your savings.
+bonds-crashed-some = Your { $bonds } failed; only { $credits } credits came back.
+bonds-crashed = Your { $bonds } are worthless!
+bonds-reinvested = { $credits } credits wait at the bank: your savings are full.
+notice-bond-payoff = Your bonds came due: { $credits } credits were paid to their holders.
+notice-assets-sold = { "  " }Assets were sold to raise the money.

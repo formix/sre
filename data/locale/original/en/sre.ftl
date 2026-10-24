@@ -195,6 +195,7 @@ expenses-violence = Violence within your empire can be reduced by spending { $cr
 expenses-effectiveness = Your Army's effectiveness can be raised by spending { $credits } credits.
 expenses-donation = The Galactic Coordinator asks that you donate { $credits } credits.
 expenses-pay = Pay how much?
+expenses-visit-bank = Do you wish to visit the bank
 expenses-reconsider = Not paying for maintenance of your empire may lead to DISASTEROUS consequences!  Do you wish to reconsider
 
 ## food market and feeding
@@ -209,7 +210,7 @@ market-demand-high = high
 market-demand-great = great
 market-refused = That is not possible.
 market-stock = You currently have { $megatons } megatons of food.
-market-choice = Would you like to [B]uy, [S]ell, or [C]ontinue?
+market-choice = Would you like to [B]uy, [S]ell, [V]isit the bank, or [C]ontinue?
 market-buy = At { $price } credits per megaton, how many megatons of food would you like to buy?  [MAX={ $max }]
 market-sell = At { $price } credits per megaton, how many megatons of food would you like to sell?  [MAX={ $max }]
 feed-people = Your people require { $megatons } megatons of food.
@@ -349,3 +350,76 @@ unit-planet =
         [one] planet
        *[other] planets
     }
+
+## the Solar Bank
+
+bank-name = First Intergalactic Bank of The Solar Realm
+bank-welcome = Welcome to { $bank }
+bank-savings = You have { $money } credits, and { $bank } credits in the bank.
+bank-loan = You have { $money } credits, and you have a loan of { $loan } credits.
+bank-menu-savings = [W]ithdraw, [I]nvest, [B]onds, [D]eposit, or [Q]uit?
+bank-menu-loan = Take a [L]oan, [I]nvest, [B]onds, [D]eposit, or [Q]uit?
+bank-deposit =
+    At a { $rate }% daily interest rate,
+    how much do you wish to deposit?  [MAX={ $max }]
+bank-repay-loan = You have loaned { $loan } credits at a { $rate }% annual interest rate.
+bank-repay = How much do you wish to pay back?  [MAX={ $max }]
+bank-withdraw-capped = [SRE can only handle numbers up to { $limit }, so some money will have to stay in the bank.]
+bank-withdraw = How much do you wish to withdraw?  [MAX={ $max }]
+bank-overdrawn = Your credit is overdrawn.
+bank-environmentalist = This bank rewards environmentalists who have set up anti-pollution planets; you have a better credit rating with us.
+bank-borrow =
+    At a { $rate }% annual interest rate,
+    how much do you wish to borrow?  [MAX={ $max }]
+bank-finance-charge = That will require a { $credits } finance charge.
+bank-yearly-payment = The yearly payment is { $credits } credits.
+bank-loan-sure = Are you sure you want a loan
+bank-loan-short = The bank is unable to find the full sum of money for loan.
+
+## investments
+
+investments-title = Investments
+investments-list = List investments
+investments-make = Make an investment
+investments-configure = Configure your bonds
+investments-cancel = Kancel bond offers
+# (new)
+investments-quit = Quit
+# (new)
+investments-which = Which one?
+investments-none = You have no investments.
+investments-header = ###  Bonds                                  Credits   Turn  Hours
+invest-title = Make an Investment
+# (new) An empire's bonds in the purchase menu.
+invest-entry = { $bonds } ({ $empire })
+bonds-treasury = Galactic Treasury Bonds
+treasury-offer = For 8,500 credits, you can buy Galactic Treasury Bonds, which return 10,000 credits after { $turns } turns, or 1 (real) hour, whichever is later.
+invest-how-many = How many would you like?  [MAX={ $max }]
+invest-notified = You will be notified when your bonds mature.  (Sometime after year { $year }.)
+player-offer = These bonds are available for { $price } credits.  They pay { $payout } credits after either { $turns } turns or { $hours } (real) hours, whichever is later.
+invest-short = Your financial team could only acquire { $count } bonds at this time.
+bonds-not-offering = You are not currently offering any bonds.
+bonds-offer-ask = Do you wish to offer bonds
+bonds-offering = Your empire currently offers { $bonds } for { $price } credits, which pays { $payout } credits when it matures.
+bonds-maturity = The bonds mature after after { $turns } turns and { $hours } (real) hours.
+bonds-change-name = Do you wish to change the name
+bonds-name-prompt = Enter a name for your bonds: (please make it plural)
+# (new) The name offered before the player picks one.
+bonds-default-name = { $empire } Bonds
+bonds-price = How much should each bond cost?
+bonds-payout = How much should be paid when the bond matures?
+bonds-maturity-help = You can set the maturity date in terms of game turns, (real) hours, or both.  Set 0 if you do not want one or the other.
+bonds-turns = What is the number of turns before maturity?
+bonds-hours = What is the minimum number of hours before maturity?
+bonds-no-maturity =
+    You have specified 0 for both turns and hours.
+    You must set either the number of turns or the numbers of hours.
+bonds-too-profitable = The Galactic Coordinator does not permit you to create such a bond.  It thinks your bonds are too profitable.  Try lowering your payoff and try again.
+bonds-max = How many bonds can be bought (maximum) at a time?
+bonds-stop = Do you wish to stop offering bonds
+bonds-returned = Your { $bonds } have returned your investment, giving you { $credits } credits in the bank.
+bonds-crashed-some = Your { $bonds } have crashed, giving you only { $credits } credits in the bank.
+bonds-crashed = Your { $bonds } have crashed!
+bonds-reinvested = { $credits } credits have been re-invested because your bank was full.
+notice-bond-payoff = { $credits } credits were taken from you to pay for for bond payoffs.
+notice-assets-sold = { "  " }Some of your assets had to be sold to get cash for this expense.

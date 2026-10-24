@@ -163,3 +163,26 @@ price and fewer outstanding bonds than its maximum. Buying `n`:
 
 `RE-CHECK(logic)`: the round-by-round sale order and the exact
 overflow handling are read from the disassembly, not tested.
+
+## In the remake
+
+`crates/sre-core/src/bank.rs` and `bonds.rs`, screens in
+`crates/sre/src/bank.rs`. Choices made where the code is unclear (each
+tagged `RE-CHECK` in the source):
+
+- The bank opens at turn step 15, from the food market ("[V]isit the
+  bank") and from the bill when the money does not cover it ("Do you wish
+  to visit the bank").
+- Invest and Bonds are always offered (the original gates them behind the
+  resource `Bank.Investments`; the remake has everything unlocked). `I`
+  buys bonds, `B` opens the investments menu, `S` lists the bonds held.
+- One bond record per purchase, holding its count; the issuer's
+  outstanding count drops by that count when the issuer pays.
+- Planets an issuer sells to pay its bonds go back to the Galaxy market.
+- A payout that does not fit in the holder's bank and money stays in the
+  record, already paid by the issuer, and is delivered on a later turn.
+- The issuer, who is not playing, is told at the start of its next turn
+  (a notice, `crates/sre-core/src/notice.rs`).
+- A capped loan bills the yearly payment of what was lent
+  (`docs/original-bugs.md`).
+

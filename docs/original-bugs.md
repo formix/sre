@@ -51,4 +51,5 @@ or write original `.II` files.
   loan code (`3e40:1116`), skipping `Empire[+0x1A4] += yearly_payment`.
 - **Effect (from reading):** that loan is never billed through the
   yearly payment; only the per-turn interest grows the debt.
-- **Port:** always add the yearly payment for what was actually lent.
+- **Port:** always add the yearly payment for what was actually lent (done:
+  `sre_core::bank::take_loan`).
