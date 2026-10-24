@@ -356,10 +356,14 @@ at 30000 (int16).
 
 ## Pirate raid (`5fdf:0297`)
 
-Needs a score of at least 100,000 and to be out of protection
-(`5fdf:0de6`; see `docs/formats/pirate.md`). The fleet: credits to spend,
-soldiers, fighters, heavy cruisers ("Specify your attack fleet"). The
-credits buy the raid's strength:
+No requirement: the menu calls it directly (`508f:0450`). The team is
+chosen from a "Pirate Teams" menu (`5fdf:0000`; "No pirate teams have
+been created." when there is none). The fleet: credits to spend
+(suggested: a tenth of the money, at most all of it), soldiers, fighters,
+heavy cruisers (each suggested and limited to all of them; a raid needs
+no generals or carriers) ("Specify your attack fleet", `5fdf:0307..0457`).
+Sending no unit ends the raid with nothing spent, and the menu goes on.
+The credits buy the raid's strength:
 
 ```
 p = 1000 if credits > 500 * net_worth else max(2 * credits / net_worth, 200)
@@ -378,7 +382,7 @@ loop:
     if rnd(500) < 80 and cruisers > 0: cruisers -= H/80 + 1
     if rnd(500) < 80 and fighters > 0: fighters -= F/80 + 1
     round += 1
-    stop if round > 25
+    stop if round > 25                     # so at most 26 rounds
     stop if each remaining unit type <= half of what was sent    # retreat
     stop if pirate soldiers, heavy cruisers and fighters are all 0  # won
     stop if soldiers + cruisers + fighters < (S + H + F) / 5
@@ -387,10 +391,19 @@ loop:
 (pirate values clamped at 0). The attacker loses everything that fell in
 the raid (not a third, unlike an invasion).
 
-Outcome (`5fdf:0a96`..`0d78`): a score built like the invasion's, from
-comparisons of what is left on each side for fighters, soldiers and
-heavy cruisers, plus ±5 from a heavy-cruiser ×13 comparison; a score > 0
-is a win ("RaidWar" screen 1 time in 13). Plunder (`5fdf:0d81`):
+Outcome (`5fdf:0a49`..`0d78`), from what is left on each side for
+fighters, soldiers and heavy cruisers:
+
+```
+score = 0
+for each type: score -= (pirate's > 0);       score += (ours > 0)
+for each type: score -= (pirate's > ours);    score += (pirate's < ours)
+for each type: score -= (ours * 2 < pirate's); score += (pirate's * 2 < ours)
+score += 5 if pirate(F*2 + S + H*13) <= ours(F*2 + S + H*13) else -5
+won = score > 0
+```
+
+A win ("RaidWar" screen 1 time in 13). Plunder (`5fdf:0d81`):
 
 ```
 d = 3
@@ -404,12 +417,19 @@ for each planet type t:
     take = clamp(pirate.planets[t] / d, 0, 100)
     attacker.Planets[t].count += take;  pirate.planets[t] -= take
 for soldiers, fighters, defense stations, heavy cruisers, carriers,
-    generals, covert agents: attacker gets pirate.stock / d
+    generals, covert agents: attacker gets pirate.stock / d,
+                             pirate.stock -= pirate.stock / d
+attacker.food += pirate.food;   attacker.money += pirate.credits   # whole
+pirate.food = 0;  pirate.credits = 0
+pirate.grudge[attacker] += 1                                      # 5fdf:131f
 ```
 
-`RE-CHECK(logic)`: food and credits are shown undivided in the plunder
-list (`5fdf:0fea`, `11b5`); whether they are taken whole, and the exact
-outcome score, are not fully traced.
+The raider reads "You lost <units>, and you slaughtered (score > 10) /
+crushed (> 8) / humiliated (> 5) / defeated the <team>." and "You
+captured <plunder>."; a lost raid, "You lost <units>; you were unable to
+defeat the <team>." The news gets " raided " / " attempted to raid ...,
+but failed." A raid, done or lost, and a spy report end the attack menu
+(`508f:0458..04b5`); a raid is not counted in `+0x229`.
 "Spy on Pirates" (`5fdf:19d9`, attack menu choice 4) is free and only
 shows a table, "Spy Report on Pirate Teams" (PirateSpy screen): one row
 per existing team (pirate # `+0x20 > 0` and a non-empty name, at most 9,
@@ -509,12 +529,19 @@ the code is unclear (each tagged `RE-CHECK` in the source):
   read theirs at the start of their next turn (notices). The defender's
   report adds what was taken and its own losses (new lines). The daily
   news of attacks waits for the newspaper.
-- **Not yet:** the pirate raid and the spy on pirates (with the pirates),
-  the covert operations (turn step 14), and the weapons themselves:
-  nuclear bombs, chemicals and psionic bombs are only acquired through
-  events, which come later; until then the menu says "You have no nuclear
-  weapons!". The attack limit (`Attacks.Maximum`) has its default, none;
-  the attacks are counted and reset each day.
+- **Pirates** (`crates/sre-core/src/pirate.rs`, `crates/sre/src/pirates.rs`):
+  the nine teams are created when a galaxy has none (also for galaxies
+  saved before the pirates were in the remake) and grow at the hourly
+  maintenance. The raid and the spy report follow the original; the
+  "RaidWar" screen is left out (its draw is kept). An erased empire's
+  slot loses the teams' grudges (`RE-CHECK`: not traced in the original).
+- **Not yet:** the news of raids, and the attack limit (`Attacks.Maximum`)
+  has its default, none; the attacks are counted and reset each day.
+- **Open question** (`RE-CHECK(flow)` in `crates/sre/src/attacks.rs`):
+  after an invasion, ambush or weapon attack the remake goes back to the
+  menu. The original leaves the menu when a local (`[bp-0x14]`) is
+  non-zero (`508f:08b4..08dd`); what sets it is not traced. If it means
+  "an attack took place", the original allows one attack per turn.
 
 ### Covert operations in the remake
 

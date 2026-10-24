@@ -15,6 +15,7 @@ use sre_core::lottery;
 use sre_core::maintenance::{self, Erased, MaintenanceReport, RateChange};
 use sre_core::masters::Title;
 use sre_core::notice::{self, Notice};
+use sre_core::pirate::{self, Pirate};
 use sre_core::rng::Rng;
 use sre_core::trade::{self, Deal};
 use sre_core::turn;
@@ -42,6 +43,7 @@ pub struct Session<'a, T: Term> {
     pub(crate) notices: Vec<Notice>,
     pub(crate) deals: Vec<Deal>,
     pub(crate) missions: Vec<Mission>,
+    pub(crate) pirates: Vec<Pirate>,
     login: String,
     pub(crate) now: i64,
     allowance_checked: bool,
@@ -63,6 +65,7 @@ impl<'a, T: Term> Session<'a, T> {
             notices: state.notices,
             deals: state.deals,
             missions: state.missions,
+            pirates: state.pirates,
             login,
             now,
             allowance_checked: false,
@@ -88,6 +91,7 @@ impl<'a, T: Term> Session<'a, T> {
                 notices: &self.notices,
                 deals: &self.deals,
                 missions: &self.missions,
+                pirates: &self.pirates,
             }),
             self.rng.state(),
         )?;
@@ -105,6 +109,7 @@ impl<'a, T: Term> Session<'a, T> {
                 notices: &self.notices,
                 deals: &self.deals,
                 missions: &self.missions,
+                pirates: &self.pirates,
             }),
             self.rng.state(),
         )?;
@@ -134,7 +139,14 @@ impl<'a, T: Term> Session<'a, T> {
             self.console.line(&t!("maintenance-backups"));
             self.db.backup_to(&path)?;
         }
-        let report = maintenance::run(&mut self.galaxy, &mut self.empires, self.now, &mut self.rng);
+        pirate::ensure_teams(&mut self.pirates, self.now, &mut self.rng);
+        let report = maintenance::run(
+            &mut self.galaxy,
+            &mut self.empires,
+            &mut self.pirates,
+            self.now,
+            &mut self.rng,
+        );
         if report.hours > 0 {
             self.console.line(&t!("maintenance-hourly"));
         }
@@ -156,6 +168,7 @@ impl<'a, T: Term> Session<'a, T> {
             self.missions
                 .retain(|m| m.sender != empire.number && m.target != empire.number);
             self.notices.retain(|n| n.recipient != empire.number);
+            pirate::forget_empire(&mut self.pirates, empire.number);
             self.db.delete_empire(empire.number)?;
         }
         if report.daily {
@@ -449,6 +462,9 @@ impl<'a, T: Term> Session<'a, T> {
             let report = turn::produce(&mut self.empires[index], &others, &mut self.rng);
             screens::production(&mut self.console, &report);
             // Issuers of the bonds paid have changed too.
+            self.save_all()?;
+            // Step 9: a turn broken off here goes on without them.
+            self.events()?;
             self.save_all()?;
         }
 

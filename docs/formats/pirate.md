@@ -22,11 +22,10 @@ the sysop "Enemy Name Editor" (`4739:16eb`). Raids are in `5fdf:0297`
 | 0xAC | int32 | generals | code | | `5fdf:1145` |
 | 0xB0 | int32 | covert agents | code | | `5fdf:1180` |
 | 0xB4 | int16[10] | planets by type (`PETFROGUSA`), revolting planets join here | code | | `5fdf:0e85`, `6571:0549` |
-| 0xD4 | int16 | weight when a pirate team is picked for random events | code | | `6571:2339` |
+| 0xD4 | int16[25] | grudge against each empire, by slot: +1 for the raider of each won raid (`5fdf:131f`), −1 at `6571:00a5`; weighs the team's pick for that empire's random events | code | | `6571:2339`, `4b5f:017c` (25 cleared) |
 
 The pirate's stock is all zero after a reset and after 5 turns; it fills as
 the game runs. Unlisted offsets are unknown.
 
-A raid on a pirate requires the attacker to be out of protection (`Empire
-+0x194`) and to have a score of at least 100,000 (`Empire +0x174`,
-`5fdf:0de6`); `RE-CHECK(logic)` until the raid function is transcribed.
+A raid has no requirement: the tests of protection and of a 100,000
+score at `5fdf:0de6` only raise the plunder's divisor (`attacks.md`).

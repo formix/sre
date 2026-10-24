@@ -1,16 +1,17 @@
 //! Maintenance between sessions (`docs/game/maintenance.md`), run inside
 //! the galaxy lock before anything else (`5680:0c52`).
 //!
-//! Hourly: planet regeneration and the clock (pirate growth comes with the
-//! pirates). Daily: the nuclear and psionic supplies, the per-empire
-//! update, the lottery draw, the day's Masters and the interest rate. The
-//! backups are made by the program; the news and the nuclear bomb traders
-//! come with their features.
+//! Hourly: planet regeneration, the clock and the pirates' growth. Daily:
+//! the nuclear and psionic supplies, the per-empire update, the lottery
+//! draw, the day's Masters and the interest rate. The backups are made by
+//! the program; the news and its search for nuclear bomb traders come with
+//! the newspaper.
 
 use crate::empire::Empire;
 use crate::galaxy::Galaxy;
 use crate::lottery;
 use crate::masters::{self, MastersReport};
+use crate::pirate::{self, Pirate};
 use crate::rng::Rng;
 
 pub const SECONDS_PER_HOUR: i64 = 3600;
@@ -45,8 +46,7 @@ pub fn regenerate_planets(galaxy: &mut Galaxy, now: i64) {
     }
 }
 
-/// The hourly maintenance: the hours elapsed since the last run. Each hour
-/// will grow the pirates (`4b5f:034a`, not transcribed into the remake yet).
+/// The hourly maintenance's clock: the hours elapsed since the last run.
 pub fn run_hourly(galaxy: &mut Galaxy, now: i64) -> i64 {
     let mut hours = 0;
     while now - galaxy.last_hourly > SECONDS_PER_HOUR {
@@ -180,6 +180,7 @@ pub struct MaintenanceReport {
 pub fn run(
     galaxy: &mut Galaxy,
     empires: &mut Vec<Empire>,
+    pirates: &mut [Pirate],
     now: i64,
     rng: &mut Rng,
 ) -> MaintenanceReport {
@@ -190,6 +191,11 @@ pub fn run(
         hours: run_hourly(galaxy, now),
         ..MaintenanceReport::default()
     };
+    if report.hours > 0 {
+        // Every hour of the loop asks each team to grow; a team stamps
+        // itself on growing, so it grows once (`4b5f:034a`).
+        pirate::grow_all(pirates, now, rng);
+    }
     if !daily_due(galaxy, now) {
         return report;
     }
@@ -270,18 +276,24 @@ mod tests {
             kind: TreatyKind::Custom,
             ..Treaty::default()
         };
+        let mut pirates = pirate::create_teams(1_000, &mut Rng::new(5, 5));
         let report = run(
             &mut g,
             &mut empires,
+            &mut pirates,
             1_000 + SECONDS_PER_DAY - 1,
             &mut Rng::new(1, 1),
         );
         assert!(!report.daily);
         assert_eq!(empires[0].turns_used, 5);
+        // 23 hours: each team grew once.
+        assert_eq!(pirates[0].credits, 10_000);
+        assert_eq!(pirates[0].last_growth, 1_000 + SECONDS_PER_DAY - 1);
 
         let report = run(
             &mut g,
             &mut empires,
+            &mut [],
             1_000 + SECONDS_PER_DAY,
             &mut Rng::new(1, 1),
         );
@@ -332,6 +344,7 @@ mod tests {
         let report = run(
             &mut g,
             &mut empires,
+            &mut [],
             1_000 + SECONDS_PER_DAY,
             &mut Rng::new(3, 3),
         );

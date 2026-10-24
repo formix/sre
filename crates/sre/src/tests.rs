@@ -256,6 +256,7 @@ fn edit(g: &Galaxy, change: impl FnOnce(&mut GalaxyState)) {
             notices: &state.notices,
             deals: &state.deals,
             missions: &state.missions,
+            pirates: &state.pirates,
         }),
         state.rng,
     )
@@ -706,6 +707,83 @@ fn a_nuclear_bomb() {
     assert_eq!(s.galaxy.nuclear_power, 270);
 }
 
+#[test]
+fn the_pirate_teams_are_created_and_spied_on() {
+    let g = armed_galaxy(45);
+    let keys = format!("{TO_ATTACK}4nQ");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Spy Report on Pirate Teams"), "{out}");
+    let s = state(&g);
+    assert_eq!(s.pirates.len(), 9);
+    for p in &s.pirates {
+        assert!(out.contains(&format!("{}  ", p.number)), "{out}");
+    }
+    // The spy report ends the attack menu: "n" answered the next question.
+    assert_eq!(s.empires[0].attacks, 0);
+}
+
+#[test]
+fn a_pirate_raid_brings_home_the_plunder() {
+    let g = armed_galaxy(46);
+    edit(&g, |s| {
+        let mut teams = sre_core::pirate::create_teams(START, &mut sre_core::rng::Rng::new(1, 1));
+        let team = &mut teams[0];
+        team.soldiers = 500;
+        team.fighters = 300;
+        team.heavy_cruisers = 100;
+        team.food = 40_000;
+        team.credits = 600_000;
+        team.planets[sre_core::planets::PlanetType::Ore as usize] = 30;
+        s.pirates = teams;
+    });
+    let before = state(&g);
+    // Team 1; a tenth of the money; every soldier, fighter and cruiser.
+    let keys = format!("{TO_ATTACK}31\n\n\n\nnQ");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Specify your attack fleet:"), "{out}");
+    assert!(out.contains("You captured"), "{out}");
+    let s = state(&g);
+    let (team, alice) = (&s.pirates[0], &s.empires[0]);
+    assert_eq!((team.food, team.credits), (0, 0));
+    assert_eq!(team.grudges[0], 1);
+    assert!(alice.planets.total() > before.empires[0].planets.total());
+    // A raid is not counted against the attack limit.
+    assert_eq!(alice.attacks, 0);
+}
+
+#[test]
+fn the_weapon_traders_sell_to_spymasters() {
+    let g = armed_galaxy(47);
+    edit(&g, |s| {
+        // Agents by the million: every trader calls (the overpopulation of
+        // agents kills some first).
+        s.empires[0].agents = 10_000_000;
+        s.empires[0].money = 5_000_000;
+        s.empires[0].bank = 0;
+    });
+    // Play; buy the bomb and the chemicals (no psionic bomb at 10,000,000).
+    let keys = format!("4\nyy{}", &TO_ATTACK[2..]);
+    let keys = format!("{keys}QnQ");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("who offers you a Nuclear Bomb!"), "{out}");
+    assert!(
+        out.contains(
+            "You have bought one barrel of chemicals from the underground trading market."
+        ),
+        "{out}"
+    );
+    assert!(
+        out.contains("You tell him that you cannot afford it."),
+        "{out}"
+    );
+    let weapons = state(&g).empires[0].weapons;
+    use sre_core::empire::weapon;
+    assert_eq!(weapons & 7, weapon::NUCLEAR_BOMB | weapon::CHEMICALS);
+}
+
 /// Gregorious's turn up to the covert operations.
 const TO_COVERT: &str = "4\n\nB\nC\n\n";
 /// After them: the bank, Government Spending, no trade, no attack, stop.
@@ -713,7 +791,14 @@ const AFTER_COVERT: &str = "QQnQnQ";
 
 fn covert_galaxy(seed: u64) -> Galaxy {
     let g = armed_galaxy(seed);
-    edit(&g, |s| s.empires[0].agents = 1_000);
+    edit(&g, |s| {
+        s.empires[0].agents = 1_000;
+        // Room for them and the 500 generals (step 9's overpopulation).
+        s.empires[0].planets[sre_core::planets::PlanetType::Government].count = 20;
+        // So many agents draw the weapon traders; owning the weapons keeps
+        // them away.
+        s.empires[0].weapons = 7;
+    });
     g
 }
 

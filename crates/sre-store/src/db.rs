@@ -13,6 +13,7 @@ use sre_core::covert::{Mission, Operation};
 use sre_core::empire::{BondOffer, Empire, SupplyAllocation, TurnState, TurnStep};
 use sre_core::galaxy::{Galaxy, GalaxySettings};
 use sre_core::notice::{Notice, NoticeKind};
+use sre_core::pirate::Pirate;
 use sre_core::planets::PlanetType;
 use sre_core::rng::RngState;
 use sre_core::trade::{Deal, Goods, Status};
@@ -21,10 +22,10 @@ use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use crate::error::{Result, StoreError};
 
 /// The schema version this program writes (`PRAGMA user_version`).
-pub const SCHEMA_VERSION: i64 = 6;
+pub const SCHEMA_VERSION: i64 = 7;
 
 /// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
-const MIGRATIONS: [&str; 6] = [
+const MIGRATIONS: [&str; 7] = [
     r#"
 CREATE TABLE galaxy (
     id                   INTEGER PRIMARY KEY CHECK (id = 1),
@@ -227,6 +228,39 @@ CREATE TABLE mission (
 );
 ALTER TABLE empire ADD COLUMN covert_targets INTEGER NOT NULL DEFAULT 0;
 "#,
+    // Version 7: the pirate teams (`PIRATE.II`). A galaxy without them gets
+    // them at its next session.
+    r#"
+CREATE TABLE pirate (
+    number           INTEGER PRIMARY KEY CHECK (number BETWEEN 1 AND 9),
+    first_word       INTEGER NOT NULL,
+    second_word      INTEGER NOT NULL,
+    color            INTEGER NOT NULL CHECK (color BETWEEN 0 AND 15),
+    last_growth      INTEGER NOT NULL,
+    credits          INTEGER NOT NULL,
+    food             INTEGER NOT NULL,
+    soldiers         INTEGER NOT NULL,
+    fighters         INTEGER NOT NULL,
+    defense_stations INTEGER NOT NULL,
+    heavy_cruisers   INTEGER NOT NULL,
+    carriers         INTEGER NOT NULL,
+    generals         INTEGER NOT NULL,
+    agents           INTEGER NOT NULL
+);
+-- Only the planet types the team holds, and the grudges above zero.
+CREATE TABLE pirate_planets (
+    number INTEGER NOT NULL REFERENCES pirate (number) ON DELETE CASCADE,
+    type   INTEGER NOT NULL CHECK (type BETWEEN 0 AND 9),
+    count  INTEGER NOT NULL,
+    PRIMARY KEY (number, type)
+);
+CREATE TABLE pirate_grudge (
+    number INTEGER NOT NULL REFERENCES pirate (number) ON DELETE CASCADE,
+    slot   INTEGER NOT NULL CHECK (slot BETWEEN 0 AND 24),
+    grudge INTEGER NOT NULL,
+    PRIMARY KEY (number, slot)
+);
+"#,
 ];
 
 /// What belongs to the galaxy rather than one empire, saved as a whole.
@@ -236,6 +270,7 @@ pub struct Shared<'a> {
     pub notices: &'a [Notice],
     pub deals: &'a [Deal],
     pub missions: &'a [Mission],
+    pub pirates: &'a [Pirate],
 }
 
 /// Everything a galaxy database holds.
@@ -248,6 +283,7 @@ pub struct GalaxyState {
     pub notices: Vec<Notice>,
     pub deals: Vec<Deal>,
     pub missions: Vec<Mission>,
+    pub pirates: Vec<Pirate>,
     pub rng: RngState,
 }
 
@@ -340,6 +376,7 @@ impl GalaxyDb {
         let notices = self.load_notices()?;
         let deals = self.load_deals()?;
         let missions = self.load_missions()?;
+        let pirates = self.load_pirates()?;
         Ok(GalaxyState {
             galaxy,
             empires,
@@ -347,6 +384,7 @@ impl GalaxyDb {
             notices,
             deals,
             missions,
+            pirates,
             rng,
         })
     }
@@ -382,6 +420,7 @@ impl GalaxyDb {
             save_notices(&tx, shared.notices)?;
             save_deals(&tx, shared.deals)?;
             save_missions(&tx, shared.missions)?;
+            save_pirates(&tx, shared.pirates)?;
         }
         tx.commit()?;
         Ok(())
@@ -445,6 +484,70 @@ impl GalaxyDb {
             });
         }
         Ok(bonds)
+    }
+
+    fn load_pirates(&self) -> Result<Vec<Pirate>> {
+        let mut statement = self.conn.prepare(
+            "SELECT number, first_word, second_word, color, last_growth, credits, food,
+                 soldiers, fighters, defense_stations, heavy_cruisers, carriers, generals,
+                 agents
+             FROM pirate ORDER BY number",
+        )?;
+        let mut rows = statement.query([])?;
+        let mut pirates = Vec::new();
+        while let Some(row) = rows.next()? {
+            let n = |i, column| narrow::<i32>(row, i, "pirate", column);
+            pirates.push(Pirate {
+                number: narrow::<u8>(row, 0, "pirate", "number")? as usize,
+                first_word: narrow(row, 1, "pirate", "first_word")?,
+                second_word: narrow(row, 2, "pirate", "second_word")?,
+                color: narrow(row, 3, "pirate", "color")?,
+                last_growth: row.get(4)?,
+                credits: n(5, "credits")?,
+                food: n(6, "food")?,
+                soldiers: n(7, "soldiers")?,
+                fighters: n(8, "fighters")?,
+                defense_stations: n(9, "defense_stations")?,
+                heavy_cruisers: n(10, "heavy_cruisers")?,
+                carriers: n(11, "carriers")?,
+                generals: n(12, "generals")?,
+                agents: n(13, "agents")?,
+                planets: [0; PlanetType::COUNT],
+                grudges: [0; MAX_EMPIRES],
+            });
+        }
+        let team = |pirates: &mut Vec<Pirate>, number: i64, table| {
+            let index = pirates
+                .iter()
+                .position(|p| p.number as i64 == number)
+                .ok_or_else(|| bad(table, "number", number))?;
+            Ok::<usize, StoreError>(index)
+        };
+        let mut statement = self
+            .conn
+            .prepare("SELECT number, type, count FROM pirate_planets")?;
+        let mut rows = statement.query([])?;
+        while let Some(row) = rows.next()? {
+            let i = team(&mut pirates, row.get(0)?, "pirate_planets")?;
+            let kind = narrow::<u8>(row, 1, "pirate_planets", "type")? as usize;
+            let Some(count) = pirates[i].planets.get_mut(kind) else {
+                return Err(bad("pirate_planets", "type", kind as i64));
+            };
+            *count = narrow(row, 2, "pirate_planets", "count")?;
+        }
+        let mut statement = self
+            .conn
+            .prepare("SELECT number, slot, grudge FROM pirate_grudge")?;
+        let mut rows = statement.query([])?;
+        while let Some(row) = rows.next()? {
+            let i = team(&mut pirates, row.get(0)?, "pirate_grudge")?;
+            let slot = narrow::<u8>(row, 1, "pirate_grudge", "slot")? as usize;
+            let Some(grudge) = pirates[i].grudges.get_mut(slot) else {
+                return Err(bad("pirate_grudge", "slot", slot as i64));
+            };
+            *grudge = narrow(row, 2, "pirate_grudge", "grudge")?;
+        }
+        Ok(pirates)
     }
 
     fn load_missions(&self) -> Result<Vec<Mission>> {
@@ -692,6 +795,48 @@ fn save_bonds(tx: &Transaction, bonds: &[Bond]) -> Result<()> {
                 bond.due_turn
             ],
         )?;
+    }
+    Ok(())
+}
+
+fn save_pirates(tx: &Transaction, pirates: &[Pirate]) -> Result<()> {
+    // The planets and grudges go with their team.
+    tx.execute("DELETE FROM pirate", [])?;
+    for p in pirates {
+        tx.execute(
+            "INSERT INTO pirate (number, first_word, second_word, color, last_growth, credits,
+                 food, soldiers, fighters, defense_stations, heavy_cruisers, carriers,
+                 generals, agents)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)",
+            params![
+                p.number as i64,
+                p.first_word,
+                p.second_word,
+                p.color,
+                p.last_growth,
+                p.credits,
+                p.food,
+                p.soldiers,
+                p.fighters,
+                p.defense_stations,
+                p.heavy_cruisers,
+                p.carriers,
+                p.generals,
+                p.agents
+            ],
+        )?;
+        for (kind, &count) in p.planets.iter().enumerate().filter(|(_, c)| **c != 0) {
+            tx.execute(
+                "INSERT INTO pirate_planets (number, type, count) VALUES (?1, ?2, ?3)",
+                params![p.number as i64, kind as i64, count],
+            )?;
+        }
+        for (slot, &grudge) in p.grudges.iter().enumerate().filter(|(_, g)| **g != 0) {
+            tx.execute(
+                "INSERT INTO pirate_grudge (number, slot, grudge) VALUES (?1, ?2, ?3)",
+                params![p.number as i64, slot as i64, grudge],
+            )?;
+        }
     }
     Ok(())
 }
@@ -1484,6 +1629,10 @@ mod tests {
             framed: Some(3),
             success: true,
         }];
+        let mut pirates = sre_core::pirate::create_teams(5, &mut Rng::new(1, 1));
+        pirates[3].credits = 12_345;
+        pirates[3].planets[PlanetType::Ore as usize] = 40;
+        pirates[3].grudges[7] = 2;
         let (a, b) = (busy_empire(2), busy_empire(7));
         db.save_with(
             &galaxy(),
@@ -1493,6 +1642,7 @@ mod tests {
                 notices: &notices,
                 deals: &deals,
                 missions: &missions,
+                pirates: &pirates,
             }),
             RngState::default(),
         )
@@ -1504,6 +1654,7 @@ mod tests {
         assert_eq!(state.notices, notices);
         assert_eq!(state.deals, deals);
         assert_eq!(state.missions, missions);
+        assert_eq!(state.pirates, pirates);
         // Saving a shorter list replaces them; an erased empire loses its
         // notices.
         db.save_with(
@@ -1514,6 +1665,7 @@ mod tests {
                 notices: &notices,
                 deals: &[],
                 missions: &[],
+                pirates: &pirates[..2],
             }),
             RngState::default(),
         )
@@ -1522,6 +1674,7 @@ mod tests {
         let state = db.load().unwrap();
         assert_eq!(state.bonds, bonds[..1]);
         assert!(state.notices.is_empty());
+        assert_eq!(state.pirates, pirates[..2]);
     }
 
     #[test]
@@ -1656,7 +1809,7 @@ mod tests {
             .unwrap();
         assert!(matches!(
             GalaxyDb::open(&path),
-            Err(StoreError::SchemaTooNew { found: 7, .. })
+            Err(StoreError::SchemaTooNew { found: 8, .. })
         ));
     }
 

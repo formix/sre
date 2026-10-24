@@ -14,7 +14,7 @@ use crate::error::Result;
 use crate::screens::join;
 use crate::session::Session;
 
-fn menu_entry(key: char, label: &str) -> String {
+pub(crate) fn menu_entry(key: char, label: &str) -> String {
     format!(
         "{}[{key}] {}{label}{}",
         color::MENU_KEY,
@@ -24,7 +24,7 @@ fn menu_entry(key: char, label: &str) -> String {
 }
 
 /// "300 soldiers, 12 fighters and 2 generals", or "nothing".
-fn losses(items: &[(i32, String)]) -> String {
+pub(crate) fn losses(items: &[(i32, String)]) -> String {
     let list: Vec<String> = items
         .iter()
         .filter(|(n, _)| *n > 0)
@@ -107,9 +107,16 @@ impl<T: Term> Session<'_, T> {
                 .ask_choice(&t!("attack-which"), "1234567Q", b'Q')?;
             let bomb = match choice {
                 b'Q' => return Ok(()),
-                b'3' | b'4' => {
-                    self.console.line(&t!("attack-no-pirates-yet"));
+                // A raid or a spy report ends the menu (`508f:0450..04b5`).
+                b'3' => {
+                    if self.pirate_raid()? {
+                        return Ok(());
+                    }
                     continue;
+                }
+                b'4' => {
+                    self.spy_on_pirates();
+                    return Ok(());
                 }
                 b'5' => Some((weapon::NUCLEAR_BOMB, t!("attack-no-nuclear"))),
                 b'6' => Some((weapon::CHEMICALS, t!("attack-no-chemical"))),
@@ -129,6 +136,10 @@ impl<T: Term> Session<'_, T> {
             if !self.permission(target)? {
                 continue;
             }
+            // RE-CHECK(flow): the remake goes back to the menu after an
+            // attack. The original leaves it when a local is non-zero
+            // (`[bp-0x14]`, not traced: perhaps "an attack took place", so
+            // one attack per turn) [orig 508f:08b4]
             match choice {
                 b'1' => self.invasion(target)?,
                 b'2' => self.guerilla(target)?,

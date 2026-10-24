@@ -11,6 +11,15 @@ pub mod color {
     pub const MENU_KEY: &str = "\x1b[1;31m";
     pub const MENU_ITEM: &str = "\x1b[0;32m";
     pub const WARNING: &str = "\x1b[1;31m";
+
+    /// A DOS text color 0..15 (the pirates' colors): 0..7 normal, 8..15
+    /// bright, in the PC palette's order.
+    pub fn dos(color: u8) -> String {
+        // PC: black, blue, green, cyan, red, magenta, brown, light gray.
+        const ANSI: [u8; 8] = [0, 4, 2, 6, 1, 5, 3, 7];
+        let bright = u8::from(color & 8 != 0);
+        format!("\x1b[{bright};3{}m", ANSI[usize::from(color & 7)])
+    }
 }
 
 /// A number highlighted as in texts, for lines built outside a message.
@@ -68,6 +77,13 @@ pub fn parse_amount(input: &str, default: i64, maximum: i64) -> Option<i64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn dos_colors_map_to_ansi() {
+        assert_eq!(color::dos(10), "\x1b[1;32m");
+        assert_eq!(color::dos(6), "\x1b[0;33m");
+        assert_eq!(color::dos(9), "\x1b[1;34m");
+    }
 
     #[test]
     fn thousands_only_from_10000() {

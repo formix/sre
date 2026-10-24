@@ -2,8 +2,8 @@
 //! permission check, the conventional invasion, the guerilla ambush and
 //! the nuclear, chemical and psionic attacks.
 //!
-//! Not yet: the pirate raid and the spy on pirates (they come with the
-//! pirates), and the covert operations (turn step 14).
+//! The pirate raid is in [`crate::pirate`], the covert operations (turn
+//! step 14) in [`crate::covert`].
 
 use crate::empire::{Empire, weapon};
 use crate::galaxy::Galaxy;

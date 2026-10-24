@@ -47,10 +47,13 @@ Analysis done; the Rust remake is playable for the economy turn and the bank (`c
   other (allies send troops under defense pacts), ambush with guerillas,
   and use nuclear, chemical and psionic weapons, and send covert agents
   to spy, stir up insurgents, bomb food, frame, spread dissension,
-  demoralize or take hostages.
-  Not yet: messages (and the covert operations that need them), random
-  events, pirates (and so the pirate raids and the weapons' supply) and
-  the news. An earlier, stopped C++ attempt is kept on the branch
+  demoralize or take hostages. Nine pirate teams grow every hour, steal
+  from empires and take in their revolting planets; empires raid them
+  and spy on them. Each turn brings random events, research
+  breakthroughs and weapon traders selling nuclear bombs, chemicals and
+  psionic bombs.
+  Not yet: messages (and the covert operations that need them) and the
+  news. An earlier, stopped C++ attempt is kept on the branch
   `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code

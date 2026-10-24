@@ -86,10 +86,13 @@ for weapon, bit, resource in (nuclear, 1, Attacks.Nuclear),
 | Chemicals | "A well-dressed trader approaches you and offers to sell a megaton of Chemicals for chemical warfare" | 1,000,000 |
 | Psionic bomb | "A well-known smuggler approaches you and offers to sell a one-pound Psionic Bomb" | Galaxy `+0x3C2` (10,000,000 after reset) |
 
-Buying sets the weapon's bit in Empire `+0x227` ("You have bought one
-nuclear bomb from the underground trading market"); payment is taken
-from money and the rest from the bank ("But you can't afford it" when
-both are short). After a psionic bomb is sold, its price becomes
+When money and bank together are short, only "But you can't afford it"
+is shown. Otherwise "Buy a nuclear bomb for 3,000,000 credits" (yes/no);
+then, if the bank alone could pay, "Withdraw funds from the bank for this
+purchase" (yes: the bank pays it all). Otherwise the money pays first and
+the bank the rest (`6571:2b4b..2ca2`). Buying sets the weapon's bit in
+Empire `+0x227` ("You have bought one nuclear bomb from the underground
+trading market"). After a psionic bomb is sold, its price becomes
 `price * 3 + 1,000,000`; the daily maintenance lowers it to 75 % per day,
 never below 5,000,000.
 
@@ -125,10 +128,36 @@ events are accepted in the port (decision on issue #4). `turn > 0` = out of prot
 | 16 | "A general was lost bungee-jumping off the cliffs of Raekel IV." | `rnd(1000) <= 10`, generals ≥ 50, `turn > 0` | generals − 1 |
 | 17 | "N covert agents were captured by <pirate>" | `rnd(1000) <= 30`, agents ≥ 500, `turn > 0` | `lost = rnd(min(agents, 3000) / 20)` (200 when agents > 3000); to the pirate's agents |
 | 18 | "N soldiers have been forced to join the <pirate> force." | `rnd(1000) <= 50`, soldiers ≥ 1000, `turn > 0` | `lost = rnd(soldiers / 20)`; to the pirate's soldiers |
+| 19 | "N planet(s) was/were devastated by a tear in the fabric of space-time / destroyed in a Supernova Explosion / swallowed by a hungry sysop / lost in a Nebular Collapse / lost in a BBS Crash / sucked into a black hole / destroyed in inter-planetary warfare / eaten by a One-Eyed Purple Planet Eater / towed away by a Federation Starship / captured by <pirate>!" (`6571:1d2e`) | `rnd(90) == 0`, planets > 90, `turn > 0` | per type `loss = rnd(count / 179)` (checked against `count / 100`, "random() - planets lost @14"); "Planets" screen 1 in 15; `rnd(19)`: 0..8 the named disasters, 9..18 captured by the pirate, whose planets grow by each type's loss |
 
+Event 1's leader is `rnd(40)`: 0..6 the named leaders, 7 the sysop (in a
+remote session), 8..39 the pirate team. In event 6, `rnd(10)` 0..3 are
+the creatures, 4 the sysop (remote session; otherwise the pirates), 5..9
+the pirates. In event 5 the four reductions apply one after the other.
 The "Sysop" eater depends on `DS:beea` (remote session) and prints the
 sysop name from System `+0x00`. Pirate planets and net worth used by the
 triggers: `4b5f:01ed` = sum of the pirate's planets; `4b5f:022f` =
 planets × 10 + credits / 100000 + agents × 7 + soldiers + fighters +
 food / 10000 + heavy cruisers × 3 + defense stations × 2 + carriers × 2 +
 generals × 5.
+
+## In the remake
+
+`crates/sre-core/src/events.rs`; on screen in `crates/sre/src/events.rs`.
+Step 9 runs right after production, saved apart: a turn broken off
+during it goes on without it. Choices (`RE-CHECK` in the source):
+
+- **Inexact draws** (issue #4): triggers and sizes are the original's;
+  the screens ("Revolt", "Planets", "Nuclear", ...) are left out.
+- **The Sysop:** the original's sysop leader and food eater appear only
+  in a remote session, with the sysop's name. The remake has no sysop
+  but keeps them always, as "the Sysop" ("Your hungry Sysop ate N
+  megatons of food!"): a callback to the BBS days.
+- **The offers** are answered after the other events; the questions'
+  defaults are taken as No.
+- **Overpopulation:** a third of the excess, as read; the original's
+  `excess >= 2` test is not reproduced (it changes nothing below 3).
+- **Event 17:** at most `rnd(agents / 20)` agents, `rnd(200)` above 3,000
+  agents, as read.
+- **Revolt, riots:** the violence line is shown when the violence rose.
+
