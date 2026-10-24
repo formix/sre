@@ -133,40 +133,36 @@ impl<T: Term> Session<'_, T> {
         Ok(())
     }
 
-    /// Turn step 18 (`6e3e:2429`): trade deals, when out of protection.
+    /// Trade (`6e3e:2429`), from the end-of-turn menu when out of
+    /// protection: one deal.
     // RE-CHECK(flow): the screens of a deal (choosing the empire, the offer
     // and demand tables, the keys) are the remake's; the texts are the
     // original's [orig 6e3e:087f]
-    pub(crate) fn trading(&mut self) -> Result<()> {
-        if self.empire().turn < 0 {
+    pub(crate) fn trade(&mut self) -> Result<()> {
+        let Some(partner) = self.choose_empire(&t!("trade-to-whom"))? else {
+            return Ok(());
+        };
+        let offer = self.edit_goods(Goods::default(), None, true)?;
+        let demand = self.edit_goods(Goods::default(), Some(&offer), false)?;
+        let index = self.index();
+        let needed = trade::fleet_needed(&offer, &demand);
+        if needed > self.empires[index].carriers - offer.carriers {
+            self.console.line(&t!("trade-not-enough-carriers"));
             return Ok(());
         }
-        while self.console.ask_yes_no(&t!("trade-ask"), false)? {
-            let Some(partner) = self.choose_empire(&t!("trade-to-whom"))? else {
-                continue;
-            };
-            let offer = self.edit_goods(Goods::default(), None, true)?;
-            let demand = self.edit_goods(Goods::default(), Some(&offer), false)?;
-            let index = self.index();
-            let needed = trade::fleet_needed(&offer, &demand);
-            if needed > self.empires[index].carriers - offer.carriers {
+        if !self.console.ask_yes_no(&t!("trade-send"), true)? {
+            return Ok(());
+        }
+        match trade::send(&mut self.empires[index], partner, offer, demand) {
+            Ok(deal) => {
+                self.deals.push(deal);
+                self.console.line(&t!("trade-sent"));
+                self.save()?;
+            }
+            Err(SendError::NotEnoughCarriers { .. }) => {
                 self.console.line(&t!("trade-not-enough-carriers"));
-                continue;
             }
-            if !self.console.ask_yes_no(&t!("trade-send"), true)? {
-                continue;
-            }
-            match trade::send(&mut self.empires[index], partner, offer, demand) {
-                Ok(deal) => {
-                    self.deals.push(deal);
-                    self.console.line(&t!("trade-sent"));
-                    self.save()?;
-                }
-                Err(SendError::NotEnoughCarriers { .. }) => {
-                    self.console.line(&t!("trade-not-enough-carriers"));
-                }
-                Err(_) => self.console.line(&t!("market-refused")),
-            }
+            Err(_) => self.console.line(&t!("market-refused")),
         }
         Ok(())
     }

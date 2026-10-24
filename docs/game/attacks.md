@@ -511,8 +511,10 @@ never passes 2,000,000,000. They are bonds, fully described in
 
 ## In the remake
 
-`crates/sre-core/src/attack.rs`; the menu in `crates/sre/src/attacks.rs`
-(turn step 20, every turn, as in the turn driver). Choices made where
+`crates/sre-core/src/attack.rs`; the menu in `crates/sre/src/attacks.rs`,
+opened with [A]ttack (or a key 1..7) in the end-of-turn menu (`turn.md`
+steps 18..20); after an attack, Attack is no longer offered that turn.
+Choices made where
 the code is unclear (each tagged `RE-CHECK` in the source):
 
 - **Forces:** at most 50 soldiers per general and 100 fighters per carrier
@@ -568,7 +570,12 @@ jump table) or chosen where it is unclear (`RE-CHECK` in the source):
   acts at the start of the target's next turn (step 5), the agent comes
   back on success (hostages included, assumed), and the sender is told on
   its own next turn.
-- **Not yet:** Infiltration's "Intercept Messages" and "Bribe spy", which
-  need the messages and the double agents (turn step 17, "ALERT! Double
-  Agents"); the menu says they are not available yet.
+- **Intercept Messages** (`409b:1ed6..208d`): the agent is spent before
+  the success test, success or not (it stays planted); success adds one
+  to the target's count for the attacker (Empire `+0x2D3`, `messages.md`)
+  and prints "Your spy was has been planted." (sic); failure is reported to
+  the target ("... was caught trying to intercept your messages and was
+  killed!"). At 255 waiting, the original fails the operation.
+- **Not yet:** "Bribe spy", which needs the double agents (turn step 17,
+  "ALERT! Double Agents"); the menu says it is not available yet.
 

@@ -28,9 +28,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 15 | `0971` | Solar Bank (`bank.md`) | `3e40:0000` | "Welcome to <bank>" |
 | 16 | `099b` | buy/sell (`buysell.md`) | `1af6:07dd` | "Soldiers", "Fighters", "Generals" |
 | 17 | `09b2` | double agents | `432e:006f` | "ALERT! Double Agents" |
-| 18 | `0d4f` | trading menu, when trading is enabled (resource `DS:aa0a`) and out of protection (`diplomacy.md`) | `6e3e:2429` | |
-| 19 | `0d76` | messages (`messages.md`) | `58b5:1ce9` | "not enough memory to run the message system"; decrements `+0x2D3` |
-| 20 | `0d92` | attack menu (`attacks.md`) | `508f:0121` | "Attack Options", "Conventional Invasion", "Guerilla Ambush", "Pirate Raid", "Nuclear Offensive", "Chemical Warfare" |
+| 18..20 | `09c1`..`0dc7` | **end-of-turn menu**: "Do you wish to [A]ttack, [T]rade, send a [M]essage, or [N]one?" until None: Trade (`6e3e:2429`, out of protection, resource `DS:aa0a`), send a Message (`58b5:1ce9`, `messages.md`), Attack (`508f:0121`; keys 1..9 go straight to an attack type). After an attack (the menu returns 1) Attack is no longer offered; with one choice left, "Do you wish to send an attack / trade / send a message". 0.993b: "the game asks the user whether they want to do attacks, trading, or messages at the end of each turn." | `1e7b:09c1` | |
 | 21 | `0ddf` | end of turn: last-turn notice, income | `5f37:07ae` | "This is your last turn today."; reads money, `+0x1BC` |
 | 22 | `0dfc` | **population** (`population.md`) | `5f37:0000` | "A net population change of"; uses population, state, urban planets |
 | 23 | `0e0d` | **score**: `score -= score / 19; score += planets / 6 + population / (tax + 10)` (verified, `verification.md`) | `48cb:26b0` | |

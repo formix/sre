@@ -545,8 +545,6 @@ trade-item-cruisers = Cruisers
 trade-item-carriers = Carriers
 # (new)
 trade-nothing = nothing
-# (new) Asked at turn step 18.
-trade-ask = Would you like to send a trade deal
 # (new)
 trade-to-whom = To which empire?
 trade-your-offer = Your Offer
@@ -768,6 +766,8 @@ covert-blew-up = Your covert agent accidentally blew themself up.
 covert-electrocuted = Your covert agent was unsuccessful, and was electrocuted.
 infiltration-title = Infiltration Ops
 infiltration-intercept = Intercept Messages
+# (sic)
+covert-spy-planted = Your spy was has been planted.
 infiltration-status = Diplomatic Status
 covert-sent-set-up = You have sent an agent to set up { $framed } and { $empire }.
 covert-sent-dissension = You have sent a covert agent to { $empire } to support dissension.
@@ -777,6 +777,7 @@ caught-spying = A covert agent from { $empire } was caught spying on your empire
 caught-insurgents = A covert agent from { $empire } was caught trying to aid insurgents and was executed!
 caught-bombing = A covert agent from { $empire } was caught trying to destroy your food supplies and was executed!
 caught-relations = A covert agent from { $empire } was caught trying to discover relations of your empire and was killed!
+caught-intercept = A covert agent from { $empire } was caught trying to intercept your messages and was killed!
 caught-dissension = A covert agent from { $empire } was caught trying to support dissension and was executed!
 caught-demoralize = A covert agent from { $empire } was caught trying to demoralize troops and was executed!
 caught-hostages = A covert agent from { $empire } was caught trying to take hostages and was executed!
@@ -912,3 +913,46 @@ trader-psionic-buy = Buy a psionic bomb for { $credits } credits
 trader-psionic-bought = You have bought a psionic bomb from the smuggler.
 trader-psionic-short = You tell him that you cannot afford it.
 trader-withdraw = Withdraw funds from the bank for this purchase
+
+## messages (turn steps 18..20, Galaxy Menu 6 and 7)
+
+menu-read-messages = [6] Read Messages
+menu-send-messages = [7] Send Messages
+# (new) Galaxy Menu 6 with no message.
+msg-none = You have no messages.
+msg-from = From:    { $empire }
+msg-to = To:      { $empires }
+msg-flags = Flags:   { $flags }
+msg-flag-anonymous = (anonymous)
+msg-flag-public = (public)
+msg-anonymous-name = <Anonymous>
+msg-public-to = (Public Message)
+msg-all = All
+msg-spy = { "    " }(reported by a spy)
+# (adapted) The original's default key, K (Keep), is shown.
+msg-ask = [R]eply, [Q]uoted reply, or [D]elete?  [Enter=Keep]
+msg-public-ask = [D]elete or [K]eep?
+msg-reply-public = Publicly post your reply
+msg-reply-copy = Send a copy to all original recipients
+msg-reply-author = Include the original (anonymous) author
+# (new) A reply with no one to go to.
+msg-no-one = There is no one to send the reply to.
+msg-destinations = Destinations: { $empires }
+msg-choose = Choose Empires [* for a public message] >
+msg-lines = You have { $lines } lines for the message.  /S to save!
+msg-commands = Command:  /S=save  /A=abort  /L=list  /C=clear
+msg-sure = Are you sure?
+msg-aborting = Aborting...
+msg-list = List:
+msg-cleared = Cleared message; start over.
+msg-ask-anonymous = Anonymous
+msg-ask-days = How many days would you like to leave this public message up?
+# (new)
+msg-sent = Message sent.
+turn-end-ask = Do you wish to { $choices }, or [N]one?
+turn-end-attack = [A]ttack
+turn-end-trade = [T]rade
+turn-end-message = send a [M]essage
+turn-end-only-attack = Do you wish to send an attack
+turn-end-only-trade = Do you wish to trade
+turn-end-only-message = Do you wish to send a message

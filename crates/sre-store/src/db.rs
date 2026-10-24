@@ -12,6 +12,7 @@ use sre_core::bonds::{Bond, Issuer};
 use sre_core::covert::{Mission, Operation};
 use sre_core::empire::{BondOffer, Empire, SupplyAllocation, TurnState, TurnStep};
 use sre_core::galaxy::{Galaxy, GalaxySettings};
+use sre_core::message::{Message, Recipient};
 use sre_core::notice::{Notice, NoticeKind};
 use sre_core::pirate::Pirate;
 use sre_core::planets::PlanetType;
@@ -22,10 +23,10 @@ use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use crate::error::{Result, StoreError};
 
 /// The schema version this program writes (`PRAGMA user_version`).
-pub const SCHEMA_VERSION: i64 = 7;
+pub const SCHEMA_VERSION: i64 = 8;
 
 /// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
-const MIGRATIONS: [&str; 7] = [
+const MIGRATIONS: [&str; 8] = [
     r#"
 CREATE TABLE galaxy (
     id                   INTEGER PRIMARY KEY CHECK (id = 1),
@@ -261,6 +262,33 @@ CREATE TABLE pirate_grudge (
     PRIMARY KEY (number, slot)
 );
 "#,
+    // Version 8: messages (`MESSAGE.II`) and the spies planted to intercept
+    // them (Empire `+0x2D3`, one byte per empire).
+    r#"
+CREATE TABLE message (
+    id        INTEGER PRIMARY KEY,
+    sender    INTEGER NOT NULL CHECK (sender BETWEEN 0 AND 24),
+    from_name TEXT    NOT NULL,
+    anonymous INTEGER NOT NULL,
+    public    INTEGER NOT NULL,
+    written   INTEGER NOT NULL,
+    expires   INTEGER,
+    body      TEXT    NOT NULL
+);
+CREATE TABLE message_recipient (
+    message     INTEGER NOT NULL REFERENCES message (id) ON DELETE CASCADE,
+    slot        INTEGER NOT NULL CHECK (slot BETWEEN 0 AND 24),
+    intercepted INTEGER NOT NULL,
+    PRIMARY KEY (message, slot)
+);
+-- Public messages a reader deleted from its reading.
+CREATE TABLE message_dismissed (
+    message INTEGER NOT NULL REFERENCES message (id) ON DELETE CASCADE,
+    slot    INTEGER NOT NULL CHECK (slot BETWEEN 0 AND 24),
+    PRIMARY KEY (message, slot)
+);
+ALTER TABLE empire ADD COLUMN intercepts BLOB NOT NULL DEFAULT x'';
+"#,
 ];
 
 /// What belongs to the galaxy rather than one empire, saved as a whole.
@@ -271,6 +299,7 @@ pub struct Shared<'a> {
     pub deals: &'a [Deal],
     pub missions: &'a [Mission],
     pub pirates: &'a [Pirate],
+    pub messages: &'a [Message],
 }
 
 /// Everything a galaxy database holds.
@@ -284,6 +313,7 @@ pub struct GalaxyState {
     pub deals: Vec<Deal>,
     pub missions: Vec<Mission>,
     pub pirates: Vec<Pirate>,
+    pub messages: Vec<Message>,
     pub rng: RngState,
 }
 
@@ -377,6 +407,7 @@ impl GalaxyDb {
         let deals = self.load_deals()?;
         let missions = self.load_missions()?;
         let pirates = self.load_pirates()?;
+        let messages = self.load_messages()?;
         Ok(GalaxyState {
             galaxy,
             empires,
@@ -385,6 +416,7 @@ impl GalaxyDb {
             deals,
             missions,
             pirates,
+            messages,
             rng,
         })
     }
@@ -421,6 +453,7 @@ impl GalaxyDb {
             save_deals(&tx, shared.deals)?;
             save_missions(&tx, shared.missions)?;
             save_pirates(&tx, shared.pirates)?;
+            save_messages(&tx, shared.messages)?;
         }
         tx.commit()?;
         Ok(())
@@ -484,6 +517,62 @@ impl GalaxyDb {
             });
         }
         Ok(bonds)
+    }
+
+    fn load_messages(&self) -> Result<Vec<Message>> {
+        let mut statement = self.conn.prepare(
+            "SELECT id, sender, from_name, anonymous, public, written, expires, body
+             FROM message ORDER BY id",
+        )?;
+        let mut rows = statement.query([])?;
+        let mut ids = Vec::new();
+        let mut messages = Vec::new();
+        while let Some(row) = rows.next()? {
+            ids.push(row.get::<_, i64>(0)?);
+            let body: String = row.get(7)?;
+            messages.push(Message {
+                sender: narrow::<u8>(row, 1, "message", "sender")? as usize,
+                from: row.get(2)?,
+                anonymous: row.get(3)?,
+                public: row.get(4)?,
+                written: row.get(5)?,
+                expires: row.get(6)?,
+                lines: if body.is_empty() {
+                    Vec::new()
+                } else {
+                    body.split('\n').map(str::to_string).collect()
+                },
+                recipients: Vec::new(),
+                dismissed: Vec::new(),
+            });
+        }
+        let index = |id: i64, table| {
+            ids.iter()
+                .position(|&i| i == id)
+                .ok_or_else(|| bad(table, "message", id))
+        };
+        let mut statement = self
+            .conn
+            .prepare("SELECT message, slot, intercepted FROM message_recipient ORDER BY rowid")?;
+        let mut rows = statement.query([])?;
+        while let Some(row) = rows.next()? {
+            let i = index(row.get(0)?, "message_recipient")?;
+            messages[i].recipients.push(Recipient {
+                slot: narrow::<u8>(row, 1, "message_recipient", "slot")? as usize,
+                intercepted: row.get(2)?,
+            });
+        }
+        let mut statement = self
+            .conn
+            .prepare("SELECT message, slot FROM message_dismissed ORDER BY rowid")?;
+        let mut rows = statement.query([])?;
+        while let Some(row) = rows.next()? {
+            let i = index(row.get(0)?, "message_dismissed")?;
+            messages[i]
+                .dismissed
+                .push(narrow::<u8>(row, 1, "message_dismissed", "slot")? as usize);
+        }
+        Ok(messages)
     }
 
     fn load_pirates(&self) -> Result<Vec<Pirate>> {
@@ -679,6 +768,7 @@ impl GalaxyDb {
                     framed: slot(v(1)?),
                 },
                 8 => NoticeKind::FoodBombed { megatons: v(0)? },
+                10 => NoticeKind::InterceptCaught { by: from()? },
                 9 => NoticeKind::MissionResult {
                     target: from()?,
                     operation: operation(v(0)?)?,
@@ -795,6 +885,41 @@ fn save_bonds(tx: &Transaction, bonds: &[Bond]) -> Result<()> {
                 bond.due_turn
             ],
         )?;
+    }
+    Ok(())
+}
+
+fn save_messages(tx: &Transaction, messages: &[Message]) -> Result<()> {
+    // The readers go with their message.
+    tx.execute("DELETE FROM message", [])?;
+    for (i, m) in messages.iter().enumerate() {
+        let id = i as i64 + 1;
+        tx.execute(
+            "INSERT INTO message (id, sender, from_name, anonymous, public, written, expires, body)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+            params![
+                id,
+                m.sender as i64,
+                m.from,
+                m.anonymous,
+                m.public,
+                m.written,
+                m.expires,
+                m.lines.join("\n")
+            ],
+        )?;
+        for r in &m.recipients {
+            tx.execute(
+                "INSERT INTO message_recipient (message, slot, intercepted) VALUES (?1, ?2, ?3)",
+                params![id, r.slot as i64, r.intercepted],
+            )?;
+        }
+        for &slot in &m.dismissed {
+            tx.execute(
+                "INSERT INTO message_dismissed (message, slot) VALUES (?1, ?2)",
+                params![id, slot as i64],
+            )?;
+        }
     }
     Ok(())
 }
@@ -965,6 +1090,7 @@ fn save_notices(tx: &Transaction, notices: &[Notice]) -> Result<()> {
                 [operation.code().into(), slot(framed), 0, 0, 0, 0, 0],
             ),
             NoticeKind::FoodBombed { megatons } => (8, None, [megatons, 0, 0, 0, 0, 0, 0]),
+            NoticeKind::InterceptCaught { by } => (10, Some(by), [0; 7]),
             NoticeKind::MissionResult {
                 target,
                 operation,
@@ -1141,7 +1267,7 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
 }
 
 /// The empire columns after `slot`, in table order.
-const EMPIRE_COLUMNS: [&str; 60] = [
+const EMPIRE_COLUMNS: [&str; 61] = [
     "name",
     "owner",
     "created",
@@ -1202,11 +1328,13 @@ const EMPIRE_COLUMNS: [&str; 60] = [
     "weapons",
     "attacks",
     "covert_targets",
+    "intercepts",
 ];
 
 fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
     let t = &e.turn_state;
-    let values: [&dyn rusqlite::ToSql; 60] = [
+    let intercepts = e.intercepts.to_vec();
+    let values: [&dyn rusqlite::ToSql; 61] = [
         &e.name,
         &e.owner,
         &e.created,
@@ -1267,6 +1395,7 @@ fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
         &e.weapons,
         &e.attacks,
         &t.covert_targets,
+        &intercepts,
     ];
     let slot = e.number as i64;
     let mut sql = String::from("INSERT INTO empire (slot");
@@ -1400,6 +1529,13 @@ fn read_empire(row: &Row) -> Result<Empire> {
     empire.lottery_tickets = n("lottery_tickets")?;
     empire.weapons = narrow_by_name(row, "empire", "weapons")?;
     empire.attacks = n16("attacks")?;
+    let intercepts: Vec<u8> = row.get("intercepts")?;
+    // Saved before the messages: no spy planted.
+    if !intercepts.is_empty() {
+        empire.intercepts = intercepts
+            .try_into()
+            .map_err(|v: Vec<u8>| bad("empire", "intercepts", v.len() as i64))?;
+    }
     empire.bonds = BondOffer {
         name: row.get("bond_name")?,
         outstanding: n16("bond_outstanding")?,
@@ -1598,6 +1734,7 @@ mod tests {
                 framed: None,
             }),
             notice(NoticeKind::FoodBombed { megatons: 300 }),
+            notice(NoticeKind::InterceptCaught { by: 2 }),
             notice(NoticeKind::MissionResult {
                 target: 3,
                 operation: Operation::Hostages,
@@ -1633,7 +1770,41 @@ mod tests {
         pirates[3].credits = 12_345;
         pirates[3].planets[PlanetType::Ore as usize] = 40;
         pirates[3].grudges[7] = 2;
-        let (a, b) = (busy_empire(2), busy_empire(7));
+        let messages = vec![
+            Message {
+                sender: 2,
+                from: "Gregorious".into(),
+                anonymous: true,
+                public: false,
+                written: 50,
+                expires: None,
+                lines: vec!["Hello,".into(), "".into(), "bye".into()],
+                recipients: vec![
+                    Recipient {
+                        slot: 7,
+                        intercepted: false,
+                    },
+                    Recipient {
+                        slot: 4,
+                        intercepted: true,
+                    },
+                ],
+                dismissed: Vec::new(),
+            },
+            Message {
+                sender: 7,
+                from: "Second".into(),
+                anonymous: false,
+                public: true,
+                written: 60,
+                expires: Some(60 + 86_400),
+                lines: vec!["To all".into()],
+                recipients: Vec::new(),
+                dismissed: vec![3],
+            },
+        ];
+        let (mut a, b) = (busy_empire(2), busy_empire(7));
+        a.intercepts[4] = 3;
         db.save_with(
             &galaxy(),
             &[&a, &b],
@@ -1643,6 +1814,7 @@ mod tests {
                 deals: &deals,
                 missions: &missions,
                 pirates: &pirates,
+                messages: &messages,
             }),
             RngState::default(),
         )
@@ -1655,6 +1827,8 @@ mod tests {
         assert_eq!(state.deals, deals);
         assert_eq!(state.missions, missions);
         assert_eq!(state.pirates, pirates);
+        assert_eq!(state.messages, messages);
+        assert_eq!(state.empires[0].intercepts[4], 3);
         // Saving a shorter list replaces them; an erased empire loses its
         // notices.
         db.save_with(
@@ -1666,6 +1840,7 @@ mod tests {
                 deals: &[],
                 missions: &[],
                 pirates: &pirates[..2],
+                messages: &messages[1..],
             }),
             RngState::default(),
         )
@@ -1675,6 +1850,7 @@ mod tests {
         assert_eq!(state.bonds, bonds[..1]);
         assert!(state.notices.is_empty());
         assert_eq!(state.pirates, pirates[..2]);
+        assert_eq!(state.messages, messages[1..]);
     }
 
     #[test]
@@ -1809,7 +1985,7 @@ mod tests {
             .unwrap();
         assert!(matches!(
             GalaxyDb::open(&path),
-            Err(StoreError::SchemaTooNew { found: 8, .. })
+            Err(StoreError::SchemaTooNew { found: 9, .. })
         ));
     }
 

@@ -85,38 +85,28 @@ fn invaded_line(attacker: &str, score: i32) -> String {
 }
 
 impl<T: Term> Session<'_, T> {
-    /// Turn step 20: "Attack Options", until the player quits.
-    pub(crate) fn attack_menu(&mut self) -> Result<()> {
+    /// "Attack Options" (`508f:0121`), from the end-of-turn menu, until the
+    /// player quits; `preselect` is a choice typed there (1..7). Returns
+    /// whether an attack took place (no other one this turn then).
+    pub(crate) fn attack_menu(&mut self, mut preselect: Option<u8>) -> Result<bool> {
+        self.attack_made = false;
         loop {
-            self.console.newline();
-            self.console.title(&t!("attack-title"));
-            for (key, label) in [
-                ('1', t!("attack-conventional")),
-                ('2', t!("attack-guerilla")),
-                ('3', t!("attack-pirate-raid")),
-                ('4', t!("attack-pirate-spy")),
-                ('5', t!("attack-nuclear")),
-                ('6', t!("attack-chemical")),
-                ('7', t!("attack-psionic")),
-                ('Q', t!("attack-quit")),
-            ] {
-                self.console.line(&menu_entry(key, &label));
-            }
-            let choice = self
-                .console
-                .ask_choice(&t!("attack-which"), "1234567Q", b'Q')?;
+            let choice = match preselect.take() {
+                Some(choice) => choice,
+                None => self.attack_choice()?,
+            };
             let bomb = match choice {
-                b'Q' => return Ok(()),
+                b'Q' => return Ok(self.attack_made),
                 // A raid or a spy report ends the menu (`508f:0450..04b5`).
                 b'3' => {
                     if self.pirate_raid()? {
-                        return Ok(());
+                        return Ok(true);
                     }
                     continue;
                 }
                 b'4' => {
                     self.spy_on_pirates();
-                    return Ok(());
+                    return Ok(true);
                 }
                 b'5' => Some((weapon::NUCLEAR_BOMB, t!("attack-no-nuclear"))),
                 b'6' => Some((weapon::CHEMICALS, t!("attack-no-chemical"))),
@@ -148,6 +138,27 @@ impl<T: Term> Session<'_, T> {
                 _ => self.psionic(target)?,
             }
         }
+    }
+
+    /// The menu itself (`508f:0121`).
+    fn attack_choice(&mut self) -> Result<u8> {
+        self.console.newline();
+        self.console.title(&t!("attack-title"));
+        for (key, label) in [
+            ('1', t!("attack-conventional")),
+            ('2', t!("attack-guerilla")),
+            ('3', t!("attack-pirate-raid")),
+            ('4', t!("attack-pirate-spy")),
+            ('5', t!("attack-nuclear")),
+            ('6', t!("attack-chemical")),
+            ('7', t!("attack-psionic")),
+            ('Q', t!("attack-quit")),
+        ] {
+            self.console.line(&menu_entry(key, &label));
+        }
+        Ok(self
+            .console
+            .ask_choice(&t!("attack-which"), "1234567Q", b'Q')?)
     }
 
     /// The permission check (`5c5b:0000`, `508f:0000`), with its questions.
@@ -215,6 +226,7 @@ impl<T: Term> Session<'_, T> {
 
     /// Begins the attack: protection given up, the treaty ended.
     fn begin(&mut self, target: usize) {
+        self.attack_made = true;
         let me = self.index();
         let (mine, theirs) = pair_mut(&mut self.empires, me, target);
         attack::begin(mine, theirs);

@@ -52,9 +52,11 @@ Analysis done; the Rust remake is playable for the economy turn and the bank (`c
   and spy on them. Each turn brings random events, research
   breakthroughs and weapon traders selling nuclear bombs, chemicals and
   psionic bombs.
-  Not yet: messages (and the covert operations that need them) and the
-  news. An earlier, stopped C++ attempt is kept on the branch
-  `wip/relations`.
+  Empires write to each other, privately or in public posts, anonymously
+  if they wish, and planted spies intercept their mail. At the end of each
+  turn they choose to attack, trade or write.
+  Not yet: the news, and bribing spies (with the double agents). An
+  earlier, stopped C++ attempt is kept on the branch `wip/relations`.
 
 Recovered values that are guesses are marked as such; in the remake's code
 they carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.

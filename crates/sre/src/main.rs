@@ -8,6 +8,7 @@ mod diplomacy;
 mod error;
 mod events;
 mod lock;
+mod messages;
 mod pirates;
 mod reset;
 mod screens;

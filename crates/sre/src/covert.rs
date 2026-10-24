@@ -90,6 +90,7 @@ impl<T: Term> Session<'_, T> {
                 return Ok(());
             }
             let op = Operation::ALL[usize::from(key - b'1')];
+            let mut intercept = false;
             if op == Operation::Bribe {
                 self.console.line(&t!("covert-not-yet"));
                 continue;
@@ -101,12 +102,10 @@ impl<T: Term> Session<'_, T> {
                 self.console
                     .line(&menu_entry('D', &t!("infiltration-status")));
                 let which = self.console.ask_choice(&t!("covert-which"), "IDQ", b'Q')?;
-                if which == b'I' {
-                    self.console.line(&t!("covert-not-yet"));
-                }
-                if which != b'D' {
+                if which == b'Q' {
                     continue;
                 }
+                intercept = which == b'I';
             }
             // A set-up names the "attacker" first, then the "defender" who
             // will believe it was attacked (the target).
@@ -130,15 +129,18 @@ impl<T: Term> Session<'_, T> {
                 self.console.line(&t!("covert-no-sense"));
                 continue;
             }
-            self.operation(op, target_slot, framed)?;
+            self.operation(op, target_slot, framed, intercept)?;
         }
     }
 
+    /// One operation; `intercept` picks Infiltration's "Intercept Messages"
+    /// over "Diplomatic Status".
     fn operation(
         &mut self,
         op: Operation,
         target_slot: usize,
         framed: Option<usize>,
+        intercept: bool,
     ) -> Result<()> {
         let me = self.index();
         let target = self
@@ -231,6 +233,15 @@ impl<T: Term> Session<'_, T> {
                         });
                         self.notify(target_slot, caught(op, None));
                     }
+                }
+            }
+            Operation::Infiltration if intercept => {
+                let (mine, theirs) = pair_mut(&mut self.empires, me, target);
+                if covert::intercept(mine, theirs, &mut self.rng) {
+                    self.console.line(&t!("covert-spy-planted"));
+                } else {
+                    self.console.line(&t!("covert-executed"));
+                    self.notify(target_slot, NoticeKind::InterceptCaught { by: my_slot });
                 }
             }
             Operation::Infiltration => {
@@ -345,6 +356,10 @@ impl<T: Term> Session<'_, T> {
                 framed,
             } => self.show_caught(by, operation, framed),
             NoticeKind::FoodBombed { .. } => self.console.line(&t!("bombed-food")),
+            NoticeKind::InterceptCaught { by } => {
+                let who = self.empire_name(by);
+                self.console.line(&t!("caught-intercept", empire = who));
+            }
             NoticeKind::MissionResult {
                 target,
                 operation,

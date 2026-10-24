@@ -14,6 +14,7 @@ use sre_core::galaxy::Galaxy;
 use sre_core::lottery;
 use sre_core::maintenance::{self, Erased, MaintenanceReport, RateChange};
 use sre_core::masters::Title;
+use sre_core::message::{self, Message};
 use sre_core::notice::{self, Notice};
 use sre_core::pirate::{self, Pirate};
 use sre_core::rng::Rng;
@@ -44,9 +45,14 @@ pub struct Session<'a, T: Term> {
     pub(crate) deals: Vec<Deal>,
     pub(crate) missions: Vec<Mission>,
     pub(crate) pirates: Vec<Pirate>,
+    pub(crate) messages: Vec<Message>,
     login: String,
     pub(crate) now: i64,
     allowance_checked: bool,
+    /// The messages are read once, at the first turn of a session.
+    messages_read: bool,
+    /// Set when an attack goes ahead (`attack_menu`).
+    pub(crate) attack_made: bool,
     /// Where the daily maintenance copies the galaxy; none in tests.
     pub(crate) backup: Option<std::path::PathBuf>,
 }
@@ -66,9 +72,12 @@ impl<'a, T: Term> Session<'a, T> {
             deals: state.deals,
             missions: state.missions,
             pirates: state.pirates,
+            messages: state.messages,
             login,
             now,
             allowance_checked: false,
+            messages_read: false,
+            attack_made: false,
             backup: None,
         };
         session.find_player();
@@ -92,6 +101,7 @@ impl<'a, T: Term> Session<'a, T> {
                 deals: &self.deals,
                 missions: &self.missions,
                 pirates: &self.pirates,
+                messages: &self.messages,
             }),
             self.rng.state(),
         )?;
@@ -110,6 +120,7 @@ impl<'a, T: Term> Session<'a, T> {
                 deals: &self.deals,
                 missions: &self.missions,
                 pirates: &self.pirates,
+                messages: &self.messages,
             }),
             self.rng.state(),
         )?;
@@ -169,11 +180,13 @@ impl<'a, T: Term> Session<'a, T> {
                 .retain(|m| m.sender != empire.number && m.target != empire.number);
             self.notices.retain(|n| n.recipient != empire.number);
             pirate::forget_empire(&mut self.pirates, empire.number);
+            message::forget_empire(&mut self.messages, &mut self.empires, empire.number);
             self.db.delete_empire(empire.number)?;
         }
         if report.daily {
             trade::expire(&mut self.deals);
         }
+        message::expire(&mut self.messages, self.now);
         self.daily_news(&report);
         self.find_player();
         self.save_all()
@@ -352,17 +365,26 @@ impl<'a, T: Term> Session<'a, T> {
             for line in [
                 t!("menu-play"),
                 t!("menu-status"),
+                t!("menu-read-messages"),
+                t!("menu-send-messages"),
                 t!("menu-scores"),
                 t!("menu-diplomacy"),
                 t!("menu-quit"),
             ] {
                 self.console.line(&line);
             }
-            match self.console.ask_choice(&t!("menu-which"), "4589Q", b'4')? {
+            match self
+                .console
+                .ask_choice(&t!("menu-which"), "456789Q", b'4')?
+            {
                 b'4' => self.play()?,
                 b'5' => {
                     let empire = self.empire().clone();
                     screens::status(&mut self.console, &empire, turn::turns_left(&empire));
+                }
+                b'6' => self.read_messages(false)?,
+                b'7' => {
+                    self.send_message()?;
                 }
                 b'8' => screens::scores(&mut self.console, &self.empires),
                 b'9' => self.diplomacy()?,
@@ -396,6 +418,11 @@ impl<'a, T: Term> Session<'a, T> {
             }
             self.save()?;
             self.lottery()?;
+        }
+        if !self.messages_read {
+            // Before the turns (`1e7b:0731` calls 58b5:1eb3).
+            self.messages_read = true;
+            self.read_messages(true)?;
         }
         self.save()?;
         loop {
@@ -483,14 +510,73 @@ impl<'a, T: Term> Session<'a, T> {
             self.covert_menu()?;
             self.bank()?;
             self.government_spending()?;
-            // Step 18: trading, out of protection; step 20: attacks.
-            self.trading()?;
-            self.attack_menu()?;
+            // Steps 18..20: attack, trade or write, until None.
+            self.end_of_turn_menu()?;
             turn::finish_spending(self.empire());
             self.save()?;
         }
         self.finish_turn()?;
         self.save()
+    }
+
+    /// Steps 18..20 (`1e7b:09c1..0dc7`; "the game asks the user whether
+    /// they want to do attacks, trading, or messages at the end of each
+    /// turn", 0.993b): until None. One attack per turn; trading only out of
+    /// protection. Keys 1..7 go straight to that attack.
+    fn end_of_turn_menu(&mut self) -> Result<()> {
+        let can_trade = self.empire().turn >= 0;
+        let mut can_attack = true;
+        // Resource Messages: yes.
+        let can_message = true;
+        loop {
+            let choices = [can_attack, can_trade, can_message];
+            let count = choices.iter().filter(|c| **c).count();
+            if count == 0 {
+                return Ok(());
+            }
+            self.console.newline();
+            let key = if count == 1 {
+                let (question, key) = if can_attack {
+                    (t!("turn-end-only-attack"), b'A')
+                } else if can_trade {
+                    (t!("turn-end-only-trade"), b'T')
+                } else {
+                    (t!("turn-end-only-message"), b'M')
+                };
+                if self.console.ask_yes_no(&question, false)? {
+                    key
+                } else {
+                    b'N'
+                }
+            } else {
+                let mut items = Vec::new();
+                // N, and Q as everywhere in the remake, end the menu.
+                let mut keys = String::from("NQ0");
+                if can_attack {
+                    items.push(t!("turn-end-attack"));
+                    keys += "A1234567";
+                }
+                if can_trade {
+                    items.push(t!("turn-end-trade"));
+                    keys.push('T');
+                }
+                if can_message {
+                    items.push(t!("turn-end-message"));
+                    keys.push('M');
+                }
+                let prompt = t!("turn-end-ask", choices = items.join(", "));
+                self.console.ask_choice(&prompt, &keys, b'N')?
+            };
+            match key {
+                b'N' | b'Q' | b'0' => return Ok(()),
+                b'T' => self.trade()?,
+                b'M' => {
+                    self.send_message()?;
+                }
+                b'A' => can_attack = !self.attack_menu(None)?,
+                choice => can_attack = !self.attack_menu(Some(choice))?,
+            }
+        }
     }
 
     /// Turn step 11: the yearly bill.

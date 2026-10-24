@@ -53,6 +53,9 @@ pub enum NoticeKind {
         operation: crate::covert::Operation,
         framed: Option<usize>,
     },
+    /// "A covert agent from X was caught trying to intercept your messages
+    /// and was killed!"
+    InterceptCaught { by: usize },
     /// "A bomb blew up food supplies!" (anonymous)
     FoodBombed { megatons: i32 },
     /// The outcome of a mission this empire sent, resolved at the target's

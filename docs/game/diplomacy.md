@@ -167,8 +167,8 @@ code is unclear (each tagged `RE-CHECK` in the source):
 - **Where:** Diplomacy is key 9 of the Galaxy Menu, as in the original
   (`62b0:0000`; also under protection). The treaty news (answers, breaks,
   proposals to answer) comes there and at turn step 4; the trade deals at
-  turn step 4; sending a deal at turn step 18, out of protection, after
-  "Would you like to send a trade deal". Nothing of step 4 is saved
+  turn step 4; sending a deal with [T]rade in the end-of-turn menu
+  (`turn.md` steps 18..20), out of protection. Nothing of step 4 is saved
   before production: a turn broken off there asks the same questions
   again.
 - **Treaty names** carry their percentages when they have some ("Custom

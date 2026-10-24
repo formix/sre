@@ -175,6 +175,9 @@ pub struct Empire {
     pub weapons: u8,
     /// `+0x229`: attacks made this maintenance interval.
     pub attacks: i16,
+    /// `+0x2D3`, by slot: messages of this empire the other empire's
+    /// planted spies will still intercept ("Intercept Messages").
+    pub intercepts: [u8; MAX_EMPIRES],
 
     /// `+0x170`, %, 0..100
     pub army_effectiveness: i8,
@@ -273,6 +276,7 @@ impl Empire {
             goods_in_transit: 0,
             weapons: 0,
             attacks: 0,
+            intercepts: [0; MAX_EMPIRES],
             army_effectiveness: 100,
             command_ship: 0,
             score: 0,

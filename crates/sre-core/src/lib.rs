@@ -25,6 +25,7 @@ pub mod galaxy;
 pub mod lottery;
 pub mod maintenance;
 pub mod masters;
+pub mod message;
 pub mod money;
 pub mod notice;
 pub mod pirate;

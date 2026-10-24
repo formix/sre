@@ -257,6 +257,7 @@ fn edit(g: &Galaxy, change: impl FnOnce(&mut GalaxyState)) {
             deals: &state.deals,
             missions: &state.missions,
             pirates: &state.pirates,
+            messages: &state.messages,
         }),
         state.rng,
     )
@@ -534,9 +535,9 @@ fn a_trade_deal_sent_accepted_and_paid() {
         s.empires[1].soldiers = 500;
         s.empires[1].carriers = 2;
     });
-    // Second: a turn, then at step 18 sends 100 soldiers for 5000 credits.
-    // (Second has an army to feed: one more Enter.)
-    let keys = "4\n\nB\nC\n\nQQQ".to_string() + "yA1100\n\n45000\n\n\nn" + "QnQ";
+    // Second: a turn, then at the end of it trades 100 soldiers for 5000
+    // credits. (Second has an army to feed: one more Enter.)
+    let keys = "4\n\nB\nC\n\nQQQ".to_string() + "TA1100\n\n45000\n\n\n" + "NnQ";
     let (result, out) = session(&g, "bob", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("Current fleet requires 1 carriers."), "{out}");
@@ -602,14 +603,14 @@ fn armed_galaxy(seed: u64) -> Galaxy {
 
 /// Gregorious's turn up to the attack menu: play, pay, buy food, feed the
 /// people and the army, leave the covert operations, the bank and
-/// Government Spending, no trade.
-const TO_ATTACK: &str = "4\n\nB\nC\n\nQQQn";
+/// Government Spending, then Attack at the end of the turn.
+const TO_ATTACK: &str = "4\n\nB\nC\n\nQQQA";
 
 #[test]
 fn an_invasion_and_the_defenders_report() {
     let g = armed_galaxy(41);
     let before = state(&g);
-    let keys = format!("{TO_ATTACK}1B>\n>\n>\n>\nQnQ");
+    let keys = format!("{TO_ATTACK}1B>\n>\n>\n>\nQNnQ");
     let (result, out) = session(&g, "alice", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     // (A new empire of 40 million drafts 40 / 100 × 5 = 0 soldiers.)
@@ -654,7 +655,7 @@ fn allies_cannot_attack_each_other() {
         s.empires[0].treaties[1] = pact;
         s.empires[1].treaties[0] = pact;
     });
-    let keys = format!("{TO_ATTACK}1BQnQ");
+    let keys = format!("{TO_ATTACK}1BQNnQ");
     let (result, out) = session(&g, "alice", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(
@@ -671,7 +672,7 @@ fn allies_cannot_attack_each_other() {
 #[test]
 fn a_guerilla_ambush() {
     let g = armed_galaxy(43);
-    let keys = format!("{TO_ATTACK}2B5000\n\nQnQ");
+    let keys = format!("{TO_ATTACK}2B5000\n\nQNnQ");
     let (result, out) = session(&g, "alice", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("A battle to the death..."), "{out}");
@@ -689,7 +690,7 @@ fn a_guerilla_ambush() {
 #[test]
 fn a_nuclear_bomb() {
     let g = armed_galaxy(44);
-    let keys = format!("{TO_ATTACK}5QnQ");
+    let keys = format!("{TO_ATTACK}5QNnQ");
     let (_, out) = session(&g, "alice", START + 30, &keys);
     assert!(out.contains("You have no nuclear weapons!"), "{out}");
 
@@ -698,7 +699,7 @@ fn a_nuclear_bomb() {
     });
     // A new session: decline the lottery, play up to the attack menu, drop
     // the bomb on Second.
-    let keys = "4\n\nB\nC\n\nQQQn5ByQnQ";
+    let keys = "4\n\nB\nC\n\nQQQ5ByQNnQ";
     let (result, out) = session(&g, "alice", START + 40, keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("with the Nuclear Bomb!"), "{out}");
@@ -710,7 +711,7 @@ fn a_nuclear_bomb() {
 #[test]
 fn the_pirate_teams_are_created_and_spied_on() {
     let g = armed_galaxy(45);
-    let keys = format!("{TO_ATTACK}4nQ");
+    let keys = format!("{TO_ATTACK}4NnQ");
     let (result, out) = session(&g, "alice", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("Spy Report on Pirate Teams"), "{out}");
@@ -739,7 +740,7 @@ fn a_pirate_raid_brings_home_the_plunder() {
     });
     let before = state(&g);
     // Team 1; a tenth of the money; every soldier, fighter and cruiser.
-    let keys = format!("{TO_ATTACK}31\n\n\n\nnQ");
+    let keys = format!("{TO_ATTACK}31\n\n\n\nNnQ");
     let (result, out) = session(&g, "alice", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("Specify your attack fleet:"), "{out}");
@@ -765,7 +766,7 @@ fn the_weapon_traders_sell_to_spymasters() {
     });
     // Play; buy the bomb and the chemicals (no psionic bomb at 10,000,000).
     let keys = format!("4\nyy{}", &TO_ATTACK[2..]);
-    let keys = format!("{keys}QnQ");
+    let keys = format!("{keys}QNnQ");
     let (result, out) = session(&g, "alice", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("who offers you a Nuclear Bomb!"), "{out}");
@@ -903,4 +904,92 @@ fn every_message_is_used() {
             .collect();
         assert!(unused.is_empty(), "{set}: unused messages {unused:?}");
     }
+}
+
+#[test]
+fn a_message_is_read_and_answered() {
+    let g = two_players(61);
+    // Gregorious writes to Second (B), not anonymously.
+    let keys = "7B\nHello Second,\nhow are you?\n/S\n\nQ";
+    let (result, out) = session(&g, "alice", START + 30, keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Destinations: Second"), "{out}");
+    assert!(out.contains("You have 99 lines for the message."), "{out}");
+    assert!(out.contains("Message sent."), "{out}");
+    assert_eq!(state(&g).messages.len(), 1);
+
+    // Second reads it from the Galaxy Menu and replies.
+    let keys = "6R\nThanks!\n/S\n\nQ";
+    let (result, out) = session(&g, "bob", START + 40, keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("From:    Gregorious"), "{out}");
+    assert!(out.contains("how are you?"), "{out}");
+    assert!(out.contains("Destinations: Gregorious"), "{out}");
+    let s = state(&g);
+    // The original left Second's mail; the reply waits for Gregorious.
+    assert_eq!(s.messages.len(), 1);
+    assert_eq!(s.messages[0].addressees(), [0]);
+
+    // Gregorious reads it at the start of the first turn, and keeps it.
+    let keys = format!("4\n{}", &ONE_TURN[1..]);
+    let (result, out) = session(&g, "alice", START + 50, &format!("{keys}nQ"));
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Thanks!"), "{out}");
+    assert_eq!(state(&g).messages.len(), 1);
+    // Under protection there is no trading at the end of the turn.
+    assert!(
+        out.contains("Do you wish to [A]ttack, send a [M]essage, or [N]one?"),
+        "{out}"
+    );
+}
+
+#[test]
+fn an_anonymous_public_post() {
+    let g = two_players(62);
+    // A public post (*), anonymous, up for 3 days.
+    let keys = "7*Hear ye!\n/S\ny3\nQ";
+    let (result, out) = session(&g, "alice", START + 30, keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    let s = state(&g);
+    assert!(s.messages[0].public && s.messages[0].anonymous);
+    assert_eq!(s.messages[0].expires, Some(START + 30 + 3 * 86_400));
+
+    let (result, out) = session(&g, "bob", START + 40, "6DQ");
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("From:    <Anonymous>"), "{out}");
+    assert!(out.contains("(Public Message)"), "{out}");
+    assert!(!out.contains("Gregorious"), "{out}");
+    let (_, out) = session(&g, "bob", START + 50, "6Q");
+    assert!(out.contains("You have no messages."), "{out}");
+    let (_, out) = session(&g, "alice", START + 60, "6\nQ");
+    assert!(out.contains("Hear ye!"), "{out}");
+    // Gone after its days.
+    let (_, out) = session(&g, "alice", START + 30 + 3 * 86_400, "6Q");
+    assert!(out.contains("You have no messages."), "{out}");
+}
+
+#[test]
+fn a_planted_spy_reports_the_next_message() {
+    let g = covert_galaxy(63);
+    // Infiltration (7), Intercept Messages (I), on Second (B).
+    let keys = format!("{TO_COVERT}7IB\nQ{AFTER_COVERT}");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    let planted = out.contains("Your spy was has been planted.");
+    assert!(planted || out.contains("publicly executed!"), "{out}");
+    let s = state(&g);
+    assert_eq!(s.empires[0].agents, 999, "the agent stays planted");
+    if !planted {
+        assert_eq!(s.notices.len(), 1);
+        return;
+    }
+    assert_eq!(s.empires[1].intercepts[0], 1);
+
+    // Second writes to itself; Gregorious's spy reports it.
+    let (result, _) = session(&g, "bob", START + 40, "7B\nOur plans\n/S\n\nQ");
+    assert!(result.is_ok());
+    assert_eq!(state(&g).empires[1].intercepts[0], 0);
+    let (_, out) = session(&g, "alice", START + 50, "6\nQ");
+    assert!(out.contains("(reported by a spy)"), "{out}");
+    assert!(out.contains("Our plans"), "{out}");
 }

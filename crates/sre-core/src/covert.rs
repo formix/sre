@@ -1,8 +1,7 @@
 //! Covert operations, turn step 14 (`docs/game/attacks.md`, "Covert
 //! operations"; segment `409b`, delayed effects in `4c47`).
 //!
-//! Not yet: Infiltration's "Intercept Messages" and "Bribe spy" (they need
-//! the messages and the double agents of turn step 17).
+//! Not yet: "Bribe spy" (it needs the double agents of turn step 17).
 
 use crate::empire::Empire;
 use crate::money;
@@ -269,6 +268,19 @@ pub fn diplomatic_status(me: &mut Empire, target: &Empire, rng: &mut Rng) -> boo
     spy(me, target, rng)
 }
 
+/// Infiltration, "Intercept Messages" (`409b:1ed6..208d`): the agent is
+/// planted, so it is spent whatever happens, before the success test. On
+/// success it reports the target's next message ([`crate::message::send`]).
+pub fn intercept(me: &mut Empire, target: &mut Empire, rng: &mut Rng) -> bool {
+    lose_agent(me);
+    // At 255 interceptions waiting, the original fails the operation.
+    if target.intercepts[me.number] == u8::MAX || !succeeds(me, target, rng) {
+        return false;
+    }
+    target.intercepts[me.number] += 1;
+    true
+}
+
 /// An operation that acts later (`CovertOp.II`): resolved at the target's
 /// next turn.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -392,6 +404,26 @@ mod tests {
         b.food = 5_000;
         b.soldiers = 1_000;
         vec![a, b]
+    }
+
+    #[test]
+    fn a_planted_spy_costs_its_agent_and_waits_for_a_message() {
+        let (mut me, mut target) = (samples::turn5(), samples::turn5());
+        me.agents = 1_000;
+        target.number = 1;
+        target.agents = 0;
+        let mut planted = 0;
+        for seed in 0..20 {
+            let before = target.intercepts[me.number];
+            if intercept(&mut me, &mut target, &mut Rng::new(seed, 1)) {
+                assert_eq!(target.intercepts[me.number], before + 1);
+                planted += 1;
+            }
+        }
+        assert_eq!(me.agents, 980, "every agent stays planted");
+        assert!(planted > 0);
+        target.intercepts[me.number] = u8::MAX;
+        assert!(!intercept(&mut me, &mut target, &mut Rng::new(1, 1)));
     }
 
     #[test]
