@@ -4,8 +4,9 @@
 ("Buying" / "Selling", columns Item, Price, Owned; "Release Planets").
 Prices come from nine functions in segment `1af6` (resident code),
 listed in menu order. The **sell price is the buy price / 3** for every
-item (`1af6:08f1`). Transcribed from the disassembly, **not yet checked
-against the game's screen**: `RE-CHECK(formula)` in the port.
+item (`1af6:08f1`). The prices **with inflation are verified** on the
+original's screens (issues #7, #9, #10, `verification.md`); the prices
+without inflation and the sell price are read from the code only.
 
 Notation: `nw` = net worth (`1c59:028b`, see `docs/formats/empire.md`),
 `planets` = total planets, `turn` = Empire `+0x194` (negative while in
@@ -48,10 +49,26 @@ max = min(owned, (2,000,000,000 - money) / sell_price)   # sell_price = price / 
 money += n * sell_price; owned -= n
 ```
 
+The limit passed by the spending screen (`1af6:07dd`, read from its
+disassembly): -1 (none) for soldiers, fighters, defense stations, heavy
+cruisers and carriers. Generals and covert agents are limited by the room
+on government planets (`48cb:282f`, `48cb:27c6`):
+
+```
+room = government_planets * 300 - generals * 6 - agents
+generals limit = room / 6        # "One government planet is required for every 50 generals"
+agents limit   = room            # "... for every 300 agents"
+```
+
+When the limit is 0 or less the screen prints that message instead of
+asking. The Selling screen offers soldiers, fighters, defense stations,
+generals, covert agents, heavy cruisers and carriers, and, as item 6,
+"Release Planets" (`61a6:091b`): a planet type and a number, the planets
+go back to the Galaxy market for nothing ("You receive NO money from
+releasing planets") and `+0x192` is lowered by them.
+
 Military purchases can be turned off with the resource
-`Spending.Military` (forcing supply-planet production). "Release
-Planets" (`61a6:091b`) gives planets back to the Galaxy market and
-lowers `+0x192`. `RE-CHECK(logic)`: which limit applies to each item.
+`Spending.Military` (forcing supply-planet production).
 
 ## Colonizing planets (`61a6:0b7f`)
 
@@ -66,8 +83,11 @@ money -= N * price                  # money class 28ec:0199
 ```
 
 The screen also reports pollution and food production per year
-(`61a6:0eec`, `0f39`). `RE-CHECK(logic)`: how the per-turn limit is
-counted, and which planet types can be bought.
+(`61a6:0eec`, `0f39`) and "Current earnings: [Ore = ...] [Tourism = ...]
+[Petroleum = ...]" (`61a6:0aab`). Any of the ten types can be bought.
+`RE-CHECK(field)`: the port reads Empire `+0x192` (raised by purchases,
+lowered by releases) as the planets bought this turn, checked against
+the per-turn limit.
 
 ## Command ship (`61a6:0384`, `48cb:2488`)
 

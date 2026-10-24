@@ -63,8 +63,7 @@ i32 inflated_price(Item item, const Empire& e, i32 nw)
     case Item::planets:
     {
         const i32 divisor = turn < 0 ? 3 : planets < 300 ? 2 : 1;
-        return ((planets + e.score / 2 + nw / 10 + std::max(turn, 0)) * 97 + 50'000) / divisor /
-               10;
+        return ((planets + e.score / 2 + nw / 10 + std::max(turn, 0)) * 97 + 50'000) / divisor / 10;
     }
     case Item::agents:
         return 2218 + 18 * turn + e.agents + 7 * planets + e.score / 10;

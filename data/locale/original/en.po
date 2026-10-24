@@ -619,3 +619,127 @@ msgstr "ID  Empire                               Planets     Score  Net Worth"
 
 msgid "scores.row"
 msgstr "{0}     {1}     {2}"
+
+# --- Government Spending
+msgid "spend.title"
+msgstr "Government Spending"
+
+msgid "spend.header"
+msgstr "    Item                   Price    Owned"
+
+msgid "spend.item.soldiers"
+msgstr "Soldiers"
+
+msgid "spend.item.fighters"
+msgstr "Fighters"
+
+msgid "spend.item.defense_stations"
+msgstr "Defense Stations"
+
+msgid "spend.item.generals"
+msgstr "Generals"
+
+msgid "spend.item.command_ship"
+msgstr "Command Ship"
+
+msgid "spend.item.planets"
+msgstr "Colonize Planets"
+
+msgid "spend.item.agents"
+msgstr "Covert Agents"
+
+msgid "spend.item.heavy_cruisers"
+msgstr "Heavy Cruisers"
+
+msgid "spend.item.carriers"
+msgstr "Carriers"
+
+msgid "spend.sell"
+msgstr "Sell"
+
+msgid "spend.money_turns"
+msgstr "You have {0} credits, and {1} turns."
+
+msgid "spend.money"
+msgstr "You have {0} credits."
+
+msgid "spend.which"
+msgstr "Which one?"
+
+msgid "spend.buy"
+msgstr "Buy how many {0}?  [MAX={1}]"
+
+msgid "spend.cannot_afford"
+msgstr "You can not afford any {0}!"
+
+msgid "spend.generals_room"
+msgstr "One government planet is required for every 50 generals.  You don't have space on your planets for more generals."
+
+msgid "spend.agents_room"
+msgstr "One government planet is required for every 300 agents.  You don't have space on your planets for more covert agents."
+
+msgid "ship.complete"
+msgstr "You have already completed work on your command ship!"
+
+msgid "ship.cannot_afford"
+msgstr "You can't afford to start your command ship now."
+
+msgid "ship.added"
+msgstr "You added some strength to your command ship."
+
+msgid "ship.started"
+msgstr "You started work on your command ship.  Your workers will automatically add 5% to the strength of the command ship each year."
+
+msgid "sell.title"
+msgstr "Selling"
+
+msgid "sell.buy"
+msgstr "Buy"
+
+msgid "sell.how_many"
+msgstr "Sell how many {0}?  [MAX={1}]"
+
+msgid "sell.none"
+msgstr "You don't own any {0}!"
+
+msgid "release.title"
+msgstr "Release Planets"
+
+msgid "release.no_money"
+msgstr "You receive NO money from releasing planets."
+
+msgid "planets.title"
+msgstr "Buy Planets"
+
+msgid "planets.none"
+msgstr "There are no planets available to be colonized."
+
+msgid "planets.available"
+msgstr "There are {0} planets available."
+
+msgid "planets.per_turn"
+msgstr "You may buy {0} planets per turn."
+
+msgid "planets.earnings"
+msgstr "Current earnings:  [Ore = {0}] [Tourism = {1}] [Petroleum = {2}]."
+
+msgid "planets.which"
+msgstr "Which type of planet?"
+
+msgid "planets.how_many"
+msgstr "How many planets?  [MAX={0}]"
+
+msgid "unit.agent"
+msgid_plural "unit.agents"
+msgstr[0] "covert agent"
+msgstr[1] "covert agents"
+
+msgid "unit.command_ship"
+msgid_plural "unit.command_ships"
+msgstr[0] "command ship"
+msgstr[1] "command ships"
+
+msgid "unit.planet"
+msgid_plural "unit.planets"
+msgstr[0] "planet"
+msgstr[1] "planets"

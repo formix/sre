@@ -1,6 +1,7 @@
 #include "app/session.hpp"
 
 #include "app/screens.hpp"
+#include "app/spending_screen.hpp"
 #include "core/civil_war.hpp"
 #include "core/coordinator.hpp"
 #include "core/expenses.hpp"
@@ -8,6 +9,7 @@
 #include "core/maintenance.hpp"
 #include "core/population.hpp"
 #include "core/production.hpp"
+#include "core/spending.hpp"
 #include "core/turn.hpp"
 
 #include <algorithm>
@@ -346,6 +348,7 @@ std::error_code Session::play_turn()
     if (empire.turn_step == core::TurnStep::none)
     {
         core::begin_turn(empire);
+        core::build_command_ship(empire); // turn step 2
         const auto others = all_empires();
         show_production(*console, core::produce(empire, core::oil_price(others), rng));
         show_status(*console, empire, galaxy, true);
@@ -383,6 +386,24 @@ std::error_code Session::play_turn()
     {
         feed_people(empire);
         if (const auto error = finish_step(core::TurnStep::feeding))
+        {
+            return error;
+        }
+    }
+    if (empire.turn_step == core::TurnStep::feeding)
+    {
+        const i16 left = core::turns_left(empire, galaxy);
+        if (const auto error = government_spending(*console, empire, galaxy,
+                                                   static_cast<i16>(std::max(left - 1, 0)),
+                                                   core::oil_price(all_empires()),
+                                                   [this]
+                                                   {
+                                                       return save(false);
+                                                   }))
+        {
+            return error;
+        }
+        if (const auto error = finish_step(core::TurnStep::spending))
         {
             return error;
         }

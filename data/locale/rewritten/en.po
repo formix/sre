@@ -618,3 +618,127 @@ msgstr "ID  Empire                               Planets     Score  Net Worth"
 
 msgid "scores.row"
 msgstr "{0}     {1}     {2}"
+
+# --- Government Spending
+msgid "spend.title"
+msgstr "Spending"
+
+msgid "spend.header"
+msgstr "    Item                   Cost     Held"
+
+msgid "spend.item.soldiers"
+msgstr "Soldiers"
+
+msgid "spend.item.fighters"
+msgstr "Fighters"
+
+msgid "spend.item.defense_stations"
+msgstr "Defense Stations"
+
+msgid "spend.item.generals"
+msgstr "Generals"
+
+msgid "spend.item.command_ship"
+msgstr "Flagship"
+
+msgid "spend.item.planets"
+msgstr "New Planets"
+
+msgid "spend.item.agents"
+msgstr "Spies"
+
+msgid "spend.item.heavy_cruisers"
+msgstr "Heavy Cruisers"
+
+msgid "spend.item.carriers"
+msgstr "Carriers"
+
+msgid "spend.sell"
+msgstr "Sell"
+
+msgid "spend.money_turns"
+msgstr "Treasury: {0} credits; {1} turns left today."
+
+msgid "spend.money"
+msgstr "Treasury: {0} credits."
+
+msgid "spend.which"
+msgstr "Choice"
+
+msgid "spend.buy"
+msgstr "How many {0}?  [MAX={1}]"
+
+msgid "spend.cannot_afford"
+msgstr "You cannot pay for any {0}."
+
+msgid "spend.generals_room"
+msgstr "Each government planet houses 50 generals; there is no room for more."
+
+msgid "spend.agents_room"
+msgstr "Each government planet houses 300 spies; there is no room for more."
+
+msgid "ship.complete"
+msgstr "Your flagship is already finished."
+
+msgid "ship.cannot_afford"
+msgstr "You cannot pay to start the flagship yet."
+
+msgid "ship.added"
+msgstr "Work on your flagship advances."
+
+msgid "ship.started"
+msgstr "Work on your flagship begins; it will grow by 5% each year on its own."
+
+msgid "sell.title"
+msgstr "Sales"
+
+msgid "sell.buy"
+msgstr "Buy"
+
+msgid "sell.how_many"
+msgstr "Sell how many {0}?  [MAX={1}]"
+
+msgid "sell.none"
+msgstr "You have no {0}."
+
+msgid "release.title"
+msgstr "Give Up Planets"
+
+msgid "release.no_money"
+msgstr "Planets given up bring no money."
+
+msgid "planets.title"
+msgstr "New Planets"
+
+msgid "planets.none"
+msgstr "No planets are left to settle."
+
+msgid "planets.available"
+msgstr "{0} planets can be settled."
+
+msgid "planets.per_turn"
+msgstr "At most {0} planets per turn."
+
+msgid "planets.earnings"
+msgstr "Yield per planet:  ore {0}, tourism {1}, petroleum {2}."
+
+msgid "planets.which"
+msgstr "Planet type"
+
+msgid "planets.how_many"
+msgstr "How many?  [MAX={0}]"
+
+msgid "unit.agent"
+msgid_plural "unit.agents"
+msgstr[0] "spy"
+msgstr[1] "spies"
+
+msgid "unit.command_ship"
+msgid_plural "unit.command_ships"
+msgstr[0] "flagship"
+msgstr[1] "flagships"
+
+msgid "unit.planet"
+msgid_plural "unit.planets"
+msgstr[0] "planet"
+msgstr[1] "planets"

@@ -38,8 +38,9 @@ def main(program):
         expect(os.path.exists(os.path.join(data, "galaxies", "test-galaxy.db")), "galaxy file", out)
 
         # Create an empire, play two turns (pay all, keep the food, feed
-        # the people), stop, quit.
-        keys = "Testland\n" + "\n" + "4" + "yc\n" + "y" + "yc\n" + "n" + "q"
+        # the people; buy 5 soldiers in the first), stop, quit.
+        keys = ("Testland\n" + "\n" + "4" + "yc\n" + "15\nq" + "y" + "yc\n" + "q" + "n" +
+                "q")
         code, out = run(program, ["Test Galaxy"], keys, env)
         expect(code == 0, "play exit code", out)
         expect("You now rule Testland." in out, "empire created", out)
@@ -50,6 +51,9 @@ def main(program):
         expect("You collect 2760 credits in taxes." in out, "taxes 40 x 23 x 3", out)
         expect("Current quantity available is 70,000." in out, "food market", out)
         expect("List of Players/Scores:" in out, "scores", out)
+        expect("Government Spending" in out, "spending screen", out)
+        expect("Buy how many soldiers?  [MAX=" in out, "buying soldiers", out)
+        expect("[Soldiers=5]" in out, "the soldiers bought", out)
 
         # The same player again: the empire is kept, three turns are left.
         code, out = run(program, [], "5q", env)
@@ -59,7 +63,7 @@ def main(program):
         code, out = run(program, [], "4" + "y", env)
         expect(code == 0 and "Welcome to the Solar Food Market" in out, "turn broken off", out)
         # ...resumes at the next session, without producing again.
-        code, out = run(program, [], "4" + "c\n" + "n" + "q", env)
+        code, out = run(program, [], "4" + "c\nq" + "n" + "q", env)
         expect("Continuing previously interrupted turn..." in out, "turn resumed", out)
         expect("megatons of food grown" not in out, "no second production", out)
         expect("Welcome to the Solar Food Market" in out, "resumed at the market", out)

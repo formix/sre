@@ -99,7 +99,8 @@ add_executable(sre
     app/paths.cpp
     app/reset.cpp
     app/screens.cpp
-    app/session.cpp)
+    app/session.cpp
+    app/spending_screen.cpp)
 target_link_libraries(sre PRIVATE sre_core sre_store sre_ui sre_generated sre_warnings)
 install(TARGETS sre RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 

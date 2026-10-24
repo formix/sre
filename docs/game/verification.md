@@ -62,6 +62,7 @@ original game). `tools/ii_decode.py` decodes and verifies them.
 | Allies' help and loss sharing (`attacks.md`) | `issue8` | exact: no help while the ally's entry still had status 3; then 100 soldiers and 0 heavy cruisers (56 / 100 × 10); 55 drafted, 5 M people lost; 204 soldiers lost shared 33 (ally) / 152 (defender), drafted share uncharged; ally effectiveness −1 after the repelled attack; treaty field order bits 25..31 = soldiers |
 | Petroleum price (`production.md`) | `issue1`, `issue2`, `issue11` (and the stored Galaxy `+0x3B6`) | exact: 300 × all 25 slots' planets (unused slots count 27) / (petroleum + 10): 8508, 5105, 4040, matching the petroleum income paid; the port counts only existing empires (decision) |
 | Thousands separators (screens) | all screenshots | only from 10,000 up: "2760 credits in taxes", "10,488 credits in taxes" |
+| Spending prices with inflation (`buysell.md`) | screens of issues #7, #9, #10 | exact for all nine items: e.g. turn -20: 140, 190, 260, 392, 5000, 1841, 2047, 966, 714; turn 2 (net worth 4340, score 605, deduced from the prices): 184, 255, 340, 714, 5000, 6894, 3490, 1175, 923 |
 | Score (`turn.md` step 23) + 3 per planet bought (`buysell.md`) | `turn5` → `turn6` | exact: 1092 + 57 × 3 = 1263; 1263 − 1263/19 + 414/6 + 1268/33 = 1304 |
 
 Observed but not yet explained:

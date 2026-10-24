@@ -14,7 +14,7 @@ namespace sre::app
 // colonizing and releasing planets, the command ship. `save` is called
 // after every change, so that a turn broken off keeps what was bought.
 std::error_code government_spending(ui::Console& console, core::Empire& empire,
-                                    core::Galaxy& galaxy, i16 turns_left,
+                                    core::Galaxy& galaxy, i16 turns_left, i32 petroleum_price,
                                     const std::function<std::error_code()>& save);
 
 } // namespace sre::app
