@@ -119,7 +119,7 @@ are decoded (`tools/ii_decode.py`, `tools/check_turn.py`)
 and compared with the documented formulas and the prediction. Then, for
 each difference, the maintainer decides either to **fix** the
 documentation (the reverse-engineered rule was wrong) or to **accept** it
-as an intended difference of the C++ port. The decision and its reasons
+as an intended difference of the remake. The decision and its reasons
 are posted as a comment on the issue, the documentation and the
 `RE-CHECK` tags are updated (`docs/game/verification.md` records what was
 verified), and the issue is closed.

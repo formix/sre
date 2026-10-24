@@ -25,7 +25,7 @@ found and what is still unknown.
   `SRE` can be played with the real date. Confirmed in practice: the
   galaxy here was reset with a fake date and the turns were then played.
 - **Port (required fix):** the remake must not have this window. Use
-  64-bit `std::chrono` / `time_t` everywhere, never reject a galaxy because
+  64-bit times everywhere, never reject a galaxy because
   of its creation date, and when importing original `.II` files accept any
   time stamp. See `DESIGN.md`.
 

@@ -1,6 +1,6 @@
 # SRE for Linux — design decisions
 
-Goal: a C++ reimplementation of Solar Realms Elite 0.994b (Amit Patel, 1995)
+Goal: a Rust reimplementation of Solar Realms Elite 0.994b (Amit Patel, 1995)
 that builds on Linux, runs standalone (no BBS), uses the Linux login as the
 player name, and stays multiplayer through shared game data.
 
@@ -19,12 +19,7 @@ player name, and stays multiplayer through shared game data.
 
 | Topic | Decision |
 |---|---|
-| Language / build | C++20, CMake (presets `dev`, `tidy`, `release`; Ninja), system SQLite3. Code follows [`cpp20-coding-rules.md`](../cpp20-coding-rules.md). |
-| Tests | Catch2 v3, fetched by CMake at a pinned version (v3.8.1, checksum). Game-rule tests replay numbers recorded from the original game (`docs/game/verification.md`). `ctest` also runs the integer-type check. |
-| Tooling | `.clang-format` (the rules' layout: Allman braces, 4 spaces, 100 columns) with `format` / `format-check` targets; `.clang-tidy` enforcing what it can of the rules, warnings as errors (preset `tidy`). |
-| CI | GitHub Actions in an `ubuntu:26.04` container (same GCC 15 / clang 21 as development): format check, clang-tidy build, tests, on every push. |
-| Naming | Types `PascalCase`; functions, variables, members, namespaces and enumerators `snake_case`; files `.hpp` / `.cpp`; namespaces `sre::core`, `sre::store`, `sre::app`. |
-| Errors | `std::optional` when the reason does not matter, else `std::error_code` or `core::Result<T>` (value or `std::error_code`; `std::expected` needs C++23), with one error category per module. |
+| Language / build | Rust (decision of 2026-10-23; an earlier, stopped attempt is kept on the branch `wip/relations`), system SQLite3. The build, test and tooling setup is to be chosen when the Rust work starts. |
 | Player identity | Current Linux login name |
 | Shared data | `/var/games/sre`, group `games`, mode 2775; binary installed setgid `games`. Path overridable by config/env for development. |
 | Galaxies | Multi-galaxy: `sre [galaxy]`. One SQLite file per galaxy, `/var/games/sre/galaxies/<slug>.db` (slug = lowercased name, other characters → `-`; display name kept as typed). Each galaxy has its own lock, RNG state, maintenance clock and settings. A user may own one empire per galaxy. Without a name, `sre` plays the only galaxy, or lists them and asks (a default galaxy in a system config can come later). An empire name is unique in its galaxy, ignoring case (the database refuses a duplicate; the original also refused "similar" names, rule not transcribed). |
@@ -33,10 +28,10 @@ player name, and stays multiplayer through shared game data.
 | Storage | SQLite. Original binary layouts are recovered for field semantics only; a DOS→SQLite importer may exist as a test tool. |
 | Terminal UI | Direct ANSI output + termios raw input; CP437→UTF-8 conversion so original `.ANS`/`.TXT` screens display unchanged. |
 | Maintenance | Lazy catch-up of missed intervals on launch (inside the lock), plus `sre maint` for cron. |
-| Dates (Y2K fix) | All times are 64-bit (`std::chrono`, `i64` seconds). The original rejected any galaxy reset after 1999-12-12 (`6c37:02c9`, `docs/original-bugs.md`); the remake has no date window and must work past 2038. A unit test resets a galaxy with a clock set after 2038 and plays a turn. |
-| Randomness | PCG32 (`core::Rng`; state = two `u64`, stored bit for bit in SQLite): a modern, seedable, deterministic PRNG (no true-random sources such as `std::random_device`). One RNG object is passed explicitly to game logic, never global. Range mapping is implemented in-house rather than with `std::*_distribution`, so a given seed gives identical results across compilers and standard libraries. Unit tests always seed explicitly and assert exact outcomes. In play, the RNG state is persisted in the galaxy's SQLite database: it is seeded once, at galaxy creation (`sre reset`, from the clock or from `--seed`), is never re-seeded afterwards, and every session resumes from the saved state and writes it back. A copy of the database plus the same keystrokes therefore replays a session exactly. Not a replica of Borland `rand()`, so no replay against the original. |
+| Dates (Y2K fix) | All times are 64-bit (seconds since the epoch). The original rejected any galaxy reset after 1999-12-12 (`6c37:02c9`, `docs/original-bugs.md`); the remake has no date window and must work past 2038. A unit test resets a galaxy with a clock set after 2038 and plays a turn. |
+| Randomness | PCG32 (state = two 64-bit unsigned numbers, stored bit for bit in SQLite): a modern, seedable, deterministic PRNG (no true-random sources). One RNG object is passed explicitly to game logic, never global. Range mapping is implemented in-house rather than with a library's distributions, so a given seed gives identical results everywhere; when one rule draws several numbers, they are drawn in a fixed order. Unit tests always seed explicitly and assert exact outcomes. In play, the RNG state is persisted in the galaxy's SQLite database: it is seeded once, at galaxy creation (`sre reset`, from the clock or from `--seed`), is never re-seeded afterwards, and every session resumes from the saved state and writes it back. A copy of the database plus the same keystrokes therefore replays a session exactly. Not a replica of Borland `rand()`, so no replay against the original. |
 | Registration | Everything unlocked; no nag screens or key code. |
-| Text | gettext with stable keys (`gettext("food.people_require")`), domain `sre`. Two text sets, each a directory of catalogs `data/locale/<set>/<language>.po`: `original` (Amit Patel's wording, including strings hard-coded in `SRE.EXE`) and `rewritten` (our own). The set is chosen at compile time (CMake `SRE_TEXT_SET`); the language follows the user's locale. Because gettext returns the key in the C locale or for a missing language, the chosen set's `en.po` is also compiled into the program as the fallback. Texts use `{0}`, `{1}` placeholders; plurals use `ngettext`. A test checks that the code and every catalog use the same keys. The original files are committed (decision of 2026-10-17); the `original` set stays separable from `rewritten`. Context: the author's documentation page says "If I had the source code, I'd give it out for free, but I don't have it anymore" (SRE-Documentation.html). |
+| Text | gettext with stable keys (`gettext("food.people_require")`), domain `sre`. Two text sets, each a directory of catalogs `data/locale/<set>/<language>.po`: `original` (Amit Patel's wording, including strings hard-coded in `SRE.EXE`) and `rewritten` (our own). The set is chosen at build time; the language follows the user's locale. Because gettext returns the key in the C locale or for a missing language, the chosen set's `en.po` is also built into the program as the fallback. Texts use `{0}`, `{1}` placeholders; plurals use `ngettext`. A test checks that the code and every catalog use the same keys. The original files are committed (decision of 2026-10-17); the `original` set stays separable from `rewritten`. Context: the author's documentation page says "If I had the source code, I'd give it out for free, but I don't have it anymore" (SRE-Documentation.html). |
 | Flavors and settings | Original `RESOURCE.DAT` / `TRANSLAT.DAT` formats and alternate screens supported. Global defaults in the system config; per-galaxy overrides (flavor, game options) chosen at creation and stored in the galaxy DB. |
 | Admin | `sre reset [galaxy] [--seed N]` (create or wipe, asking the original reset questions with their limits and defaults), later `sre sysop <galaxy>` and `sre maint [galaxy]`. Only root may reset galaxies in the shared directory (decision of 2026-10-21); in a private directory chosen with `SRE_DATA_DIR` (development, tests) its owner may. Sysop editor keeps the original menu UI. |
 
@@ -68,73 +63,49 @@ If several players of one galaxy should play at the same time later:
 
 ## Integer types
 
-All C++ code follows the project's coding standard,
-[`cpp20-coding-rules.md`](../cpp20-coding-rules.md); this section adds what
-porting the original requires. Integers use the standard's aliases of the
-`<cstdint>` fixed-width types (`i8`..`i64`, `u8`..`u64`), with the same width
-as in the original Borland C++ 3.0 16-bit build:
+Integers keep the widths of the original Borland 16-bit build:
 
-| Borland C++ 3.0 | Port |
+| Borland | Remake |
 |---|---|
-| `char` (signed by default) used as a number | `i8` |
-| `unsigned char` | `u8` |
-| `int`, `short` | `i16` |
-| `unsigned int`, `unsigned short` | `u16` |
-| `long` | `i32` |
-| `unsigned long` | `u32` |
+| `char` (signed by default) used as a number | 8-bit signed |
+| `unsigned char` | 8-bit unsigned |
+| `int`, `short` | 16-bit signed |
+| `unsigned int`, `unsigned short` | 16-bit unsigned |
+| `long` | 32-bit signed |
+| `unsigned long` | 32-bit unsigned |
 
-Rules:
-
-- Plain `int`, `short`, `long`, `long long`, `unsigned` are not used in game
-  code. A check script run by CTest rejects them in `src/` (outside
-  library-interop shims).
 - Widths come from the decompiled code (Ghidra reports exact operand sizes), not
   from guesses about the value range.
-- C++ promotes 16-bit operands to 32-bit `int`, while the original computed in 16
-  bits. Where that changes a result (an intermediate that overflows before being
-  widened, compared or divided, or `i16`/`u16` mixed so that Borland's
-  usual arithmetic conversions picked unsigned), the code reproduces the
-  original explicitly with helpers such as `wrap16()` / `as_u16()`, with a
-  comment naming the original function address.
-- Built with `-Wall -Wextra -Wconversion -Wsign-conversion -Wsign-compare`
-  and `-Werror` (warnings are errors), so implicit narrowing and sign mixing
-  cannot slip through.
-- Exceptions, kept at the boundary: `char` for text only (binary data is
-  `u8` or `std::byte`), `bool`, `size_t` for container sizes and indices, and
-  whatever types SQLite and POSIX APIs require.
-- Floating point (`f32`, `f64`): Borland used x87 80-bit intermediates; any
-  `f64` formula whose result is rounded or truncated gets a unit test at its
-  boundary values.
+- Where the original's 16-bit arithmetic wraps around (an intermediate that
+  overflows before being widened, compared or divided, or signed and unsigned
+  16-bit values mixed so that Borland's conversions picked unsigned), the
+  remake reproduces it explicitly, with a comment naming the original
+  function address.
+- Floating point: Borland used x87 80-bit intermediates; any formula whose
+  result is rounded or truncated gets a unit test at its boundary values.
 
 ## Marking reverse-engineering guesses
 
-The C++ port is written by hand from the decompiled output, and some readings
+The remake is written by hand from the decompiled output, and some readings
 are uncertain (for example which string a 16-bit offset refers to, a field's
 type, or a function's argument list). Every such guess carries a tagged comment
 at the exact spot:
 
-```cpp
+```
 // RE-CHECK(<kind>): <what was guessed and why> [orig <seg:off>]
 ```
 
 - `<kind>`: `string`, `type`, `width`, `signature`, `formula`, `flow`, `field`, ...
 - `[orig seg:off]`: address in the Ghidra project of the flattened `SRE.EXE`, so
   the original instructions can be inspected.
-- `grep -rn RE-CHECK src/` lists everything still to verify. Remove the tag once
+- Searching the sources for `RE-CHECK` lists everything still to verify. Remove the tag once
   the behaviour is confirmed by testing.
 
-Testing and fixing happen on the readable C++ code, not on the intermediate
-decompiled C.
+Testing and fixing happen on the remake's readable code, not on the
+intermediate decompiled C.
 
 ## Repository layout
 
-- `src/` — the C++ port: `core/` (game rules only: no input/output, no
-  SQLite, no terminal, so every rule is unit-tested with a seeded `Rng`),
-  `store/` (SQLite: RAII `Database` / `Statement` / `Transaction`, schema
-  migrations, load/save of the core types), `ui/` (terminal, to come),
-  `app/` (`sre`: login, galaxy lock, subcommands). Dependencies go one way:
-  `app` → `ui`, `store` → `core`.
-- `tests/` — Catch2 unit tests per module and `check_integer_types.py`
 - `tools/` — reverse-engineering scripts (`deoverlay.py`, Ghidra scripts)
 - `docs/` — recovered specifications and design notes
 - `data/` — original-free game data (e.g. `galaxy-names.txt`)

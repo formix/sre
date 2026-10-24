@@ -1,7 +1,7 @@
 # sre-re
 
 Reverse engineering of **Solar Realms Elite 0.994b** (Amit Patel, 1995), a
-DOS BBS door game, toward a C++ remake that builds and runs on Linux:
+DOS BBS door game, toward a Rust remake that builds and runs on Linux:
 standalone (no BBS), the Linux login as the player name, multiplayer
 through a shared data directory, and several galaxies per installation.
 
@@ -23,7 +23,7 @@ disassembly, `.II` decoding).
 
 ## Status
 
-Analysis done; the C++ remake is under way (see Building).
+Analysis done; the remake will be written in Rust (not started).
 
 - **Data files:** the `.II` save format is decoded and verified on real
   files (signatures, encryption, record chain), with field layouts for
@@ -34,47 +34,14 @@ Analysis done; the C++ remake is under way (see Building).
   diplomacy and trading, random events and the daily maintenance. Many
   rules are verified against the original (`docs/game/verification.md`,
   re-check issues; [TESTING.md](TESTING.md)).
-- **C++ remake:** playable economy turn: `sre reset` (original reset
-  questions), empire creation, the galaxy lock, production, expenses, the
-  food market and feeding, Government Spending (buying, selling,
-  colonizing and releasing planets, the command ship), population, score,
-  civil war and army effectiveness, the Coordinator's allowance and the
-  daily maintenance. Rules are tested with numbers recorded from the
-  original game. Next: diplomacy, trade and attacks.
+- **Remake:** to be written in Rust. An earlier, stopped attempt is kept on
+  the branch `wip/relations`.
 
-Recovered values that are guesses are marked as such; in the C++ code they
-carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
-
-## Building
-
-Needs CMake 3.28+, Ninja, a C++20 compiler (GCC 15 is used), the SQLite 3
-development files, Python 3, and for the checks clang-format and clang-tidy
-(Ubuntu: `sudo apt install cmake ninja-build g++ libsqlite3-dev python3
-clang-format clang-tidy`). Catch2 is downloaded by CMake.
-
-```
-cmake --preset dev && cmake --build --preset dev   # build (warnings are errors)
-ctest --preset dev                                  # unit tests + integer-type check
-cmake --build --preset dev --target format          # reformat (format-check: verify)
-cmake --preset tidy && cmake --build --preset tidy  # build with clang-tidy
-```
-
-To play from the build tree, keep the galaxies in a folder of your own:
-
-```
-export SRE_DATA_DIR=~/sre-data           # default /var/games/sre
-build/dev/src/sre reset                  # create a galaxy (Enter keeps each default)
-build/dev/src/sre                        # play: create an empire, Galaxy Menu, [4] to play
-```
-
-All C++ follows [cpp20-coding-rules.md](cpp20-coding-rules.md); GitHub
-Actions checks the formatting, builds with clang-tidy and runs the tests on
-every push.
+Recovered values that are guesses are marked as such; in the remake's code
+they will carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
 
 ## Layout
 
-- `src/`: the C++ remake: `core/` (game rules, no input/output), `ui/` (terminal, texts), `store/`
-  (SQLite), `app/` (the `sre` program); `tests/` holds its unit tests.
 - `docs/DESIGN.md`: decisions for the Linux remake.
 - `docs/formats/`: data file formats (`II.md`) and record layouts.
 - `docs/game/`: game rules recovered from the code, starting at `turn.md`.
