@@ -1,0 +1,29 @@
+[package]
+name = "sre-ui"
+description = "Texts, terminal and console of the SRE remake"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# The text set built in as the fallback (docs/DESIGN.md, "Text"): Amit
+# Patel's wording by default, our own with this feature.
+rewritten-text = []
+
+[dependencies]
+fluent-bundle = "0.16.0"
+i18n-embed = { version = "0.16.0", features = ["fluent-system", "desktop-requester"] }
+i18n-embed-fl = "0.10.1"
+intl-memoizer = "0.5.3"
+rust-embed = "8.13.0"
+rustix = { version = "1.1.5", features = ["termios"] }
+unic-langid = "0.9.6"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+fluent-syntax = "0.12.0"
+tempfile = "3.27.0"

@@ -1,0 +1,350 @@
+### Solar Realms Elite for Linux: the "rewritten" text set, English.
+### Our own wording, free of the original's text (docs/DESIGN.md, "Text").
+### Variables ($credits, $galaxy, ...) are filled by the program; see
+### TRANSLATING.md.
+
+## prompts (new)
+
+ui-yes-no = [Y/n]
+ui-no-yes = [y/N]
+ui-yes = Yes
+ui-no = No
+ui-range = { "  " }[{ $min } to { $max }, Enter={ $default }]
+ui-invalid-amount = Please enter an amount from 0 to { $max } (K = thousand, M = million, > = maximum).
+ui-out-of-range = Please enter a number from { $min } to { $max }.
+ui-press-key = [Press a key]
+list-separator = ,{ " " }
+list-pair = { " " }and{ " " }
+list-last = , and{ " " }
+
+## choosing a galaxy (new)
+
+choose-none = No galaxy exists yet.  Ask an administrator to run 'sre reset'.
+choose-title = Galaxies
+choose-entry = [{ $key }] { $galaxy }
+choose-prompt = Which one?
+choose-unknown = There is no galaxy named { $galaxy }.
+
+## galaxy lock (new)
+
+lock-busy = { $player } is playing { $galaxy } since { $since }.
+lock-wait = Do you want to wait
+lock-waiting = Waiting for the galaxy to be free (Ctrl+C to give up)...
+
+## reset
+
+reset-not-allowed = Only root may create or wipe a galaxy.
+reset-bad-name = A galaxy name needs letters or digits.
+reset-title = Reset
+reset-galaxy = Galaxy: { $galaxy }
+reset-exists = { $galaxy } exists already.  Wipe it and create a new galaxy
+reset-inflation = Should prices rise over time (inflation)
+reset-days = Days between two maintenance runs
+reset-turns = Turns each empire gets per maintenance interval
+reset-protection = Protected turns for a new empire
+reset-tax = Coordinator tax, in credits per 1000 earned
+reset-planets = Planets for sale at the start
+reset-planet-limit = Most planets one empire may buy per turn (-1 = any number)
+reset-regeneration = Seconds for a new planet to appear on the market
+reset-food = Food on the market at the start, in thousands of megatons
+reset-done = The galaxy is ready.
+
+## session
+
+session-welcome = You enter the galaxy { $galaxy }.
+maintenance-hourly = Hourly upkeep of the galaxy...
+maintenance-daily = Daily upkeep of the galaxy...
+maintenance-erased = { $empire } vanished from the galaxy after { $days } days without a ruler.
+maintenance-collapsed = { $empire } has fallen apart!
+session-resume = Picking up the turn you left unfinished...
+session-allowance = The Galactic Coordinator grants you { $credits } credits.
+session-no-turns = You have no turns left for today.
+session-turns-every = (Every { $days } days bring { $turns } new turns.)
+session-last-turn = This is the last turn you can play today.
+session-continue = Play another turn
+
+## creating an empire
+
+create-title = A New Empire
+create-full = No room is left in this galaxy.
+create-prompt = Name of your empire:
+create-none = No empire was founded.
+create-symbols = The name needs some letters.
+create-longer = That name is too short.
+create-used = { $empire } already carries that name.  Pick another one.
+create-confirm = Found the empire { $empire }
+create-done = { $empire } is yours to rule.
+
+## galaxy menu
+
+menu-galaxy = Galaxy
+menu-play = [4] Play a turn
+menu-status = [5] Your empire
+menu-scores = [8] Rankings
+menu-quit = [Q] Leave
+menu-which = Choice  [Enter=4]
+
+## status screen
+
+status-title = State of the Empire
+status-score = Score:
+status-turns = Turns left:
+status-money = Money:
+status-bank-savings = Bank Savings={ $credits }
+status-bank-loan = Bank Loan={ $credits }
+status-population = People:
+status-population-value = { $millions } million   (taxes { $tax-rate }%)
+status-food = Food:
+status-food-value = { $megatons } megatons
+status-covert = Spies:
+status-covert-value = { $agents } agents
+status-insurgency = Unrest:
+status-command-ship = Flagship:
+status-command-ship-value = { $percent }% built
+status-military = Forces:
+status-soldier =
+    { $count ->
+        [one] Soldier
+       *[other] Soldiers
+    }
+status-fighter =
+    { $count ->
+        [one] Fighter
+       *[other] Fighters
+    }
+status-defense-station =
+    { $count ->
+        [one] Defense Station
+       *[other] Defense Stations
+    }
+status-general =
+    { $count ->
+        [one] General
+       *[other] Generals
+    }
+status-heavy-cruiser =
+    { $count ->
+        [one] Heavy Cruiser
+       *[other] Heavy Cruisers
+    }
+status-light-cruiser =
+    { $count ->
+        [one] Light Cruiser
+       *[other] Light Cruisers
+    }
+status-carrier =
+    { $count ->
+        [one] Carrier
+       *[other] Carriers
+    }
+status-effectiveness = Effectiveness
+status-net-worth = worth { $net-worth }
+status-planets = Planets:
+status-total = { $planets } in all
+status-protection-left =
+    { $turns ->
+        [one] You have { $turns } turn of protection left.
+       *[other] You have { $turns } turns of protection left.
+    }
+status-last-protection = This is your final protected turn!
+status-year = Your empire has been on its own for { $year } turns.
+status-turns-today = { $turns } turns remain today.
+violence-0 = Calm
+violence-1 = Some unrest
+violence-2 = Riots now and then
+violence-3 = Angry crowds
+violence-4 = Political strife
+violence-5 = Open violence
+violence-6 = Revolution
+violence-7 = Military coup
+violence-unknown = (unknown)
+planet-petroleum = Petroleum
+planet-education = Education
+planet-tourism = Tourism
+planet-food = Food
+planet-research = Research
+planet-ore = Ore
+planet-government = Government
+planet-urban = Urban
+planet-supply = Supply
+planet-anti-pollution = Cleaner
+
+## production
+
+production-food = Your farms grew { $megatons } megatons of food.
+production-food-polluted = Pollution held the harvest down to { $megatons } megatons of food.
+production-light-cruisers = Research planets built { $light-cruisers } light cruisers.
+production-supply = Supply planets built { $soldiers } soldiers, { $fighters } fighters, { $defense-stations } defense stations, { $heavy-cruisers } heavy cruisers, { $generals } generals and { $carriers } carriers, and earned { $credits } credits.
+production-ore = Mining earned { $credits } credits.
+production-tourism = Tourists spent { $credits } credits.
+production-urban = Urban planets paid { $credits } credits of trade taxes.
+production-petroleum = Petroleum sales earned { $credits } credits.
+production-pollution-released = Pollution rose by { $exatons } exatons.
+production-pollution-removed = Pollution fell by { $exatons } exatons.
+production-taxes = Taxes brought in { $credits } credits.
+
+## expenses
+
+expenses-total = This year's bill is { $bill } credits; your treasury holds { $money }.
+expenses-automatic = Pay the whole bill
+expenses-planets = Planet upkeep: { $credits } credits.
+expenses-loan = Loan repayment due: { $credits } credits.
+expenses-military = Military upkeep: { $credits } credits.
+expenses-violence = Calming the unrest would cost { $credits } credits.
+expenses-effectiveness = Training the army back up would cost { $credits } credits.
+expenses-donation = The Galactic Coordinator expects { $credits } credits.
+expenses-pay = Amount:
+expenses-reconsider = Bills left unpaid can tear your empire apart.  Change your payments
+
+## food market and feeding
+
+market-welcome = The Food Market
+market-available = { $megatons } megatons are for sale; demand is { $demand }.
+market-demand-very-low = very low
+market-demand-low = low
+market-demand-moderate = moderate
+market-demand-medium = medium
+market-demand-high = high
+market-demand-great = great
+market-refused = That trade cannot be made.
+market-stock = Your stores hold { $megatons } megatons.
+market-choice = [B]uy, [S]ell or [C]ontinue?
+market-buy = Price { $price } credits a megaton.  Buy how many?  [MAX={ $max }]
+market-sell = Price { $price } credits a megaton.  Sell how many?  [MAX={ $max }]
+feed-people = Your people need { $megatons } megatons of food.
+feed-army = Your army needs { $megatons } megatons of food.
+feed-give = Give:
+feed-warning = Hungry people revolt and a hungry army weakens.
+feed-reconsider = Change the rations
+
+## population
+
+population-born = { $millions } million births.
+population-died = { $millions } million deaths.
+population-died-pollution = { $millions } million deaths, { $pollution-millions } million of them from pollution.
+population-immigrated = { $millions } million people moved in.
+population-emigrated = { $millions } million people left.
+population-net = Population change: { $millions } million.
+population-love = Your people adore you!
+
+## civil war
+
+civil-war-plunge = Short of { $cause }, your empire falls into a { $size } civil war!
+civil-war-cause-money = money
+civil-war-cause-food = food
+civil-war-size-inconsequential = brief
+civil-war-size-minor = minor
+civil-war-size-small = small
+civil-war-size-large = large
+civil-war-size-major = major
+civil-war-size-disastrous = ruinous
+civil-war-lose = Rebels take { $planets } planets ({ $planets-left } in all) and { $millions } million people die.
+civil-war-also-lose = The fighting also costs you { $units }.
+civil-war-aid = The Galactic Coordinator offers money to rebuild.  Accept
+civil-war-aid-received = { $credits } credits received.
+civil-war-aid-luck = The Coordinator wishes you a swift recovery.
+unit-soldier =
+    { $count ->
+        [one] soldier
+       *[other] soldiers
+    }
+unit-fighter =
+    { $count ->
+        [one] fighter
+       *[other] fighters
+    }
+unit-defense-station =
+    { $count ->
+        [one] defense station
+       *[other] defense stations
+    }
+unit-heavy-cruiser =
+    { $count ->
+        [one] heavy cruiser
+       *[other] heavy cruisers
+    }
+unit-general =
+    { $count ->
+        [one] general
+       *[other] generals
+    }
+unit-carrier =
+    { $count ->
+        [one] carrier
+       *[other] carriers
+    }
+unit-light-cruiser =
+    { $count ->
+        [one] light cruiser
+       *[other] light cruisers
+    }
+
+## army (unpaid military)
+
+army-troops = { $soldiers } unpaid soldiers walk away.
+army-generals = { $generals } generals resign.
+army-fighters = { $fighters } fighters are grounded for lack of upkeep.
+army-heavy-cruisers = { $heavy-cruisers } heavy cruisers fall apart for lack of upkeep.
+army-light-cruisers = { $light-cruisers } light cruisers break down for lack of upkeep.
+army-defense-stations = { $defense-stations } defense stations are abandoned.
+army-carriers = { $carriers } carriers stop working.
+
+## scores
+
+scores-title = Rankings
+scores-header = ID  Empire                               Planets     Score  Net Worth
+scores-row = { $rank }     { $empire }     { $score }
+
+## Government Spending
+
+spend-title = Spending
+spend-header = { "    " }Item                   Cost     Held
+spend-item-soldiers = Soldiers
+spend-item-fighters = Fighters
+spend-item-defense-stations = Defense Stations
+spend-item-generals = Generals
+spend-item-command-ship = Flagship
+spend-item-planets = New Planets
+spend-item-agents = Spies
+spend-item-heavy-cruisers = Heavy Cruisers
+spend-item-carriers = Carriers
+spend-sell = Sell
+spend-money-turns = Treasury: { $money } credits; { $turns } turns left today.
+spend-money = Treasury: { $money } credits.
+spend-which = Choice
+spend-buy = How many { $item }?  [MAX={ $max }]
+spend-cannot-afford = You cannot pay for any { $item }.
+spend-generals-room = Each government planet houses 50 generals; there is no room for more.
+spend-agents-room = Each government planet houses 300 spies; there is no room for more.
+ship-complete = Your flagship is already finished.
+ship-cannot-afford = You cannot pay to start the flagship yet.
+ship-added = Work on your flagship advances.
+ship-started = Work on your flagship begins; it will grow by 5% each year on its own.
+sell-title = Sales
+sell-buy = Buy
+sell-how-many = Sell how many { $item }?  [MAX={ $max }]
+sell-none = You have no { $item }.
+release-title = Give Up Planets
+release-no-money = Planets given up bring no money.
+planets-title = New Planets
+planets-none = No planets are left to settle.
+planets-available = { $planets } planets can be settled.
+planets-per-turn = At most { $planets } planets per turn.
+planets-earnings = Yield per planet:  ore { $ore }, tourism { $tourism }, petroleum { $petroleum }.
+planets-which = Planet type
+planets-how-many = How many?  [MAX={ $max }]
+unit-agent =
+    { $count ->
+        [one] spy
+       *[other] spies
+    }
+unit-command-ship =
+    { $count ->
+        [one] flagship
+       *[other] flagships
+    }
+unit-planet =
+    { $count ->
+        [one] planet
+       *[other] planets
+    }

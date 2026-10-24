@@ -48,14 +48,16 @@ they will carry `// RE-CHECK(<kind>): <why> [orig seg:off]` tags.
 ## Layout
 
 - `crates/`: the Rust remake (`sre-core`: the game rules, no I/O;
-  `sre-store`: the galaxy databases, data paths and lock).
+  `sre-store`: the galaxy databases, data paths and lock; `sre-ui`: the
+  text catalogs, the terminal and the console prompts).
 - `docs/DESIGN.md`: decisions for the Linux remake.
 - `docs/formats/`: data file formats (`II.md`) and record layouts.
 - `docs/game/`: game rules recovered from the code, starting at `turn.md`.
 - `docs/original-bugs.md`: bugs in the original that the remake must not
   copy.
 - `tools/`: the analysis toolchain (Python and Ghidra scripts).
-- `data/`: original-free data for the remake.
+- `data/`: data for the remake: galaxy names, and the text catalogs
+  (`data/locale/<set>/<language>/sre.ftl`, Project Fluent).
 
 ## Tools
 
@@ -101,6 +103,11 @@ The documented rules still need checks in the original game. See
 [TESTING.md](TESTING.md) for the setup, how to run a test and how to
 report the result, and the issues labelled
 [`re-check`](https://github.com/formix/sre/labels/re-check).
+
+## Translating
+
+The game's texts are Project Fluent catalogs; adding a language needs no
+Rust. See [TRANSLATING.md](TRANSLATING.md).
 
 ## License
 

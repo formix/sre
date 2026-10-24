@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/sre-core", "crates/sre-store"]
+members = ["crates/sre-core", "crates/sre-store", "crates/sre-ui"]
 
 [workspace.package]
 version = "0.1.0"
