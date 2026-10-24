@@ -488,3 +488,31 @@ your investment" / "have crashed, giving you only N credits in the
 bank") that credits the bank in chunks of 10,000,000 and 10,000 so it
 never passes 2,000,000,000. They are bonds, fully described in
 `bank.md` ("Investments (bonds)").
+
+## In the remake
+
+`crates/sre-core/src/attack.rs`; the menu in `crates/sre/src/attacks.rs`
+(turn step 20, every turn, as in the turn driver). Choices made where
+the code is unclear (each tagged `RE-CHECK` in the source):
+
+- **Forces:** at most 50 soldiers per general and 100 fighters per carrier
+  (100,000 more with a mothership), every cruiser; the original's fighter
+  limit has a C precedence bug (`docs/original-bugs.md`).
+- **Giving up protection** (`508f:0000`): a protected attacker needs 200
+  defense stations, 200 soldiers and 200 planets, and confirms; its turn
+  counter becomes 0. The original then subtracts the new turn (0) from
+  the score, a no-op kept as it is.
+- **The fifth duel** takes the attacker's own light cruisers (the
+  original's defender pool is taken as a typo).
+- **Reports:** the attacker sees the battle at once; the defender, and
+  each ally that sent troops ("You defended X against Y and lost ..."),
+  read theirs at the start of their next turn (notices). The defender's
+  report adds what was taken and its own losses (new lines). The daily
+  news of attacks waits for the newspaper.
+- **Not yet:** the pirate raid and the spy on pirates (with the pirates),
+  the covert operations (turn step 14), and the weapons themselves:
+  nuclear bombs, chemicals and psionic bombs are only acquired through
+  events, which come later; until then the menu says "You have no nuclear
+  weapons!". The attack limit (`Attacks.Maximum`) has its default, none;
+  the attacks are counted and reset each day.
+

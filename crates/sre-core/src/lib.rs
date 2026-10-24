@@ -9,6 +9,7 @@
 //! Integers keep the widths of the original Borland 16-bit build
 //! (`docs/DESIGN.md`, "Integer types"): `int` is `i16`, `long` is `i32`.
 
+pub mod attack;
 pub mod bank;
 pub mod bonds;
 pub mod civil_war;

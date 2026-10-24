@@ -436,6 +436,7 @@ impl<T: Term> Session<'_, T> {
                         self.console.line(&t!("notice-assets-sold"));
                     }
                 }
+                ref other => self.show_attack_notice(other),
             }
         }
     }

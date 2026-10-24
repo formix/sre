@@ -44,6 +44,24 @@ or write original `.II` files.
   those hits destroy the defender's own light cruisers.
 - **Port:** decide when testing; see `docs/game/attacks.md`.
 
+## One carrier carries 100,000 fighters (C precedence)
+
+- **Code:** the invasion's fighter limit (`3b7a:051c..0557`) computes
+  `carriers * 100 + mothership_bit`, and if that is not zero allows
+  100,000 fighters, else none: the source was surely
+  `carriers * 100 + mothership ? 100000 : 0`, which C reads as
+  `(carriers * 100 + mothership) ? 100000 : 0`.
+- **Effect:** one carrier lets 100,000 fighters fly; without carriers
+  (and no mothership) no fighter can attack.
+- **Port:** the rule meant: 100 fighters per carrier, plus 100,000 with a
+  mothership (`sre_core::attack::max_forces`).
+
+## Conventional attack: wrong pool in one loss list (port decision)
+
+The fifth duel's loss list (above, "suspected") is taken as a typo: the
+remake removes the attacker's own light cruisers there
+(`sre_core::attack::invade`, `RE-CHECK(bug)`).
+
 ## Capped loans add no yearly payment (suspected)
 
 - **Code:** when a loan would push money past 2,000,000,000, the bank

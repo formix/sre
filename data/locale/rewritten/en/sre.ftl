@@ -552,3 +552,79 @@ trade-accept = [Y]es, [N]o or [I]gnore for now?
 trade-accepted-by = { $empire } took your deal.
 trade-rejected-by = { $empire } turned down your deal.
 trade-returned = A trading fleet came back undelivered.
+
+## attacks
+
+attack-title = Attack
+attack-conventional = Invade
+attack-guerilla = Guerilla ambush
+attack-pirate-raid = Raid the pirates
+attack-pirate-spy = Spy on the pirates
+attack-nuclear = Nuclear strike
+attack-chemical = Chemical warfare
+attack-psionic = Psionic strike
+attack-quit = Back
+attack-which = Your choice?
+attack-whom = Which empire?
+attack-no-pirates-yet = The pirates are not in this version of the game yet.
+attack-no-nuclear = You have no nuclear bomb.
+attack-no-chemical = You have no chemical weapons.
+attack-no-psionic = You have no psionic bomb.
+attack-protected = { $empire } is under protection and cannot be attacked.
+attack-have-treaty = You have a { $treaty } with { $empire }.
+attack-neutrality = Your neutrality treaty forbids the attack.
+attack-allied = Break your treaty first (Diplomacy) before attacking an ally.
+attack-collapsed = That empire has fallen already.
+attack-continue = Attack anyway
+attack-need-defense = Leaving protection takes at least 200 defense stations.
+attack-need-soldiers = Leaving protection takes at least 200 soldiers.
+attack-too-small = Leaving protection takes at least 200 planets.
+attack-void-protection = Attacking ends your protection.  Go ahead
+attack-short-both = { "  " }You lack the generals and carriers to lead your whole army.
+attack-short-generals = { "  " }You lack the generals to lead all your soldiers.
+attack-short-carriers = { "  " }You lack the carriers to move all your fighters.
+attack-take-soldiers = Soldiers to send?  [MAX={ $max }]
+attack-take-fighters = Fighters to send?  [MAX={ $max }]
+attack-take-light-cruisers = Light cruisers to send?  [MAX={ $max }]
+attack-take-heavy-cruisers = Heavy cruisers to send?  [MAX={ $max }]
+attack-aborted = Attack called off.
+attack-drafted = { $soldiers } soldiers are called up.
+attack-allies-send = { $empire }'s allies send { $soldiers } soldiers and { $cruisers } heavy cruisers.
+attack-won = Victory!
+attack-captured = You take { $planets } planets and { $credits } credits.
+attack-wiped-out = { $empire } is wiped out!
+attack-lost = Defeat.
+attack-you-lost = Your losses: { $units }.
+attack-they-lost = { $empire }'s losses: { $units }.
+invaded-demolished = { $empire } crushed your empire and spread terror everywhere!
+invaded-devastation = { $empire } invaded and laid your empire waste!
+invaded-damage = { $empire } hit your lands hard in a fierce attack.
+invaded-defeated = { $empire } attacked and beat your forces.
+invaded-repelled = { $empire } attacked, but your forces drove them back.
+invaded-unable = { $empire } tried to invade but could not break through.
+invaded-feeble = { $empire } made a weak attempt at an invasion.
+invaded-taken = You lost { $planets } planets and { $credits } credits.
+invaded-losses = Your losses: { $units }.
+ally-defended = Your troops helped { $ally } against { $empire } and lost { $units }.
+guerilla-you-have = You have { $soldiers } soldiers.
+guerilla-send = Soldiers to send?  [MAX={ $max }]
+guerilla-withdraw = Withdraw after losing how many?  [MAX={ $max }]
+guerilla-battle = The fighting begins...
+guerilla-success = The enemy is weakened, and nobody knows it was you.
+guerilla-riots = Riots break out in their empire.
+guerilla-discovered = You were found out, and { $empire } knows it.
+guerilla-you-lost = { $soldiers } of your soldiers died.
+ambushed-secret = Unknown forces ambushed your empire!  { $soldiers } of your soldiers died.
+ambushed-by = { $empire } ambushed your empire!  { $soldiers } of your soldiers died.
+nuclear-warning = The Galactic Coordinator outlawed nuclear weapons and will be furious.  Drop the bomb
+nuclear-booby-trapped = The bomb was booby-trapped: { $planets } of your own planets are gone!
+nuclear-destroyed = The bomb destroyed { $planets } planets.
+nuked-by = { $empire }'s nuclear bomb destroyed { $planets } of your planets.
+chemical-warning = The Galactic Coordinator outlawed chemical weapons and will be furious.  Use them
+chemical-sabotaged = Their { $agents } agents sabotaged the weapon: { $millions } million of your own people died!
+chemical-killed = { $millions } million civilians died.
+gassed-by = { $empire }'s chemical weapons killed { $millions } million of your people.
+gassed-sabotaged = Your agents sabotaged { $empire }'s chemical weapon before it hit you!
+psionic-sure = Use the psionic bomb
+psionic-done = { $empire } falls into a coup.
+psionic-by = { $empire }'s psionic bomb threw your empire into a coup.

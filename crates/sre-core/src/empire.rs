@@ -72,6 +72,15 @@ pub enum TurnStep {
     Spent,
 }
 
+/// The bits of [`Empire::weapons`] (`+0x227`).
+pub mod weapon {
+    pub const NUCLEAR_BOMB: u8 = 1;
+    pub const CHEMICALS: u8 = 2;
+    pub const PSIONIC_BOMB: u8 = 4;
+    /// The mothership carries 100,000 fighters into battle.
+    pub const MOTHERSHIP: u8 = 8;
+}
+
 /// The bonds an empire offers to the others (`+0x2A3..+0x2D1`,
 /// `docs/game/bank.md`). A price of 0 = not offering.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -159,6 +168,10 @@ pub struct Empire {
     pub agents: i32,
     /// `+0x16C`: value of own goods travelling in trade deals.
     pub goods_in_transit: i32,
+    /// `+0x227`: weapons owned ([`weapon`] bits).
+    pub weapons: u8,
+    /// `+0x229`: attacks made this maintenance interval.
+    pub attacks: i16,
 
     /// `+0x170`, %, 0..100
     pub army_effectiveness: i8,
@@ -255,6 +268,8 @@ impl Empire {
             light_cruisers: 0,
             agents: 0,
             goods_in_transit: 0,
+            weapons: 0,
+            attacks: 0,
             army_effectiveness: 100,
             command_ship: 0,
             score: 0,

@@ -12,6 +12,39 @@ pub enum NoticeKind {
         /// expense."
         assets_sold: bool,
     },
+    /// A conventional invasion (`3f61:00cb`): the report depends on the
+    /// battle's score.
+    Invaded {
+        by: usize,
+        score: i32,
+        planets: i32,
+        credits: i32,
+        soldiers: i32,
+        defense_stations: i32,
+        heavy_cruisers: i32,
+        light_cruisers: i32,
+    },
+    /// Troops sent to help an ally, and what they lost.
+    AllyDefended {
+        ally: usize,
+        attacker: usize,
+        soldiers: i32,
+        heavy_cruisers: i32,
+    },
+    /// A guerilla ambush; `by` is `None` when it succeeded and stayed
+    /// anonymous.
+    Ambushed { by: Option<usize>, soldiers: i32 },
+    /// "You lost N planets in a Nuclear Attack from X"
+    Nuked { by: usize, planets: i32 },
+    /// Chemical warfare: the people killed, or the attacker's own when the
+    /// victim's agents sabotaged the weapon.
+    Gassed {
+        by: usize,
+        killed: i32,
+        sabotaged: bool,
+    },
+    /// "A psionic weapon from X devastated your population."
+    Psionic { by: usize },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -35,6 +68,12 @@ pub fn take_for(notices: &mut Vec<Notice>, recipient: usize) -> Vec<Notice> {
     mine
 }
 
+/// An empire left the galaxy: its notices go, and so do the mentions of it
+/// that can no longer be named.
+pub fn forget_empire(notices: &mut Vec<Notice>, slot: usize) {
+    notices.retain(|n| n.recipient != slot);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -54,5 +93,7 @@ mod tests {
         assert_eq!(mine, [payoff(1, 10), payoff(1, 20)]);
         assert_eq!(notices, [payoff(2, 5)]);
         assert!(take_for(&mut notices, 1).is_empty());
+        forget_empire(&mut notices, 2);
+        assert!(notices.is_empty());
     }
 }

@@ -20,10 +20,10 @@ use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use crate::error::{Result, StoreError};
 
 /// The schema version this program writes (`PRAGMA user_version`).
-pub const SCHEMA_VERSION: i64 = 4;
+pub const SCHEMA_VERSION: i64 = 5;
 
 /// The scripts that bring version n - 1 to version n, for n = 1, 2, ...
-const MIGRATIONS: [&str; 4] = [
+const MIGRATIONS: [&str; 5] = [
     r#"
 CREATE TABLE galaxy (
     id                   INTEGER PRIMARY KEY CHECK (id = 1),
@@ -192,6 +192,26 @@ CREATE TABLE deal (
     demand_food           INTEGER NOT NULL,
     demand_agents         INTEGER NOT NULL
 );
+"#,
+    // Version 5: attacks. Notices get a sender and seven values (their
+    // meaning by kind is in save_notices); empires their weapons and
+    // attack count.
+    r#"
+CREATE TABLE notice_v5 (
+    id        INTEGER PRIMARY KEY,
+    recipient INTEGER NOT NULL CHECK (recipient BETWEEN 0 AND 24),
+    time      INTEGER NOT NULL,
+    kind      INTEGER NOT NULL,
+    sender    INTEGER CHECK (sender BETWEEN 0 AND 24),
+    v0 INTEGER NOT NULL, v1 INTEGER NOT NULL, v2 INTEGER NOT NULL, v3 INTEGER NOT NULL,
+    v4 INTEGER NOT NULL, v5 INTEGER NOT NULL, v6 INTEGER NOT NULL
+);
+INSERT INTO notice_v5 (id, recipient, time, kind, sender, v0, v1, v2, v3, v4, v5, v6)
+    SELECT id, recipient, time, kind, NULL, amount, flag, 0, 0, 0, 0, 0 FROM notice;
+DROP TABLE notice;
+ALTER TABLE notice_v5 RENAME TO notice;
+ALTER TABLE empire ADD COLUMN weapons INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE empire ADD COLUMN attacks INTEGER NOT NULL DEFAULT 0;
 "#,
 ];
 
@@ -450,18 +470,55 @@ impl GalaxyDb {
     }
 
     fn load_notices(&self) -> Result<Vec<Notice>> {
-        let mut statement = self
-            .conn
-            .prepare("SELECT recipient, time, kind, amount, flag FROM notice ORDER BY id")?;
+        let mut statement = self.conn.prepare(
+            "SELECT recipient, time, kind, sender, v0, v1, v2, v3, v4, v5, v6
+             FROM notice ORDER BY id",
+        )?;
         let mut rows = statement.query([])?;
         let mut notices = Vec::new();
         while let Some(row) = rows.next()? {
             let kind = narrow::<u8>(row, 2, "notice", "kind")?;
+            let sender: Option<i64> = row.get(3)?;
+            let sender = sender
+                .map(|s| usize::try_from(s).map_err(|_| bad("notice", "sender", s)))
+                .transpose()?;
+            let v = |i: usize| -> Result<i32> { narrow(row, 4 + i, "notice", "value") };
+            let from = || sender.ok_or(bad("notice", "sender", -1));
             let kind = match kind {
                 0 => NoticeKind::BondPayoff {
-                    credits: narrow(row, 3, "notice", "amount")?,
-                    assets_sold: row.get::<_, i64>(4)? != 0,
+                    credits: v(0)?,
+                    assets_sold: v(1)? != 0,
                 },
+                1 => NoticeKind::Invaded {
+                    by: from()?,
+                    score: v(0)?,
+                    planets: v(1)?,
+                    credits: v(2)?,
+                    soldiers: v(3)?,
+                    defense_stations: v(4)?,
+                    heavy_cruisers: v(5)?,
+                    light_cruisers: v(6)?,
+                },
+                2 => NoticeKind::AllyDefended {
+                    ally: from()?,
+                    attacker: usize::try_from(v(0)?).map_err(|_| bad("notice", "v0", -1))?,
+                    soldiers: v(1)?,
+                    heavy_cruisers: v(2)?,
+                },
+                3 => NoticeKind::Ambushed {
+                    by: sender,
+                    soldiers: v(0)?,
+                },
+                4 => NoticeKind::Nuked {
+                    by: from()?,
+                    planets: v(0)?,
+                },
+                5 => NoticeKind::Gassed {
+                    by: from()?,
+                    killed: v(0)?,
+                    sabotaged: v(1)? != 0,
+                },
+                6 => NoticeKind::Psionic { by: from()? },
                 _ => return Err(bad("notice", "kind", kind.into())),
             };
             notices.push(Notice {
@@ -623,15 +680,69 @@ fn save_deals(tx: &Transaction, deals: &[Deal]) -> Result<()> {
 fn save_notices(tx: &Transaction, notices: &[Notice]) -> Result<()> {
     tx.execute("DELETE FROM notice", [])?;
     for notice in notices {
-        let (kind, amount, flag) = match notice.kind {
+        // kind, sender, values
+        let (kind, sender, v): (i64, Option<usize>, [i32; 7]) = match notice.kind {
             NoticeKind::BondPayoff {
                 credits,
                 assets_sold,
-            } => (0, credits, assets_sold),
+            } => (0, None, [credits, assets_sold.into(), 0, 0, 0, 0, 0]),
+            NoticeKind::Invaded {
+                by,
+                score,
+                planets,
+                credits,
+                soldiers,
+                defense_stations,
+                heavy_cruisers,
+                light_cruisers,
+            } => (
+                1,
+                Some(by),
+                [
+                    score,
+                    planets,
+                    credits,
+                    soldiers,
+                    defense_stations,
+                    heavy_cruisers,
+                    light_cruisers,
+                ],
+            ),
+            NoticeKind::AllyDefended {
+                ally,
+                attacker,
+                soldiers,
+                heavy_cruisers,
+            } => (
+                2,
+                Some(ally),
+                [attacker as i32, soldiers, heavy_cruisers, 0, 0, 0, 0],
+            ),
+            NoticeKind::Ambushed { by, soldiers } => (3, by, [soldiers, 0, 0, 0, 0, 0, 0]),
+            NoticeKind::Nuked { by, planets } => (4, Some(by), [planets, 0, 0, 0, 0, 0, 0]),
+            NoticeKind::Gassed {
+                by,
+                killed,
+                sabotaged,
+            } => (5, Some(by), [killed, sabotaged.into(), 0, 0, 0, 0, 0]),
+            NoticeKind::Psionic { by } => (6, Some(by), [0; 7]),
         };
         tx.execute(
-            "INSERT INTO notice (recipient, time, kind, amount, flag) VALUES (?1, ?2, ?3, ?4, ?5)",
-            params![notice.recipient as i64, notice.time, kind, amount, flag],
+            "INSERT INTO notice (recipient, time, kind, sender, v0, v1, v2, v3, v4, v5, v6)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
+            params![
+                notice.recipient as i64,
+                notice.time,
+                kind,
+                sender.map(|s| s as i64),
+                v[0],
+                v[1],
+                v[2],
+                v[3],
+                v[4],
+                v[5],
+                v[6]
+            ],
         )?;
     }
     Ok(())
@@ -772,7 +883,7 @@ fn save_galaxy(tx: &Transaction, g: &Galaxy) -> Result<()> {
 }
 
 /// The empire columns after `slot`, in table order.
-const EMPIRE_COLUMNS: [&str; 57] = [
+const EMPIRE_COLUMNS: [&str; 59] = [
     "name",
     "owner",
     "created",
@@ -830,11 +941,13 @@ const EMPIRE_COLUMNS: [&str; 57] = [
     "bond_turns",
     "tournament_points",
     "lottery_tickets",
+    "weapons",
+    "attacks",
 ];
 
 fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
     let t = &e.turn_state;
-    let values: [&dyn rusqlite::ToSql; 57] = [
+    let values: [&dyn rusqlite::ToSql; 59] = [
         &e.name,
         &e.owner,
         &e.created,
@@ -892,6 +1005,8 @@ fn save_empire(tx: &Transaction, e: &Empire) -> Result<()> {
         &e.bonds.turns,
         &e.tournament_points,
         &e.lottery_tickets,
+        &e.weapons,
+        &e.attacks,
     ];
     let slot = e.number as i64;
     let mut sql = String::from("INSERT INTO empire (slot");
@@ -1022,6 +1137,8 @@ fn read_empire(row: &Row) -> Result<Empire> {
     };
     empire.tournament_points = n("tournament_points")?;
     empire.lottery_tickets = n("lottery_tickets")?;
+    empire.weapons = narrow_by_name(row, "empire", "weapons")?;
+    empire.attacks = n16("attacks")?;
     empire.bonds = BondOffer {
         name: row.get("bond_name")?,
         outstanding: n16("bond_outstanding")?,
@@ -1098,6 +1215,8 @@ mod tests {
         e.inactive_days_left = 9;
         e.tournament_points = 17;
         e.lottery_tickets = 40;
+        e.weapons = 0b1011;
+        e.attacks = 2;
         e.turn_step = TurnStep::BillPaid;
         e.turn_state = TurnState {
             planned_civil_war: true,
@@ -1165,14 +1284,48 @@ mod tests {
             bond(Issuer::Gone),
             bond(Issuer::Settled),
         ];
-        let notices = vec![Notice {
+        let notice = |kind| Notice {
             recipient: 7,
             time: 1_000,
-            kind: NoticeKind::BondPayoff {
+            kind,
+        };
+        let notices = vec![
+            notice(NoticeKind::BondPayoff {
                 credits: 40_000,
                 assets_sold: true,
-            },
-        }];
+            }),
+            notice(NoticeKind::Invaded {
+                by: 2,
+                score: -3,
+                planets: 4,
+                credits: 5,
+                soldiers: 6,
+                defense_stations: 7,
+                heavy_cruisers: 8,
+                light_cruisers: 9,
+            }),
+            notice(NoticeKind::AllyDefended {
+                ally: 3,
+                attacker: 2,
+                soldiers: 33,
+                heavy_cruisers: 1,
+            }),
+            notice(NoticeKind::Ambushed {
+                by: None,
+                soldiers: 12,
+            }),
+            notice(NoticeKind::Ambushed {
+                by: Some(2),
+                soldiers: 0,
+            }),
+            notice(NoticeKind::Nuked { by: 2, planets: 59 }),
+            notice(NoticeKind::Gassed {
+                by: 2,
+                killed: 509,
+                sabotaged: true,
+            }),
+            notice(NoticeKind::Psionic { by: 2 }),
+        ];
         let deals = vec![Deal {
             sender: 2,
             receiver: 7,
@@ -1358,7 +1511,7 @@ mod tests {
             .unwrap();
         assert!(matches!(
             GalaxyDb::open(&path),
-            Err(StoreError::SchemaTooNew { found: 5, .. })
+            Err(StoreError::SchemaTooNew { found: 6, .. })
         ));
     }
 

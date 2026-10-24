@@ -457,8 +457,9 @@ impl<'a, T: Term> Session<'a, T> {
             // Step 15: the Solar Bank, then step 16: Government Spending.
             self.bank()?;
             self.government_spending()?;
-            // Step 18: trading, out of protection.
+            // Step 18: trading, out of protection; step 20: attacks.
             self.trading()?;
+            self.attack_menu()?;
             turn::finish_spending(self.empire());
             self.save()?;
         }

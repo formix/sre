@@ -24,10 +24,10 @@ const CREATE: &str = "Gregorious\n\n";
 /// Play, decline lottery tickets (asked once a session), pay
 /// automatically, buy the food short (the market suggests the shortfall),
 /// leave the market, feed the people (no army yet), leave the bank, leave
-/// Government Spending. Then "Continue?" is asked.
-const ONE_TURN: &str = "4\n\nB\nC\nQQ";
+/// Government Spending, leave the attack menu. Then "Continue?" is asked.
+const ONE_TURN: &str = "4\n\nB\nC\nQQQ";
 /// A further turn of the same session, after "Continue? Yes".
-const NEXT_TURN: &str = "\nB\nC\nQQ";
+const NEXT_TURN: &str = "\nB\nC\nQQQ";
 
 struct Galaxy {
     _tmp: tempfile::TempDir,
@@ -236,8 +236,9 @@ fn reset_keeps_an_existing_galaxy_unless_confirmed() {
 
 /// The keys of a turn up to the bank (play, pay, buy food, feed).
 const TO_BANK: &str = "4\n\nB\nC\n";
-/// After the bank: leave Government Spending, don't continue, quit.
-const AFTER_BANK: &str = "QnQ";
+/// After the bank: leave Government Spending and the attack menu, don't
+/// continue, quit.
+const AFTER_BANK: &str = "QQnQ";
 
 /// Changes the saved galaxy directly (to move a bond's maturity).
 fn edit(g: &Galaxy, change: impl FnOnce(&mut GalaxyState)) {
@@ -531,7 +532,7 @@ fn a_trade_deal_sent_accepted_and_paid() {
     });
     // Second: a turn, then at step 18 sends 100 soldiers for 5000 credits.
     // (Second has an army to feed: one more Enter.)
-    let keys = "4\n\nB\nC\n\nQQ".to_string() + "yA1100\n\n45000\n\n\nn" + "nQ";
+    let keys = "4\n\nB\nC\n\nQQ".to_string() + "yA1100\n\n45000\n\n\nn" + "QnQ";
     let (result, out) = session(&g, "bob", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("Current fleet requires 1 carriers."), "{out}");
@@ -545,7 +546,7 @@ fn a_trade_deal_sent_accepted_and_paid() {
     // Gregorious accepts at the start of a turn.
     let alice_before = s.empire_of("alice").unwrap().clone();
     // Lottery, the deal, then a turn feeding the soldiers just received.
-    let keys = "4\nY\nB\nC\n\nQQ".to_string() + "n" + "nQ";
+    let keys = "4\nY\nB\nC\n\nQQ".to_string() + "nQ" + "nQ";
     let (result, out) = session(&g, "alice", START + 40, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("Second has sent a trading deal:"), "{out}");
@@ -572,6 +573,133 @@ fn a_trade_deal_sent_accepted_and_paid() {
     assert!(bob.money >= money + 5_000, "{} {}", bob.money, money);
     // Only the demanded credits came back; the soldiers stayed sold.
     assert_eq!(bob.soldiers, bob_soldiers);
+}
+
+/// Two empires out of protection; Gregorious with an army.
+fn armed_galaxy(seed: u64) -> Galaxy {
+    let g = two_players(seed);
+    edit(&g, |s| {
+        for e in &mut s.empires {
+            e.turn = 1;
+            e.next_allowance = 99;
+        }
+        let a = &mut s.empires[0];
+        a.soldiers = 20_000;
+        a.generals = 500;
+        a.fighters = 10_000;
+        a.carriers = 100;
+        a.heavy_cruisers = 3_000;
+        a.light_cruisers = 3_000;
+        a.food = 100_000;
+        a.money = 5_000_000;
+    });
+    g
+}
+
+/// Gregorious's turn up to the attack menu: play, pay, buy food, feed the
+/// people and the army, leave the bank and Government Spending, no trade.
+const TO_ATTACK: &str = "4\n\nB\nC\n\nQQn";
+
+#[test]
+fn an_invasion_and_the_defenders_report() {
+    let g = armed_galaxy(41);
+    let before = state(&g);
+    let keys = format!("{TO_ATTACK}1B>\n>\n>\n>\nQnQ");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    // (A new empire of 40 million drafts 40 / 100 × 5 = 0 soldiers.)
+    assert!(out.contains("You have won the battle!"), "{out}");
+    let s = state(&g);
+    let taken = before.empires[1].planets.total() - s.empires[1].planets.total();
+    assert!(taken > 0);
+    assert!(
+        out.contains(&format!("You capture {taken} planets")),
+        "{out}"
+    );
+    assert_eq!(s.notices.len(), 1);
+
+    // Second learns of it at its next turn.
+    let (_, out) = session(&g, "bob", START + 40, "4\n");
+    assert!(
+        [
+            "demolished your empire",
+            "invaded your empire",
+            "considerable damage",
+            "defeated your forces"
+        ]
+        .iter()
+        .any(|phrase| out.contains(&format!("Gregorious {phrase}")) || out.contains(phrase)),
+        "{out}"
+    );
+    assert!(out.contains(&format!("You lost {taken} planets")), "{out}");
+    assert!(state(&g).notices.is_empty());
+}
+
+#[test]
+fn allies_cannot_attack_each_other() {
+    let g = armed_galaxy(42);
+    edit(&g, |s| {
+        let pact = Treaty {
+            days_left: 10,
+            kind: TreatyKind::MinorAlliance,
+            soldiers_percent: 20,
+            cruisers_percent: 20,
+            ..Treaty::default()
+        };
+        s.empires[0].treaties[1] = pact;
+        s.empires[1].treaties[0] = pact;
+    });
+    let keys = format!("{TO_ATTACK}1BQnQ");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(
+        out.contains("You have a Minor Alliance Pact with Second."),
+        "{out}"
+    );
+    assert!(
+        out.contains("You cannot attack your allies unless you first break the treaty from the Diplomacy Menu."),
+        "{out}"
+    );
+    assert!(state(&g).notices.is_empty());
+}
+
+#[test]
+fn a_guerilla_ambush() {
+    let g = armed_galaxy(43);
+    let keys = format!("{TO_ATTACK}2B5000\n\nQnQ");
+    let (result, out) = session(&g, "alice", START + 30, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("A battle to the death..."), "{out}");
+    assert!(
+        out.contains("without revealing your identity") || out.contains("discovered and reported"),
+        "{out}"
+    );
+    let s = state(&g);
+    assert_eq!(s.empires[0].attacks, 1);
+    assert_eq!(s.notices.len(), 1);
+    let (_, out) = session(&g, "bob", START + 40, "4\n");
+    assert!(out.contains("guerilla invasion of your empire!"), "{out}");
+}
+
+#[test]
+fn a_nuclear_bomb() {
+    let g = armed_galaxy(44);
+    let keys = format!("{TO_ATTACK}5QnQ");
+    let (_, out) = session(&g, "alice", START + 30, &keys);
+    assert!(out.contains("You have no nuclear weapons!"), "{out}");
+
+    edit(&g, |s| {
+        s.empires[0].weapons = sre_core::empire::weapon::NUCLEAR_BOMB
+    });
+    // A new session: decline the lottery, play up to the attack menu, drop
+    // the bomb on Second.
+    let keys = "4\n\nB\nC\n\nQQn5ByQnQ";
+    let (result, out) = session(&g, "alice", START + 40, keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("with the Nuclear Bomb!"), "{out}");
+    let s = state(&g);
+    assert_eq!(s.empires[0].weapons, 0);
+    assert_eq!(s.galaxy.nuclear_power, 270);
 }
 
 /// Message ids used as `t!("id"` in the program's sources.
