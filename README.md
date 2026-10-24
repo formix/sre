@@ -101,6 +101,160 @@ rewritten-text`.
 - `data/`: data for the remake: galaxy names, and the text catalogs
   (`data/locale/<set>/<language>/sre.ftl`, Project Fluent).
 
+## Galaxy database
+
+Each galaxy is one SQLite file (`galaxies/<name>.db`), its schema in
+`crates/sre-store/src/db.rs` (versioned, upgraded on open). Empires are
+referred to by slot (0..24, letters A..Y). Solid lines are foreign keys;
+dashed lines are references by slot or number that the schema does not
+enforce. The `empire` and `galaxy` tables have about 60 and 28 columns:
+only the main ones are shown.
+
+```mermaid
+erDiagram
+    galaxy {
+        int id PK "always 1"
+        text name
+        int last_daily
+        int last_hourly
+        int interest_rate
+        int solar_master "slot"
+        int planet_master "slot"
+        int weapons_master "slot"
+        int lottery_winner "slot"
+        int newspaper
+        int news_day
+    }
+    rng {
+        int id PK "always 1"
+        int state
+        int increment
+    }
+    empire {
+        int slot PK "0..24"
+        text name
+        text owner "login"
+        int money
+        int population
+        int turn
+        int turn_step
+        blob intercepts "per slot"
+        int bribed "bit per slot"
+        blob covert_done "per operation"
+        int last_news
+    }
+    empire_planets {
+        int slot PK, FK
+        int type PK "0..9"
+        int count
+        int base_production
+        int current_production
+    }
+    empire_treaty {
+        int slot PK, FK
+        int other PK "slot"
+        int kind
+        int days_left
+        int pending
+    }
+    bond {
+        int id PK
+        int holder "slot"
+        int issuer_kind
+        int issuer "slot"
+        int count
+        int due_time
+    }
+    deal {
+        int id PK
+        int sender "slot"
+        int receiver "slot"
+        int status
+        int days_left
+    }
+    mission {
+        int id PK
+        int sender "slot"
+        int target "slot"
+        int framed "slot"
+        int operation
+        int success
+    }
+    notice {
+        int id PK
+        int recipient "slot"
+        int sender "slot"
+        int kind
+        int time
+    }
+    message {
+        int id PK
+        int sender "slot"
+        text from_name
+        int anonymous
+        int public
+        int expires
+        text body
+    }
+    message_recipient {
+        int message PK, FK
+        int slot PK
+        int intercepted
+    }
+    message_dismissed {
+        int message PK, FK
+        int slot PK
+    }
+    pirate {
+        int number PK "1..9"
+        int first_word
+        int second_word
+        int color
+        int credits
+        int soldiers
+    }
+    pirate_planets {
+        int number PK, FK
+        int type PK
+        int count
+    }
+    pirate_grudge {
+        int number PK, FK
+        int slot PK
+        int grudge
+    }
+    news {
+        int id PK
+        int day
+        int time
+        int kind
+        text a "names"
+    }
+
+    empire ||--o{ empire_planets : owns
+    empire ||--o{ empire_treaty : "signs, per other empire"
+    empire_treaty }o..|| empire : other
+    galaxy |o..o| empire : "masters, lottery winner"
+    empire ||..o{ bond : holds
+    empire |o..o{ bond : issues
+    empire ||..o{ deal : sends
+    empire ||..o{ deal : receives
+    empire ||..o{ mission : sends
+    empire ||..o{ mission : "is targeted by"
+    empire ||..o{ notice : reads
+    empire ||..o{ message : writes
+    message ||--o{ message_recipient : "is read by"
+    message_recipient }o..|| empire : reader
+    message ||--o{ message_dismissed : "is hidden by"
+    message_dismissed }o..|| empire : reader
+    pirate ||--o{ pirate_planets : holds
+    pirate ||--o{ pirate_grudge : bears
+    pirate_grudge }o..|| empire : against
+```
+
+`news` names the empires as text (they may be erased since), and `rng`
+holds the galaxy's random number generator.
+
 ## Tools
 
 The pipeline needs the original `SRE.EXE` (in `sre0994b/`), Python 3,
