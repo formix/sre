@@ -1,2 +1,2 @@
 # Solar Realms Elite: the hourly and daily maintenance of every galaxy.
-17 * * * * root [ -x /usr/games/sre ] && /usr/games/sre maint >/dev/null
+17 * * * * root [ -x /usr/bin/sre ] && /usr/bin/sre maint >/dev/null

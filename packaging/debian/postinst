@@ -5,8 +5,8 @@ set -e
 if [ "$1" = configure ]; then
     getent group games >/dev/null || addgroup --system games
     install -d -o root -g games -m 2775 /var/games/sre
-    if ! dpkg-statoverride --list /usr/games/sre >/dev/null 2>&1; then
-        chgrp games /usr/games/sre
-        chmod 2755 /usr/games/sre
+    if ! dpkg-statoverride --list /usr/bin/sre >/dev/null 2>&1; then
+        chgrp games /usr/bin/sre
+        chmod 2755 /usr/bin/sre
     fi
 fi

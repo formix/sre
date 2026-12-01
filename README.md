@@ -45,7 +45,7 @@ fine: apt only means it could not read the file as its own `_apt` user
 (`cp sre_0.994c_amd64.deb /tmp/ && sudo apt install /tmp/sre_0.994c_amd64.deb`)
 or use `sudo dpkg -i sre_0.994c_amd64.deb`.
 
-The package installs `/usr/games/sre`, creates `/var/games/sre` and adds
+The package installs `/usr/bin/sre`, creates `/var/games/sre` and adds
 the hourly maintenance in `/etc/cron.d/sre`. `sudo apt remove sre`
 removes the program; the galaxies stay in `/var/games/sre`.
 

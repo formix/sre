@@ -37,11 +37,12 @@ mkdir "$work/$name"
 cp "$bin" packaging/install.sh README.md LICENSE "$work/$name/"
 tar -C "$work" --owner=0 --group=0 -czf "$dist/$name.tar.gz" "$name"
 
-# The Debian package: /usr/games/sre setgid games, /var/games/sre,
+# The Debian package: /usr/bin/sre setgid games (not /usr/games, which
+# sudo's secure_path leaves out, so that `sudo sre reset` works), /var/games/sre,
 # the hourly maintenance (packaging/debian/).
 deb=$work/deb
-install -d "$deb/DEBIAN" "$deb/usr/games" "$deb/etc/cron.d" "$deb/usr/share/doc/sre"
-install -m 0755 "$bin" "$deb/usr/games/sre"
+install -d "$deb/DEBIAN" "$deb/usr/bin" "$deb/etc/cron.d" "$deb/usr/share/doc/sre"
+install -m 0755 "$bin" "$deb/usr/bin/sre"
 install -m 0644 packaging/debian/cron "$deb/etc/cron.d/sre"
 install -m 0644 README.md "$deb/usr/share/doc/sre/README.md"
 install -m 0644 LICENSE "$deb/usr/share/doc/sre/copyright"
