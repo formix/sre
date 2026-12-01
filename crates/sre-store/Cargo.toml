@@ -7,6 +7,11 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[features]
+# Compile SQLite into the program instead of linking the system library
+# (release builds: one static binary that runs on any Linux).
+bundled-sqlite = ["rusqlite/bundled"]
+
 [dependencies]
 rusqlite = "0.40.2"
 sre-core = { path = "../sre-core" }

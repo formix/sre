@@ -439,6 +439,7 @@ version = "0.38.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1d20bef17f513b9b3004532233187769cd072d790971f4e4da0e346eb6401e8"
 dependencies = [
+ "cc",
  "pkg-config",
  "vcpkg",
 ]
@@ -782,7 +783,7 @@ dependencies = [
 
 [[package]]
 name = "sre"
-version = "0.1.0"
+version = "0.994.3"
 dependencies = [
  "chrono",
  "nix",
@@ -794,11 +795,11 @@ dependencies = [
 
 [[package]]
 name = "sre-core"
-version = "0.1.0"
+version = "0.994.3"
 
 [[package]]
 name = "sre-store"
-version = "0.1.0"
+version = "0.994.3"
 dependencies = [
  "rusqlite",
  "sre-core",
@@ -807,7 +808,7 @@ dependencies = [
 
 [[package]]
 name = "sre-ui"
-version = "0.1.0"
+version = "0.994.3"
 dependencies = [
  "fluent-bundle",
  "fluent-syntax",

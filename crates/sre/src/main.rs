@@ -160,11 +160,7 @@ fn main() -> ExitCode {
             return ExitCode::SUCCESS;
         }
         Command::Version => {
-            println!(
-                "sre {} (text set: {})",
-                env!("CARGO_PKG_VERSION"),
-                i18n::TEXT_SET
-            );
+            println!("sre {} (text set: {})", cli::release(), i18n::TEXT_SET);
             return ExitCode::SUCCESS;
         }
         _ => {}

@@ -1,0 +1,14 @@
+Package: sre
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: formix <https://github.com/formix/sre>
+Installed-Size: @SIZE@
+Section: games
+Priority: optional
+Homepage: https://github.com/formix/sre
+Description: Solar Realms Elite, a remake of the 1995 BBS door game
+ A Linux remake of Solar Realms Elite 0.994b (Amit Patel, 1995), the game
+ of galactic empires. It plays in a terminal, standalone (no BBS): each
+ user of the machine plays with their own login, and galaxies are shared
+ in /var/games/sre. Create a galaxy with "sudo sre reset", then play it
+ with "sre".
