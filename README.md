@@ -114,9 +114,10 @@ One player at a time plays a given galaxy, as in the original: a second
 player is told who is playing since when, and may wait for the galaxy to
 be free. Different galaxies can be played at the same time.
 
-The shared installation has only been tried by the automated tests and a
-quick check with two accounts on one machine. If you can try it for real,
-see [Testing a multi-user installation](#testing-a-multi-user-installation).
+The game has been played on Linux by the maintainer, but not yet in real
+multiplayer games, with several players sharing a galaxy on one machine.
+If you can organize one, see
+[Testing a multi-user installation](#testing-a-multi-user-installation).
 
 ### Maintenance
 
@@ -163,9 +164,9 @@ reset after 12 December 1999; all times are 64-bit and work past 2038.
 
 ### Not done yet
 
-- **Multi-user testing:** the shared installation has only been exercised
-  by the automated tests and a short check with two accounts, not by
-  several real players over days.
+- **Real multiplayer games:** the game has been played on Linux by the
+  maintainer, but several players have yet to share a galaxy on one
+  machine over days.
 - **Packages for other systems:** there is a `.deb` and an archive with an
   install script, but no `.rpm` and no distribution repository.
 - **The instant "Pick-5 Lottery"** offered at the start of a session in
@@ -264,9 +265,11 @@ Solar Realms Elite is Amit Patel's work; the files above are his.
 
 ### Testing a multi-user installation
 
-This is the most useful help right now. You need a Linux machine where you
-can use `sudo` and at least two user accounts (a virtual machine or a
-container is fine).
+This is the most useful help right now: real multiplayer games, with
+several people playing the same galaxy, each with their own account. You
+need a Linux machine where you can use `sudo` and at least two user
+accounts (a virtual machine or a container is fine for a first check, but
+real players over several days are best).
 
 1. Install the latest release, from the
    [.deb](#from-the-deb-package-debian-ubuntu-and-derivatives) or the
