@@ -1,8 +1,8 @@
 # sre
 
-A Linux remake, in Rust, of **Solar Realms Elite 0.994b** (Amit Patel,
-1995), the DOS BBS door game of galactic empires. It plays standalone (no
-BBS needed) in a terminal: your Linux login is your player name, several
+A Linux remake, in Rust, of **Solar Realms Elite 0.994b**
+([Amit Patel](https://github.com/amitp), 1995), the DOS BBS door game of
+galactic empires. It plays standalone (no BBS needed) in a terminal: your Linux login is your player name, several
 players share galaxies through a common data directory, and one
 installation can hold several galaxies.
 
@@ -505,6 +505,15 @@ erDiagram
 
 `news` names the empires as text (they may be erased since), and `rng`
 holds the galaxy's random number generator.
+
+## Credits
+
+Solar Realms Elite was written by Amit Patel in the 1990s. He is on
+GitHub as [amitp](https://github.com/amitp), and today writes about game
+programming at [Red Blob Games](https://www.redblobgames.com/). His
+[documentation page](http://www-cs-students.stanford.edu/~amitp/Articles/SRE-Documentation.html)
+tells the game's story. This remake would not exist without his game; it is an unofficial fan
+project, not endorsed by him.
 
 ## License
 
