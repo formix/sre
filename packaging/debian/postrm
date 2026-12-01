@@ -1,0 +1,7 @@
+#!/bin/sh
+# The galaxies in /var/games/sre are the players' data: they are kept, even
+# on purge, unless the directory is empty.
+set -e
+if [ "$1" = purge ]; then
+    rmdir /var/games/sre/galaxies /var/games/sre/backup /var/games/sre 2>/dev/null || true
+fi
