@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/sre", "crates/sre-core", "crates/sre-store", "crates/sre-ui"]
 
 [workspace.package]
-version = "0.994.3"
+version = "0.994.4"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT"

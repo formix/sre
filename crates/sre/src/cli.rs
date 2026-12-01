@@ -128,7 +128,7 @@ mod tests {
         assert_eq!(release_name("1.0.26"), "1.0z");
         assert_eq!(release_name("0.994.0"), "0.994.0");
         assert_eq!(release_name("0.994.3-rc1"), "0.994.3-rc1");
-        assert_eq!(release(), "0.994c");
+        assert_eq!(release(), "0.994d");
     }
 
     #[test]

@@ -18,8 +18,8 @@ below).
 Releases are on the [Releases page](https://github.com/formix/sre/releases):
 one static program for Linux on x86_64 or aarch64 (ARM), with SQLite and
 the texts built in, so nothing else needs to be installed. The current
-release is **0.994c**, the remake's first, named after the original's
-0.994b.
+release is **0.994d**; the remake's releases are named after the
+original's 0.994b (0.994c was the first).
 
 Every installation below except "for yourself only" is a **shared
 installation**: each user of the machine plays with their own login, the
@@ -29,11 +29,11 @@ create or reset a galaxy (`docs/DESIGN.md`, "Shared data").
 
 ### From the .deb package (Debian, Ubuntu and derivatives)
 
-Download `sre_0.994c_amd64.deb` (most PCs) or `sre_0.994c_arm64.deb` (ARM)
+Download `sre_0.994d_amd64.deb` (most PCs) or `sre_0.994d_arm64.deb` (ARM)
 from the release, then:
 
 ```
-sudo apt install ./sre_0.994c_amd64.deb
+sudo apt install ./sre_0.994d_amd64.deb
 sudo sre reset                    # as root: create a galaxy
 sre                               # any user: play it
 ```
@@ -42,8 +42,8 @@ If apt prints "Notice: Download is performed unsandboxed as root as file
 ... couldn't be accessed by user '_apt'", the package still installed
 fine: apt only means it could not read the file as its own `_apt` user
 (your home folder is private). To avoid the notice, install from `/tmp`
-(`cp sre_0.994c_amd64.deb /tmp/ && sudo apt install /tmp/sre_0.994c_amd64.deb`)
-or use `sudo dpkg -i sre_0.994c_amd64.deb`.
+(`cp sre_0.994d_amd64.deb /tmp/ && sudo apt install /tmp/sre_0.994d_amd64.deb`)
+or use `sudo dpkg -i sre_0.994d_amd64.deb`.
 
 The package installs `/usr/bin/sre`, creates `/var/games/sre` and adds
 the hourly maintenance in `/etc/cron.d/sre`. `sudo apt remove sre`
@@ -51,12 +51,12 @@ removes the program; the galaxies stay in `/var/games/sre`.
 
 ### From the archive (any Linux)
 
-Download `sre-0.994c-x86_64-linux.tar.gz` (or `-aarch64-`) from the
+Download `sre-0.994d-x86_64-linux.tar.gz` (or `-aarch64-`) from the
 release, then:
 
 ```
-tar xzf sre-0.994c-x86_64-linux.tar.gz
-cd sre-0.994c-x86_64-linux
+tar xzf sre-0.994d-x86_64-linux.tar.gz
+cd sre-0.994d-x86_64-linux
 sudo ./install.sh                 # shared installation, in /usr/local/bin
 sudo sre reset                    # as root: create a galaxy
 sre                               # any user: play it
@@ -345,13 +345,13 @@ The checks CI runs: `cargo fmt --all --check`,
 ### Making a release
 
 The Cargo version is semver; the release name puts the patch number as a
-letter, in the original's style: Cargo `0.994.3` is release `0.994c`,
+letter, in the original's style: Cargo `0.994.4` is release `0.994d`,
 which `sre --version` prints. To publish one, set `version` in
 `Cargo.toml`, commit, and push the matching tag:
 
 ```
-git tag v0.994c
-git push origin v0.994c
+git tag v0.994d
+git push origin v0.994d
 ```
 
 `.github/workflows/release.yml` then runs the tests, builds the programs,
