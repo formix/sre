@@ -3,6 +3,7 @@
 
 use std::io::{self, Read, Write};
 use std::os::fd::AsFd;
+use std::time::{Duration, Instant};
 
 use rustix::termios::{self, InputModes, LocalModes, OptionalActions, SpecialCodeIndex, Termios};
 
@@ -34,11 +35,75 @@ pub trait Term {
 const CTRL_C: u8 = 0x03;
 const CTRL_D: u8 = 0x04;
 
+/// The environment variable that sets the simulated modem speed, in bits
+/// per second; unset or `0` prints at full speed.
+pub const MODEM_SPEED_ENV: &str = "SRE_MODEM_SPEED";
+
+/// Bits a modem sends per character: a start bit, 8 data bits and a stop
+/// bit (8N1).
+const BITS_PER_CHAR: u64 = 10;
+
+/// Paces the output like a serial line of the given speed.
+#[derive(Debug)]
+struct Modem {
+    /// The time one character takes on the line.
+    char_time: Duration,
+    /// When the line is free again.
+    free_at: Instant,
+}
+
+impl Modem {
+    /// The modem for a speed in bits per second, `None` at full speed (0).
+    fn new(bits_per_second: u64) -> Option<Modem> {
+        if bits_per_second == 0 {
+            return None;
+        }
+        Some(Modem {
+            char_time: Duration::from_nanos(BITS_PER_CHAR * 1_000_000_000 / bits_per_second),
+            free_at: Instant::now(),
+        })
+    }
+
+    /// The modem `SRE_MODEM_SPEED` asks for; a value that is not a number
+    /// is reported once and ignored.
+    fn from_env() -> Option<Modem> {
+        let value = std::env::var(MODEM_SPEED_ENV).ok()?;
+        match value.trim().parse::<u64>() {
+            Ok(speed) => Modem::new(speed),
+            Err(_) => {
+                eprintln!(
+                    "sre: ignoring {MODEM_SPEED_ENV}={value:?} (not a number of bits per second)"
+                );
+                None
+            }
+        }
+    }
+
+    /// Sends the bytes one at a time, each when the line is free. The
+    /// schedule is kept against the clock, so that sleeping late does not
+    /// slow the line down; an idle line starts again right away.
+    fn send(&mut self, out: &mut impl Write, bytes: &[u8]) {
+        self.free_at = self.free_at.max(Instant::now());
+        for byte in bytes {
+            // Nowhere left to report a failed write.
+            let _ = out.write_all(std::slice::from_ref(byte));
+            let _ = out.flush();
+            self.free_at += self.char_time;
+            let now = Instant::now();
+            if self.free_at > now {
+                std::thread::sleep(self.free_at - now);
+            }
+        }
+    }
+}
+
 #[derive(Debug)]
 pub struct Terminal {
     /// The settings to restore, when stdin is a terminal.
     saved: Option<Termios>,
     raw: bool,
+    /// The simulated modem, if `SRE_MODEM_SPEED` asks for one.
+    modem: Option<Modem>,
 }
 
 impl Terminal {
@@ -51,7 +116,11 @@ impl Terminal {
         } else {
             None
         };
-        let mut terminal = Terminal { saved, raw: false };
+        let mut terminal = Terminal {
+            saved,
+            raw: false,
+            modem: Modem::from_env(),
+        };
         terminal.enter_raw_mode();
         terminal
     }
@@ -99,6 +168,10 @@ impl Term for Terminal {
 
     fn write(&mut self, text: &str) {
         let mut out = io::stdout().lock();
+        if let Some(modem) = &mut self.modem {
+            modem.send(&mut out, text.as_bytes());
+            return;
+        }
         // Nowhere left to report a failed write.
         let _ = out.write_all(text.as_bytes());
         let _ = out.flush();
@@ -174,5 +247,32 @@ impl Term for ScriptedTerm {
             Some(b'\r') => Ok(b'\n'),
             Some(k) => Ok(k),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn full_speed_has_no_modem() {
+        assert!(Modem::new(0).is_none());
+    }
+
+    #[test]
+    fn a_character_takes_ten_bits() {
+        let modem = Modem::new(9600).unwrap();
+        assert_eq!(modem.char_time, Duration::from_nanos(1_041_666));
+    }
+
+    #[test]
+    fn the_modem_paces_the_bytes() {
+        // 96 characters at 9600 bit/s take 0.1 s.
+        let mut modem = Modem::new(9600).unwrap();
+        let mut out = Vec::new();
+        let start = Instant::now();
+        modem.send(&mut out, &[b'x'; 96]);
+        assert_eq!(out, [b'x'; 96]);
+        assert!(start.elapsed() >= Duration::from_millis(99));
     }
 }

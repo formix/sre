@@ -79,6 +79,15 @@ sre                               # play it
 Friends with an account on the same machine can play your galaxies if
 they can write that directory.
 
+To feel the game as on a BBS, `SRE_MODEM_SPEED` slows the output down to a
+modem's speed, in bits per second (10 bits per character):
+
+```
+SRE_MODEM_SPEED=9600 sre          # 960 characters per second
+```
+
+Unset or `0`, the game prints at full speed.
+
 The release's `SHA256SUMS` checks the downloads:
 `sha256sum -c SHA256SUMS --ignore-missing`.
 
