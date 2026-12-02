@@ -64,7 +64,9 @@ that copy (civil war / losses, applied by later turn steps).
 ## Starvation (`512e:0c2a` .. `0e16`)
 
 The player types how much to give each side (people first, capped by
-the need and the stock). A shortfall only sets fields in the turn
+the need and the stock). Enter gives the default, `min(need, stock)`
+(`512e:0bc2` area: the prompt's default is set to that before reading),
+and the reimplementation shows that number on the answer line. A shortfall only sets fields in the turn
 state; the damage is done by later turn steps:
 
 ```
