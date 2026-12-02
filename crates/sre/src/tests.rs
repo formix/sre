@@ -84,6 +84,11 @@ fn a_new_player_creates_an_empire_and_plays_a_turn() {
     assert!(out.contains("credits in taxes"));
     assert!(out.contains("A net population change of"));
     assert!(out.contains("List of Players/Scores:"));
+    // Enter at the feeding question gives what the people need, and says so.
+    assert!(
+        out.contains("Your people require 15 megatons of food.\nHow much will you give? 15\n"),
+        "{out}"
+    );
 
     let state = state(&g);
     let empire = state.empire_of("alice").unwrap();

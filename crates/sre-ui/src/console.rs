@@ -71,15 +71,18 @@ impl<'a, T: Term> Console<'a, T> {
     }
 
     /// An amount from 0 to `maximum`: Enter = `default`, `>` = the maximum,
-    /// K/M suffixes. Asks again until the answer is valid.
+    /// K/M suffixes. Asks again until the answer is valid. Enter and `>`
+    /// show the amount they stand for, as if typed.
     pub fn ask_amount(&mut self, prompt: &str, default: i64, maximum: i64) -> Result<i64, Quit> {
         loop {
             self.term.write(prompt);
             self.term.write(" ");
-            let input = self.read_line(16)?;
-            match parse_amount(&input, default, maximum) {
-                Some(amount) if amount <= maximum => return Ok(amount),
-                _ => self.line(&t!("ui-invalid-amount", max = maximum)),
+            let input = self.read_typed(16)?;
+            let amount = parse_amount(&input, default, maximum).filter(|&a| a <= maximum);
+            self.end_answer(&input, amount);
+            match amount {
+                Some(amount) => return Ok(amount),
+                None => self.line(&t!("ui-invalid-amount", max = maximum)),
             }
         }
     }
@@ -98,7 +101,7 @@ impl<'a, T: Term> Console<'a, T> {
             let range = t!("ui-range", min = minimum, max = maximum, default = default);
             self.term.write(&range);
             self.term.write(" ");
-            let input = self.read_line(12)?;
+            let input = self.read_typed(12)?;
             let (negative, digits) = match input.trim().strip_prefix('-') {
                 Some(rest) => (true, rest),
                 None => (false, input.as_str()),
@@ -106,6 +109,7 @@ impl<'a, T: Term> Console<'a, T> {
             let value = parse_amount(digits, default, maximum)
                 .map(|v| if negative { -v } else { v })
                 .filter(|v| (minimum..=maximum).contains(v));
+            self.end_answer(&input, value);
             match value {
                 Some(value) => return Ok(value),
                 None => self.line(&t!("ui-out-of-range", min = minimum, max = maximum)),
@@ -146,6 +150,28 @@ impl<'a, T: Term> Console<'a, T> {
     }
 
     fn read_line(&mut self, max_length: usize) -> Result<String, Quit> {
+        let input = self.read_typed(max_length)?;
+        self.end_answer(&input, None);
+        Ok(input)
+    }
+
+    /// Ends a typed answer's line. A shortcut answer (Enter for the default,
+    /// `>` for the maximum) is first replaced on screen by the number it
+    /// stands for, the way one-key answers echo their choice.
+    fn end_answer(&mut self, input: &str, value: Option<i64>) {
+        if let Some(value) = value
+            && matches!(input.trim(), "" | ">")
+        {
+            self.term.write(&"\x08 \x08".repeat(input.len()));
+            self.term.write(&value.to_string());
+        }
+        let text = format!("{}\n", color::NORMAL);
+        self.term.write(&text);
+    }
+
+    /// The keys of a typed answer, echoed, until Enter (the line is left
+    /// open for [`Self::end_answer`]).
+    fn read_typed(&mut self, max_length: usize) -> Result<String, Quit> {
         let mut input = String::new();
         self.term.write(color::NAME);
         loop {
@@ -163,8 +189,6 @@ impl<'a, T: Term> Console<'a, T> {
                 _ => {}
             }
         }
-        let text = format!("{}\n", color::NORMAL);
-        self.term.write(&text);
         Ok(input)
     }
 }
@@ -199,6 +223,21 @@ mod tests {
         assert_eq!(amount, Ok(100));
         let (_, out) = run("x\n\n", |c| c.ask_amount("How many?", 0, 25_000));
         assert!(out.contains("from 0 to 25,000 "));
+    }
+
+    #[test]
+    fn shortcut_amounts_show_their_number() {
+        let (amount, out) = run("\n", |c| c.ask_amount("How much will you give?", 15, 53));
+        assert_eq!(amount, Ok(15));
+        assert_eq!(out, "How much will you give? 15\n");
+        let (amount, out) = run(">\n", |c| c.ask_amount("How many?", 0, 100));
+        assert_eq!(amount, Ok(100));
+        assert_eq!(out, "How many? >\x08 \x08100\n");
+        let (_, out) = run("12\n", |c| c.ask_amount("How many?", 0, 100));
+        assert_eq!(out, "How many? 12\n");
+        let (_, out) = run("x\n\n", |c| c.ask_amount("How many?", 7, 100));
+        assert!(out.starts_with("How many? x\n"));
+        assert!(out.ends_with("How many? 7\n"));
     }
 
     #[test]
