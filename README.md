@@ -126,6 +126,26 @@ multiplayer games, with several players sharing a galaxy on one machine.
 If you can organize one, see
 [Testing a multi-user installation](#testing-a-multi-user-installation).
 
+### Environment variables
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `SRE_DATA_DIR` | `/var/games/sre` | The directory that holds the galaxies (`galaxies/`, `backup/`). |
+| `SRE_MODEM_SPEED` | `0` (full speed) | Slows the output down to a modem's speed, in bits per second. |
+
+`SRE_MODEM_SPEED` brings back the feel of a BBS reached by modem. It takes
+any speed (300, 1200, 2400, 9600, 14400, 28800, 56000…); each character
+counts 10 bits (a start bit, 8 data bits and a stop bit), so 2400 bit/s
+prints 240 characters per second. Unset or `0`, the game prints at full
+speed; a value that is not a number is reported and ignored.
+
+```
+SRE_MODEM_SPEED=2400 sre          # 240 characters per second
+export SRE_MODEM_SPEED=9600       # e.g. in ~/.profile: 960 characters per second
+```
+
+As on a real modem, Ctrl+C is read once a screen has been sent.
+
 ### Maintenance
 
 Each session first runs the maintenance that is due: the day's new turns,
