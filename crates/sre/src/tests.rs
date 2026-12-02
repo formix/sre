@@ -291,6 +291,28 @@ fn deposits_withdrawals_and_loans() {
 }
 
 #[test]
+fn the_planet_types_show_how_many_are_owned() {
+    let g = galaxy(13);
+    // Leave the bank, Colonize planets (6), no planet type.
+    let keys = format!("{CREATE}{TO_BANK}Q6Q{AFTER_BANK}");
+    let (result, out) = session(&g, "alice", START + 10, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Buy Planets"), "{out}");
+    // A new empire's planets (Empire::new).
+    for line in [
+        "[P] Petroleum                  0",
+        "[E] Education                  3",
+        "[T] Tourism                    9",
+        "[F] Food                       1",
+        "[O] Ore                        9",
+        "[U] Urban                      3",
+        "[A] Antipollution              0",
+    ] {
+        assert!(out.contains(line), "{line:?}\n{out}");
+    }
+}
+
+#[test]
 fn treasury_bonds_are_paid_back() {
     let g = galaxy(12);
     let keys = format!("{CREATE}{TO_BANK}I12\nQ{AFTER_BANK}");

@@ -85,6 +85,9 @@ money -= N * price                  # money class 28ec:0199
 The screen also reports pollution and food production per year
 (`61a6:0eec`, `0f39`) and "Current earnings: [Ore = ...] [Tourism = ...]
 [Petroleum = ...]" (`61a6:0aab`). Any of the ten types can be bought.
+The port lists each type with the number of planets of that type the
+empire owns (an addition, also on "Release Planets"), so the player
+can choose without going back to the status screen.
 `RE-CHECK(field)`: the port reads Empire `+0x192` (raised by purchases,
 lowered by releases) as the planets bought this turn, checked against
 the per-turn limit.

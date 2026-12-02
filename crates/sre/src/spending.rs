@@ -63,6 +63,21 @@ fn item_line(key: char, label: &str, price: i32, owned: &str) -> String {
     )
 }
 
+/// "[P] Petroleum              12": a planet type and how many the
+/// empire owns.
+fn planet_line(key: char, label: &str, owned: i32) -> String {
+    let owned = owned.to_string();
+    format!(
+        "{}[{key}] {}{}{}{}{}",
+        color::MENU_KEY,
+        color::MENU_ITEM,
+        pad(label, 20),
+        color::NORMAL,
+        " ".repeat(8usize.saturating_sub(owned.len())),
+        name(&owned),
+    )
+}
+
 fn menu_entry(key: char, label: &str) -> String {
     format!(
         "{}[{key}] {}{label}{}",
@@ -155,11 +170,16 @@ impl<T: Term> Session<'_, T> {
         Ok(())
     }
 
-    /// Asks for a planet type by its letter (`PETFROGUSA`); Q or Enter =
-    /// none.
+    /// Asks for a planet type by its letter (`PETFROGUSA`), each listed
+    /// with how many the empire owns; Q or Enter = none.
     fn ask_planet_type(&mut self) -> Result<Option<PlanetType>> {
+        let planets = self.empire().planets.clone();
         for planet_type in PlanetType::ALL {
-            let entry = menu_entry(planet_type.letter(), &planet_name(planet_type));
+            let entry = planet_line(
+                planet_type.letter(),
+                &planet_name(planet_type),
+                planets.count(planet_type),
+            );
             self.console.line(&entry);
         }
         let key = self
