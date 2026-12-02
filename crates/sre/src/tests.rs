@@ -23,12 +23,12 @@ const DEFAULT_RESET: &str = "\n\n\n\n\n\n\n\n\n\n";
 const CREATE: &str = "Gregorious\n\n";
 /// Play, decline lottery tickets (asked once a session), pay
 /// automatically, buy the food short (the market suggests the shortfall),
-/// leave the market, feed the people (no army yet), leave the covert
-/// operations, the bank, Government Spending and the attack menu. Then
-/// "Continue?" is asked.
-const ONE_TURN: &str = "4\n\nB\nC\nQQQQ";
+/// leave the market, feed the people (no army yet), leave the bank,
+/// Government Spending and the attack menu (no agents: no covert
+/// operations menu). Then "Continue?" is asked.
+const ONE_TURN: &str = "4\n\nB\nC\nQQQ";
 /// A further turn of the same session, after "Continue? Yes".
-const NEXT_TURN: &str = "\nB\nC\nQQQQ";
+const NEXT_TURN: &str = "\nB\nC\nQQQ";
 
 struct Galaxy {
     _tmp: tempfile::TempDir,
@@ -96,6 +96,21 @@ fn a_new_player_creates_an_empire_and_plays_a_turn() {
         state.galaxy.coordinator_treasury,
         10_000 - 33 + empire.taxable_income * 15 / 1000
     );
+}
+
+#[test]
+fn a_new_empire_without_agents_skips_the_covert_operations() {
+    // The original leaves the menu at once without agents (`409b:0a6d`):
+    // a new empire goes from feeding its people straight to the bank.
+    let g = galaxy(42);
+    let keys = format!("{CREATE}{ONE_TURN}nQ");
+    let (result, out) = session(&g, "alice", START + 10, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert_eq!(state(&g).empire_of("alice").unwrap().agents, 0);
+    assert!(!out.contains("Covert Operations"), "{out}");
+    let galaxy_menu = out.find("Galaxy Menu").expect("the galaxy menu first");
+    let status = out.find("Empire Status").expect("then the turn");
+    assert!(galaxy_menu < status, "{out}");
 }
 
 #[test]
@@ -235,9 +250,9 @@ fn reset_keeps_an_existing_galaxy_unless_confirmed() {
     assert!(state(&g).empires.is_empty(), "wiped");
 }
 
-/// The keys of a turn up to the bank (play, pay, buy food, feed, no
-/// covert operation).
-const TO_BANK: &str = "4\n\nB\nC\nQ";
+/// The keys of a turn up to the bank (play, pay, buy food, feed; no
+/// agents, so no covert operations menu).
+const TO_BANK: &str = "4\n\nB\nC\n";
 /// After the bank: leave Government Spending and the attack menu, don't
 /// continue, quit.
 const AFTER_BANK: &str = "QQnQ";
@@ -541,7 +556,7 @@ fn a_trade_deal_sent_accepted_and_paid() {
     });
     // Second: a turn, then at the end of it trades 100 soldiers for 5000
     // credits. (Second has an army to feed: one more Enter.)
-    let keys = "4\n\nB\nC\n\nQQQ".to_string() + "TA1100\n\n45000\n\n\n" + "NnQ";
+    let keys = "4\n\nB\nC\n\nQQ".to_string() + "TA1100\n\n45000\n\n\n" + "NnQ";
     let (result, out) = session(&g, "bob", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("Current fleet requires 1 carriers."), "{out}");
@@ -555,7 +570,7 @@ fn a_trade_deal_sent_accepted_and_paid() {
     // Gregorious accepts at the start of a turn.
     let alice_before = s.empire_of("alice").unwrap().clone();
     // Lottery, the deal, then a turn feeding the soldiers just received.
-    let keys = "4\nY\nB\nC\n\nQQQ".to_string() + "nQ" + "nQ";
+    let keys = "4\nY\nB\nC\n\nQQ".to_string() + "nQ" + "nQ";
     let (result, out) = session(&g, "alice", START + 40, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("Second has sent a trading deal:"), "{out}");
@@ -606,9 +621,10 @@ fn armed_galaxy(seed: u64) -> Galaxy {
 }
 
 /// Gregorious's turn up to the attack menu: play, pay, buy food, feed the
-/// people and the army, leave the covert operations, the bank and
-/// Government Spending, then Attack at the end of the turn.
-const TO_ATTACK: &str = "4\n\nB\nC\n\nQQQA";
+/// people and the army, leave the bank and Government Spending (no
+/// agents, so no covert operations menu), then Attack at the end of the
+/// turn.
+const TO_ATTACK: &str = "4\n\nB\nC\n\nQQA";
 
 #[test]
 fn an_invasion_and_the_defenders_report() {
@@ -703,7 +719,7 @@ fn a_nuclear_bomb() {
     });
     // A new session: decline the lottery, play up to the attack menu, drop
     // the bomb on Second.
-    let keys = "4\n\nB\nC\n\nQQQ5ByQNnQ";
+    let keys = "4\n\nB\nC\n\nQQ5ByQNnQ";
     let (result, out) = session(&g, "alice", START + 40, keys);
     assert!(result.is_ok(), "{result:?}\n{out}");
     assert!(out.contains("with the Nuclear Bomb!"), "{out}");
@@ -769,7 +785,8 @@ fn the_weapon_traders_sell_to_spymasters() {
         s.empires[0].bank = 0;
     });
     // Play; buy the bomb and the chemicals (no psionic bomb at 10,000,000).
-    let keys = format!("4\nyy{}", &TO_ATTACK[2..]);
+    // With agents, the covert operations menu is left too.
+    let keys = "4\nyy\nB\nC\n\nQQQA".to_string();
     let keys = format!("{keys}QNnQ");
     let (result, out) = session(&g, "alice", START + 30, &keys);
     assert!(result.is_ok(), "{result:?}\n{out}");

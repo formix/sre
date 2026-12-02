@@ -24,7 +24,7 @@ rollback when the player aborts the turn (`RE-CHECK(logic)`).
 | 11 | `08bc` | **expenses** (`expenses.md`) | `5e47:0b9f` | "Your empire requires ... credits", "Pay everything automatically" |
 | 12 | `08e6` | food market and feeding (`food.md`) | `512e:018b` | "your food planets do not produce enough", "Current quantity available" |
 | 13 | `08fb`..`091d` | zero three per-turn counters (Empire int32 `+0x23B`, `+0x23F`, `+0x247`; also cleared daily) | `14f6:0267` | |
-| 14 | `0940` | covert operations menu (`attacks.md`) | `409b:0a6d` | "Covert Operations", "Send spy", "Insurgent aid" |
+| 14 | `0940` | covert operations menu (`attacks.md`), only while the empire has agents (`+0x22B` > 0) | `409b:0a6d` | "Covert Operations", "Send spy", "Insurgent aid" |
 | 15 | `0971` | Solar Bank (`bank.md`) | `3e40:0000` | "Welcome to <bank>" |
 | 16 | `099b` | buy/sell (`buysell.md`) | `1af6:07dd` | "Soldiers", "Fighters", "Generals" |
 | 17 | `09b2` | double agents (`attacks.md`): bribers lose the hold that exceeds the agents; with double agents, 1 time in 3 the "ALERT!  Double Agents" menu | `432e:006f` | "ALERT! Double Agents" |

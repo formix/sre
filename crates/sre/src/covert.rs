@@ -80,6 +80,11 @@ impl<T: Term> Session<'_, T> {
         loop {
             let me = self.index();
             let (money, agents) = (self.empires[me].money, self.empires[me].agents);
+            // Without agents there is no menu, and it closes once the last
+            // agent is lost (`409b:0a6d` returns when agents `+0x22B` <= 0).
+            if agents <= 0 {
+                return Ok(());
+            }
             self.console.newline();
             self.console.title(&t!("covert-title"));
             for (i, op) in Operation::ALL.into_iter().enumerate() {
