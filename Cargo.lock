@@ -783,7 +783,7 @@ dependencies = [
 
 [[package]]
 name = "sre"
-version = "0.994.4"
+version = "0.994.3"
 dependencies = [
  "chrono",
  "nix",
@@ -795,11 +795,11 @@ dependencies = [
 
 [[package]]
 name = "sre-core"
-version = "0.994.4"
+version = "0.994.3"
 
 [[package]]
 name = "sre-store"
-version = "0.994.4"
+version = "0.994.3"
 dependencies = [
  "rusqlite",
  "sre-core",
@@ -808,7 +808,7 @@ dependencies = [
 
 [[package]]
 name = "sre-ui"
-version = "0.994.4"
+version = "0.994.3"
 dependencies = [
  "fluent-bundle",
  "fluent-syntax",
