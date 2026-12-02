@@ -273,12 +273,26 @@ pub fn buy_planets(
 ) -> Result<(), RuleError> {
     check_amount(Item::Planets, empire, galaxy, count)?;
     let price = buy_price(Item::Planets, empire, galaxy);
+    colonize_at(empire, galaxy, planet_type, count, price);
+    Ok(())
+}
+
+/// One purchase of the Buy Planets screen at the visit's `price`: the
+/// original (`61a6:0b7f`) computes the price and the most planets once,
+/// then lets the player buy several types until that most is spent, at
+/// the same price. The caller keeps `count` within that most.
+pub fn colonize_at(
+    empire: &mut Empire,
+    galaxy: &mut Galaxy,
+    planet_type: PlanetType,
+    count: i32,
+    price: i32,
+) {
     galaxy.planets_market -= count;
     empire.score += count * 3;
     empire.money = money::debit(empire.money, count * price);
     empire.planets[planet_type].count += count;
     empire.turn_state.planets_bought += count;
-    Ok(())
 }
 
 /// The most units the Selling screen accepts (`61a6:04d2`): those owned,

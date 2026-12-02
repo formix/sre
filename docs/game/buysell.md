@@ -85,6 +85,15 @@ money -= N * price                  # money class 28ec:0199
 The screen also reports pollution and food production per year
 (`61a6:0eec`, `0f39`) and "Current earnings: [Ore = ...] [Tourism = ...]
 [Petroleum = ...]" (`61a6:0aab`). Any of the ten types can be bought.
+The planet type menu ("BuyPlanets" / "SellPlanets", `61a6:0000`) lists
+each type with the number of planets of that type the empire owns
+(`1c59:0099` per type, in menu order `PETFROGUSA`).
+
+The price and the most planets (`min(money / price, available, per-turn
+room)`) are computed once when the screen opens. The screen then asks a
+type and a number again and again, each purchase lowering that most,
+until it reaches 0 or the player answers Q: several types can be bought
+in one visit, all at the opening price.
 `RE-CHECK(field)`: the port reads Empire `+0x192` (raised by purchases,
 lowered by releases) as the planets bought this turn, checked against
 the per-turn limit.

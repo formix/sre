@@ -63,6 +63,21 @@ fn item_line(key: char, label: &str, price: i32, owned: &str) -> String {
     )
 }
 
+/// "[P] Petroleum              12": a planet type and how many the
+/// empire owns.
+fn planet_line(key: char, label: &str, owned: i32) -> String {
+    let owned = owned.to_string();
+    format!(
+        "{}[{key}] {}{}{}{}{}",
+        color::MENU_KEY,
+        color::MENU_ITEM,
+        pad(label, 20),
+        color::NORMAL,
+        " ".repeat(8usize.saturating_sub(owned.len())),
+        name(&owned),
+    )
+}
+
 fn menu_entry(key: char, label: &str) -> String {
     format!(
         "{}[{key}] {}{label}{}",
@@ -155,11 +170,16 @@ impl<T: Term> Session<'_, T> {
         Ok(())
     }
 
-    /// Asks for a planet type by its letter (`PETFROGUSA`); Q or Enter =
-    /// none.
+    /// Asks for a planet type by its letter (`PETFROGUSA`), each listed
+    /// with how many the empire owns; Q or Enter = none.
     fn ask_planet_type(&mut self) -> Result<Option<PlanetType>> {
+        let planets = self.empire().planets.clone();
         for planet_type in PlanetType::ALL {
-            let entry = menu_entry(planet_type.letter(), &planet_name(planet_type));
+            let entry = planet_line(
+                planet_type.letter(),
+                &planet_name(planet_type),
+                planets.count(planet_type),
+            );
             self.console.line(&entry);
         }
         let key = self
@@ -191,10 +211,10 @@ impl<T: Term> Session<'_, T> {
             tourism = empire.planets[PlanetType::Tourism].current_production,
             petroleum = oil
         ));
-        let Some(planet_type) = self.ask_planet_type()? else {
-            return Ok(());
-        };
-        let max = match spending::offer(Item::Planets, &empire, &self.galaxy) {
+        // The price and the most planets are set once for the visit
+        // (`61a6:0b7f`); the player buys types until that most is spent.
+        let price = spending::buy_price(Item::Planets, &empire, &self.galaxy);
+        let mut max = match spending::offer(Item::Planets, &empire, &self.galaxy) {
             Offer::UpTo(max) => max,
             Offer::NoPlanetsAvailable => {
                 self.console.line(&t!("planets-none"));
@@ -206,20 +226,26 @@ impl<T: Term> Session<'_, T> {
                 return Ok(());
             }
         };
-        let count =
-            self.console
-                .ask_amount(&t!("planets-how-many", max = max), 0, max.into())? as i32;
-        let index = self.player.expect("a session plays an empire");
-        if count > 0
-            && spending::buy_planets(
-                &mut self.empires[index],
-                &mut self.galaxy,
-                planet_type,
-                count,
-            )
-            .is_ok()
-        {
-            self.save()?;
+        while max > 0 {
+            let Some(planet_type) = self.ask_planet_type()? else {
+                return Ok(());
+            };
+            let count =
+                self.console
+                    .ask_amount(&t!("planets-how-many", max = max), 0, max.into())?
+                    as i32;
+            if count > 0 {
+                let index = self.index();
+                spending::colonize_at(
+                    &mut self.empires[index],
+                    &mut self.galaxy,
+                    planet_type,
+                    count,
+                    price,
+                );
+                self.save()?;
+                max -= count;
+            }
         }
         Ok(())
     }

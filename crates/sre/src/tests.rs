@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 use sre_core::empire::TurnStep;
+use sre_core::planets::PlanetType;
 use sre_core::treaty::{PendingAction, Treaty, TreatyKind};
 use sre_store::{DataDir, GalaxyDb, GalaxyLock, GalaxyState};
 use sre_ui::Console;
@@ -303,6 +304,57 @@ fn deposits_withdrawals_and_loans() {
     assert!(out.contains("The yearly payment is 43 credits."), "{out}");
     let empire = state(&g).empires[0].clone();
     assert_eq!((empire.bank, empire.loan_payment), (-1_030, 43));
+}
+
+#[test]
+fn the_planet_types_show_how_many_are_owned() {
+    let g = galaxy(13);
+    // Leave the bank, Colonize planets (6), no planet type.
+    let keys = format!("{CREATE}{TO_BANK}Q6Q{AFTER_BANK}");
+    let (result, out) = session(&g, "alice", START + 10, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    assert!(out.contains("Buy Planets"), "{out}");
+    // A new empire's planets (Empire::new).
+    for line in [
+        "[P] Petroleum                  0",
+        "[E] Education                  3",
+        "[T] Tourism                    9",
+        "[F] Food                       1",
+        "[O] Ore                        9",
+        "[U] Urban                      3",
+        "[A] Antipollution              0",
+    ] {
+        assert!(out.contains(line), "{line:?}\n{out}");
+    }
+}
+
+#[test]
+fn several_planet_types_are_bought_in_one_visit() {
+    let g = galaxy(14);
+    let keys = format!("{CREATE}{ONE_TURN}nQ");
+    let (result, out) = session(&g, "alice", START + 10, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    edit(&g, |state| state.empires[0].money = 1_000_000);
+
+    // Colonize planets (6): 2 ore, then 1 tourism, then no more types.
+    let keys = format!("{TO_BANK}Q6O2\nT1\nQ{AFTER_BANK}");
+    let (result, out) = session(&g, "alice", START + 20, &keys);
+    assert!(result.is_ok(), "{result:?}\n{out}");
+    let menus = out.matches("[P] Petroleum").count();
+    assert_eq!(menus, 3, "{out}");
+    assert!(out.contains("[O] Ore                       11"), "{out}");
+    let maxes: Vec<&str> = out
+        .match_indices("How many planets?  [MAX=")
+        .map(|(i, m)| &out[i + m.len()..])
+        .collect();
+    let first: i32 = maxes[0].split(']').next().unwrap().parse().unwrap();
+    let second: i32 = maxes[1].split(']').next().unwrap().parse().unwrap();
+    assert_eq!(second, first - 2, "{out}");
+    let state = state(&g);
+    let empire = &state.empires[0];
+    assert_eq!(empire.planets.count(PlanetType::Ore), 11);
+    assert_eq!(empire.planets.count(PlanetType::Tourism), 10);
+    assert_eq!(empire.turn_state.planets_bought, 3);
 }
 
 #[test]
