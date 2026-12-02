@@ -211,10 +211,10 @@ impl<T: Term> Session<'_, T> {
             tourism = empire.planets[PlanetType::Tourism].current_production,
             petroleum = oil
         ));
-        let Some(planet_type) = self.ask_planet_type()? else {
-            return Ok(());
-        };
-        let max = match spending::offer(Item::Planets, &empire, &self.galaxy) {
+        // The price and the most planets are set once for the visit
+        // (`61a6:0b7f`); the player buys types until that most is spent.
+        let price = spending::buy_price(Item::Planets, &empire, &self.galaxy);
+        let mut max = match spending::offer(Item::Planets, &empire, &self.galaxy) {
             Offer::UpTo(max) => max,
             Offer::NoPlanetsAvailable => {
                 self.console.line(&t!("planets-none"));
@@ -226,20 +226,26 @@ impl<T: Term> Session<'_, T> {
                 return Ok(());
             }
         };
-        let count =
-            self.console
-                .ask_amount(&t!("planets-how-many", max = max), 0, max.into())? as i32;
-        let index = self.player.expect("a session plays an empire");
-        if count > 0
-            && spending::buy_planets(
-                &mut self.empires[index],
-                &mut self.galaxy,
-                planet_type,
-                count,
-            )
-            .is_ok()
-        {
-            self.save()?;
+        while max > 0 {
+            let Some(planet_type) = self.ask_planet_type()? else {
+                return Ok(());
+            };
+            let count =
+                self.console
+                    .ask_amount(&t!("planets-how-many", max = max), 0, max.into())?
+                    as i32;
+            if count > 0 {
+                let index = self.index();
+                spending::colonize_at(
+                    &mut self.empires[index],
+                    &mut self.galaxy,
+                    planet_type,
+                    count,
+                    price,
+                );
+                self.save()?;
+                max -= count;
+            }
         }
         Ok(())
     }
